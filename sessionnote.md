@@ -303,3 +303,17 @@ PDF頁碼不同於印刷頁碼；例如地科2接續地科1書頁，生物PDF頁
 - 開始：派 3 個 GPT 工人（lane anim-replication／anim-transcription／anim-translation）各做一支逐步動畫：animation/dna-replication.html（9 步）、transcription.html（8 步）、translation.html（9 步）。brief 在 .workers/briefs/anim-*.md，步驟內容由 Claude 定好，工人只做 SVG 動畫與控制列。待驗收。
 - 成稿與驗證：第一版三支皆 OK，瀏覽器逐步實測發現問題後派一輪修正（brief anim-*-fix1.md，同 lane 續用）：複製第5步補雙股引子、第7步改為3輪岡崎片段、第8步殘留引子；轉錄第8步標籤重疊；轉譯第7步卡在 Met-Phe-Gly、舞台過高、第1／9步顯示不全。修正後 Claude 自修一處：複製第8步引子鹼基淡入時窗超過1導致一個鹼基停在半透明。複驗：桌面逐步播放、375px 手機無水平捲動、淺色與深色模式皆可讀。
 - mindmap/bio4.html 的「複製過程」「轉錄」「轉譯」節點說明加動畫連結。尚未 commit／push。
+- 發布：commit 3b5fdd4 已推送 main；Pages 已建置，線上三支動畫皆 200，bio4 心智圖含動畫連結。
+
+### 2026-11-22 物理 6講「上課講義：動量與角動量（例題與作業全解）」，尚未提交
+- 來源：repo 根目錄 物理講義.pdf（30 頁掃描、無文字層；印刷頁 129–158 ＝ PDF頁＋128）。內容：動量與衝量、質點系統運動、動量守恆、角動量、Ch6-5 因次；原講義每個上課標題下是空白。
+- 新增 physics/u6講.html：空白處補文字講解，68 張題卡（例題藍、回家作業 A/B/C/※ 橘），每張附原題裁圖＋答案＋詳解。排版、樣式、腳本沿用 u6.html（不含動畫腳本）。
+- 原始檔 _src/units/physics-6講.src.html（## 節、### 小標、@Q key|標籤|tag|ex/pr … ANS: … @END）；重建 python _src/build_physics_6講.py（加 --crop 會從 PDF 重裁 physics/img/L6_*.jpg）。腳本同時補所有物理頁側欄、physics/index 卡片、首頁（第6單元 3 份、物理 23 份講義）、上下頁 6題→6講→7，可重跑。
+- p.142 例題原文有學生真名，電子版文字改寫為「某同學」，該段不放截圖。
+- 驗證：validate_handouts 無錯誤；HTML 標籤平衡、68 圖皆存在、無重複 id；headless Chrome 桌面截圖正常。390px 無法用 headless 模擬（u6.html 同樣被裁），手機版未實機確認。
+
+### 2026-11-23 心智圖新增生物3、地科3（Claude）
+- 新增 mindmap/bio3.html（遺傳學，依 biology/u3-1～3-4，根節點連 u3-5 練習題，46 節點）、earth3.html（地質，依 earth/u3-1～3-3，根節點連 u3-綜，42 節點）。版型、配色同 bio4／earth4。
+- mindmap/index.html 在生物4、地科4 前各加一張卡；首頁 mindmap-home 改「8 張單元樹狀圖」，生物、地科各 3 個連結。
+- 驗證：node 解析資料、講義連結皆存在；本機瀏覽器全部展開、點節點說明、390px 手機畫面正常，無 console 錯誤。尚未 commit／push。
+- 注意：地科3-1 陰影帶依講義寫 103°～142°；講義的「章格納」心智圖寫通用譯名「韋格納」。
