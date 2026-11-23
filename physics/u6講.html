@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6講 上課講義：動量與角動量（例題與作業全解）｜選修物理</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+/* 圖解／動畫解 */
+.viz{margin:10px 16px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.viz-h{padding:3px 14px;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft)}
+.viz-anim .viz-h{color:var(--pr);background:var(--pr-soft)}
+.viz svg{display:block;width:100%;height:auto}
+.viz figcaption{padding:6px 16px 10px;font-size:14.5px;line-height:1.65;color:var(--muted);border-top:1px dashed var(--line)}
+.viz text{font-family:inherit;font-size:16px;fill:var(--ink);stroke:none}
+.viz .tm{fill:var(--muted);font-size:14px}.viz .ts{font-size:13px}.viz .tb{font-weight:700}.viz .tl{font-size:19px}
+.viz .tf{fill:var(--warn)}.viz .tv{fill:var(--ex)}.viz .ta{fill:var(--ok)}.viz .tp{fill:var(--pr)}.viz .tw{fill:var(--sim)}.viz .tc{fill:var(--accent)}
+.viz .o,.viz .axis,.viz .curve,.viz .curve2,.viz .curve3,.viz .curve4,.viz .dim,.viz .hatch,.viz .thin{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.viz .o{stroke:var(--ink);stroke-width:2}
+.viz .thin{stroke:var(--ink);stroke-width:1}
+.viz .axis{stroke:var(--ink);stroke-width:1.6}
+.viz .hatch{stroke:var(--muted);stroke-width:1.5}
+.viz .dim{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+.viz .f{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.viz .fb{fill:var(--ex-soft);stroke:var(--ex);stroke-width:2}
+.viz .fg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.viz .fy{fill:var(--sum-soft);stroke:var(--sum);stroke-width:2}
+.viz .fw{fill:var(--warn-soft);stroke:var(--warn);stroke-width:2}
+.viz .fp{fill:var(--pr-soft);stroke:var(--pr);stroke-width:2}
+.viz .fo{fill:var(--ink);stroke:none}
+.viz .fa{fill:var(--accent);stroke:none}
+.viz .fwo{fill:var(--warn);stroke:none}
+.viz .fxo{fill:var(--ex);stroke:none}
+.viz .fmu{fill:var(--muted);stroke:none}
+.viz .curve{stroke:var(--accent);stroke-width:2.6}
+.viz .curve2{stroke:var(--pr);stroke-width:2.6}
+.viz .curve3{stroke:var(--sim);stroke-width:2.6}
+.viz .curve4{stroke:var(--warn);stroke-width:2.6}
+.viz .dash{stroke-dasharray:6 5}
+.viz .shade{fill:var(--accent);fill-opacity:.18;stroke:none}
+.viz .shade2{fill:var(--warn);fill-opacity:.16;stroke:none}
+.viz [class^="a-"] line{stroke-width:2.6;stroke-linecap:round}
+.viz .a-force line{stroke:var(--warn)}.viz .a-force polygon{fill:var(--warn)}
+.viz .a-vel line{stroke:var(--ex)}.viz .a-vel polygon{fill:var(--ex)}
+.viz .a-acc line{stroke:var(--ok)}.viz .a-acc polygon{fill:var(--ok)}
+.viz .a-ink line{stroke:var(--ink)}.viz .a-ink polygon{fill:var(--ink)}
+.viz .a-mute line{stroke:var(--muted);stroke-width:1.5}.viz .a-mute polygon{fill:var(--muted)}
+.viz .a-pr line{stroke:var(--pr)}.viz .a-pr polygon{fill:var(--pr)}
+.viz .a-sim line{stroke:var(--sim)}.viz .a-sim polygon{fill:var(--sim)}
+.simctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 12px 8px;border-top:1px dashed var(--line)}
+.simctl input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.simctl .stime{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.simnote{padding:2px 16px 8px;font-size:15px;color:var(--ink);min-height:1.6em}
+@media print{.simctl{display:none}}
+.content .eq{font-size:1.05em;text-align:center;margin:10px 0;padding:6px 10px;background:var(--ex-soft);border-radius:10px}
+.content .exp .eq{text-align:left;background:none;padding:0}
+</style></head>
+<body>
+<button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修物理<small>講義電子化</small></a><div class="nch">第3單元　牛頓運動定律</div><ul><li><a href="u3-1.html"><span>3-1</span>牛頓運動定律</a></li><li><a href="u3-2.html"><span>3-2</span>圓周運動與簡諧運動</a></li></ul><div class="nch">第4單元　摩擦力與靜力平衡</div><ul><li><a href="u4.html"><span>4</span>摩擦力與靜力平衡</a></li></ul><div class="nch">第5單元　萬有引力定律</div><ul><li><a href="u5.html"><span>5</span>萬有引力定律</a></li></ul><div class="nch">第6單元　動量與角動量</div><ul><li><a href="u6.html"><span>6</span>動量與角動量</a></li><li><a href="u6題.html"><span>6題</span>用題目學會動量與角動量</a></li><li><a class="on" href="u6講.html"><span>6講</span>上課講義：例題與作業全解</a><ul class="subtoc"><li><a href="#s0">這份講義怎麼用</a></li><li><a href="#s1">一、動量與衝量（p.129–140）</a></li><li><a href="#s2">二、質點系統運動（p.141–148）</a></li><li><a href="#s3">三、動量守恆定律（p.149–153）</a></li><li><a href="#s4">四、角動量（p.154–157）</a></li><li><a href="#s5">五、Ch6-5 物理量的因次（p.158）</a></li></ul></li></ul><div class="nch">第7單元　功與能量</div><ul><li><a href="u7.html"><span>7</span>功與能量</a></li><li><a href="u7題.html"><span>7題</span>用題目學會功與能量</a></li></ul><div class="nch">第8單元　熱學</div><ul><li><a href="u8.html"><span>8</span>熱學</a></li></ul><div class="nch">第9單元　波動</div><ul><li><a href="u9.html"><span>9</span>波動</a></li></ul><div class="nch">第10單元　聲波</div><ul><li><a href="u10.html"><span>10</span>聲波</a></li></ul><div class="nch">第11單元　光的折射及其應用</div><ul><li><a href="u11.html"><span>11</span>光的折射及其應用</a></li></ul><div class="nch">第一次段考復習　力學二＋熱學</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>靜力平衡基本盤：一招一題拆開練</a></li><li><a href="u基2.html"><span>基2</span>圓周運動與簡諧運動基本盤：一招一題拆開練</a></li><li><a href="u基3.html"><span>基3</span>段考衝刺：靜力・圓周・簡諧（課後講義）</a></li><li><a href="u難1.html"><span>難1</span>段考難題精解：9 題拿下全部考點</a></li><li><a href="u復1.html"><span>復1</span>力學二難題（上）：牛頓・圓周・簡諧・靜力平衡</a></li><li><a href="u復2.html"><span>復2</span>力學二難題（下）：萬有引力・動量・功與能量</a></li><li><a href="u復3.html"><span>復3</span>熱學難題精選：氣體定律・動力論・（延伸）熱量</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷（核心範圍）：力學二＋熱學</a></li><li><a href="u復5.html"><span>復5</span>力學一延伸模擬卷：牛頓・圓周・簡諧・萬有引力</a></li></ul></nav><main class="main"><header class="uh"><div class="crumb">第6單元 動量與角動量</div>
+<h1><span class="uid">6講</span>上課講義：動量與角動量</h1>
+<div class="tools"><span class="cnt">本講義 68 張題卡（例題＋回家作業）</span><button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button><button id="onlyMarked">只看☆標記題</button></div></header>
+<div class="content">
+<h2 class="section" id="s0">這份講義怎麼用</h2>
+<aside class="box box-concept"><div class="box-h">觀念</div><p>這是老師上課用的「動量與角動量」講義（原講義印刷頁 129–158），原本每個標題下面都是空白，要上課時自己寫。電子版把空白處補成文字講解，每一題例題與回家作業都附原題截圖、答案與完整詳解。</p>
+<ul>
+<li>順序和紙本完全一樣：<strong>動量與衝量 → 質點系統運動 → 動量守恆定律 → 角動量 → 物理量的因次</strong>。</li>
+<li>藍色卡片是<strong>上課例題</strong>，橘色卡片是<strong>回家作業</strong>（A、B、C 依難度遞增，※ 是延伸題）。</li>
+<li>建議先蓋住答案自己算一次，再點「看答案與詳解」。不會的題目按右上角 ☆ 標記，之後可用「只看☆標記題」複習。</li>
+</ul></aside>
+
+<h2 class="section" id="s1">一、動量與衝量（p.129–140）</h2>
+<aside class="box box-ref"><div class="box-h">前言</div><p>動量與衝量是本單元新出現的物理量，重要但不容易入門。一開始的例子用 F ＝ ma 也算得出來，目的是先熟悉這兩個量；衝量－動量定理真正厲害的地方，是在 F ＝ ma 用不上的場合（碰撞、流體、變質量、光）。</p></aside>
+
+<h3>1. 從 F ＝ ma 到「衝量－動量定理」</h3>
+<p>一個質量 m 的物體受定力 F，時間 Δt 內速度由 u 變成 v。由牛頓第二定律：</p>
+<p class="eq">F ＝ ma ＝ m · (v − u)/Δt　⇒　<b>FΔt ＝ mv − mu</b></p>
+<p>左邊「力 × 作用時間」叫<strong>衝量 J</strong>，右邊「質量 × 速度」叫<strong>動量 p</strong>。所以：</p>
+<aside class="box box-sum"><div class="box-h">衝量－動量定理</div><p class="eq"><b>J ＝ Δp</b>　（合力的衝量 ＝ 動量的變化）</p></aside>
+
+<h3>2. 動量與衝量（向量、單位）</h3>
+<table><thead><tr><th>物理量</th><th>定義</th><th>方向</th><th>SI 單位</th></tr></thead><tbody>
+<tr><td>動量 p</td><td>p ＝ mv</td><td>與速度同向</td><td>kg·m/s</td></tr>
+<tr><td>衝量 J</td><td>J ＝ FΔt（定力）</td><td>與力同向</td><td>N·s</td></tr>
+</tbody></table>
+<p>兩者都是<strong>向量</strong>，一直線上先規定正方向，反向寫負號。單位相通：N·s ＝ (kg·m/s²)·s ＝ kg·m/s。</p>
+
+<article class="q q-ex" id="L6-a_ex1">
+<header class="qh"><span class="qn">例 1</span><span class="qtag">定力的衝量與動量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_ex1_p129.jpg" width="1401" height="286" loading="lazy" alt="動量與角動量上課講義 第129頁" data-page="上課講義 p.129"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 6 kg·m/s 向右　(2) 30 N·s 向右　(3) 36 kg·m/s 向右，12 m/s</div>
+<div class="exp"><b class="exp-h">解</b><p>取向右為正。</p>
+<ol><li>初動量 p<sub>0</sub> ＝ mu ＝ 3 × 2 ＝ <b>6 kg·m/s</b>（向右）</li>
+<li>衝量 J ＝ FΔt ＝ 5 × 6 ＝ <b>30 N·s</b>（向右）</li>
+<li>末動量 p ＝ p<sub>0</sub> ＋ J ＝ 6 ＋ 30 ＝ <b>36 kg·m/s</b>；末速 v ＝ 36/3 ＝ <b>12 m/s</b>（向右）</li></ol>
+<p>用 F ＝ ma 驗算：a ＝ 5/3 m/s²，v ＝ 2 ＋ (5/3)(6) ＝ 12 m/s，一樣。</p></div>
+</details>
+</article>
+
+<h3>3. 「衝量－動量定理」和「F ＝ ma」各自的物理含意</h3>
+<ul><li><b>F ＝ ma</b> 是「瞬間」的關係：這一瞬間受多少力，這一瞬間就有多少加速度。</li>
+<li><b>J ＝ Δp</b> 是「一段時間累積」的關係：力在一段時間內累積的效果，等於動量改變多少。不用知道過程中力怎麼變，只要知道前後的動量。</li></ul>
+<p>牛頓原本寫的第二定律其實是 <b>F ＝ Δp/Δt</b>（動量的時變率）。當質量不變時才化成 F ＝ ma。所以在<strong>非力學或質量會變</strong>的系統（水柱、火箭噴氣、沙子落下、光子打在牆上），「加速度」沒辦法定義，F ＝ ma 用不上，但 F ＝ Δp/Δt 照樣成立——衝量－動量定理的適用範圍更廣。</p>
+
+<h3>4. 從 F ＝ ma 到「功能原理」（高一複習）</h3>
+<p>同樣受定力 F，移動位移 s，速度由 u 變成 v。等加速度公式 v² ＝ u² ＋ 2as，兩邊乘 m/2：</p>
+<p class="eq">mas ＝ ½mv² − ½mu²　⇒　<b>Fs ＝ ½mv² − ½mu²</b></p>
+<p>「力 × 位移」是<strong>功 W</strong>，½mv² 是<strong>動能 K</strong>：<b>W<sub>合</sub> ＝ ΔK</b>（功能原理）。</p>
+
+<article class="q q-ex" id="L6-a_ex2">
+<header class="qh"><span class="qn">例 2</span><span class="qtag">同一題，用功與動能來算</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_ex2_p130.jpg" width="1401" height="373" loading="lazy" alt="動量與角動量上課講義 第130頁" data-page="上課講義 p.130"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 6 J　(2) 90 J　(3) 96 J，8 m/s，24 kg·m/s　(4) 18 N·s　(5) 3.6 s</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>K<sub>0</sub> ＝ ½ × 3 × 2² ＝ <b>6 J</b></li>
+<li>W ＝ Fs ＝ 5 × 18 ＝ <b>90 J</b></li>
+<li>K ＝ 6 ＋ 90 ＝ <b>96 J</b>；½ × 3 × v² ＝ 96 ⇒ v ＝ <b>8 m/s</b>；p ＝ 3 × 8 ＝ <b>24 kg·m/s</b></li>
+<li>J ＝ Δp ＝ 24 − 6 ＝ <b>18 N·s</b>（向右）</li>
+<li>J ＝ FΔt ⇒ Δt ＝ 18/5 ＝ <b>3.6 s</b></li></ol>
+<p>重點：知道「位移」就用功能原理，知道「時間」就用衝量。兩條路在最後透過 p 和 K 接起來。</p></div>
+</details>
+</article>
+
+<h3>5. 「衝量－動量原理」和「功能原理」的比較</h3>
+<table><thead><tr><th></th><th>衝量－動量原理</th><th>功能原理</th></tr></thead><tbody>
+<tr><td>力對什麼累積</td><td>對<b>時間</b>累積：J ＝ FΔt</td><td>對<b>位移</b>累積：W ＝ Fs</td></tr>
+<tr><td>改變的量</td><td>動量 p ＝ mv</td><td>動能 K ＝ ½mv²</td></tr>
+<tr><td>向量或純量</td><td>向量（要分方向）</td><td>純量（只有正負）</td></tr>
+<tr><td>F–t 圖、F–x 圖</td><td>F–t 圖面積 ＝ 衝量</td><td>F–x 圖面積 ＝ 功</td></tr>
+</tbody></table>
+<p>兩者的關係：K ＝ p²/(2m)、p ＝ √(2mK)。</p>
+
+<h3>6. 受方向固定的變力時的衝量</h3>
+<p>力的大小隨時間改變（方向固定）時，把時間切成很多小段，每小段的力幾乎不變，衝量 F·Δt 就是一個細長方形的面積；全部加起來就是 <strong>F–t 圖線下的面積</strong>。橫軸上方為正、下方為負。</p>
+
+<article class="q q-ex" id="L6-a_ex3">
+<header class="qh"><span class="qn">例 3</span><span class="qtag">F–t 圖面積求衝量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_ex3_p131.jpg" width="1401" height="440" loading="lazy" alt="動量與角動量上課講義 第131頁" data-page="上課講義 p.131"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 16 N·s　(2) 32 kg·m/s</div>
+<div class="exp"><b class="exp-h">解</b><p>由圖：t ＝ 0 時 F ＝ 10 N，t ＝ 10 s 時 F ＝ 0，直線 F ＝ 10 − t。</p>
+<ol><li>4～10 s：三角形面積 ＝ ½ × 6 × 6 ＝ 18（正）；10～12 s：½ × 2 × 2 ＝ 2（負）。<br>衝量 ＝ 18 − 2 ＝ <b>16 N·s</b></li>
+<li>0～4 s：梯形面積 ＝ (10 ＋ 6)/2 × 4 ＝ 32 N·s。由靜止開始，p ＝ <b>32 kg·m/s</b></li></ol></div>
+</details>
+</article>
+
+<h3>7. 作用力為變力時，如何取力的平均值？</h3>
+<table><thead><tr><th>加權方式</th><th>定義</th><th>物理意義</th></tr></thead><tbody>
+<tr><td>以<b>時間</b>加權</td><td>F̄<sub>t</sub> ＝ J/Δt ＝ Δp/Δt</td><td>用一個定力作用同樣時間，產生同樣的衝量（同樣的動量變化）</td></tr>
+<tr><td>以<b>位移</b>加權</td><td>F̄<sub>s</sub> ＝ W/Δs ＝ ΔK/Δs</td><td>用一個定力作用同樣位移，作同樣的功（同樣的動能變化）</td></tr>
+</tbody></table>
+<p>一般情況下兩者<strong>不相等</strong>（見作業 A-4）。物理上沒有特別說明時，「平均力」指的是時間加權的那一個。</p>
+
+<h3>8. 物理上「平均力」的意義與定義（平均衝力）</h3>
+<aside class="box box-sum"><div class="box-h">平均力</div><p class="eq"><b>F̄ ＝ Δp/Δt</b></p><p>碰撞時力在極短時間內急劇變化，量不到瞬間的力，但前後的速度量得到，所以用「動量變化 ÷ 接觸時間」代表撞擊有多猛。</p></aside>
+<aside class="box box-warn"><div class="box-h">常見錯誤</div><p>Δp/Δt 求出來的是<strong>合力</strong>的平均。題目若問地面給的正向力，要再把重力加回去（例 5）。</p></aside>
+
+<article class="q q-ex" id="L6-a_ex4">
+<header class="qh"><span class="qn">例 4</span><span class="qtag">週期性撞擊的平均力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_ex4_p132.jpg" width="1401" height="311" loading="lazy" alt="動量與角動量上課講義 第132頁" data-page="上課講義 p.132"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>約 1.3 × 10² N（約 130 N）</div>
+<div class="exp"><b class="exp-h">解</b><p>讀圖：縱軸一小格 100 N（500 N 佔 5 格），橫軸一小格 0.1 s。每 0.6 s 敲一下。</p>
+<ul><li>一個脈衝下的面積約 8 小格（高約 800 N、等效寬約 0.1 s），每小格 100 N × 0.1 s ＝ 10 N·s ⇒ 每敲一下衝量約 80 N·s。</li>
+<li>平均力 ＝ 一個週期的衝量 ÷ 週期 ＝ 80/0.6 ≈ <b>133 N</b></li></ul>
+<p>想法：把每個尖峰「抹平」到整個週期，面積不變，高度就是平均力。脈衝面積是估計值，答案在 120～140 N 都合理。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-a_ex5">
+<header class="qh"><span class="qn">例 5</span><span class="qtag">球落地反彈：衝量、功、平均力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_ex5_p132.jpg" width="1401" height="461" loading="lazy" alt="動量與角動量上課講義 第132頁" data-page="上課講義 p.132"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 20 N　(2) 20 m/s，40 kg·m/s，400 J　(3) 10 m/s，20 kg·m/s，100 J　(4) 40 N·s，400 J　(5) 60 kg·m/s 向上　(6) 1200 N　(7) 1220 N</div>
+<div class="exp"><b class="exp-h">解</b><p>取向上為正。</p>
+<ol><li>重力 mg ＝ 2 × 10 ＝ <b>20 N</b>（向下）</li>
+<li>v ＝ √(2gh) ＝ √(2·10·20) ＝ <b>20 m/s</b>（向下）；p ＝ <b>40 kg·m/s</b>（向下）；K ＝ ½·2·400 ＝ <b>400 J</b></li>
+<li>反彈高 5 m：v ＝ √(2·10·5) ＝ <b>10 m/s</b>（向上）；p ＝ <b>20 kg·m/s</b>；K ＝ <b>100 J</b></li>
+<li>落下時間 t ＝ 20/10 ＝ 2 s，重力衝量 ＝ 20 × 2 ＝ <b>40 N·s</b>（向下，剛好等於觸地前動量）；重力作功 ＝ mgh ＝ <b>400 J</b>（剛好等於觸地前動能）</li>
+<li>Δp ＝ (＋20) − (−40) ＝ <b>＋60 kg·m/s</b>（向上）</li>
+<li>平均合力 ＝ 60/0.05 ＝ <b>1200 N</b>（向上）</li>
+<li>N − mg ＝ 1200 ⇒ N ＝ <b>1220 N</b>（向上）</li></ol>
+<aside class="box box-warn"><div class="box-h">注意</div><p>(5) 最容易錯成 40 − 20 ＝ 20：速度方向反了，動量要用「末 − 初」並帶正負號。</p></aside></div>
+</details>
+</article>
+
+<p><b>流體題的固定步驟</b>：取一小段時間 Δt，算這段時間撞上去（或流過去）的水質量 Δm ＝ ρAvΔt，這些水的速度改變 Δv，所以水受力 F ＝ Δm·Δv/Δt ＝ ρAv·Δv。再用第三定律得到牆或管子受的力。</p>
+
+<article class="q q-ex" id="L6-a_ex6">
+<header class="qh"><span class="qn">例 6</span><span class="qtag">水柱打牆</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_ex6_p133.jpg" width="1401" height="285" loading="lazy" alt="動量與角動量上課講義 第133頁" data-page="上課講義 p.133"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>0.2 N</div>
+<div class="exp"><b class="exp-h">解</b><p>單位換成 SI：A ＝ 8 cm² ＝ 8×10<sup>−4</sup> m²，ρ ＝ 1000 kg/m³，v ＝ 0.5 m/s。</p>
+<ul><li>每秒打到牆的水：Δm/Δt ＝ ρAv ＝ 1000 × 8×10<sup>−4</sup> × 0.5 ＝ 0.4 kg/s</li>
+<li>水撞牆後往四面八方散開但不反濺 ⇒ <b>水平速度由 0.5 變成 0</b></li>
+<li>牆給水的力 ＝ (Δm/Δt)·Δv ＝ 0.4 × 0.5 ＝ 0.2 N（向後）⇒ 水給牆 <b>0.2 N</b>（水平向牆）</li></ul>
+<p>式子 F ＝ ρAv² 的意思：ρAv 是「每秒的質量」，再乘 v 是「每秒帶走的動量」。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-a_ex7">
+<header class="qh"><span class="qn">例 7</span><span class="qtag">水流轉彎給水管的力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_ex7_p133.jpg" width="1401" height="262" loading="lazy" alt="動量與角動量上課講義 第133頁" data-page="上課講義 p.133"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>√3πρD²v²/4，沿兩段水管夾角的平分線、指向彎頭外側</div>
+<div class="exp"><b class="exp-h">解</b><ul><li>每秒流過的水：ρAv ＝ ρ(πD²/4)v</li>
+<li>水管兩段夾 60°，水流方向轉了 180° − 60° ＝ 120°。速率不變，速度變化 |Δv| ＝ 2v·sin(120°/2) ＝ √3 v</li>
+<li>水受力 ＝ ρ(πD²/4)v · √3v ＝ <b>√3πρD²v²/4</b>，方向與 Δv 相同（指向彎內側）</li>
+<li>水給水管的力大小相同、方向相反：沿 60° 夾角的平分線，<b>指向彎頭外側</b>（圖中往左下，與鉛直偏 30°）</li></ul>
+<p>不論水從哪一端流進來，答案都一樣。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h1">
+<header class="qh"><span class="qn">作業 A-1</span><span class="qtag">有摩擦的定力：衝量、動量、功</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h1_p133.jpg" width="1401" height="807" loading="lazy" alt="動量與角動量上課講義 第133頁" data-page="上課講義 p.133"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 6 N 向左　(2) 9 N 向右　(3) 12 kg·m/s　(4) 24 J　(5) 54 N·s　(6) 66 kg·m/s　(7) 22 m/s　(8) 726 J　(9) 702 J　(10) 78 m</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>f ＝ μmg ＝ 0.2 × 30 ＝ <b>6 N</b>（向左）</li>
+<li>合力 ＝ 15 − 6 ＝ <b>9 N</b>（向右）</li>
+<li>p<sub>0</sub> ＝ 3 × 4 ＝ <b>12 kg·m/s</b></li>
+<li>K<sub>0</sub> ＝ ½·3·16 ＝ <b>24 J</b></li>
+<li>J ＝ 9 × 6 ＝ <b>54 N·s</b></li>
+<li>p ＝ 12 ＋ 54 ＝ <b>66 kg·m/s</b></li>
+<li>v ＝ 66/3 ＝ <b>22 m/s</b></li>
+<li>K ＝ ½·3·22² ＝ <b>726 J</b></li>
+<li>W<sub>合</sub> ＝ ΔK ＝ 726 − 24 ＝ <b>702 J</b></li>
+<li>s ＝ W/F<sub>合</sub> ＝ 702/9 ＝ <b>78 m</b>（驗算：a ＝ 3，s ＝ 4·6 ＋ ½·3·36 ＝ 78）</li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h2">
+<header class="qh"><span class="qn">作業 A-2</span><span class="qtag">同上，改給位移</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h2_p134.jpg" width="1401" height="807" loading="lazy" alt="動量與角動量上課講義 第134頁" data-page="上課講義 p.134"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 24 J　(2) 72 J　(3) 96 J　(4) 8 m/s　(5) 24 kg·m/s　(6) 12 N·s　(7) 4/3 s</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>K<sub>0</sub> ＝ <b>24 J</b></li>
+<li>W<sub>合</sub> ＝ 9 × 8 ＝ <b>72 J</b></li>
+<li>K ＝ 24 ＋ 72 ＝ <b>96 J</b></li>
+<li>½·3·v² ＝ 96 ⇒ v ＝ <b>8 m/s</b></li>
+<li>p ＝ <b>24 kg·m/s</b></li>
+<li>J ＝ 24 − 12 ＝ <b>12 N·s</b></li>
+<li>Δt ＝ J/F<sub>合</sub> ＝ 12/9 ＝ <b>4/3 s</b></li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h3">
+<header class="qh"><span class="qn">作業 A-3</span><span class="qtag">分段定力：時間加權平均力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h3_p134.jpg" width="1401" height="590" loading="lazy" alt="動量與角動量上課講義 第134頁" data-page="上課講義 p.134"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 20 kg·m/s　(2) 80 N·s　(3) 5 m/s　(4) 16 N　(5) 16 N</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>p<sub>0</sub> ＝ 20 × 1 ＝ <b>20 kg·m/s</b></li>
+<li>J ＝ 8 × 1 ＋ 18 × 4 ＝ <b>80 N·s</b>（向東）</li>
+<li>p ＝ 100 ⇒ u ＝ <b>5 m/s</b></li>
+<li>同樣 5 s 產生 80 N·s：F<sub>1</sub> ＝ 80/5 ＝ <b>16 N</b></li>
+<li>平均力 ＝ Δp/Δt ＝ 80/5 ＝ <b>16 N</b>，就是 (4) 的 F<sub>1</sub>——時間加權平均力的意義正是如此。</li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h4">
+<header class="qh"><span class="qn">作業 A-4</span><span class="qtag">分段定力（依位移）：兩種平均不相等</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h4_p135.jpg" width="1401" height="684" loading="lazy" alt="動量與角動量上課講義 第135頁" data-page="上課講義 p.135"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 10 J　(2) 80 J　(3) 3 m/s　(4) 16 N　(5) 約 14.8 N，比 F<sub>2</sub> 小</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>K<sub>0</sub> ＝ ½·20·1 ＝ <b>10 J</b></li>
+<li>W ＝ 8 × 1 ＋ 18 × 4 ＝ <b>80 J</b></li>
+<li>K ＝ 90 J ⇒ ½·20·u<sub>2</sub>² ＝ 90 ⇒ u<sub>2</sub> ＝ <b>3 m/s</b></li>
+<li>同樣 5 m 作 80 J：F<sub>2</sub> ＝ 80/5 ＝ <b>16 N</b>（位移加權平均）</li>
+<li>要時間加權，先算時間：
+<ul><li>0～1 m：a ＝ 0.4，v<sub>1</sub>² ＝ 1 ＋ 0.8 ⇒ v<sub>1</sub> ≈ 1.342 m/s，t<sub>1</sub> ＝ (1.342 − 1)/0.4 ≈ 0.854 s</li>
+<li>1～5 m：a ＝ 0.9，t<sub>2</sub> ＝ (3 − 1.342)/0.9 ≈ 1.843 s</li></ul>
+F̄ ＝ Δp/Δt ＝ 20 × (3 − 1)/(0.854 ＋ 1.843) ≈ <b>14.8 N</b> &lt; 16 N</li></ol>
+<p>原因：小的力（8 N）作用時物體還慢，花的時間比例大；用時間加權時小力的比重變大，所以時間平均比位移平均小。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h5">
+<header class="qh"><span class="qn">作業 A-5</span><span class="qtag">斜拋：只有重力的衝量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h5_p135.jpg" width="1401" height="402" loading="lazy" alt="動量與角動量上課講義 第135頁" data-page="上課講義 p.135"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 80 kg·m/s　(2) 60 kg·m/s　(3) 100 N·s 向下　(4) 66.6 N·s 向下　(5) 22.2 kg·m/s 向下</div>
+<div class="exp"><b class="exp-h">解</b><p>v<sub>x</sub> ＝ 40cos53° ＝ 24 m/s，v<sub>y</sub> ＝ 40sin53° ＝ 32 m/s。</p>
+<ol><li>p<sub>0</sub> ＝ 2 × 40 ＝ <b>80 kg·m/s</b></li>
+<li>5 s 後 v<sub>y</sub> ＝ 32 − 50 ＝ −18，v ＝ √(24² ＋ 18²) ＝ 30 ⇒ p ＝ <b>60 kg·m/s</b></li>
+<li>只受重力（定力）：J ＝ mgΔt ＝ 20 × 5 ＝ <b>100 N·s</b>（向下）</li>
+<li>Δt ＝ 3.33 s ⇒ J ＝ 20 × 3.33 ＝ <b>66.6 N·s</b>（向下）</li>
+<li>Δp ＝ 重力衝量 ＝ 20 × 1.11 ＝ <b>22.2 kg·m/s</b>（向下）</li></ol>
+<p>拋體只受重力，動量變化永遠鉛直向下、大小 mgΔt——那些奇怪的時間點只是要你發現這件事。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h6">
+<header class="qh"><span class="qn">作業 A-6</span><span class="qtag">F(t) 的衝量（面積）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h6_p135.jpg" width="1401" height="143" loading="lazy" alt="動量與角動量上課講義 第135頁" data-page="上課講義 p.135"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>5.4 m/s 向北</div>
+<div class="exp"><b class="exp-h">解</b><p>J ＝ F–t 圖面積 ＝ ∫<sub>0</sub><sup>3</sup>(4t − 2)dt ＝ [2t² − 2t]<sub>0</sub><sup>3</sup> ＝ 18 − 6 ＝ 12 N·s。<br>（不用積分：直線由 −2 到 10，梯形面積 ＝ (−2 ＋ 10)/2 × 3 ＝ 12。）</p>
+<p>v ＝ 3 ＋ 12/5 ＝ <b>5.4 m/s</b>（向北）</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h7">
+<header class="qh"><span class="qn">作業 A-7</span><span class="qtag">F(x) 作的功（面積）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h7_p136.jpg" width="1401" height="135" loading="lazy" alt="動量與角動量上課講義 第136頁" data-page="上課講義 p.136"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>8 m/s（沿 ＋x）</div>
+<div class="exp"><b class="exp-h">解</b><p>W ＝ F–x 圖面積：x ＝ 11 時 F ＝ 20，x ＝ 16 時 F ＝ 40，梯形面積 ＝ (20 ＋ 40)/2 × 5 ＝ 150 J。</p>
+<p>K ＝ ½·5·2² ＋ 150 ＝ 160 J ⇒ v² ＝ 64 ⇒ v ＝ <b>8 m/s</b>（這段力都是正的，方向仍沿 ＋x）</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h8">
+<header class="qh"><span class="qn">作業 A-8</span><span class="qtag">等速圓周運動的衝量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h8_p136.jpg" width="1401" height="115" loading="lazy" alt="動量與角動量上課講義 第136頁" data-page="上課講義 p.136"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>衝量 √3maT/(2π)，平均力 3√3ma/(2π)</div>
+<div class="exp"><b class="exp-h">解</b><ul><li>速率 v：a ＝ v·ω ＝ v·2π/T ⇒ v ＝ aT/(2π)</li>
+<li>T/3 內速度轉了 120°，|Δv| ＝ 2v·sin60° ＝ √3 v</li>
+<li>J ＝ m|Δv| ＝ <b>√3 m aT/(2π)</b></li>
+<li>F̄ ＝ J ÷ (T/3) ＝ <b>3√3 ma/(2π)</b> ≈ 0.83 ma</li></ul>
+<p>平均力比向心力 ma 小：向心力方向一直在轉，向量相加時會部分抵消。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h9">
+<header class="qh"><span class="qn">作業 A-9</span><span class="qtag">二維變力的衝量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h9_p136.jpg" width="1401" height="125" loading="lazy" alt="動量與角動量上課講義 第136頁" data-page="上課講義 p.136"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(24î − 7ĵ) m/s，速率 25 m/s</div>
+<div class="exp"><b class="exp-h">解</b><ul><li>x 方向：∫<sub>0</sub><sup>5</sup>(8t ＋ 4)dt ＝ 4·25 ＋ 20 ＝ 120 N·s</li>
+<li>y 方向：−7 × 5 ＝ −35 N·s</li></ul>
+<p>v ＝ J/m ＝ (120î − 35ĵ)/5 ＝ <b>24î − 7ĵ m/s</b>，大小 √(576 ＋ 49) ＝ <b>25 m/s</b></p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h10">
+<header class="qh"><span class="qn">作業 A-10</span><span class="qtag">小鋼球落地反彈</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h10_p136.jpg" width="1401" height="259" loading="lazy" alt="動量與角動量上課講義 第136頁" data-page="上課講義 p.136"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 0.5 kg·m/s 向上　(2) 0.5 N·s 向上　(3) 5.5 N</div>
+<div class="exp"><b class="exp-h">解</b><p>觸地前 v ＝ √(2·10·1.8) ＝ 6 m/s（向下）；反彈 v ＝ √(2·10·0.8) ＝ 4 m/s（向上）。取向上為正，m ＝ 0.05 kg。</p>
+<ol><li>Δp ＝ 0.05 × [4 − (−6)] ＝ <b>0.5 kg·m/s</b>（向上）</li>
+<li>著地期間所受（合力的）衝量 ＝ Δp ＝ <b>0.5 N·s</b>（向上）</li>
+<li>平均合力 ＝ 0.5/0.1 ＝ 5 N；N ＝ 5 ＋ mg ＝ 5 ＋ 0.5 ＝ <b>5.5 N</b></li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h11">
+<header class="qh"><span class="qn">作業 A-11</span><span class="qtag">垂直撞斜面再水平彈開</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h11_p137.jpg" width="1401" height="217" loading="lazy" alt="動量與角動量上課講義 第137頁" data-page="上課講義 p.137"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>17mv/6</div>
+<div class="exp"><b class="exp-h">解</b><ul><li>垂直撞斜面 ⇒ 撞擊時速度與斜面垂直，和鉛直線夾 37°。水平分量 v，所以鉛直分量 v/tan37° ＝ 4v/3（向下）。</li>
+<li>撞前速度 (＋v, −4v/3)，撞後水平彈開 1.5v、往回走：(−1.5v, 0)</li>
+<li>Δp ＝ m(−2.5v, ＋4v/3)，大小 ＝ mv√(6.25 ＋ 16/9) ＝ mv√(289/36) ＝ <b>17mv/6</b></li></ul>
+<p>撞擊時間極短，這段時間重力的衝量可忽略，所以 Δp 全部來自斜面。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h12">
+<header class="qh"><span class="qn">作業 A-12</span><span class="qtag">水龍頭流下的水打地面</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h12_p137.jpg" width="1401" height="183" loading="lazy" alt="動量與角動量上課講義 第137頁" data-page="上課講義 p.137"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>dJ√(2gh)</div>
+<div class="exp"><b class="exp-h">解</b><ul><li>出水口速度 0，落 h 後速度 √(2gh)</li>
+<li>每秒落地的水質量 ＝ dJ，撞地後速度變 0（不反濺）</li>
+<li>地面給水的力 ＝ (每秒質量) × Δv ＝ <b>dJ√(2gh)</b>；由第三定律，水給地面同大小（向下）</li></ul></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_h13">
+<header class="qh"><span class="qn">作業 A-13</span><span class="qtag">水管轉 θ 角</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_h13_p137.jpg" width="1401" height="296" loading="lazy" alt="動量與角動量上課講義 第137頁" data-page="上課講義 p.137"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 0.4 N　(2) 0.8/√5 ≈ 0.36 N；方向都指向彎角外側，與原流向夾 90° − θ/2</div>
+<div class="exp"><b class="exp-h">解</b><ul><li>v ＝ 流量/截面積 ＝ (1×10<sup>−3</sup>)/(25×10<sup>−4</sup>) ＝ 0.4 m/s；每秒質量 ＝ 1 kg/s</li>
+<li>水流方向轉 θ，|Δv| ＝ 2v·sin(θ/2) ⇒ F ＝ 1 × 0.8·sin(θ/2)</li></ul>
+<ol><li>θ ＝ 60°：F ＝ 0.8 × 0.5 ＝ <b>0.4 N</b></li>
+<li>θ ＝ 53°：sin26.5° ＝ √[(1 − cos53°)/2] ＝ √0.2 ＝ 1/√5 ⇒ F ＝ <b>0.8/√5 ≈ 0.36 N</b></li></ol>
+<p>方向：水給水管的力與 Δv 相反，沿兩段管的夾角平分線、指向彎角外側（圖中右下方），和原來水流方向（向右）夾 90° − θ/2。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_b1">
+<header class="qh"><span class="qn">作業 B-1</span><span class="qtag">彈力的衝量（變力用衝量反推）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_b1_p138.jpg" width="1401" height="291" loading="lazy" alt="動量與角動量上課講義 第138頁" data-page="上課講義 p.138"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>m(v ＋ u)</div>
+<div class="exp"><b class="exp-h">解</b><p>彈力是變力，直接算不出來，改用衝量－動量定理反推。設剪斷後經時間 t：</p>
+<ul><li>B 自由落下：u ＝ gt ⇒ t ＝ u/g</li>
+<li>A（向上為正）：J<sub>彈</sub> − mgt ＝ mv − 0 ⇒ J<sub>彈</sub> ＝ mv ＋ mgt ＝ <b>m(v ＋ u)</b></li></ul></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_b2">
+<header class="qh"><span class="qn">作業 B-2</span><span class="qtag">簡諧運動一段時間的平均力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_b2_p138.jpg" width="1401" height="194" loading="lazy" alt="動量與角動量上課講義 第138頁" data-page="上課講義 p.138"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>3√3 kD/(4π)，方向向左（指向平衡點這一側）</div>
+<div class="exp"><b class="exp-h">解</b><p>以平衡點為原點、向右為正：x ＝ D cosωt，ω ＝ √(k/m)。</p>
+<ul><li>壓縮 0.5D 即 x ＝ −D/2 ⇒ ωt ＝ 2π/3，t ＝ (2π/3)√(m/k)</li>
+<li>此時 v ＝ −ωD sin(2π/3) ＝ −(√3/2)ωD，Δp ＝ −(√3/2)mωD</li>
+<li>F̄ ＝ Δp/t ＝ (√3/2)mωD ÷ (2π/(3ω)) ＝ (3√3/(4π)) mω²D ＝ <b>3√3 kD/(4π)</b>（向左）</li></ul></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_b3">
+<header class="qh"><span class="qn">作業 B-3</span><span class="qtag">錐動擺半週期內張力的衝量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_b3_p138.jpg" width="1401" height="130" loading="lazy" alt="動量與角動量上課講義 第138頁" data-page="上課講義 p.138"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>m√[gL(4 sinθ tanθ ＋ π² cosθ)]</div>
+<div class="exp"><b class="exp-h">解</b><ul><li>圓周半徑 r ＝ L sinθ，tanθ ＝ v²/(rg) ⇒ v² ＝ gL sinθ tanθ；週期 T ＝ 2π√(L cosθ/g)</li>
+<li>半週期後速度反向：Δp ＝ 2mv（水平）</li>
+<li>重力的衝量 ＝ mg·T/2（向下）。J<sub>張</sub> ＝ Δp − J<sub>重</sub> ⇒ 水平分量 2mv、鉛直分量 mgT/2（向上）</li>
+<li>|J<sub>張</sub>| ＝ √[(2mv)² ＋ (mgT/2)²]，其中 (gT/2)² ＝ π²gL cosθ</li></ul>
+<p>⇒ |J<sub>張</sub>| ＝ <b>m√[gL(4 sinθ tanθ ＋ π² cosθ)]</b></p>
+<aside class="box box-warn"><div class="box-h">常見錯誤</div><p>只算 2mv：那是<strong>合力</strong>的衝量，張力的衝量還要扣掉重力的衝量。</p></aside></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_c1">
+<header class="qh"><span class="qn">作業 C-1</span><span class="qtag">沙漏秤盤：衝擊力 ＝ 空中沙重</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_c1_p139.jpg" width="1401" height="458" loading="lazy" alt="動量與角動量上課講義 第139頁" data-page="上課講義 p.139"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 0.01 N　(2) 0.09 N　(3) 0.10 N　(4) 不是巧合</div>
+<div class="exp"><b class="exp-h">解</b><p>落下 1.25 m：t ＝ √(2h/g) ＝ 0.5 s，落地速度 5 m/s。每秒 2 g ＝ 0.002 kg。</p>
+<ol><li>空中的沙：最後 0.5 s 漏出的 ⇒ 0.001 kg，重 <b>0.01 N</b></li>
+<li>盤上的沙：前 4.5 s 漏出的 ⇒ 0.009 kg，重 <b>0.09 N</b></li>
+<li>讀數 ＝ 盤上沙重 ＋ 衝擊力 ＝ 0.09 ＋ 0.002 × 5 ＝ <b>0.10 N</b></li>
+<li>衝擊力 ＝ (dm/dt)·g·t<sub>落</sub> ＝ g × (空中沙的質量)，所以衝擊力恰好等於空中沙重，讀數 ＝ 已漏出的<strong>全部</strong>沙重。背後原因：穩定流動時空中沙子的總動量不變，「空中＋盤上」這群沙子所受外力合為 0，秤的支撐力就等於它們的總重。</li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_c2">
+<header class="qh"><span class="qn">作業 C-2</span><span class="qtag">落下的繩子壓秤</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_c2_p139.jpg" width="1401" height="252" loading="lazy" alt="動量與角動量上課講義 第139頁" data-page="上課講義 p.139"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>w(t) ＝ 3mg²t²/(2L)（0 ≤ t ≤ √(2L/g)），之後 w ＝ mg</div>
+<div class="exp"><b class="exp-h">解</b><p>繩子線密度 λ ＝ m/L。各段都自由落下，t 秒後已落到盤上的長度 y ＝ ½gt²，正在落地的那一段速度 v ＝ gt。</p>
+<ul><li>盤上繩重：λyg ＝ (m/L)·½g²t²</li>
+<li>衝擊力：每秒落地質量 λv，速度由 v 變 0 ⇒ λv² ＝ (m/L)g²t²</li></ul>
+<p>w(t) ＝ <b>3mg²t²/(2L)</b>。最後一刻（t² ＝ 2L/g）讀數 3mg，全部落完後回到 mg。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_c3">
+<header class="qh"><span class="qn">作業 C-3</span><span class="qtag">氣體壓力的力學解釋</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_c3_p140.jpg" width="1401" height="328" loading="lazy" alt="動量與角動量上課講義 第140頁" data-page="上課講義 p.140"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) m<sub>i</sub>v<sub>ix</sub>²/L　(2) P ＝ Σm<sub>i</sub>v<sub>ix</sub>²/L³（＝ Σm<sub>i</sub>v<sub>i</sub>²/(3L³)）</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>分子 i 撞 x ＝ L 面一次，x 方向速度反向：Δp ＝ 2m<sub>i</sub>v<sub>ix</sub>。來回一趟走 2L，相鄰兩次撞同一面的時間 2L/v<sub>ix</sub>。<br>平均力 ＝ 2m<sub>i</sub>v<sub>ix</sub> ÷ (2L/v<sub>ix</sub>) ＝ <b>m<sub>i</sub>v<sub>ix</sub>²/L</b></li>
+<li>全部分子加起來除以面積 L²：P ＝ <b>Σm<sub>i</sub>v<sub>ix</sub>²/L³</b>。分子朝各方向的機會均等時 Σm v<sub>x</sub>² ＝ ⅓Σm v²，P ＝ Σm<sub>i</sub>v<sub>i</sub>²/(3L³)，就是第 8 單元氣體動力論的公式。</li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_c4">
+<header class="qh"><span class="qn">作業 C-4</span><span class="qtag">光子的動量與光壓</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_c4_p140.jpg" width="1401" height="550" loading="lazy" alt="動量與角動量上課講義 第140頁" data-page="上課講義 p.140"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) hc/Λ，h/Λ　(2) PΛ/(hc)　(3) P/c　(4) 2P/c　(5) 2×10<sup>−7</sup> N</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>E ＝ hν ＝ <b>hc/Λ</b>；p ＝ <b>h/Λ</b></li>
+<li>每秒光子數 n ＝ P/E ＝ <b>PΛ/(hc)</b></li>
+<li>完全吸收：每秒的動量變化 ＝ n·p ＝ <b>P/c</b></li>
+<li>題意是光線垂直射向鏡面：每個光子動量反向，Δp ＝ 2p ⇒ F ＝ <b>2P/c</b>。（若依課本定義「入射角 90°」是貼著鏡面掠過，就幾乎沒有作用力。）</li>
+<li>F ＝ 2 × 30/(3×10<sup>8</sup>) ＝ <b>2×10<sup>−7</sup> N</b>（不需要 h 和 Λ；題目的 h 應為 6.626×10<sup>−34</sup> J·s）</li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-a_x1">
+<header class="qh"><span class="qn">作業 ※-1</span><span class="qtag">火箭噴嘴截面積的最佳值</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_a_x1_p140.jpg" width="1401" height="328" loading="lazy" alt="動量與角動量上課講義 第140頁" data-page="上課講義 p.140"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A ＝ v<sub>0</sub>/(3k)</div>
+<div class="exp"><b class="exp-h">解</b><p>推力 ＝ 每秒噴出的動量 ＝ (ρAv)·v ＝ ρA(v<sub>0</sub> − kA)²。火箭質量固定，推力最大時初加速度最大。</p>
+<p>令 f(A) ＝ A(v<sub>0</sub> − kA)²，f′(A) ＝ (v<sub>0</sub> − kA)(v<sub>0</sub> − 3kA) ＝ 0 ⇒ <b>A ＝ v<sub>0</sub>/(3k)</b>（在 A ≤ v<sub>0</sub>/(2k) 範圍內，是極大）</p>
+<p>不用微分：A(v<sub>0</sub> − kA)² ＝ (1/2k)·(2kA)(v<sub>0</sub> − kA)(v<sub>0</sub> − kA)，三數和 2v<sub>0</sub> 固定，三數相等時乘積最大：2kA ＝ v<sub>0</sub> − kA。</p></div>
+</details>
+</article>
+
+<h2 class="section" id="s2">二、質點系統運動（p.141–148）</h2>
+<aside class="box box-ref"><div class="box-h">前言</div><p>本節有很多純算術的推導；推導過程可以不熟，但每個物理量的定義與最後的結果一定要熟。學這個單元最常見的毛病是把東西混在一起「拿 A 的頭裝 B 的尾巴」，所以概念題常比計算題難。</p></aside>
+
+<h3>1. 質心（複習）</h3>
+<aside class="box box-sum"><div class="box-h">質心位置</div><p class="eq">X ＝ (m<sub>A</sub>x<sub>A</sub> ＋ m<sub>B</sub>x<sub>B</sub>)/(m<sub>A</sub> ＋ m<sub>B</sub>)　　Y ＝ (m<sub>A</sub>y<sub>A</sub> ＋ m<sub>B</sub>y<sub>B</sub>)/(m<sub>A</sub> ＋ m<sub>B</sub>)　　Z ＝ (m<sub>A</sub>z<sub>A</sub> ＋ m<sub>B</sub>z<sub>B</sub>)/(m<sub>A</sub> ＋ m<sub>B</sub>)</p><p>向量寫法 R ＝ Σm<sub>i</sub>r<sub>i</sub>/M：以質量為權重的平均位置。兩質點時質心在連線上，離兩質點的距離與質量成反比。</p></aside>
+
+<article class="q q-ex" id="L6-b_1">
+<header class="qh"><span class="qn">例 1</span><span class="qtag">質心位置（一維）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_1_p141.jpg" width="1401" height="411" loading="lazy" alt="動量與角動量上課講義 第141頁" data-page="上課講義 p.141"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>＋2.1 m</div>
+<div class="exp"><b class="exp-h">解</b><p>X ＝ (2·1 ＋ 3·(−2) ＋ 5·5)/(2 ＋ 3 ＋ 5) ＝ (2 − 6 ＋ 25)/10 ＝ <b>2.1 m</b></p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-b_1b">
+<header class="qh"><span class="qn">例 2</span><span class="qtag">球＋棒的質心</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_1b_p141.jpg" width="1401" height="171" loading="lazy" alt="動量與角動量上課講義 第141頁" data-page="上課講義 p.141"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>13.2 cm</div>
+<div class="exp"><b class="exp-h">解</b><p>均勻木棒的質心在棒中點。棒的一端接在球面上，所以棒中點離球心 6 ＋ 60 ＝ 66 cm。<br>以球心為原點：X ＝ (8·0 ＋ 2·66)/10 ＝ <b>13.2 cm</b>（在棒上，離球面 7.2 cm）</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-b_2">
+<header class="qh"><span class="qn">例 3</span><span class="qtag">質心位置與質心平均速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_2_p141.jpg" width="1401" height="286" loading="lazy" alt="動量與角動量上課講義 第141頁" data-page="上課講義 p.141"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) −6 m　(2) −2 m　(3) A：−1 m/s，B：＋4 m/s，質心：＋2 m/s</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>X<sub>0</sub> ＝ (2·3 ＋ 3·(−12))/5 ＝ <b>−6 m</b></li>
+<li>X<sub>2</sub> ＝ (2·1 ＋ 3·(−4))/5 ＝ <b>−2 m</b></li>
+<li>v<sub>A</sub> ＝ (1 − 3)/2 ＝ <b>−1 m/s</b>；v<sub>B</sub> ＝ (−4 ＋ 12)/2 ＝ <b>＋4 m/s</b>；V ＝ (−2 ＋ 6)/2 ＝ <b>＋2 m/s</b><br>驗算：(2·(−1) ＋ 3·4)/5 ＝ 2 ✔（質心速度也是質量加權平均）</li></ol></div>
+</details>
+</article>
+
+<h3>2～3. 何謂「系統」、「外力」、「內力」、「質點系統」？</h3>
+<ul><li><b>系統</b>：我們自己圈起來、當成一個整體來研究的兩個以上的質點或物體。系統是抽象的，圈誰進來由解題需要決定；廣義來說一個物體也可以是一個系統。</li>
+<li><b>外力</b>：系統<strong>外</strong>的物體對系統內物體的力。<b>內力</b>：系統內物體彼此之間的力。</li>
+<li><b>質點系統</b>：由一個一個質點組成的系統。</li></ul>
+<p>同一個力是內力還是外力，要看系統怎麼圈。例如把教室裡某張桌子和某位同學當系統：地板給桌子的力是外力；這位同學撞到桌子時，他給桌子的力是內力。又如光滑桌面上用繩連接的兩木塊 m<sub>1</sub>、m<sub>2</sub>，受水平拉力 F：兩塊一起當系統時，繩張力是內力，a ＝ F/(m<sub>1</sub> ＋ m<sub>2</sub>)；只把 m<sub>1</sub> 當系統，繩張力就成了外力，T ＝ m<sub>1</sub>a。</p>
+
+<article class="q q-ex" id="L6-b_ex3">
+<header class="qh"><span class="qn">例 4</span><span class="qtag">系統內力與外力的判斷</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_ex3_p142.jpg" width="1401" height="360" loading="lazy" alt="動量與角動量上課講義 第142頁" data-page="上課講義 p.142"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>見詳解</div>
+<div class="exp"><b class="exp-h">解</b><ol><li><b>系統＝桌子＋箱子</b><br>外力：地球給桌子的重力、地球給箱子的重力、地面給桌腳的正向力。<br>內力：桌面給箱子的正向力、箱子給桌面的正向力（一對作用力與反作用力）。</li>
+<li><b>系統＝桌子＋地球</b><br>外力：箱子壓桌面的正向力、箱子吸引地球的重力（箱子重力的反作用力）。<br>內力：地球給桌子的重力、桌子吸引地球的力；地面給桌腳的正向力、桌腳壓地面的力。</li></ol>
+<p>內力一定成對出現在系統裡面，加起來是 0；這就是下一頁「內力不改變質心運動」的原因。</p></div>
+</details>
+</article>
+
+<h3>4～5. 質心速度：定義與用各質點速度表示</h3>
+<p>質心速度 v<sub>c</sub>（或 V）就是「質心那一點」的速度，定義和一般速度完全相同：V ＝ ΔR/Δt（取 Δt → 0）；一維 V ＝ ΔX/Δt；二維分成 V<sub>x</sub> ＝ ΔX/Δt、V<sub>y</sub> ＝ ΔY/Δt。</p>
+<p>把 X ＝ Σm<sub>i</sub>x<sub>i</sub>/M 代進去，每一項的 Δx<sub>i</sub>/Δt 就是 v<sub>i</sub>：</p>
+<aside class="box box-sum"><div class="box-h">質心速度</div><p class="eq"><b>V ＝ Σm<sub>i</sub>v<sub>i</sub>/M</b>　⇒　MV ＝ Σm<sub>i</sub>v<sub>i</sub>（＝ 系統總動量）</p></aside>
+
+<article class="q q-ex" id="L6-b_ex4">
+<header class="qh"><span class="qn">例 5</span><span class="qtag">二維質心速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_ex4_p143.jpg" width="1401" height="231" loading="lazy" alt="動量與角動量上課講義 第143頁" data-page="上課講義 p.143"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(23î − ĵ) m/s</div>
+<div class="exp"><b class="exp-h">解</b><p>V ＝ [6(11î ＋ 7ĵ) ＋ 8(32î − 7ĵ)]/14 ＝ (322î − 14ĵ)/14 ＝ <b>23î − ĵ m/s</b></p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-b_ex5">
+<header class="qh"><span class="qn">例 6</span><span class="qtag">向北與向東的質心速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_ex5_p144.jpg" width="1401" height="126" loading="lazy" alt="動量與角動量上課講義 第144頁" data-page="上課講義 p.144"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>V ＝ (m<sub>2</sub>u<sub>2</sub> 東, m<sub>1</sub>u<sub>1</sub> 北)/(m<sub>1</sub> ＋ m<sub>2</sub>)</div>
+<div class="exp"><b class="exp-h">解</b><p>取東為 x、北為 y：V ＝ (m<sub>2</sub>u<sub>2</sub>î ＋ m<sub>1</sub>u<sub>1</sub>ĵ)/(m<sub>1</sub> ＋ m<sub>2</sub>)</p>
+<p>大小 <b>√[(m<sub>1</sub>u<sub>1</sub>)² ＋ (m<sub>2</sub>u<sub>2</sub>)²]/(m<sub>1</sub> ＋ m<sub>2</sub>)</b>，方向東偏北 θ，tanθ ＝ m<sub>1</sub>u<sub>1</sub>/(m<sub>2</sub>u<sub>2</sub>)。</p></div>
+</details>
+</article>
+
+<h3>6～7. 質心加速度：定義與用各質點加速度表示</h3>
+<p>A ＝ ΔV/Δt（Δt → 0）。同樣代入 V ＝ Σm<sub>i</sub>v<sub>i</sub>/M：</p>
+<aside class="box box-sum"><div class="box-h">質心加速度</div><p class="eq"><b>A ＝ Σm<sub>i</sub>a<sub>i</sub>/M</b></p></aside>
+
+<article class="q q-ex" id="L6-b_ex6">
+<header class="qh"><span class="qn">例 7</span><span class="qtag">質心速度與平均加速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_ex6_p144.jpg" width="1401" height="429" loading="lazy" alt="動量與角動量上課講義 第144頁" data-page="上課講義 p.144"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>① 4î ＋ ĵ m/s　② 10.4î ＋ 9ĵ m/s　③ A：3î ＋ 4ĵ，B：4î ＋ 4ĵ，質心：3.2î ＋ 4ĵ（m/s²）</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>V<sub>0</sub> ＝ [4(6, −1) ＋ 1(−4, 9)]/5 ＝ (20, 5)/5 ＝ <b>(4, 1) m/s</b></li>
+<li>V<sub>2</sub> ＝ [4(12, 7) ＋ 1(4, 17)]/5 ＝ (52, 45)/5 ＝ <b>(10.4, 9) m/s</b></li>
+<li>a<sub>A</sub> ＝ (6, 8)/2 ＝ <b>(3, 4)</b>；a<sub>B</sub> ＝ (8, 8)/2 ＝ <b>(4, 4)</b>；A<sub>c</sub> ＝ (6.4, 8)/2 ＝ <b>(3.2, 4)</b> m/s²<br>驗算：(4·(3,4) ＋ 1·(4,4))/5 ＝ (3.2, 4) ✔</li></ol></div>
+</details>
+</article>
+
+<h3>8. 由牛頓第二、第三定律推導質心運動定理</h3>
+<p>對系統內每個質點寫第二定律：m<sub>i</sub>a<sub>i</sub> ＝ F<sub>i,外</sub> ＋ F<sub>i,內</sub>。全部加起來：</p>
+<p class="eq">Σm<sub>i</sub>a<sub>i</sub> ＝ ΣF<sub>外</sub> ＋ ΣF<sub>內</sub></p>
+<p>由第三定律，內力兩兩成對、大小相等方向相反，ΣF<sub>內</sub> ＝ 0。又 Σm<sub>i</sub>a<sub>i</sub> ＝ MA，所以：</p>
+<aside class="box box-sum"><div class="box-h">質心運動定理（質點系統的牛頓第二定律）</div><p class="eq"><b>ΣF<sub>外</sub> ＝ M·A<sub>質心</sub></b></p><p>質心的運動就像一個質量 M 的質點只受外力合力。內力（爆炸、人推車、彈簧）再大也改變不了質心的運動。</p></aside>
+
+<article class="q q-ex" id="L6-b_ex7">
+<header class="qh"><span class="qn">例 8</span><span class="qtag">轉動繩子中點的張力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_ex7_p145.jpg" width="1401" height="131" loading="lazy" alt="動量與角動量上課講義 第145頁" data-page="上課講義 p.145"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>6.75 N</div>
+<div class="exp"><b class="exp-h">解</b><p>把「中點以外的半條繩」當成系統：質量 1 kg，質心在離釘子 0.75 m 處，做半徑 0.75 m 的等速圓周運動。</p>
+<p>這半條繩受的水平外力只有中點的張力：T ＝ MA ＝ Mrω² ＝ 1 × 0.75 × 3² ＝ <b>6.75 N</b></p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-b_ex9">
+<header class="qh"><span class="qn">例 9</span><span class="qtag">爆炸前後的質心運動</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_ex9_p146.jpg" width="1401" height="353" loading="lazy" alt="動量與角動量上課講義 第146頁" data-page="上課講義 p.146"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 20 m/s 向下，高 25 m　(2) 5 m/s 向下，高 62.5 m　(3) t ＝ 2.5 s</div>
+<div class="exp"><b class="exp-h">解</b><p>爆炸力是內力，兩塊都還在空中時，質心照樣做原來的鉛直上拋（取向上為正）。</p>
+<ol><li>5 s 時質心：V ＝ 30 − 50 ＝ −20 ⇒ <b>20 m/s 向下</b>；Y ＝ 30·5 − 5·25 ＝ <b>25 m</b></li>
+<li>大塊在地面（y ＝ 0）、速度 −30：<br>高度 3·0 ＋ 2·h ＝ 5·25 ⇒ h ＝ <b>62.5 m</b>；速度 3(−30) ＋ 2v ＝ 5(−20) ⇒ v ＝ −5 ⇒ <b>5 m/s 向下</b></li>
+<li>爆炸後大塊自由落下 (5 − t) 秒：爆炸時石塊速度 30 − 10t、高度 30t − 5t²；大塊爆炸後速度 v<sub>L</sub>，5 s 時速度 −30 ⇒ v<sub>L</sub> ＝ 20 − 10t。<br>令 s ＝ 5 − t，大塊落地：(25 ＋ 20s − 5s²) ＋ (−30 ＋ 10s)s − 5s² ＝ 0 ⇒ 25 − 10s ＝ 0 ⇒ s ＝ 2.5 ⇒ <b>t ＝ 2.5 s</b><br>驗算：爆炸時高 43.75 m、速度 5 m/s；大塊 −5 m/s，小塊 ＋20 m/s，3(−5) ＋ 2(20) ＝ 25 ＝ 5 × 5 ✔</li></ol>
+<p>老師註：這題考試不會這樣出，是用來講解「系統運動」的。</p></div>
+</details>
+</article>
+
+<h3>9. 以質心為觀察者</h3>
+<p>站在質心上看（質心座標系）：質心永遠在原點，所以<strong>質心位置 ＝ 0、質心速度 ＝ 0、質心加速度 ＝ 0</strong>。各質點相對質心的速度 v<sub>i</sub>′ ＝ v<sub>i</sub> − V，而且 Σm<sub>i</sub>v<sub>i</sub>′ ＝ 0：在質心系裡系統總動量為 0。</p>
+
+<article class="q q-ex" id="L6-b_ex8">
+<header class="qh"><span class="qn">例 10</span><span class="qtag">以質心為觀察者</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_ex8_p145.jpg" width="1401" height="468" loading="lazy" alt="動量與角動量上課講義 第145頁" data-page="上課講義 p.145"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>① 7.14 m　② 25.14 m/s 向右　③ 8 m/s 向右　④ 12 m/s 向左</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>X ＝ (33·3.14 ＋ 22·13.14)/55 ＝ 392.7/55 ＝ <b>7.14 m</b></li>
+<li>V ＝ (33·33.14 ＋ 22·13.14)/55 ＝ 1382.7/55 ＝ <b>25.14 m/s 向右</b></li>
+<li>v<sub>A</sub>′ ＝ 33.14 − 25.14 ＝ <b>8 m/s 向右</b></li>
+<li>v<sub>B</sub>′ ＝ 13.14 − 25.14 ＝ −12 ⇒ <b>12 m/s 向左</b></li></ol>
+<p>檢查：33 × 8 ＝ 22 × 12 ＝ 264，質心系裡兩球動量等大反向，總動量 0。數字奇怪是故意的：只要善用 m 比 3 : 2，可以很快算完。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-b_h1">
+<header class="qh"><span class="qn">作業 A-1</span><span class="qtag">三質點的質心</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_h1_p146.jpg" width="1401" height="172" loading="lazy" alt="動量與角動量上課講義 第146頁" data-page="上課講義 p.146"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1 m, 2 m)</div>
+<div class="exp"><b class="exp-h">解</b><p>X ＝ (1·1 ＋ 2·(−2) ＋ 3·3)/6 ＝ 6/6 ＝ 1；Y ＝ (1·(−2) ＋ 2·4 ＋ 3·2)/6 ＝ 12/6 ＝ 2 ⇒ <b>(1 m, 2 m)</b></p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-b_h2">
+<header class="qh"><span class="qn">作業 A-2</span><span class="qtag">三維質心速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_h2_p146.jpg" width="1401" height="268" loading="lazy" alt="動量與角動量上課講義 第146頁" data-page="上課講義 p.146"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(3î − 4ĵ ＋ 12k̂) m/s，大小 13 m/s</div>
+<div class="exp"><b class="exp-h">解</b><p>Σm<sub>i</sub>v<sub>i</sub>：x：24 ＋ 32 − 11 ＝ 45；y：42 − 120 ＋ 18 ＝ −60；z：60 ＋ 80 ＋ 40 ＝ 180。M ＝ 15。</p>
+<p>V ＝ <b>3î − 4ĵ ＋ 12k̂ m/s</b>，|V| ＝ √(9 ＋ 16 ＋ 144) ＝ <b>13 m/s</b></p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-b_h3">
+<header class="qh"><span class="qn">作業 A-3</span><span class="qtag">質心加速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_h3_p147.jpg" width="1401" height="252" loading="lazy" alt="動量與角動量上課講義 第147頁" data-page="上課講義 p.147"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(4î − ĵ) m/s²</div>
+<div class="exp"><b class="exp-h">解</b><p>A ＝ [6(4, 7) ＋ 8(4, −7)]/14 ＝ (56, −14)/14 ＝ <b>4î − ĵ m/s²</b></p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-b_h4">
+<header class="qh"><span class="qn">作業 A-4</span><span class="qtag">以質心為觀察者（反向運動）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_h4_p147.jpg" width="1401" height="457" loading="lazy" alt="動量與角動量上課講義 第147頁" data-page="上課講義 p.147"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 9.67 m　(2) 21.79 m/s 向左　(3) 65 m/s 向右　(4) 35 m/s 向左</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>X ＝ (14·(−3.33) ＋ 26·16.67)/40 ＝ 386.8/40 ＝ <b>9.67 m</b></li>
+<li>V ＝ (14·43.21 − 26·56.79)/40 ＝ −871.6/40 ＝ −21.79 ⇒ <b>21.79 m/s 向左</b></li>
+<li>v<sub>A</sub>′ ＝ 43.21 − (−21.79) ＝ <b>65 m/s 向右</b></li>
+<li>v<sub>B</sub>′ ＝ −56.79 − (−21.79) ＝ −35 ⇒ <b>35 m/s 向左</b>（檢查 14 × 65 ＝ 26 × 35 ＝ 910）</li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-b_h5">
+<header class="qh"><span class="qn">作業 A-5</span><span class="qtag">兩木塊繞質心轉</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_h5_p147.jpg" width="1401" height="332" loading="lazy" alt="動量與角動量上課講義 第147頁" data-page="上課講義 p.147"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 3 : 2　(2) 3 : 2　(3) 3 : 2　(4) 24π²mL/(5T²)</div>
+<div class="exp"><b class="exp-h">解</b><p>沒有水平外力，質心靜止，兩木塊繞質心以同一週期轉。質心離甲 3L/5、離乙 2L/5。</p>
+<ol><li>同週期，v ∝ r ⇒ <b>3 : 2</b></li>
+<li><b>3 : 2</b></li>
+<li>a ＝ 4π²r/T² ∝ r ⇒ <b>3 : 2</b></li>
+<li>張力提供甲的向心力：T<sub>繩</sub> ＝ 2m × 4π²(3L/5)/T² ＝ <b>24π²mL/(5T²)</b></li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-b_b1">
+<header class="qh"><span class="qn">作業 B-1</span><span class="qtag">彈簧連接兩木塊的簡諧運動</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_b1_p148.jpg" width="1401" height="394" loading="lazy" alt="動量與角動量上課講義 第148頁" data-page="上課講義 p.148"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 3 : 2　(2) 3 : 2　(3) 3 : 2　(4) T ＝ 2π√(6m/(5k))</div>
+<div class="exp"><b class="exp-h">解</b><p>系統不受水平外力、由靜止放開 ⇒ 質心始終靜止，兩木塊在質心兩側反向振動，任何時刻 2m·x<sub>甲</sub> ＝ 3m·x<sub>乙</sub>。</p>
+<ol><li>振幅比 ＝ 質量反比 ＝ <b>3 : 2</b></li>
+<li>最大速率比 <b>3 : 2</b>（動量等大反向）</li>
+<li>最大加速度比 <b>3 : 2</b>（受同一個彈力，a ∝ 1/m）</li>
+<li>質心把彈簧分成 3/5 和 2/5 兩段，甲那段長度是原來的 3/5，彈性係數變成 5k/3。<br>T ＝ 2π√(2m ÷ (5k/3)) ＝ <b>2π√(6m/(5k))</b></li></ol>
+<aside class="box box-warn"><div class="box-h">常見錯誤</div><p>寫 T ＝ 2π√(2m/k) 或 2π√(5m/k)：彈簧兩端都在動，任一木塊感受到的不是整條彈簧的 k。</p></aside></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-b_b2">
+<header class="qh"><span class="qn">作業 B-2</span><span class="qtag">桌上木塊與懸掛砝碼的質心加速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_b2_p148.jpg" width="1401" height="266" loading="lazy" alt="動量與角動量上課講義 第148頁" data-page="上課講義 p.148"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>4.0 m/s²</div>
+<div class="exp"><b class="exp-h">解</b><p>整體加速度 a ＝ 4 × 9.8/(3 ＋ 4) ＝ 5.6 m/s²：木塊水平、砝碼鉛直向下。</p>
+<p>A ＝ (3 × 5.6 水平, 4 × 5.6 向下)/7 ＝ (2.4, 3.2) ⇒ |A| ＝ <b>4.0 m/s²</b></p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-b_b3">
+<header class="qh"><span class="qn">作業 B-3</span><span class="qtag">阿特午機的質心加速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_b_b3_p148.jpg" width="1401" height="267" loading="lazy" alt="動量與角動量上課講義 第148頁" data-page="上課講義 p.148"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(M − m)²g/(M ＋ m)²，向下（設 M &gt; m）</div>
+<div class="exp"><b class="exp-h">解</b><p>a ＝ (M − m)g/(M ＋ m)，B 向下 a、A 向上 a。</p>
+<p>A<sub>c</sub> ＝ (M·a − m·a)/(M ＋ m) ＝ <b>(M − m)²g/(M ＋ m)²</b>（向下）</p>
+<p>用質心運動定理驗算：外力 ＝ (M ＋ m)g − 2T（向下），T ＝ 2Mmg/(M ＋ m)，除以 (M ＋ m) 得到同樣結果。</p></div>
+</details>
+</article>
+
+<h2 class="section" id="s3">三、動量守恆定律（p.149–153）</h2>
+<aside class="box box-ref"><div class="box-h">前言</div><p>動量守恆和能量守恆是兩條最重要的定律。本節由質心運動定理推出動量守恆，但它不只適用於力學系統——到目前為止，沒有任何物理現象違反動量守恆。</p></aside>
+
+<h3>1～2. 系統總動量，與質心速度的關係</h3>
+<p>系統總動量 P ＝ Σm<sub>i</sub>v<sub>i</sub>（向量相加）。由質心速度 V ＝ Σm<sub>i</sub>v<sub>i</sub>/M：</p>
+<aside class="box box-sum"><div class="box-h">總動量</div><p class="eq"><b>P ＝ MV<sub>質心</sub></b></p></aside>
+
+<h3>3. 由質心運動定理推導動量守恆</h3>
+<p class="eq">ΣF<sub>外</sub> ＝ MA ＝ M·ΔV/Δt ＝ ΔP/Δt</p>
+<p>若系統所受外力合為 0，ΔP ＝ 0 ⇒ <strong>系統總動量不變</strong>（質心速度也不變）。</p>
+
+<h3>4. 關於動量守恆定律</h3>
+<ul><li><b>力學系統的適用性</b>：條件是「外力合為 0」。爆炸、碰撞時內力極大、時間極短，外力（重力、摩擦）在這一瞬間的衝量可忽略，可以視為動量守恆。</li>
+<li><b>各方向獨立</b>：動量是向量，可以分方向守恆。例如沙包垂直落到台車上，鉛直方向有地面正向力（不守恆），但水平方向沒有外力，水平動量守恆。</li>
+<li><b>物理中的適用性</b>：光子、原子、粒子反應都遵守動量守恆，是比牛頓定律更基本的定律。</li></ul>
+
+<article class="q q-ex" id="L6-c_ex1">
+<header class="qh"><span class="qn">例 1</span><span class="qtag">人跳離台車（六種相對速度）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_ex1_p150.jpg" width="1401" height="506" loading="lazy" alt="動量與角動量上課講義 第150頁" data-page="上課講義 p.150"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 1.5 m/s　(2) 4.5 m/s　(3) 1 m/s　(4) 3 m/s　(5) 4/3 m/s　(6) 8/3 m/s（皆向東）</div>
+<div class="exp"><b class="exp-h">解</b><p>取向東為正，總動量 (40 ＋ 80) × 2 ＝ 240 kg·m/s。設跳後車速 V。</p>
+<ol><li>40·3 ＋ 80V ＝ 240 ⇒ V ＝ <b>1.5 m/s</b></li>
+<li>40·(−3) ＋ 80V ＝ 240 ⇒ V ＝ <b>4.5 m/s</b></li>
+<li>人對地 2 ＋ 2 ＝ 4：160 ＋ 80V ＝ 240 ⇒ V ＝ <b>1 m/s</b></li>
+<li>人對地 2 − 2 ＝ 0：80V ＝ 240 ⇒ V ＝ <b>3 m/s</b></li>
+<li>人對地 V ＋ 2：40(V ＋ 2) ＋ 80V ＝ 240 ⇒ V ＝ <b>4/3 m/s</b></li>
+<li>人對地 V − 2：40(V − 2) ＋ 80V ＝ 240 ⇒ V ＝ <b>8/3 m/s</b></li></ol>
+<aside class="box box-warn"><div class="box-h">關鍵</div><p>動量守恆式裡的速度一律用「對地」速度。題目給相對速度時，先看清楚是相對「跳車前」還是「跳車後」的車。</p></aside></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-c_ex2">
+<header class="qh"><span class="qn">例 2</span><span class="qtag">木塊滑上可動的光滑曲面</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_ex2_p150.jpg" width="1401" height="169" loading="lazy" alt="動量與角動量上課講義 第150頁" data-page="上課講義 p.150"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>V ＝ mv/(m ＋ M)；最大高度 h ＝ Mv²/[2g(m ＋ M)]</div>
+<div class="exp"><b class="exp-h">解</b><p>水平方向沒有外力 ⇒ 水平動量守恆。木塊到最高點時相對曲面靜止，兩者水平速度相同：</p>
+<p>mv ＝ (m ＋ M)V ⇒ V ＝ <b>mv/(m ＋ M)</b></p>
+<p>全程光滑，力學能守恆：½mv² ＝ ½(m ＋ M)V² ＋ mgh ⇒ <b>h ＝ Mv²/[2g(m ＋ M)]</b></p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-c_ex3">
+<header class="qh"><span class="qn">例 3</span><span class="qtag">人在台車上走</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_ex3_p150.jpg" width="1401" height="117" loading="lazy" alt="動量與角動量上課講義 第150頁" data-page="上課講義 p.150"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>1.2 m（與人行走方向相反）</div>
+<div class="exp"><b class="exp-h">解</b><p>外力合為 0、原本靜止 ⇒ 質心不動。人相對台車走 3 m，台車後退 x，人對地走 3 − x：</p>
+<p>40(3 − x) ＝ 60x ⇒ x ＝ <b>1.2 m</b></p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-c_ex4">
+<header class="qh"><span class="qn">例 4</span><span class="qtag">二維碰撞後分裂</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_ex4_p151.jpg" width="1401" height="166" loading="lazy" alt="動量與角動量上課講義 第151頁" data-page="上課講義 p.151"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>5 m/s（方向南偏西 37°）</div>
+<div class="exp"><b class="exp-h">解</b><p>東為 x、北為 y。撞前總動量：x：200·2 − 300·9 ＝ −2300；y：0。丁質量 300 − 200 ＝ 100 kg。</p>
+<ul><li>x：200·(−10) ＋ 0 ＋ 100v<sub>x</sub> ＝ −2300 ⇒ v<sub>x</sub> ＝ −3</li>
+<li>y：200·2 ＋ 100v<sub>y</sub> ＝ 0 ⇒ v<sub>y</sub> ＝ −4</li></ul>
+<p>|v| ＝ √(9 ＋ 16) ＝ <b>5 m/s</b>，向南 4、向西 3：南偏西 37°。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-c_ex5">
+<header class="qh"><span class="qn">例 5 (1)</span><span class="qtag">沙包落在台車上</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_ex5_p151.jpg" width="1401" height="222" loading="lazy" alt="動量與角動量上課講義 第151頁" data-page="上課講義 p.151"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>8/3 m/s ≈ 2.67 m/s</div>
+<div class="exp"><b class="exp-h">解</b><p>沙包鉛直落下，水平動量 0；台車與沙包的水平方向沒有外力：</p>
+<p>400 × 3 ＝ 450V ⇒ V ＝ <b>8/3 m/s</b></p>
+<p>鉛直方向動量不守恆（軌道給很大的正向力），但水平方向守恆——這就是「各方向獨立」。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-c_ex5b">
+<header class="qh"><span class="qn">例 5 (2)</span><span class="qtag">沙子從洞漏出</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_ex5b_p151.jpg" width="1401" height="133" loading="lazy" alt="動量與角動量上課講義 第151頁" data-page="上課講義 p.151"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>仍是 8/3 m/s</div>
+<div class="exp"><b class="exp-h">解</b><p>沙子漏出的瞬間和台車有相同的水平速度，沒有對台車施水平力，所以台車速度不變，仍為 <b>8/3 m/s</b>。</p>
+<aside class="box box-warn"><div class="box-h">常見錯誤</div><p>以為質量變小就會變快：用 1200 ＝ 400V 得 3 m/s 是錯的，漏出去的沙子仍帶著 8/3 m/s 的水平速度，帶走了它那份動量。</p></aside></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-c_ex6">
+<header class="qh"><span class="qn">例 6</span><span class="qtag">最高點爆炸</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_ex6_p151.jpg" width="1401" height="211" loading="lazy" alt="動量與角動量上課講義 第151頁" data-page="上課講義 p.151"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>129.6 m</div>
+<div class="exp"><b class="exp-h">解</b><p>v<sub>x</sub> ＝ 30cos37° ＝ 24，v<sub>y</sub> ＝ 18。到最高點 t ＝ 1.8 s，水平距離 24 × 1.8 ＝ 43.2 m。</p>
+<p>最高點只有水平速度 24。小塊（質量 1 份）沿原路徑返回 ⇒ 速度 −24。水平動量守恆：</p>
+<p>3 × 24 ＝ 2v ＋ 1 × (−24) ⇒ v ＝ 48 m/s</p>
+<p>兩塊從同一高度落下，都要 1.8 s：大塊落點 ＝ 43.2 ＋ 48 × 1.8 ＝ <b>129.6 m</b></p>
+<p>另解：兩塊同時落地，質心落點仍是原射程 86.4 m。小塊回到 0，2x ＋ 1·0 ＝ 3 × 86.4 ⇒ x ＝ 129.6 m。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-c_h1">
+<header class="qh"><span class="qn">作業 A-1</span><span class="qtag">爆炸成三塊</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_h1_p152.jpg" width="1401" height="221" loading="lazy" alt="動量與角動量上課講義 第152頁" data-page="上課講義 p.152"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>√29 ≈ 5.4 m/s，東偏北約 68°（tanθ ＝ 5/2）</div>
+<div class="exp"><b class="exp-h">解</b><p>原靜止，總動量 0。東為 x、北為 y：</p>
+<ul><li>1 kg：10 m/s 東偏北 37° ⇒ (8, 6)，動量 (8, 6)</li>
+<li>4 kg：5 m/s 南偏西 37° ⇒ (−3, −4)，動量 (−12, −16)</li>
+<li>2 kg 的動量 ＝ −[(8, 6) ＋ (−12, −16)] ＝ (4, 10) ⇒ 速度 (2, 5)</li></ul>
+<p>速率 <b>√29 ≈ 5.4 m/s</b>，方向東偏北 θ，tanθ ＝ 5/2（θ ≈ 68°）。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-c_h2">
+<header class="qh"><span class="qn">作業 A-2</span><span class="qtag">拋接重球（相對速度）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_h2_p152.jpg" width="1401" height="169" loading="lazy" alt="動量與角動量上課講義 第152頁" data-page="上課講義 p.152"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>10/99 ≈ 0.10 m/s</div>
+<div class="exp"><b class="exp-h">解</b><p>甲拋球：0 ＝ 50V<sub>甲</sub> ＋ 5v<sub>球</sub>，且 v<sub>球</sub> − V<sub>甲</sub> ＝ 1 ⇒ 50(v<sub>球</sub> − 1) ＋ 5v<sub>球</sub> ＝ 0 ⇒ v<sub>球</sub> ＝ 10/11 m/s</p>
+<p>乙接球：5 × 10/11 ＝ 45V ⇒ V ＝ <b>10/99 ≈ 0.10 m/s</b></p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-c_h3">
+<header class="qh"><span class="qn">作業 A-3</span><span class="qtag">三木塊與彈簧</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_h3_p152.jpg" width="1401" height="263" loading="lazy" alt="動量與角動量上課講義 第152頁" data-page="上課講義 p.152"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>v/3</div>
+<div class="exp"><b class="exp-h">解</b><p>A 撞 B 黏住後，彈簧最大壓縮時 A、B、C 三者速度相同。整個過程水平外力為 0：</p>
+<p>2m·v ＝ (2m ＋ m ＋ 3m)V ⇒ V ＝ <b>v/3</b></p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-c_h4">
+<header class="qh"><span class="qn">作業 A-4</span><span class="qtag">兩人在滑車上交換位置</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_h4_p152.jpg" width="1401" height="169" loading="lazy" alt="動量與角動量上課講義 第152頁" data-page="上課講義 p.152"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>mL/(M ＋ 5m)，朝質量 2m 那人前進的方向</div>
+<div class="exp"><b class="exp-h">解</b><p>質心不動。設 2m 的人由左端走到右端，3m 的人由右端走到左端，滑車向右移 d（對地）：</p>
+<p>2m(L ＋ d) ＋ 3m(−L ＋ d) ＋ Md ＝ 0 ⇒ (M ＋ 5m)d ＝ mL ⇒ d ＝ <b>mL/(M ＋ 5m)</b>，d 為正：滑車和 2m 那人往同一方向移動。</p>
+<p>直覺：較重的人往左走，系統有向左的「動量」要被抵消，所以滑車往右（較輕的人那個方向）退。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-c_b1">
+<header class="qh"><span class="qn">作業 B-1</span><span class="qtag">最高點炸成兩塊</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_b1_p153.jpg" width="1401" height="232" loading="lazy" alt="動量與角動量上課講義 第153頁" data-page="上課講義 p.153"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>16 s</div>
+<div class="exp"><b class="exp-h">解</b><p>最高點高 40²/(2·10) ＝ 80 m，速度 0（總動量 0）。設向上為正：</p>
+<ul><li>大塊 2 s 落地：0 ＝ 80 ＋ 2v<sub>大</sub> − 5·4 ⇒ v<sub>大</sub> ＝ −30 m/s</li>
+<li>5(−30) ＋ 2v<sub>小</sub> ＝ 0 ⇒ v<sub>小</sub> ＝ ＋75 m/s</li>
+<li>0 ＝ 80 ＋ 75t − 5t² ⇒ t² − 15t − 16 ＝ 0 ⇒ t ＝ <b>16 s</b></li></ul></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-c_b2">
+<header class="qh"><span class="qn">作業 B-2</span><span class="qtag">跳車避免追撞</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_b2_p153.jpg" width="1401" height="319" loading="lazy" alt="動量與角動量上課講義 第153頁" data-page="上課講義 p.153"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 3.5v　(2) 1.5v　(3) 5.25v</div>
+<div class="exp"><b class="exp-h">解</b><p>總動量：(2m ＋ m)4v ＋ 3m·3v ＝ 21mv，總質量 6m。</p>
+<ol><li>不相撞的臨界：兩車同速 ⇒ V ＝ 21mv/6m ＝ 3.5v；乙車至少 <b>3.5v</b></li>
+<li>小明跳出時（對地 u）：3m·4v ＝ 2m·3.5v ＋ mu ⇒ u ＝ 5v；相對甲車 ＝ 5v − 3.5v ＝ 至少 <b>1.5v</b></li>
+<li>甲車靜止：3m·4v ＝ mu ⇒ u ＝ 12v；乙：3m·3v ＋ m·12v ＝ 4mV ⇒ V ＝ <b>5.25v</b></li></ol></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-c_x1">
+<header class="qh"><span class="qn">作業 ※-1</span><span class="qtag">原子放出光子後的反衝</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_c_x1_p153.jpg" width="1401" height="232" loading="lazy" alt="動量與角動量上課講義 第153頁" data-page="上課講義 p.153"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>E/(Mc)</div>
+<div class="exp"><b class="exp-h">解</b><p>原子原本靜止，總動量 0。光子動量 p ＝ E/c，原子往反方向反衝：Mv ＝ E/c ⇒ v ＝ <b>E/(Mc)</b>（電子質量、h 都用不到）。</p></div>
+</details>
+</article>
+
+<h2 class="section" id="s4">四、角動量（p.154–157）</h2>
+<aside class="box box-ref"><div class="box-h">前言</div><p>「轉動」原本是完整的一章（角速度、轉動慣量、轉動運動定律、角動量守恆、轉動動能），課綱刪減後只剩角動量的定義與質點的轉動運動定律。角動量守恆是普遍定律，地位比牛頓第二定律更高，在競賽與大學物理都很重要；有興趣的同學可以找舊教材把定轉軸的剛體運動讀一遍。</p></aside>
+
+<h3>1. 角動量的定義、方向與單位</h3>
+<aside class="box box-sum"><div class="box-h">角動量</div><p class="eq"><b>L ＝ r × p</b>，|L| ＝ r·p·sinθ ＝ m·v·d</p><p>r 是由參考點指向質點的位置向量，θ 是 r 和 p 的夾角，d ＝ r sinθ 是參考點到速度延長線的垂直距離（像力矩的力臂）。<br>方向：右手四指由 r 轉向 p，大拇指方向（平面上可說順時針、逆時針）。單位 kg·m²/s。</p></aside>
+<p>做圓周運動時 r ⊥ v：L ＝ mvr ＝ mr²ω。角動量一定要說「<strong>對哪一點</strong>」。</p>
+
+<article class="q q-ex" id="L6-d_ex1">
+<header class="qh"><span class="qn">例 1</span><span class="qtag">等速圓周運動的角動量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_d_ex1_p154.jpg" width="1401" height="144" loading="lazy" alt="動量與角動量上課講義 第154頁" data-page="上課講義 p.154"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>6π ≈ 18.8 kg·m²/s</div>
+<div class="exp"><b class="exp-h">解</b><p>ω ＝ 2π × 2 ＝ 4π rad/s，v ＝ rω ＝ 2π m/s。L ＝ mvr ＝ 6 × 2π × 0.5 ＝ <b>6π ≈ 18.8 kg·m²/s</b>（方向垂直轉動平面，順時針）</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-d_ex2">
+<header class="qh"><span class="qn">例 2</span><span class="qtag">用外積算角動量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_d_ex2_p155.jpg" width="1401" height="186" loading="lazy" alt="動量與角動量上課講義 第155頁" data-page="上課講義 p.155"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) (0, 6, −18) kg·m²/s　(2) (0, 18, −54) kg·m²/s</div>
+<div class="exp"><b class="exp-h">解</b><p>p ＝ mv ＝ (18, 18, 6)。</p>
+<ol><li>r ＝ (2, 3, 1)：r × p ＝ (3·6 − 1·18, 1·18 − 2·6, 2·18 − 3·18) ＝ <b>(0, 6, −18)</b>，大小 6√10 ≈ 19.0</li>
+<li>相對 P：r′ ＝ (2 − 5, 0, 0) ＝ (−3, 0, 0)，r′ × p ＝ (0, 18, −54)，大小 18√10 ≈ 56.9</li></ol>
+<p>同一個運動，參考點不同，角動量就不同。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="L6-d_ex3">
+<header class="qh"><span class="qn">例 3</span><span class="qtag">以圓周上的點為參考點</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_d_ex3_p156.jpg" width="1401" height="340" loading="lazy" alt="動量與角動量上課講義 第156頁" data-page="上課講義 p.156"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 甲 2mRV、乙 (1 ＋ √2/2)mRV、丙 mRV（皆順時針）　(2) 甲 0、乙 (√2/2)mV²、丙 mV²（逆時針方向）</div>
+<div class="exp"><b class="exp-h">解</b><p>由圖，質點順時針轉（左端向上）。以丁（圓的最低點）為參考點，用 L ＝ mV·d（d ＝ 丁到速度線的垂直距離）：</p>
+<ol><li>甲：速度水平，丁到這條水平線距離 2R ⇒ <b>2mRV</b><br>乙：速度沿切線，丁到切線的距離 ＝ R ＋ R cos45°（圓心到切線 R，再加丁到「過圓心平行線」的距離）⇒ <b>(1 ＋ √2/2)mRV</b><br>丙：速度鉛直向下，丁到這條鉛直線距離 R ⇒ <b>mRV</b><br>三者都是順時針。</li>
+<li>角動量時變率 ＝ 對丁的力矩，力 ＝ 向心力 mV²/R（指向 O）：<br>甲：力的作用線通過丁 ⇒ <b>0</b><br>乙：丁到作用線（乙O 連線）的距離 R sin45° ⇒ <b>(√2/2)mV²</b><br>丙：作用線水平，丁到它的距離 R ⇒ <b>mV²</b><br>方向都是逆時針，正好讓順時針的角動量由甲到丙變小（2 → 1.71 → 1）。</li></ol></div>
+</details>
+</article>
+
+<h3>2. 角動量變化與力矩的關係</h3>
+<p>和 F ＝ Δp/Δt 對照：</p>
+<aside class="box box-sum"><div class="box-h">質點的轉動運動定律</div><p class="eq"><b>τ ＝ ΔL/Δt</b>（力矩 ＝ 角動量的時變率，兩者對同一參考點）</p><p>推導：L ＝ r × p，ΔL/Δt ＝ (Δr/Δt) × p ＋ r × (Δp/Δt) ＝ v × mv ＋ r × F ＝ 0 ＋ τ。</p></aside>
+
+<article class="q q-ex" id="L6-d_ex4">
+<header class="qh"><span class="qn">例 4</span><span class="qtag">單擺的角動量與力矩</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_d_ex4_p155.jpg" width="1401" height="382" loading="lazy" alt="動量與角動量上課講義 第155頁" data-page="上課講義 p.155"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 0.8mgL，√(1.6gL)　(2) mL√(1.6gL)　(3) 0.6mgL　(4) 1.6mg，2.4mg</div>
+<div class="exp"><b class="exp-h">解</b><ol><li>擺線與鉛直夾 37° 時，擺錘比水平位置低 L cos37° ＝ 0.8L：K ＝ <b>0.8mgL</b>，v ＝ <b>√(1.6gL)</b></li>
+<li>速度與擺線垂直：L ＝ mvL ＝ <b>mL√(1.6gL)</b></li>
+<li>ΔL/Δt ＝ 對 O 的力矩。張力通過 O 不產生力矩，只有重力：τ ＝ mg × L sin37° ＝ <b>0.6mgL</b></li>
+<li>向心力 ＝ mv²/L ＝ <b>1.6mg</b>；T − mg cos37° ＝ 1.6mg ⇒ T ＝ <b>2.4mg</b></li></ol></div>
+</details>
+</article>
+
+<h3>3. 角動量守恆</h3>
+<p>若對某一參考點的<strong>力矩為 0</strong>，對那一點的角動量就不變。最常見的是<b>連心力</b>（力永遠指向同一點，如行星受太陽引力、繩子穿過小洞拉著的球）：力通過那一點，力矩為 0，所以對該點角動量守恆。</p>
+
+<h3>4. 克卜勒第二定律所蘊含的力學意義</h3>
+<p>行星與太陽連線在 Δt 內掃過的面積 ΔA ≈ ½·r·(vΔt)·sinθ，所以面積速率 ΔA/Δt ＝ ½rv sinθ ＝ <b>L/(2m)</b>。</p>
+<p>「等時間掃過等面積」⇔ 對太陽的角動量守恆 ⇔ 行星所受的力是指向太陽的連心力。離太陽近時 r 小，速度就必須變大。</p>
+
+<h3>5. 課堂小實驗</h3>
+<p>坐在可以自由轉動的椅子上，兩手各握一個重物，先伸直手臂慢慢轉，再把手臂收回胸前：轉速明顯變快。手臂收回時沒有外力矩，角動量守恆；質量離轉軸變近，所以 ω 變大（花式滑冰收手加速轉也是同一個道理）。</p>
+
+<article class="q q-pr" id="L6-d_h1">
+<header class="qh"><span class="qn">作業 A-1</span><span class="qtag">雙原子分子繞質心轉</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_d_h1_p157.jpg" width="1401" height="441" loading="lazy" alt="動量與角動量上課講義 第157頁" data-page="上課講義 p.157"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) ⅔mr²ω　(2) 0　(3) ⅓mr²ω²</div>
+<div class="exp"><b class="exp-h">解</b><p>質心離甲（2m）r/3、離乙（m）2r/3，兩原子以同一 ω 繞質心轉。</p>
+<ol><li>L ＝ 2m(r/3)²ω ＋ m(2r/3)²ω ＝ (2/9 ＋ 4/9)mr²ω ＝ <b>⅔mr²ω</b></li>
+<li>兩原子動量等大反向（在質心系裡總動量必為 0）⇒ <b>0</b></li>
+<li>K ＝ ½·2m(rω/3)² ＋ ½·m(2rω/3)² ＝ (1/9 ＋ 2/9)mr²ω² ＝ <b>⅓mr²ω²</b></li></ol>
+<p>動量為 0 但角動量、動能不為 0：三個量描述的是不同的東西。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-d_h2">
+<header class="qh"><span class="qn">作業 A-2</span><span class="qtag">等速直線運動的角動量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_d_h2_p157.jpg" width="1401" height="320" loading="lazy" alt="動量與角動量上課講義 第157頁" data-page="上課講義 p.157"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>五個時刻都是 36 kg·m²/s（順時針，−z 方向）</div>
+<div class="exp"><b class="exp-h">解</b><p>L ＝ m(xv<sub>y</sub> − yv<sub>x</sub>) ＝ 6(x·0 − 3·2) ＝ −36。y 一直是 3、速度不變，所以和時間無關：(1)～(5) 都是 <b>36 kg·m²/s，順時針</b>。</p>
+<p>原點到運動直線的距離（力臂）永遠是 3 m，L ＝ mvd ＝ 6·2·3 ＝ 36。等速直線運動不受力，力矩為 0，角動量本來就守恆。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="L6-d_b1">
+<header class="qh"><span class="qn">作業 B-1</span><span class="qtag">拉繩縮小圓周半徑</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_d_b1_p157.jpg" width="1401" height="332" loading="lazy" alt="動量與角動量上課講義 第157頁" data-page="上課講義 p.157"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>W ＝ ½mv²[r²/(r − d)² − 1]</div>
+<div class="exp"><b class="exp-h">解</b><p>繩子拉力永遠指向小洞（連心力），對小洞的角動量守恆：mvr ＝ mv′(r − d) ⇒ v′ ＝ vr/(r − d)</p>
+<p>桌面光滑，手作的功 ＝ 動能增加：W ＝ ½mv′² − ½mv² ＝ <b>½mv²[r²/(r − d)² − 1]</b></p></div>
+</details>
+</article>
+
+<h2 class="section" id="s5">五、Ch6-5 物理量的因次（p.158）</h2>
+<h3>1. 單位、SI 制、基本單位與導出單位（高一複習）</h3>
+<p>SI 制有 7 個<b>基本單位</b>：長度 m、質量 kg、時間 s、電流 A、溫度 K、物質量 mol、光強度 cd。其他單位都由基本單位組合而成，稱為<b>導出單位</b>，例如 N ＝ kg·m/s²、J ＝ N·m、W ＝ J/s、C ＝ A·s、V ＝ W/A、Ω ＝ V/A。</p>
+
+<h3>2. 因次的符號與因次分析</h3>
+<p>只看物理量「由哪些基本量組成」：長度 [L]、質量 [M]、時間 [T]、電流 [I]、溫度 [Θ]、物質量 [N]。例如速度 [LT<sup>−1</sup>]、力 [MLT<sup>−2</sup>]。</p>
+<ul><li>等號兩邊、相加相減的各項因次必須相同（用來檢查公式、猜公式）。</li>
+<li>角度（弧度 ＝ 弧長/半徑）、摩擦係數這類比值<strong>沒有因次</strong>。</li></ul>
+
+<article class="q q-ex" id="L6-e_tab">
+<header class="qh"><span class="qn">練習</span><span class="qtag">寫出各物理量的因次</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qimgs"><img class="qimg" src="img/L6_e_tab_p158.jpg" width="1401" height="1027" loading="lazy" alt="動量與角動量上課講義 第158頁" data-page="上課講義 p.158"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>見下表</div>
+<div class="exp"><b class="exp-h">解</b><table><thead><tr><th>物理量</th><th>因次</th><th>物理量</th><th>因次</th><th>物理量</th><th>因次</th></tr></thead><tbody>
+<tr><td>①加速度</td><td>LT<sup>−2</sup></td><td>(1)力矩</td><td>ML²T<sup>−2</sup></td><td>i 熱量</td><td>ML²T<sup>−2</sup></td></tr>
+<tr><td>②面積</td><td>L²</td><td>(2)角度</td><td>無因次</td><td>ii 比熱</td><td>L²T<sup>−2</sup>Θ<sup>−1</sup></td></tr>
+<tr><td>③密度</td><td>ML<sup>−3</sup></td><td>(3)角速度</td><td>T<sup>−1</sup></td><td>iii 電量</td><td>IT</td></tr>
+<tr><td>④力</td><td>MLT<sup>−2</sup></td><td>(4)角動量</td><td>ML²T<sup>−1</sup></td><td>iv 電流</td><td>I</td></tr>
+<tr><td>⑤壓力</td><td>ML<sup>−1</sup>T<sup>−2</sup></td><td>(5)頻率</td><td>T<sup>−1</sup></td><td>v 電壓</td><td>ML²T<sup>−3</sup>I<sup>−1</sup></td></tr>
+<tr><td>⑥彈性係數</td><td>MT<sup>−2</sup></td><td>(6)週期</td><td>T</td><td>vi 電阻</td><td>ML²T<sup>−3</sup>I<sup>−2</sup></td></tr>
+<tr><td>⑦摩擦係數</td><td>無因次</td><td>(7)功</td><td>ML²T<sup>−2</sup></td><td>vii 電功率</td><td>ML²T<sup>−3</sup></td></tr>
+<tr><td>⑧動量</td><td>MLT<sup>−1</sup></td><td>(8)功率</td><td>ML²T<sup>−3</sup></td><td>viii 萬有引力常數</td><td>M<sup>−1</sup>L³T<sup>−2</sup></td></tr>
+<tr><td>⑨動量時變率</td><td>MLT<sup>−2</sup></td><td>(9)動能</td><td>ML²T<sup>−2</sup></td><td>ix 理想氣體常數</td><td>ML²T<sup>−2</sup>Θ<sup>−1</sup>N<sup>−1</sup></td></tr>
+<tr><td>⑩衝量</td><td>MLT<sup>−1</sup></td><td>(10)位能</td><td>ML²T<sup>−2</sup></td><td>x 庫倫常數</td><td>ML³T<sup>−4</sup>I<sup>−2</sup></td></tr>
+</tbody></table>
+<ul><li>同因次的一組：力 ＝ 動量時變率；動量 ＝ 衝量；功 ＝ 動能 ＝ 位能 ＝ 熱量 ＝ 力矩（力矩單位寫 N·m，不寫成 J）；功率 ＝ 電功率；角速度 ＝ 頻率。</li>
+<li>G：F ＝ GMm/r² ⇒ G ＝ Fr²/(Mm)；R：PV ＝ nRT ⇒ R ＝ PV/(nT)；k：F ＝ kq<sub>1</sub>q<sub>2</sub>/r² ⇒ k ＝ Fr²/q²。</li></ul></div>
+</details>
+</article>
+
+<aside class="box box-sum"><div class="box-h">本講義一張表收尾</div>
+<table><thead><tr><th>主題</th><th>核心式</th><th>什麼時候用</th></tr></thead><tbody>
+<tr><td>衝量－動量</td><td>J ＝ FΔt ＝ Δp；F̄ ＝ Δp/Δt</td><td>給時間、碰撞、流體、光</td></tr>
+<tr><td>功能原理</td><td>W ＝ Fs ＝ ΔK</td><td>給位移</td></tr>
+<tr><td>質心</td><td>R ＝ Σmr/M，V ＝ Σmv/M，A ＝ Σma/M</td><td>系統整體怎麼動</td></tr>
+<tr><td>質心運動定理</td><td>ΣF<sub>外</sub> ＝ MA</td><td>內力不改變質心運動</td></tr>
+<tr><td>動量守恆</td><td>ΣF<sub>外</sub> ＝ 0 ⇒ P 不變（可分方向）</td><td>爆炸、跳車、碰撞</td></tr>
+<tr><td>角動量</td><td>L ＝ r × p ＝ mvd；τ ＝ ΔL/Δt</td><td>對某一點的轉動</td></tr>
+<tr><td>角動量守恆</td><td>τ ＝ 0（連心力）⇒ L 不變</td><td>行星、繩穿小洞、收手旋轉</td></tr>
+</tbody></table></aside>
+</div><div class="pager"><a href="u6題.html">← 6題 用題目學會動量與角動量</a><a href="u7.html">7 功與能量 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("openF"); if (!b) return;
+  if (!document.querySelector("details.formula")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var fs = document.querySelectorAll("details.formula"), anyClosed = [].some.call(fs, function(d){ return !d.open; });
+    fs.forEach(function(d){ d.open = anyClosed; });
+    this.textContent = anyClosed ? "收起全部公式解釋" : "展開全部公式解釋";
+  };
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script>
+<script src="../subjects.js"></script></body></html>
