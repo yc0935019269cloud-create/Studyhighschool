@@ -4,7 +4,8 @@
     { dir: "chemistry", name: "選修化學 II" },
     { dir: "physics", name: "選修物理" },
     { dir: "biology", name: "生物" },
-    { dir: "earth", name: "地球科學" }
+    { dir: "earth", name: "地球科學" },
+    { dir: "exam2", name: "高二上二段檢討" }
   ];
   var parts = location.pathname.split("/");
   var cur = parts[parts.length - 2];

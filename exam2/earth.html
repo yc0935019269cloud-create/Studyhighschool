@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地科二段考卷檢討｜高二上二段檢討</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+/* 圖解／動畫解 */
+.viz{margin:10px 16px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.viz-h{padding:3px 14px;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft)}
+.viz-anim .viz-h{color:var(--pr);background:var(--pr-soft)}
+.viz svg{display:block;width:100%;height:auto}
+.viz figcaption{padding:6px 16px 10px;font-size:14.5px;line-height:1.65;color:var(--muted);border-top:1px dashed var(--line)}
+.viz text{font-family:inherit;font-size:16px;fill:var(--ink);stroke:none}
+.viz .tm{fill:var(--muted);font-size:14px}.viz .ts{font-size:13px}.viz .tb{font-weight:700}.viz .tl{font-size:19px}
+.viz .tf{fill:var(--warn)}.viz .tv{fill:var(--ex)}.viz .ta{fill:var(--ok)}.viz .tp{fill:var(--pr)}.viz .tw{fill:var(--sim)}.viz .tc{fill:var(--accent)}
+.viz .o,.viz .axis,.viz .curve,.viz .curve2,.viz .curve3,.viz .curve4,.viz .dim,.viz .hatch,.viz .thin{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.viz .o{stroke:var(--ink);stroke-width:2}
+.viz .thin{stroke:var(--ink);stroke-width:1}
+.viz .axis{stroke:var(--ink);stroke-width:1.6}
+.viz .hatch{stroke:var(--muted);stroke-width:1.5}
+.viz .dim{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+.viz .f{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.viz .fb{fill:var(--ex-soft);stroke:var(--ex);stroke-width:2}
+.viz .fg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.viz .fy{fill:var(--sum-soft);stroke:var(--sum);stroke-width:2}
+.viz .fw{fill:var(--warn-soft);stroke:var(--warn);stroke-width:2}
+.viz .fp{fill:var(--pr-soft);stroke:var(--pr);stroke-width:2}
+.viz .fo{fill:var(--ink);stroke:none}
+.viz .fa{fill:var(--accent);stroke:none}
+.viz .fwo{fill:var(--warn);stroke:none}
+.viz .fxo{fill:var(--ex);stroke:none}
+.viz .fmu{fill:var(--muted);stroke:none}
+.viz .curve{stroke:var(--accent);stroke-width:2.6}
+.viz .curve2{stroke:var(--pr);stroke-width:2.6}
+.viz .curve3{stroke:var(--sim);stroke-width:2.6}
+.viz .curve4{stroke:var(--warn);stroke-width:2.6}
+.viz .dash{stroke-dasharray:6 5}
+.viz .shade{fill:var(--accent);fill-opacity:.18;stroke:none}
+.viz .shade2{fill:var(--warn);fill-opacity:.16;stroke:none}
+.viz [class^="a-"] line{stroke-width:2.6;stroke-linecap:round}
+.viz .a-force line{stroke:var(--warn)}.viz .a-force polygon{fill:var(--warn)}
+.viz .a-vel line{stroke:var(--ex)}.viz .a-vel polygon{fill:var(--ex)}
+.viz .a-acc line{stroke:var(--ok)}.viz .a-acc polygon{fill:var(--ok)}
+.viz .a-ink line{stroke:var(--ink)}.viz .a-ink polygon{fill:var(--ink)}
+.viz .a-mute line{stroke:var(--muted);stroke-width:1.5}.viz .a-mute polygon{fill:var(--muted)}
+.viz .a-pr line{stroke:var(--pr)}.viz .a-pr polygon{fill:var(--pr)}
+.viz .a-sim line{stroke:var(--sim)}.viz .a-sim polygon{fill:var(--sim)}
+.simctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 12px 8px;border-top:1px dashed var(--line)}
+.simctl input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.simctl .stime{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.simnote{padding:2px 16px 8px;font-size:15px;color:var(--ink);min-height:1.6em}
+@media print{.simctl{display:none}}
+.content .eq{font-size:1.05em;text-align:center;margin:10px 0;padding:6px 10px;background:var(--ex-soft);border-radius:10px}
+.content .exp .eq{text-align:left;background:none;padding:0}
+
+.content .qtext{margin:4px 0 10px;line-height:1.85}
+.content .qtext .opts{display:block;margin-top:4px}
+.content details.orig{margin:0 0 10px}
+.content details.orig>summary{cursor:pointer;color:var(--muted);font-size:14px}
+.content .qh .pend{background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.content .pend-note{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0}
+.content .pend-note b{color:var(--warn);margin-right:8px}
+.content .stu{background:var(--sum-soft);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:15px}
+.content .stu b{color:var(--sum);margin-right:8px}
+.content .part{margin:10px 0;padding:8px 12px;border-radius:10px;border-left:4px solid var(--line)}
+.content .part-h{font-weight:700;font-size:14px;margin-bottom:4px}
+.content .part-k{border-color:var(--accent);background:var(--accent-soft)}.content .part-k .part-h{color:var(--accent)}
+.content .part-s{border-color:var(--ex)}.content .part-s .part-h{color:var(--ex)}
+.content .part-t{border-color:var(--warn);background:var(--warn-soft)}.content .part-t .part-h{color:var(--warn)}
+.content .part p{margin:4px 0}
+.content .eq{font-size:1.05em;margin:6px 0;padding:4px 10px;background:var(--ex-soft);border-radius:8px;overflow-x:auto}
+.content .stem{margin:18px 0 10px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--paper)}
+.content .stem-h{font-weight:700;color:var(--sum);margin-bottom:4px}
+.content table{max-width:100%;overflow-x:auto;display:block}
+</style></head>
+<body>
+<button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">高二上二段檢討<small>各科題目・答案・詳解</small></a><div class="nch">段考科目</div><ul><li><a href="phy.html"><span>物</span>物理二段考卷</a></li><li><a href="chem.html"><span>化</span>化學二段考卷</a></li><li><a href="bio.html"><span>生</span>生物二段考卷</a></li><li><a class="on" href="earth.html"><span>地</span>地科二段考卷</a><ul class="subtoc"><li><a href="#s1">一、單選題（第 1–20 題，每題 2 分）</a></li><li><a href="#s2">二、題組（第 21 題起）</a></li></ul></li></ul><div class="nch">其他</div><ul><li><a href="../index.html"><span>⌂</span>回科目首頁</a></li></ul></nav><main class="main"><header class="uh"><div class="crumb">高二上二段檢討・板塊與地震・臺灣地質・火山・大氣分層與水氣（單選＋題組）</div>
+<h1><span class="uid">地</span>地科 二段考卷：逐題答案與詳解</h1>
+<div class="tools"><span class="cnt">共 50 題（3 題待確認）</span><button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button><button id="onlyMarked">只看☆標記題</button></div></header>
+<div class="content">
+<h2 class="section" id="s1">一、單選題（第 1–20 題，每題 2 分）</h2>
+<p>考卷說明：第 21 題以後皆為題組，除第 38 題外均為單選，每題 2 分。</p>
+
+<article class="q" id="earth-1">
+<header class="qh"><span class="qn">第 1 題</span><span class="qtag">板塊邊界類型</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">板塊邊界常有明顯的地殼活動，主要分為張裂性、聚合性和錯動性三種。下列關於張裂性與錯動性板塊邊界的敘述，何者正確？
+<table><tr><th></th><th>張裂性板塊</th><th>錯動性板塊</th></tr>
+<tr><td>(A)</td><td>產生淺源地震</td><td>淺、中、深源地震皆有</td></tr>
+<tr><td>(B)</td><td>常形成海溝</td><td>常形成裂谷</td></tr>
+<tr><td>(C)</td><td>位於地函熱對流上升處</td><td>位於地函熱對流下降處</td></tr>
+<tr><td>(D)</td><td>常形成玄武岩火山</td><td>沒有岩漿的噴發</td></tr></table></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_1.jpg" width="1400" height="265" loading="lazy" alt="原考卷 第 1 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>三種板塊邊界各有「招牌特徵」：張裂＝中洋脊／裂谷、淺源地震、玄武岩火山；聚合＝海溝或造山帶、淺中深源地震都有；錯動＝轉形斷層、只有淺源地震、幾乎沒有火山。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：張裂性邊界只有淺源地震沒錯，但錯動性邊界（轉形斷層）是兩板塊水平錯開，岩石圈不會插入深處，所以也只有<b>淺源</b>地震。淺、中、深源都有的是聚合性的隱沒帶。</p>
+<p>(B) 錯：兩欄恰好顛倒。海溝是隱沒帶（聚合性）的地形；裂谷是張裂性邊界的地形。錯動性邊界兩者都不會形成。</p>
+<p>(C) 錯：張裂性邊界位於地函熱對流上升處沒錯；但地函熱對流下降處對應的是聚合性邊界（隱沒帶），不是錯動性。</p>
+<p>(D) 對：張裂處地函物質上升、減壓熔融，產生玄武岩質岩漿，形成玄武岩火山（如冰島、中洋脊）；錯動性邊界只是側向錯動，沒有岩漿生成與噴發。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「淺中深源地震皆有」只屬於聚合性的隱沒帶；碰撞帶與轉形斷層多為淺源。看到「下降處」就要想到聚合性，而不是錯動性。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-2">
+<header class="qh"><span class="qn">第 2 題</span><span class="qtag">岩石循環</span><span class="pend">待確認</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">岩石有不同的成因與特徵，有關三大岩類、岩石循環以及與板塊邊界關係的敘述，下列哪些正確？<span class="opts">(A) 臺灣位處造山帶，故地表上分布面積最廣的是火成岩　(B) 沉積岩形成時的溫度低，以後受到高溫作用也不會熔融成岩漿　(C) 變質岩經風化、侵蝕、搬運和沉積等作用，可形成沉積岩　(D) 火成岩形成溫度比變質岩高，未來不會變質成變質岩　(E) 張裂型板塊邊界附近只有變質岩</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_2.jpg" width="694" height="78" loading="lazy" alt="原考卷 第 2 題 第1頁"><img class="qimg" src="img/earth_2_2.jpg" width="1400" height="147" loading="lazy" alt="原考卷 第 2 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="pend-note"><b>待確認</b>題幹寫「哪些正確」且有五個選項，但考卷說明本題屬單選；依內容只有 (C) 正確，故答 (C)。學生手寫有塗改，無法確定最終答案。</div><div class="stu"><b>學生作答</b>看不清（有一字塗黑，旁寫 E、A）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>岩石循環的核心：三大岩類之間<b>任何一種都可以變成另外兩種</b>，沒有「不會再變」的岩石；而地表分布最廣的是沉積岩。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：臺灣雖位於造山帶，但地表覆蓋最廣的是沉積岩與輕度變質的沉積岩（西部麓山帶、平原、雪山山脈等）；火成岩只零星分布在大屯火山群、澎湖、綠島、蘭嶼、海岸山脈等處。全球陸地表面也是沉積岩最廣（約 75%）。</p>
+<p>(B) 錯：沉積岩若被埋到深處或靠近岩漿，溫度夠高就會變質，甚至熔融成岩漿。形成時溫度低不代表以後不會熔融。</p>
+<p>(C) 對：任何岩石露出地表都會遭受風化、侵蝕、搬運、沉積，再經壓密膠結就成為沉積岩，變質岩也不例外。</p>
+<p>(D) 錯：火成岩受到高溫高壓（但未熔融）就會變質成變質岩，例如花岡岩可變成片麻岩。</p>
+<p>(E) 錯：張裂型邊界（中洋脊、裂谷）最主要的岩石是玄武岩等火成岩，不是「只有」變質岩。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>岩石循環沒有「單行道」，凡是寫「不會」「只有」的選項先打問號。另外別被「造山帶＝火山多」誤導：臺灣是碰撞造山，主要岩石是沉積岩和變質岩。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-3">
+<header class="qh"><span class="qn">第 3 題</span><span class="qtag">臺灣火山岩類</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">臺灣本島以及附近海域有許多因火山作用而形成的地質景觀，請問下列何者主要組成岩石種類與其他不同？<span class="opts">(A) 澎湖群島　(B) 大屯火山群　(C) 綠島　(D) 蘭嶼</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_3.jpg" width="1400" height="88" loading="lazy" alt="原考卷 第 3 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(D) ✘（A 被劃掉後改寫 D）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>火山岩種類取決於板塊環境：隱沒帶（島弧）火山多為<b>安山岩</b>；張裂環境多為<b>玄武岩</b>。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 澎湖群島：中新世時臺灣海峽一帶地殼張裂，玄武岩質岩漿噴出，形成柱狀玄武岩台地，主要是<b>玄武岩</b>。</p>
+<p>(B) 大屯火山群：琉球隱沒帶西延所形成的火山，主要是<b>安山岩</b>。</p>
+<p>(C) 綠島、(D) 蘭嶼：屬於呂宋島弧（菲律賓海板塊上，歐亞板塊向東隱沒所形成），主要是<b>安山岩</b>。</p>
+<p>三者是安山岩，只有澎湖是玄武岩，所以選 (A)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>綠島、蘭嶼離澎湖都是「海上的島」，容易以為是同一類。記法：澎湖＝張裂＝玄武岩；北臺灣大屯、東部綠島蘭嶼與海岸山脈＝隱沒島弧＝安山岩。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-4">
+<header class="qh"><span class="qn">第 4 題</span><span class="qtag">臺灣山脈成因</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">台灣是個多山的國家，下列何者的形成機制不是火山？<span class="opts">(A) 龜山島　(B) 陽明山　(C) 海岸山脈　(D) 中央山脈</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_4.jpg" width="1400" height="92" loading="lazy" alt="原考卷 第 4 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>分辨「火山作用」和「板塊碰撞造山」：中央山脈是歐亞板塊與菲律賓海板塊碰撞擠壓，使沉積岩、變質岩隆起而成，不是火山。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 龜山島：琉球島弧西端的活火山島，屬火山作用。</p>
+<p>(B) 陽明山：大屯火山群所在，屬火山作用。</p>
+<p>(C) 海岸山脈：原本是呂宋島弧北段的火山島弧，隨菲律賓海板塊向西北移動而撞上臺灣、併入陸地，本質是火山島弧。</p>
+<p>(D) 中央山脈：由碰撞擠壓造成的褶皺、逆斷層抬升而成，岩石以板岩、片岩等變質岩為主，<b>不是</b>火山。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>海岸山脈今天看起來是「山脈」，但它的來源是火山島弧，所以算火山成因；不要用「名字有山脈」就判斷成碰撞造山。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-5">
+<header class="qh"><span class="qn">第 5 題</span><span class="qtag">震度分級</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">目前我國中央氣象局，若只按地震儀紀錄之地動加速度採用的震度分級，最大是幾級？<span class="opts">(A) 7　(B) 8　(C) 9　(D) 10 級</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_5.jpg" width="1400" height="97" loading="lazy" alt="原考卷 第 5 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>臺灣的震度分級最高為 <b>7 級</b>。震度描述「某地搖晃的程度」，由地表加速度（或速度）決定。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>舊制（2020 年以前）完全以地動加速度（gal）分 0～7 級，共 8 級，最大 7 級。</p>
+<p>2020 年新制把 5、6 級各拆成「弱、強」：0、1、2、3、4、5 弱、5 強、6 弱、6 強、7，共 10 個級別，但<b>最大仍是 7 級</b>（新制 5 級以上改以地動速度判定）。</p>
+<p>無論新舊制，最大級數都是 7，選 (A)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>新制「共有 10 個級別」和「最大是 7 級」是兩回事，選 (D) 10 的人就是把級別數當成最大級。另外別和地震規模（可超過 7、8、9）混淆：規模沒有上限設定，震度才有。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-6">
+<header class="qh"><span class="qn">第 6 題</span><span class="qtag">芮氏規模</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">芮氏規模表示地震釋放能量的大小，是依據地震儀紀錄中的哪一特徵來推估？<span class="opts">(A) 地震振幅　(B) 地震週期　(C) 地動加速度　(D) 地動速度</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_6.jpg" width="1400" height="87" loading="lazy" alt="原考卷 第 6 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>芮氏規模是用地震儀記錄到的<b>最大振幅</b>（並校正震央距離）取對數求得；規模每增加 1，振幅約 10 倍，能量約 32 倍。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對：芮氏規模的定義就是以標準地震儀上的最大振幅，經距離修正後取對數。</p>
+<p>(B) 錯：週期不是芮氏規模的計算依據。</p>
+<p>(C)(D) 錯：地動加速度、地動速度是用來判定「震度」的，描述某地點搖得多厲害，不是地震本身的能量。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「規模看振幅、震度看加速度（速度）」要分清楚。規模一個地震只有一個值；震度則各地不同。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-7">
+<header class="qh"><span class="qn">第 7 題</span><span class="qtag">P、S 波時間差求震央距離</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">假設某地區發生地震時，P 波的傳遞速度為 6 公里／秒，S 波的傳遞速度為 4 公里／秒，則當該地區發生地震時，這兩種地震波到達甲測站的時間差為 10 秒，到達乙測站的時間差為 30 秒，如果甲測站在 9：25：30（9 點 25 分 30 秒）測到初達 P 波，則震央離甲測站距離為<span class="opts">(A) 60　(B) 120　(C) 240　(D) 360 km</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_7.jpg" width="1400" height="194" loading="lazy" alt="原考卷 第 7 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>P 波比 S 波快，兩者同時出發，距離愈遠到達時間差（S－P 時距）愈大；時間差與距離成正比。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>設震央距離為 d，S 波走的時間減 P 波走的時間＝時間差 Δt：</p>
+<p class="eq">d／4 − d／6 ＝ Δt　⇒　d（3 − 2）／12 ＝ Δt　⇒　d ＝ 12 Δt</p>
+<p>甲站 Δt ＝ 10 秒：</p>
+<p class="eq">d<sub>甲</sub> ＝ 12 × 10 ＝ 120 km</p>
+<p>驗算：P 波走 120 ÷ 6 ＝ 20 秒，S 波走 120 ÷ 4 ＝ 30 秒，差 10 秒，正確。選 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>常見錯誤是直接用「速度差 × 時間差」：(6 − 4) × 10 ＝ 20 km，這是錯的。時間差要用「各自所需時間相減」來列式。也可以背公式 d ＝ Δt × v<sub>P</sub>v<sub>S</sub>／(v<sub>P</sub> − v<sub>S</sub>) ＝ Δt × 24／2 ＝ 12Δt。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-8">
+<header class="qh"><span class="qn">第 8 題</span><span class="qtag">地震發生時刻與到時</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">承上，乙測站應在何時測到初達 P 波？<span class="opts">(A) 9：25：40　(B) 9：25：50　(C) 9：26：00　(D) 9：26：10</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_8.jpg" width="1400" height="97" loading="lazy" alt="原考卷 第 8 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>先由甲站反推「地震發生時刻」，再算 P 波從震源到乙站需要多久。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>① 甲站距離 120 km，P 波走了 120 ÷ 6 ＝ 20 秒，所以地震發生在</p>
+<p class="eq">9：25：30 − 20 秒 ＝ 9：25：10</p>
+<p>② 乙站時間差 30 秒，距離 d<sub>乙</sub> ＝ 12 × 30 ＝ 360 km；P 波走 360 ÷ 6 ＝ 60 秒。</p>
+<p>③ 乙站初達 P 波時刻：</p>
+<p class="eq">9：25：10 ＋ 60 秒 ＝ 9：26：10</p>
+<p>選 (D)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>最常見的錯是把甲站的到達時刻當成地震發生時刻，直接加 60 秒得到 9：26：30（不在選項中），或加上兩站時間差的差值 20 秒得到 9：25：50 (B)。一定要先回推發震時刻。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-9">
+<header class="qh"><span class="qn">第 9 題</span><span class="qtag">土壤液化</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">以下有關地震引發土壤液化的敘述，何者<u>錯誤</u>？<span class="opts">(A) 地下含水的泥砂受振動而改變排列方式　(B) 劇烈震動使沉積物顆粒間的孔隙水壓降低　(C) 地上的建築有如瞬間浮在液體上，受搖動而傾倒或沉陷　(D) 若地下水沿著裂縫將砂土帶出地表面，即為噴砂</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_9.jpg" width="1400" height="141" loading="lazy" alt="原考卷 第 9 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔（字跡有塗改）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>土壤液化：飽含水的疏鬆砂土受震動，顆粒重新排列變緊密，孔隙中的水被擠壓、<b>孔隙水壓升高</b>，顆粒間接觸力消失，砂土像液體一樣失去承載力。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對：震動使顆粒改變排列方式，正是液化的起點。</p>
+<p>(B) 錯：顆粒變緊密時水來不及排出，孔隙水壓是<b>升高</b>，不是降低。水壓高到抵消顆粒間的接觸力，土層才會像液體。</p>
+<p>(C) 對：地基失去支撐，建築物會傾斜、下陷，彷彿浮在液體上。</p>
+<p>(D) 對：高壓的地下水沿裂縫衝出，把砂土帶到地表就是噴砂（噴砂孔）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>直覺上會以為「水被擠走所以水壓下降」，但液化發生的那幾秒，水根本來不及排出，所以是水壓上升。記住「孔隙水壓升高 → 有效應力下降 → 液化」。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-10">
+<header class="qh"><span class="qn">第 10 題</span><span class="qtag">臺灣地震</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列有關臺灣地區地震的敘述，何者正確？<span class="opts">(A) 臺灣地區的地震多為張裂型板塊邊界的活動所造成　(B) 東部地區以深源地震為主，淺源地震極少發生　(C) 1999 年 9 月 21 日發生的集集大地震主要是由於彰化斷層錯動所造成　(D) 若分別在西部與東部發生相同規模的地震，西部的災情比東部嚴重</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_10.jpg" width="1400" height="141" loading="lazy" alt="原考卷 第 10 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>看不清（左側寫 D，右側大寫 B 疊寫，無法判定最終答案）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>臺灣位於歐亞板塊與菲律賓海板塊的<b>聚合</b>邊界；地震絕大多數是淺源地震；西部人口稠密、地層鬆軟且多淺層活斷層，災情通常較重。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：臺灣是聚合型（隱沒＋碰撞）邊界，不是張裂型。</p>
+<p>(B) 錯：臺灣的地震以淺源（深度小於 70 km）為主，東部也是淺源最多；中、深源地震只出現在東北部琉球隱沒帶下方等處。</p>
+<p>(C) 錯：集集大地震是<b>車籠埔斷層</b>錯動造成的，不是彰化斷層。</p>
+<p>(D) 對：西部人口與建築密集，又多為鬆軟沖積層、活動斷層直接穿過城鎮；東部地震雖多，但震源常在外海、人口較少。同規模時西部災情通常較嚴重。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「東部地震多」不等於「東部以深源為主」。集集大地震的斷層名稱是常考記憶點：車籠埔斷層。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-11">
+<header class="qh"><span class="qn">第 11 題</span><span class="qtag">地表輻射與溫室氣體</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">地表會吸收太陽輻射，也會放出熱輻射。關於地表輻射的敘述，下列哪一項正確？<span class="opts">(A) 主要是可見光，部分被臭氧和二氧化碳吸收　(B) 主要是可見光，部分被水氣和二氧化碳吸收　(C) 主要是紅外線，部分被臭氧和二氧化碳吸收　(D) 主要是紅外線，部分被水氣和二氧化碳吸收</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_11.jpg" width="1400" height="190" loading="lazy" alt="原考卷 第 11 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(C) ✘（似先寫 D 後劃掉，下方寫 C；字跡不清）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>物體溫度愈低，放出的電磁波波長愈長。地表約 15 °C，輻射以<b>紅外線</b>為主；吸收紅外線的主要溫室氣體是<b>水氣</b>與<b>二氧化碳</b>。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>太陽表面約 6000 K，輻射峰值在可見光；地表約 288 K，峰值在約 10 μm 的紅外線，所以 (A)(B) 錯。</p>
+<p>大氣中吸收地表紅外線、產生溫室效應的主角是水氣（最重要）和二氧化碳，其次才是甲烷等。</p>
+<p>臭氧主要吸收的是太陽的<b>紫外線</b>（在平流層），所以寫「臭氧」的 (C) 錯，選 (D)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>臭氧＝擋紫外線；水氣、CO<sub>2</sub>＝吸紅外線（溫室效應）。兩者不要互換。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-12">
+<header class="qh"><span class="qn">第 12 題</span><span class="qtag">大氣變動氣體</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">大氣中有哪些氣體組成會隨各地天氣或污染條件改變，屬於變動氣體？<span class="opts">(A) 水氣　(B) 二氧化碳　(C) 臭氧　(D) 以上皆是</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_12.jpg" width="1400" height="100" loading="lazy" alt="原考卷 第 12 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>大氣成分分為「永久氣體」（氮、氧、氬等，比例幾乎固定）與「變動氣體」（水氣、二氧化碳、臭氧等，隨時間地點改變）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 水氣：0～4% 之間劇烈變化，隨天氣、地區差異很大。</p>
+<p>(B) 二氧化碳：受燃燒、工業污染、植物光合作用影響，城市與郊區、白天夜晚、季節都有差異，且逐年上升。</p>
+<p>(C) 臭氧：平流層含量隨緯度季節變化，近地面則受光化學污染影響。</p>
+<p>三者都是變動氣體，選 (D)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>CO<sub>2</sub> 濃度雖然只有約 0.04%，但它是變動的，不要誤以為屬於比例固定的永久氣體。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-13">
+<header class="qh"><span class="qn">第 13 題</span><span class="qtag">水氣的重要性</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">大氣組成中，含量少，變化大，但對天氣變化有很大影響的是：<span class="opts">(A) 氧　(B) 水氣　(C) 二氧化碳　(D) 臭氧</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_13.jpg" width="1400" height="93" loading="lazy" alt="原考卷 第 13 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>雲、雨、霧、雪等天氣現象都是水的相變化，所以影響天氣最大的成分是水氣。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 氧：約占 21%，含量多且穩定，不符合「含量少、變化大」。</p>
+<p>(B) 對：水氣約 0～4%，隨地點時間變化大；它的蒸發、凝結會形成雲雨並釋放潛熱，驅動颱風、對流等天氣系統。</p>
+<p>(C) 二氧化碳：含量少，但主要影響長期氣候（溫室效應），不是直接造成每日天氣變化。</p>
+<p>(D) 臭氧：主要影響紫外線吸收與平流層溫度，與日常天氣關係較小。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>題目重點是「天氣」而非「氣候」。CO<sub>2</sub> 影響的是長期氣候暖化，水氣才是天氣現象的主角。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-14">
+<header class="qh"><span class="qn">第 14 題</span><span class="qtag">一大氣壓</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">地面一大氣壓大約是<span class="opts">(A) 1013 釐米汞柱　(B) 1013 公斤重／平方公尺　(C) 1013 公克重／平方公分　(D) 1013 百帕</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_14.jpg" width="1400" height="93" loading="lazy" alt="原考卷 第 14 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>1 大氣壓 ＝ 76 cmHg ＝ 760 mmHg ≈ 1013 hPa ≈ 1033.6 gw／cm<sup>2</sup>。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：1 atm ＝ 76 釐米（公分）汞柱，1013 不對。</p>
+<p>(B) 錯：1 atm ≈ 1.0336 kgw／cm<sup>2</sup> ＝ 10336 kgw／m<sup>2</sup>，不是 1013。</p>
+<p>(C) 錯：1 atm ≈ 1033.6 gw／cm<sup>2</sup>，數字接近但不是 1013（由 76 cm × 13.6 g／cm<sup>3</sup> ＝ 1033.6 g／cm<sup>2</sup> 算出）。</p>
+<p>(D) 對：1 atm ＝ 101300 Pa ＝ 1013 hPa（百帕）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(C) 是最像的陷阱：1013 與 1033.6 很接近。記清楚「1013 配百帕（hPa），1033.6 配 gw／cm<sup>2</sup>」。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-15">
+<header class="qh"><span class="qn">第 15 題</span><span class="qtag">潛熱</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">水以固體、液體、氣體三相存在於地球系統中，相變時會伴隨著潛熱的釋放或吸收，下列哪一現象在每一公克水的相態變化中會伴隨<b>最大的潛熱釋放</b>？<span class="opts">(A) 清晨水氣凝結形成露珠時　(B) 高緯度地區水氣直接凍成冰晶　(C) 北海道積雪融化成水時　(D) 植物葉面進行的蒸散作用　(E) 久放冷凍庫的冰塊直接變成水氣</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_15.jpg" width="1400" height="192" loading="lazy" alt="原考卷 第 15 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>相態由「高能量（氣）→低能量（固）」會<b>釋放</b>潛熱，反之吸收。氣直接變固（凝華）跨了兩級，放出的熱＝凝結熱＋凝固熱，最大。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>每公克水的潛熱（約略值）：汽化／凝結約 2500 J（約 600 cal），熔化／凝固約 334 J（約 80 cal）。</p>
+<p>(A) 凝結：氣→液，<b>釋放</b>約 2500 J／g。</p>
+<p>(B) 凝華：氣→固，<b>釋放</b>約 2500 ＋ 334 ≈ 2830 J／g，最大。</p>
+<p>(C) 熔化：固→液，是<b>吸收</b>熱。</p>
+<p>(D) 蒸散：液→氣，<b>吸收</b>熱。</p>
+<p>(E) 昇華：固→氣，<b>吸收</b>熱（量雖最大，但是吸收，不是釋放）。</p>
+<p>題目問「最大的潛熱釋放」，選 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(E) 昇華的潛熱數值和 (B) 一樣大，但方向是吸熱，題目要的是「釋放」。先判斷方向，再比大小。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g16"><div class="stem-h">題組 16–17 共同題幹</div><div class="qtext">2009 年是 921 集集大地震屆滿十週年，該次地震伴隨出現逆斷層，發生原因是菲律賓海板塊與歐亞板塊相互擠壓造成。此次斷層發生在地表的錯動或變形在臺灣中部如圖中灰色實線所示。依據以上敘述與圖，回答 16–17 題。<br>（附圖：經度 120°00′～121°00′、緯度 23°30′～24°30′ 的臺灣中部地圖，左側為臺灣海峽。一條南北走向的灰色曲線（地表斷層線）位於約東經 120°40′ 附近；甲、乙、丙、丁四地由西向東排在約北緯 24°00′ 的虛線上，<b>甲、乙在斷層線西側，丙、丁在東側</b>；震央（★）位於斷層線東側偏南。）</div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g16.jpg" width="1400" height="346" loading="lazy" alt="原考卷 題組 16–17 共同題幹 第2頁"></div></details></section>
+
+<article class="q" id="earth-16">
+<header class="qh"><span class="qn">第 16 題</span><span class="qtag">斷層與板塊邊界</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">根據圖，下列與甲、乙、丙、丁四地所處板塊的相關敘述，何者正確？<span class="opts">(A) 甲、乙、丙、丁四地都位在歐亞板塊　(B) 甲、乙、丙、丁四地都位在菲律賓海板塊　(C) 甲、乙兩地位在歐亞板塊，丙、丁兩地位在菲律賓海板塊　(D) 甲、乙兩地位在菲律賓海板塊，丙、丁兩地位在歐亞板塊</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_16.jpg" width="1400" height="189" loading="lazy" alt="原考卷 第 16 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(C) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>斷層不等於板塊邊界。臺灣的歐亞板塊與菲律賓海板塊交界在<b>花東縱谷</b>；車籠埔斷層位於臺灣中部西側，是歐亞板塊內部受擠壓所產生的逆斷層。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>圖中斷層線在東經約 120°40′，也就是臺中、南投一帶的山麓，遠在花東縱谷（約東經 121°20′ 以東）的西邊。</p>
+<p>菲律賓海板塊向西北擠壓臺灣，應力傳到歐亞板塊內部，使西部麓山帶產生一系列逆斷層，車籠埔斷層就是其中之一。</p>
+<p>所以斷層兩側的甲、乙、丙、丁<b>全部都在歐亞板塊上</b>，選 (A)。(B)(C)(D) 都把這條斷層誤當成板塊邊界或錯判板塊位置。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>題幹說「菲律賓海板塊與歐亞板塊相互擠壓造成」，很多人就以為斷層兩邊分屬兩個板塊而選 (C)。擠壓的「原因」是兩板塊碰撞，但斷層本身發生在歐亞板塊內部。臺灣本島除海岸山脈外都屬歐亞板塊。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-17">
+<header class="qh"><span class="qn">第 17 題</span><span class="qtag">逆斷層剖面</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列哪一個圖（未按比例繪製），最能代表甲地到丁地間，斷層面的深度示意圖？<br>（四個剖面圖的橫軸為地表，由左至右標甲乙丙丁，縱軸向下為地下深度。(A) 沒有畫斷層面；(B) 斷層面從地表乙、丙之間出露，向右（東）下方延伸，先陡後緩；(C) 斷層面從地表乙、丙之間向左（西）下方延伸；(D) 斷層面從地表約乙、丙之間以一段短直線向右（東）下方延伸，沒有轉折。）<span class="opts">(A)　(B)　(C)　(D)（見圖）</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_17.jpg" width="1400" height="293" loading="lazy" alt="原考卷 第 17 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>車籠埔斷層是向東傾斜的逆斷層：東側上盤被推上來、蓋到西側下盤上。斷層面在淺處較陡、往深處逐漸變緩（鏟狀），最後接到底下的滑脫面。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>① 出露位置：地表斷層線在乙、丙之間，所以斷層面要從乙、丙之間的地表開始。(A) 根本沒畫斷層面，先排除。</p>
+<p>② 傾斜方向：菲律賓海板塊從東向西推，上盤在東側往西上衝，斷層面必須「向東往下」傾斜，所以 (C) 往西下方傾斜錯誤。</p>
+<p>③ 震央在斷層線東側，表示震源在地下東方的斷層面上，也吻合斷層面向東傾斜。</p>
+<p>④ (B) 與 (D) 都向東下方傾斜，差別在形狀：臺灣西部麓山帶的逆斷層（車籠埔斷層）淺處較陡、往深處逐漸變緩，最後併入底下近水平的滑脫面，呈「鏟狀」。(B) 畫出先陡後緩的轉折，最能代表這個形態；(D) 只是一段短直線，沒有表現出向深處變緩、延伸到震源深度的特徵。選 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>判斷傾向可以用「震央在哪一側」：震源在斷層面上，斷層面往深處延伸到震源下方，所以震央在斷層線的哪一側，斷層面就往哪一側傾斜。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g18"><div class="stem-h">題組 18–20 共同題幹</div><div class="qtext">右圖為台灣地震帶分布圖，請依圖回答 18–20 題。<br>（附圖八：臺灣及附近海域的立體震源分布圖，經度 119°～123°E、緯度 21°～26°N，深度 0～300 公里；圖中標示西部地震帶、東部地震帶、東北部地震帶，圖例以圓點大小表示規模 M<sub>L</sub> 4～8。）</div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g18.jpg" width="958" height="63" loading="lazy" alt="原考卷 題組 18–20 共同題幹 第2頁"><img class="qimg" src="img/earth_g18_2.jpg" width="496" height="491" loading="lazy" alt="原考卷 題組 18–20 共同題幹 第2頁"></div></details></section>
+
+<article class="q" id="earth-18">
+<header class="qh"><span class="qn">第 18 題</span><span class="qtag">臺灣三大地震帶成因</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">對此三個地震帶形成的原因，哪一項敘述是正確的？<span class="opts">(A) 東北部地震帶是菲律賓海板塊向南隱沒造成　(B) 東部地震帶是菲律賓海板塊向西隱沒所造成　(C) 西部地震帶主要和地表淺處附近斷層活動有關　(D) 西部地震的發生和板塊運動無關</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_18.jpg" width="991" height="217" loading="lazy" alt="原考卷 第 18 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>臺灣三大地震帶：東北部＝菲律賓海板塊向<b>北</b>隱沒到歐亞板塊之下（琉球隱沒帶）；東部＝兩板塊碰撞擠壓的交界帶；西部＝板塊擠壓應力造成的淺層活動斷層。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：琉球海溝處菲律賓海板塊是向<b>北</b>（西北）隱沒，不是向南。</p>
+<p>(B) 錯：東部地震帶是兩板塊碰撞帶（花東縱谷及外海）；臺灣南方是歐亞板塊向東隱沒到菲律賓海板塊下，並非菲律賓海板塊向西隱沒。</p>
+<p>(C) 對：西部地震帶震源淺，多與車籠埔、梅山、新化等淺層活動斷層錯動有關。</p>
+<p>(D) 錯：西部斷層之所以活動，就是因為板塊碰撞擠壓的應力傳入，與板塊運動密切相關。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>兩個隱沒帶方向相反要記牢：北邊（琉球）菲律賓海板塊往北鑽；南邊（馬尼拉海溝）歐亞板塊往東鑽。「西部地震跟板塊無關」是常見陷阱，只是它發生在板塊內部而已。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-19">
+<header class="qh"><span class="qn">第 19 題</span><span class="qtag">地震災情</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">哪一地區的地震造成的災情最嚴重？<span class="opts">(A) 西部地震帶　(B) 東部地震帶　(C) 東北部地震帶　(D) 東部外海地震帶</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_19.jpg" width="991" height="176" loading="lazy" alt="原考卷 第 19 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔（先寫 C 劃掉，改寫 A）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>災情不只看地震次數，還要看震源深度、與人口區的距離與地質。西部地震帶發生次數較少，但最容易成災。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對：西部地震帶震源淺、斷層常直接通過人口稠密的平原與城鎮，地層又多為鬆軟沉積物，易放大震波與液化。歷史上 1935 新竹－臺中地震、1999 集集地震都在西部，傷亡慘重。</p>
+<p>(B)(D) 東部與外海地震次數最多，但震源多在海上或人口少的地區，災情相對較輕。</p>
+<p>(C) 東北部地震帶多為中、深源地震，能量傳到地表已衰減，災情一般較小。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「地震最多的地方」≠「災情最重的地方」。考題常把兩者並列，要看清楚問的是哪一個。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-20">
+<header class="qh"><span class="qn">第 20 題</span><span class="qtag">隱沒帶震源深度分布</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">臺灣附近地震震源的分布，最可能為下列何者？（圓點愈大，表示震源深度愈深，弧線為海溝）<br>（四圖都在臺灣東北方與南方各畫一片點狀區。(A)(D) 東北方的弧線在點區南緣；(B)(C) 東北方弧線在點區北緣。南方：(A)(B) 弧線在點區東緣；(C)(D) 弧線在點區西緣。各圖點的大小由弧線往外變化不同。）<span class="opts">(A)　(B)　(C)　(D)（見圖）</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_20.jpg" width="1400" height="373" loading="lazy" alt="原考卷 第 20 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(A) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>隱沒帶的震源由海溝往隱沒方向<b>愈來愈深</b>（班尼奧夫帶）。所以「海溝在哪一側，點就從那一側由小（淺）往另一側變大（深）」。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>① 東北部：琉球海溝在琉球島弧<b>南側</b>，菲律賓海板塊往<b>北</b>隱沒，所以弧線應在點區南緣，點由南往北愈來愈大。(B)(C) 弧線畫在北緣，錯。</p>
+<p>② 南部：馬尼拉海溝在呂宋島弧<b>西側</b>，歐亞板塊往<b>東</b>隱沒，所以弧線應在點區西緣，點由西往東愈來愈大。(A) 南方弧線畫在東緣，代表向西隱沒，錯。</p>
+<p>③ 兩處都正確的只有 (D)。放大原圖核對：(D) 東北方點區由南緣弧線往北、南方點區由西緣弧線往東，圓點都明顯變大，與隱沒方向一致。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>臺灣兩個隱沒帶方向「一北一東」，畫成剖面就是：東北部愈往北愈深；南部愈往東愈深。若記成兩者同向，就會選錯。</p></div></div>
+</details>
+</article>
+
+<h2 class="section" id="s2">二、題組（第 21 題起）</h2>
+
+<section class="stem" id="earth-g21"><div class="stem-h">題組 21–24 共同題幹</div><div class="qtext">附圖是世界地震帶分布圖，試依圖回答 21–24 題。<br>（附圖：世界地震分布圖，黑點為震央。A 標在太平洋中央，代表環太平洋地震帶；B 標在大西洋，代表沿大西洋中洋脊的地震帶；C 標在歐亞大陸南側，代表從地中海經伊朗、喜馬拉雅延伸的歐亞地震帶。）</div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g21.jpg" width="728" height="49" loading="lazy" alt="原考卷 題組 21–24 共同題幹 第3頁"><img class="qimg" src="img/earth_g21_2.jpg" width="628" height="456" loading="lazy" alt="原考卷 題組 21–24 共同題幹 第3頁"></div></details></section>
+
+<article class="q" id="earth-21">
+<header class="qh"><span class="qn">第 21 題</span><span class="qtag">地震帶與板塊邊界</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">關於地震帶的敘述，下列何者正確？<span class="opts">(A) 地震帶相當於板塊邊界　(B) 地震帶相當於火山帶　(C) 海底地震主要原因來自正斷層　(D) 海底地震主要原因來自逆斷層</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_21.jpg" width="761" height="192" loading="lazy" alt="原考卷 第 21 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>板塊的邊界正是靠「地震帶」劃出來的；地震帶的分布幾乎就是板塊邊界的分布。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對：板塊內部相對穩定，相互作用集中在邊界，地震呈帶狀分布，就勾勒出板塊邊界。</p>
+<p>(B) 錯：地震帶與火山帶大致重疊但不完全相同，例如喜馬拉雅碰撞帶、轉形斷層（如聖安德魯斯斷層）地震很多卻幾乎沒有火山。</p>
+<p>(C)(D) 錯：海底地震的斷層型態依環境而不同：中洋脊多為正斷層、海溝隱沒帶多為逆斷層、轉形斷層為平移斷層，無法說「主要」來自哪一種。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「地震帶＝板塊邊界」可以，「地震帶＝火山帶」不行：碰撞帶與錯動邊界是有震無火山的反例。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-22">
+<header class="qh"><span class="qn">第 22 題</span><span class="qtag">聚合型地震帶</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">哪個地震帶為板塊聚合所造成的？<span class="opts">(A) A　(B) C　(C) AC　(D) AB</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_22.jpg" width="761" height="102" loading="lazy" alt="原考卷 第 22 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>看不清（似 C）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>環太平洋（隱沒帶）與歐亞地震帶（碰撞帶）都是聚合型邊界；大西洋中洋脊是張裂型。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>A 環太平洋地震帶：太平洋周圍有一圈海溝，海洋板塊隱沒，屬<b>聚合</b>。</p>
+<p>C 歐亞地震帶：非洲、印度板塊向北撞上歐亞板塊，形成阿爾卑斯－喜馬拉雅山系，屬<b>聚合</b>（碰撞）。</p>
+<p>B 大西洋中洋脊：板塊向兩側分離，屬<b>張裂</b>。</p>
+<p>聚合的是 A 和 C，選 (C) AC。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>注意選項代號和地震帶代號混用：選項 (C) 的內容是「AC」，不要把選項 (B)「C」看成答案代號 C。聚合不只有隱沒，大陸碰撞也是聚合。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-23">
+<header class="qh"><span class="qn">第 23 題</span><span class="qtag">中洋脊淺源地震</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列哪一個地震帶只有淺源地震？<span class="opts">(A) A　(B) B　(C) C　(D) AB</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_23.jpg" width="761" height="108" loading="lazy" alt="原考卷 第 23 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>中洋脊處岩石圈薄、溫度高，地震只發生在淺處；只有隱沒帶有冷的板塊插入深處，才會有中、深源地震。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>B 大西洋中洋脊：張裂型邊界，只有淺源地震。</p>
+<p>A 環太平洋：有隱沒帶，淺、中、深源都有（如日本、東北臺灣下方可達數百公里）。</p>
+<p>C 歐亞地震帶：以淺源為主，但部分地區（如興都庫什、地中海一帶）有中源地震，不能說「只有」淺源。</p>
+<p>所以只有 B，選 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(D) AB 是陷阱：環太平洋一定有深源地震，因為那裡是隱沒帶。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-24">
+<header class="qh"><span class="qn">第 24 題</span><span class="qtag">火山岩漿種類</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">地球上火山分布帶，主要在 A、B 兩地震帶上。則此兩地火山噴發之岩漿成分，凝固後主要生成之岩石各為何？
+<table><tr><th>選項</th><th>(A)</th><th>(B)</th><th>(C)</th><th>(D)</th></tr>
+<tr><td>A 地震帶上火山</td><td>安山岩</td><td>花岡岩</td><td>玄武岩</td><td>安山岩</td></tr>
+<tr><td>B 地震帶上火山</td><td>玄武岩</td><td>玄武岩</td><td>安山岩</td><td>花岡岩</td></tr></table></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_24.jpg" width="1400" height="189" loading="lazy" alt="原考卷 第 24 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(C) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>隱沒帶（環太平洋「火環」）的火山以<b>安山岩</b>為主；中洋脊的火山以<b>玄武岩</b>為主。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>A 環太平洋：海洋板塊隱沒，夾帶水分使上方地函部分熔融，岩漿上升時又混入地殼物質，SiO<sub>2</sub> 含量中等，噴發凝固成<b>安山岩</b>（「安山」之名就來自南美安地斯山）。</p>
+<p>B 中洋脊：地函上升減壓熔融，產生低矽、富鐵鎂的岩漿，凝固成<b>玄武岩</b>，海洋地殼就是這樣形成的。</p>
+<p>所以 A 安山岩、B 玄武岩，選 (A)。花岡岩是深成岩，不是火山噴出岩，(B)(D) 先排除。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(C) 把兩者顛倒。記法：中洋脊＝洋殼＝玄武岩；環太平洋＝安地斯＝安山岩。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g25"><div class="stem-h">題組 25–27 共同題幹</div><div class="qtext">地質學家在某板塊上發現一連串的火山島嶼，其愈往西北年齡愈老，如附圖所示，火成岩的定年資料如附表所示。從其他的研究發現在 A 島嶼下方有一岩漿庫，且此一連串島嶼的形成與板塊的移動有關。試回答 25–27 題。<br>（附圖：島嶼位置示意，上方為北。A 在最東南，往西北依序為 B、C、D、E；E 之後 F、G、H、I 大致向正北排列。）
+<table><tr><th>島嶼</th><th>火成岩年齡（百萬年）</th><th>與 A 島嶼的距離（公里）</th><th>與 E 島嶼的距離（公里）</th></tr>
+<tr><td>A</td><td>0.0</td><td>0</td><td>？</td></tr>
+<tr><td>B</td><td>1.9</td><td>80</td><td>？</td></tr>
+<tr><td>C</td><td>4.2</td><td>170</td><td>？</td></tr>
+<tr><td>D</td><td>10.0</td><td>250</td><td>？</td></tr>
+<tr><td>E</td><td>12.0</td><td>320</td><td>0</td></tr>
+<tr><td>F</td><td>14.2</td><td>？</td><td>80</td></tr>
+<tr><td>G</td><td>20.0</td><td>？</td><td>90</td></tr>
+<tr><td>H</td><td>30.0</td><td>？</td><td>100</td></tr></table></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g25.jpg" width="1400" height="109" loading="lazy" alt="原考卷 題組 25–27 共同題幹 第3頁"><img class="qimg" src="img/earth_g25_2.jpg" width="1074" height="443" loading="lazy" alt="原考卷 題組 25–27 共同題幹 第3頁"></div></details></section>
+
+<article class="q" id="earth-25">
+<header class="qh"><span class="qn">第 25 題</span><span class="qtag">熱點火山</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">這是屬於哪一種火山？<span class="opts">(A) 熱點火山　(B) 隱沒帶火山　(C) 中洋脊火山　(D) 島弧火山</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_25.jpg" width="364" height="316" loading="lazy" alt="原考卷 第 25 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔（旁有塗改）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>熱點火山的特徵：位於板塊內部、岩漿來源（熱點）固定不動，板塊移過熱點時形成一串<b>年齡依序變老</b>的火山島鏈，只有最新的一端在活動。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>題目給的線索：① 島嶼排成一列，年齡從 A（0 百萬年）往西北依序變老；② 只有 A 下方有岩漿庫；③ 形成與板塊移動有關。</p>
+<p>這正是「固定熱點＋移動板塊」的結果，選 (A)。</p>
+<p>(B)(D) 隱沒帶、島弧火山沿海溝排列，同一時期多座同時活動，不會呈現沿一線依序變老的年齡分布。(C) 中洋脊火山在張裂邊界，年齡由中洋脊向兩側對稱變老，而非單向一列。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>看到「一串島嶼＋年齡單向遞增＋只有一端有岩漿」就是熱點，代表例子是夏威夷－天皇海山鏈。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-26">
+<header class="qh"><span class="qn">第 26 題</span><span class="qtag">熱點島鏈判斷板塊運動</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">關於板塊移動的方向，以下敘述何者正確？<span class="opts">(A) A～E 島嶼分布顯示近 30 百萬年來，板塊向南方移動　(B) A～E 島嶼分布顯示近 12 百萬年來，板塊向西北方移動　(C) E～H 島嶼分布顯示近 30 百萬年來，板塊向南方移動　(D) E～H 島嶼分布顯示近 12 百萬年來，板塊向西北方移動</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_26.jpg" width="1400" height="289" loading="lazy" alt="原考卷 第 26 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>熱點固定，板塊帶著已形成的火山島離開熱點。所以<b>板塊移動方向＝由年輕島指向老島的方向</b>；每段島鏈代表的時間＝該段兩端的年齡。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>① A～E：年齡 0 → 12 百萬年，由圖看 A 在東南、E 在西北，老島在西北，所以<b>近 12 百萬年</b>板塊向<b>西北</b>移動。(B) 對；(A) 時間（30）和方向（南）都錯。</p>
+<p>② E～H：年齡 12 → 30 百萬年，圖上 E→H 大致向正北排列，代表<b>30～12 百萬年前</b>板塊向<b>北</b>移動。</p>
+<p>(C) 錯：方向應是北而非南，且這段代表的是 30～12 百萬年前，不是「近 30 百萬年」。</p>
+<p>(D) 錯：E～H 代表的不是近 12 百萬年，方向也不是西北。</p>
+<p>可順便估算速率：A→E 320 km ÷ 12 百萬年 ≈ 2.7 cm／年；E→H 100 km ÷ 18 百萬年 ≈ 0.56 cm／年（移動變慢）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>最常犯的錯是把方向弄反：火山島是從熱點往老的方向「被帶走」，所以板塊往老島那一側移動，不是往新島那一側。另外要注意每段島鏈對應的時間區間。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-27">
+<header class="qh"><span class="qn">第 27 題</span><span class="qtag">熱點火山實例</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">以下何者是熱點火山島鍊的例子？<span class="opts">(A) 西太平洋火山　(B) 安地斯火山　(C) 夏威夷火山　(D) 冰島火山</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_27.jpg" width="1400" height="114" loading="lazy" alt="原考卷 第 27 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>熱點火山島鏈的代表是夏威夷群島（及其延伸的天皇海山鏈）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 西太平洋火山：如日本、菲律賓等，是隱沒帶的島弧火山。</p>
+<p>(B) 安地斯火山：納茲卡板塊隱沒到南美板塊下的大陸邊緣火山弧。</p>
+<p>(C) 對：夏威夷位於太平洋板塊中央，最東南的夏威夷大島最年輕且仍在噴發，往西北島嶼愈老，是標準的熱點島鏈。</p>
+<p>(D) 冰島：位於大西洋中洋脊上，雖然下方也有熱點，但它是單一大島、位於張裂邊界，並非「熱點火山島鏈」。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>冰島常被說是「中洋脊＋熱點」，但題目問的是「島鏈」，最典型、唯一符合的是夏威夷。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g28"><div class="stem-h">題組 28–29 共同題幹</div><div class="qtext"><p>附圖為南美洲地震的分布圖，根據此圖回答 28–29 題。</p>
+<p>（圖說：南美洲西岸沿海有一條由西向東排列的震源帶：最靠近海岸為淺源地震（●），往內陸依序為中源地震（×）、深源地震（○）。剖面線由西向東依序標示：甲（太平洋海面上）→ 乙（西岸海岸外）→ 丙（安地斯山區）→ 丁（大陸內部）。）</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g28.jpg" width="1400" height="256" loading="lazy" alt="原考卷 題組 28–29 共同題幹 第4頁"></div></details></section>
+
+<article class="q" id="earth-28">
+<header class="qh"><span class="qn">第 28 題</span><span class="qtag">隱沒帶地質現象</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列甲～丁的地質現象敘述，何者<u>錯誤</u>？<span class="opts">(A) 甲：組成為海洋地殼　(B) 乙：此處可見海溝　(C) 丙：火山為玄武岩質岩漿噴發　(D) 丁：組成為大陸地殼</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_28.jpg" width="1273" height="112" loading="lazy" alt="原考卷 第 28 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔（左緣大弧判讀為 C；(B) 選項字母也被描粗，可能是先前猶豫的痕跡）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>南美洲西岸是「海洋板塊（納茲卡板塊）隱沒到大陸板塊（南美洲板塊）之下」的聚合型邊界。震源由海溝往大陸側越來越深，就是隱沒方向的證據；這類邊界的火山是安山岩質。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>先從震源分布判斷：淺源在海岸、深源在內陸，表示板塊由西（太平洋）往東斜斜插入南美洲底下。</p>
+<p>(A) 甲在太平洋海面上，是納茲卡板塊，屬海洋地殼 → 正確。</p>
+<p>(B) 乙在海岸外、淺源地震最集中處，正是兩板塊接觸、海洋板塊開始下插的位置，會形成海溝（秘魯－智利海溝）→ 正確。</p>
+<p>(C) 丙位於安地斯山脈。隱沒的海洋板塊在約 100 公里深處脫水，使上方地函部分熔融，岩漿上升途中混入大陸地殼物質，二氧化矽含量升高，形成<b>安山岩質</b>岩漿（「安山岩」一名正是來自安地斯山）。玄武岩質岩漿則是中洋脊、熱點的特徵 → <b>錯誤</b>，本題答案。</p>
+<p>(D) 丁在南美洲大陸內部，屬大陸地殼 → 正確。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>記住對應：中洋脊、熱點（夏威夷、冰島）→ 玄武岩；隱沒帶島弧、陸緣火山（安地斯、日本、臺灣大屯火山）→ 安山岩；花岡岩是大陸地殼深處緩慢冷卻的岩石，不是火山噴發的產物。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-29">
+<header class="qh"><span class="qn">第 29 題</span><span class="qtag">隱沒方向判讀</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">甲、丁間剖面的板塊運動為下列何者？（各選項為立體方塊圖，旁附指北箭頭，N 朝上，即方塊左側為西、右側為東）<span class="opts">(A) 兩板塊沿斷層面左右水平錯動（轉形斷層）　(B) 兩板塊相向聚合，左（西）側板塊向右（東）下方插入　(C) 兩板塊相向聚合，右（東）側板塊向左（西）下方插入　(D) 兩板塊互相分離（張裂）</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_29.jpg" width="1306" height="152" loading="lazy" alt="原考卷 第 29 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>由「震源由淺到深的方向」判斷隱沒板塊往哪裡插下去：震源越往東越深 → 西側海洋板塊向東隱沒。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>第 28 題已知：淺源在西岸、深源在東邊內陸，所以下插的板塊從西邊（甲）往東（丁）斜插到大陸底下。</p>
+<p>(A) 兩側水平錯動，是轉形斷層邊界（如聖安德列斯斷層），不會有深源地震 → 錯。</p>
+<p>(B) 相向擠壓，左側（西）板塊的白色表層在中央彎下、向右（東）下方延伸 → 西邊海洋板塊往東隱沒，符合 → 正確。</p>
+<p>(C) 同樣是聚合，但白色板塊是由中央往左（西）下方插入，代表東側板塊往西隱沒，方向相反 → 錯。</p>
+<p>(D) 箭頭向兩側分開，是張裂型邊界（中洋脊），震源都很淺 → 錯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(B)、(C) 都是聚合型，差別只在「誰插到誰底下」。一定要配合指北箭頭確定東西方向，再看下插板塊往哪一側傾斜；海洋板塊較重，一定是它往大陸底下鑽。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g30"><div class="stem-h">題組 30–31 共同題幹</div><div class="qtext"><p>附圖（一）、（二）分別表示兩種不同的地質環境，兩者皆有斷層構造，請回答 30–31 題。</p>
+<p>（圖說：圖（一）海底中洋脊被一條東西向的斷裂帶切成兩段，斷裂帶上依序標 P、Q、R、S；上段中洋脊在 Q 點、下段中洋脊在 R 點與斷裂帶相接，故 QR 段介於兩段中洋脊之間。甲在 RS 段北側，乙在 RS 段南側（兩者都在下段中洋脊的東邊）。<br>圖（二）陸地上一條深色岩脈被一條斷層錯開，斷層線依序標 A、B、C、D；丙在斷層北側、丁在斷層南側，兩者隔著斷層相對。）</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g30.jpg" width="1400" height="383" loading="lazy" alt="原考卷 題組 30–31 共同題幹 第4頁"></div></details></section>
+
+<article class="q" id="earth-30">
+<header class="qh"><span class="qn">第 30 題</span><span class="qtag">轉形斷層相對運動</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">關於附圖（一）、（二）兩種斷層之相對運動的描述，何者正確？<span class="opts">(A) 相較於 PQ 和 RS，QR 兩側岩層相對移動量最大　(B) 甲、乙之間相對移動量最大　(C) 丙、丁運動方向相同　(D) 丙、丁之間沒有相對運動</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_30.jpg" width="1058" height="199" loading="lazy" alt="原考卷 第 30 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(C) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>中洋脊轉形斷層：只有「兩段中洋脊之間」那一段（QR）兩側往相反方向移動，是真正的斷層；QR 以外的延伸段（PQ、RS，稱破裂帶）兩側是同一塊板塊，運動方向相同。陸上的平移斷層（圖二）則整條斷層兩側都在相對錯動。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>海底擴張時，新地殼從中洋脊往兩側推開。</p>
+<p>QR 段：北側岩層屬於上段中洋脊的東邊、正往東移；南側岩層屬於下段中洋脊的西邊、正往西移 → 兩側方向相反，相對移動量最大。</p>
+<p>PQ 段：兩側都在兩段中洋脊的西邊，都往西移；RS 段：兩側都在東邊，都往東移 → 幾乎沒有相對運動。</p>
+<p>(A) 正確，理由如上。</p>
+<p>(B) 甲、乙都在下段中洋脊東側（RS 段兩旁），屬同一板塊、同向移動，相對移動量反而最小 → 錯。</p>
+<p>(C)(D) 圖（二）是陸上平移斷層，岩脈被錯開，代表丙、丁隔著斷層往相反方向移動 → 方向相同、沒有相對運動都錯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>很多人以為整條 P～S 都是斷層。重點口訣：「轉形斷層只在兩段洋脊之間」。圖（二）沒有中洋脊不斷生成新地殼，所以整條斷層兩側都在錯動，和圖（一）不同。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-31">
+<header class="qh"><span class="qn">第 31 題</span><span class="qtag">轉形斷層與地震分布</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列何者<u>錯誤</u>？<span class="opts">(A) 轉型斷層指的是 QR　(B) 圖（一）中，地震集中在 PS　(C) 圖（二）中，AD 皆有地震分布　(D) 聖安德里斯斷層常帶來淺源地震</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_31.jpg" width="1058" height="152" loading="lazy" alt="原考卷 第 31 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(A) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>地震發生在岩層互相錯動的地方。圖（一）只有 QR 段（及中洋脊本身）有錯動，所以地震集中在 QR，而不是整條 PS。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 第 30 題已說明：兩段中洋脊之間的 QR 才是轉形斷層 → 正確。</p>
+<p>(B) PQ、RS 兩側同向移動，沒有摩擦錯動，地震很少；地震集中在 QR 段（與中洋脊）。說「集中在 PS」把沒有活動的破裂帶也算進去 → <b>錯誤</b>，本題答案。</p>
+<p>(C) 圖（二）的陸上斷層，整條 AD 兩側都在相對錯動，所以 AD 沿線都有地震 → 正確。</p>
+<p>(D) 聖安德列斯斷層是陸上的轉形斷層，兩板塊水平錯動、不隱沒，震源都在地殼淺處 → 淺源地震，正確。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「轉型」「轉形」是同一個東西。轉形斷層邊界與張裂邊界只會有淺源地震；中、深源地震只出現在隱沒帶。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g32"><div class="stem-h">題組 32–34 共同題幹</div><div class="qtext"><p>附圖為臺灣及其附近地區的板塊構造情形，請回答 32–34 題。</p>
+<p>（圖說：臺灣東北方有琉球海溝與琉球島弧，菲律賓海板塊向西北移動，在琉球海溝隱沒到歐亞板塊之下；臺灣南方有馬尼拉海溝，歐亞板塊（南海）在此向東隱沒到菲律賓海板塊之下，其東側形成呂宋島弧，向北延伸為綠島、蘭嶼並連接到臺灣東部的海岸山脈（花蓮－臺東之間）。）</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g32.jpg" width="1400" height="434" loading="lazy" alt="原考卷 題組 32–34 共同題幹 第4頁"></div></details></section>
+
+<article class="q" id="earth-32">
+<header class="qh"><span class="qn">第 32 題</span><span class="qtag">臺灣火山成因</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">由圖中可以看出臺灣地區附近有兩個地方發生隱沒作用，下列哪一地質構造或地形<u>不是</u>由這兩個隱沒作用引起的火山活動造成？<span class="opts">(A) 澎湖群島　(B) 龜山島　(C) 陽明山　(D) 海岸山脈</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_32.jpg" width="1041" height="140" loading="lazy" alt="原考卷 第 32 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>臺灣的火山分兩類：和隱沒有關的安山岩火山（北部大屯火山群、龜山島、東部海岸山脈、綠島、蘭嶼），以及和隱沒無關、由地殼張裂造成的玄武岩火山（澎湖）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 澎湖群島是約 800～1700 萬年前，臺灣海峽一帶地殼張裂，玄武岩岩漿沿裂隙溢流形成的方山地形，與隱沒作用無關 → 本題答案。</p>
+<p>(B) 龜山島與 (C) 陽明山（大屯火山群）：菲律賓海板塊在琉球海溝向北隱沒到歐亞板塊之下所引發的火山活動 → 由隱沒造成。</p>
+<p>(D) 海岸山脈：歐亞板塊在馬尼拉海溝向東隱沒，在菲律賓海板塊上形成呂宋島弧，海岸山脈就是其北端火山島弧撞上臺灣後抬升的部分 → 由隱沒造成。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>判斷口訣：看岩石。澎湖＝玄武岩＝張裂；其餘＝安山岩＝隱沒。澎湖雖然是火山，但不是隱沒型。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-33">
+<header class="qh"><span class="qn">第 33 題</span><span class="qtag">臺灣火山年代</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">馬尼拉海溝的形成年代比琉球海溝早，由此判斷下列哪個火山的年代最年輕？<span class="opts">(A) 海岸山脈　(B) 蘭嶼　(C) 綠島　(D) 陽明山</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_33.jpg" width="1041" height="105" loading="lazy" alt="原考卷 第 33 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(A) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>先把每座火山對到它所屬的隱沒帶：先形成的隱沒帶，其火山也比較老。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>海岸山脈、綠島、蘭嶼都屬於呂宋島弧，是馬尼拉海溝隱沒作用的產物。</p>
+<p>陽明山（大屯火山群）屬於琉球島弧系統，是琉球海溝隱沒作用的產物。</p>
+<p>題目說馬尼拉海溝比琉球海溝早形成，所以呂宋島弧上的火山較老，而琉球海溝系統的陽明山最年輕 → (D)。</p>
+<p>（補充：海岸山脈火山岩約 1500～500 萬年前，綠島、蘭嶼約 400～100 萬年前，大屯火山群約 280 萬年前開始活動，至今仍被視為可能的活火山。）</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不要被「海岸山脈現在還在長高」誤導：長高是碰撞擠壓造成的抬升，不代表它的火山岩年輕。題目問的是火山活動年代。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-34">
+<header class="qh"><span class="qn">第 34 題</span><span class="qtag">海岸山脈成因</span><span class="pend">待確認</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">由臺灣板塊運動的過程判斷，海岸山脈形成的機制和下列何者最像？<span class="opts">(A) 中央山脈　(B) 喜馬拉雅山　(C) 安地斯山脈　(D) 夏威夷火山</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_34.jpg" width="1041" height="110" loading="lazy" alt="原考卷 第 34 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="pend-note"><b>待確認</b>海岸山脈為「隱沒形成的火山島弧，後來碰撞上臺灣」，若老師強調其後的弧陸碰撞，可能另有不同標準答案；依「火山岩體的形成機制」判斷為 (C)。</div><div class="stu"><b>學生作答</b>(B) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>海岸山脈的岩石主體是呂宋島弧的火山岩，成因是「海洋板塊隱沒 → 地函部分熔融 → 安山岩質火山」，屬於隱沒帶火山弧。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 中央山脈：主要是歐亞大陸邊緣的沉積岩與變質岩，因碰撞擠壓抬升而成，不是火山 → 機制不同。</p>
+<p>(B) 喜馬拉雅山：印度與歐亞兩塊大陸地殼碰撞擠壓隆起，沒有火山 → 機制不同。</p>
+<p>(C) 安地斯山脈：納茲卡海洋板塊隱沒到南美洲板塊下方所形成的火山山脈，岩性是安山岩，與海岸山脈「隱沒 → 安山岩火山弧」最相像 → 正確。</p>
+<p>(D) 夏威夷火山：板塊內部的熱點火山，玄武岩質，與隱沒無關 → 錯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>海岸山脈「先因隱沒成為火山島弧，後來才撞上臺灣」。問「形成機制」看的是火山岩怎麼來的（隱沒），不是後來的碰撞；碰撞擠壓成山的是中央山脈、喜馬拉雅山。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g35"><div class="stem-h">題組 35–36 共同題幹</div><div class="qtext"><p>1993 年，吳錦雄是第一位成功登上聖母峰的臺灣人。聖母峰又名艾佛勒斯峰（Mt. Everest），高達 8844 公尺，請回答 35–36 題。</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g35.jpg" width="1400" height="86" loading="lazy" alt="原考卷 題組 35–36 共同題幹 第4頁"></div></details></section>
+
+<article class="q" id="earth-35">
+<header class="qh"><span class="qn">第 35 題</span><span class="qtag">大氣垂直分層</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">就大氣的垂直分層而言，請問吳錦雄攻達峰頂時，他應該到達大氣的哪一個分層？<span class="opts">(A) 對流層　(B) 平流層　(C) 中氣層　(D) 增溫層　(E) 外氣層</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_35.jpg" width="1400" height="107" loading="lazy" alt="原考卷 第 35 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>看不清（左緣寫 A，但 (B) 選項字母被描粗，無法確定最後作答；若為 A 則 ✔）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>對流層頂的高度隨緯度改變：赤道約 16～18 公里，中緯度約 10～12 公里，極區約 8 公里。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>聖母峰位於約北緯 28°，對流層頂高度約 12 公里以上。</p>
+<p class="eq">8.844 公里 &lt; 約 12 公里（對流層頂）</p>
+<p>所以峰頂仍在對流層內 → (A)。平流層從對流層頂往上到約 50 公里，中氣層約 50～80 公里，增溫層約 80 公里以上，外氣層更高，都遠超過 8.8 公里。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>覺得「世界最高峰一定很高」就選平流層是常見錯誤。民航機巡航高度約 10～12 公里，比聖母峰還高，而且也大致在對流層頂附近。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-36">
+<header class="qh"><span class="qn">第 36 題</span><span class="qtag">氣壓與大氣質量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">已知大氣層質量分布不均，若高度 8844 公尺以下大氣質量佔全部大氣質量的 70%，則艾佛勒斯峰山頂氣壓大小是地面氣壓的<span class="opts">(A) 30%　(B) 50%　(C) 70%　(D) 20%</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_36.jpg" width="1400" height="121" loading="lazy" alt="原考卷 第 36 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>某高度的氣壓＝該處上方單位面積空氣柱的重量。所以山頂氣壓只由「山頂以上」的空氣決定。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>地面氣壓由全部大氣（100%）的重量造成。</p>
+<p>8844 公尺以下佔 70%，山頂以上只剩：</p>
+<p class="eq">100% − 70% ＝ 30%</p>
+<p>山頂氣壓 ∝ 上方空氣重量，所以山頂氣壓約為地面的 30% → (A)。（實際聖母峰頂氣壓約 300～330 百帕，約地面的三分之一，與此吻合。）</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不要直接選 70%：70% 是「山頂以下」的空氣，對山頂沒有往下壓的作用。氣壓看的是「頭上」那一段。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g37"><div class="stem-h">題組 37–40 共同附圖</div><div class="qtext"><p>37–40 為題組。附圖為大氣溫度隨高度的變化（橫軸溫度 °C：−80～80；縱軸高度：0～120 公里）。由下往上分為四層：甲（地面到約 12 公里，溫度隨高度降低）、乙（約 12～47 公里，溫度隨高度升高）、丙（約 47～80 公里，溫度隨高度降低，至約 80 公里達最低約 −90 °C）、丁（約 80 公里以上，溫度隨高度急遽升高）。</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g37.jpg" width="446" height="433" loading="lazy" alt="原考卷 題組 37–40 共同附圖 第5頁"></div></details></section>
+
+<article class="q" id="earth-37">
+<header class="qh"><span class="qn">第 37 題</span><span class="qtag">對流層溫壓變化</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">最接近地面的對流層，隨著高度的上升，氣溫、氣壓的變化是<span class="opts">(A) 氣溫上升、氣壓下降　(B) 氣溫下降、氣壓上升　(C) 氣溫、氣壓都上升　(D) 氣溫、氣壓都下降　(E) 氣溫下降、氣壓不一定</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_37.jpg" width="1075" height="140" loading="lazy" alt="原考卷 第 37 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>氣壓在任何分層都隨高度遞減；氣溫則看分層，對流層的熱源是地面，所以越高越冷。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>氣溫：對流層的空氣主要由地面（吸收太陽輻射後放出的紅外線及傳導、對流）加熱，離地越遠越冷，平均每升高 1 公里降約 6.5 °C → 下降。</p>
+<p>氣壓：越往上，頭上的空氣柱越短越輕 → 下降。</p>
+<p>兩者都下降 → (D)。(A)(C) 氣溫上升錯；(B)(C) 氣壓上升錯；(E) 氣壓「一定」隨高度下降，不是不一定。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>氣溫隨高度的變化有升有降（分層的依據），但氣壓永遠隨高度減少，不要把兩者的規律混在一起。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-38">
+<header class="qh"><span class="qn">第 38 題</span><span class="qtag">探空氣球與分層</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">氣象觀測上會施放探空氣球測量垂直向空氣的溫度、壓力、風向、風速的變化，又氣球大約飛升到 30 公里的高度便會因體積的膨脹而爆破，所搭載的探空儀就會藉著降落傘落回地球表面，完成測量任務。請問在這樣的測量過程中，探空儀可以取得大氣<b>哪些層</b>的氣象資訊？（單選或複選，全對才給分）<span class="opts">(A) 對流層　(B) 平流層　(C) 中氣層　(D) 增溫層</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_38.jpg" width="1108" height="287" loading="lazy" alt="原考卷 第 38 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)(B)</div>
+<div class="stu"><b>學生作答</b>(A)(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>把「30 公里」放到分層高度上：對流層 0～約 12 公里，平流層約 12～50 公里。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>氣球從地面升到 30 公里，一路穿過整個對流層（0～12 公里），再進入平流層（12 公里以上），在平流層中段（30 公里）爆破。</p>
+<p>所以能測到 (A) 對流層、(B) 平流層的資料。中氣層從約 50 公里開始、增溫層從約 80 公里開始，氣球到不了 → (C)(D) 不選。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>只選 (B) 是常見漏選：氣球是從地面出發的，上升過程中當然先測到整個對流層。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-39">
+<header class="qh"><span class="qn">第 39 題</span><span class="qtag">大氣分層性質</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列關於地球大氣圈四個分層的性質敘述，何者正確？<span class="opts">(A) 對流層的厚度在夏天比冬天大　(B) 長程客機多飛行於增溫層　(C) 颱風的雲主要在平流層中發展　(D) 太空人暴露在增溫層的環境會因高溫而受到傷害</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_39.jpg" width="1400" height="143" loading="lazy" alt="原考卷 第 39 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>對流層厚度取決於地面加熱與對流的強弱：越熱、對流越旺盛，對流層頂越高。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 夏天地面受熱多、空氣膨脹且對流強，能把對流層頂推得更高，所以夏天對流層較厚 → 正確（同理赤道比極區厚）。</p>
+<p>(B) 長程客機巡航高度約 10～12 公里，在對流層頂到平流層底部；增溫層在 80 公里以上 → 錯。</p>
+<p>(C) 颱風是強烈的對流系統，雲與降雨都在對流層發展，最多頂到對流層頂；平流層上暖下冷、很穩定，雲難以發展 → 錯。</p>
+<p>(D) 增溫層「溫度」雖可達上千度，但空氣極稀薄，分子很少，能傳給人體的熱量非常少，不會因高溫灼傷（太空站就在增溫層運行）→ 錯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(D) 是經典陷阱：溫度代表分子平均動能，不等於能傳遞的熱量多寡。空氣極稀薄時，溫度高也「不燙」。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-40">
+<header class="qh"><span class="qn">第 40 題</span><span class="qtag">臭氧層加熱</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列哪一個位置的大氣，這裡的臭氧吸收紫外線產生熱能的效果最好？<span class="opts">(A) 甲　(B) 乙　(C) 丙　(D) 丁</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_40.jpg" width="1400" height="111" loading="lazy" alt="原考卷 第 40 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>平流層溫度隨高度上升，原因就是臭氧吸收太陽紫外線而增溫。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>由附圖：乙層（約 12～47 公里）溫度隨高度升高，是平流層。臭氧集中在平流層（臭氧層約 20～30 公里），臭氧吸收紫外線放熱，使平流層上層變暖 → (B)。</p>
+<p>甲（對流層）熱源是地面；丙（中氣層）臭氧少，溫度隨高度降低；丁（增溫層）是氧、氮分子吸收高能短波輻射而增溫，不是臭氧。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>丁層溫度也隨高度上升，但原因是氧、氮吸收 X 光與極短紫外線，不是臭氧；別看到「溫度上升」就選丁。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g41"><div class="stem-h">題組 41–43 共同題幹</div><div class="qtext"><p>大氣圈依照氣溫隨高度變化而分層，在大氣的下層，氣溫大約隨高度遞減，這個範圍稱對流層，其上為平流層。附圖是北緯 60 度、赤道、南緯 60 度等三個不同緯度帶 <u>1 月</u>的大氣平均氣溫鉛直分布，其高度自地表附近至 50 km 附近。試根據上述回答 41–43 題。</p>
+<p>（圖說：橫軸氣溫 −80～0 °C，縱軸高度 0～50 公里。<br>曲線 a（實線）：低層約 −25 °C，向上遞減，約 10 公里處達約 −57 °C 後轉為近乎等溫，約 25 公里以上才緩慢增溫，50 公里處約 −20 °C。<br>曲線 b（短虛線）：低層約 0 °C，向上快速遞減，約 17 公里處降到最低約 −78 °C，之後往上增溫，50 公里處約 −5 °C。<br>曲線 c（長虛線）：低層約 −18 °C，約 10 公里處降到約 −45 °C 後即轉為增溫，往上暖得最快，45～50 公里處約 +5 °C。）</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g41.jpg" width="1400" height="417" loading="lazy" alt="原考卷 題組 41–43 共同題幹 第5頁"></div></details></section>
+
+<article class="q" id="earth-41">
+<header class="qh"><span class="qn">第 41 題</span><span class="qtag">緯度與溫度剖面</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">a～c 之中，何者表示北緯 60 度？<span class="opts">(A) a　(B) b　(C) c</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_41.jpg" width="1075" height="63" loading="lazy" alt="原考卷 第 41 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>1 月是北半球冬季、南半球夏季。分辨三條線的關鍵：對流層頂高度（赤道最高）與平流層溫度（夏半球高緯度日照長，平流層最暖；冬半球高緯度接近極夜，平流層最冷）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>b：地面最暖（約 0 °C 以上）、對流層頂最高（約 17 公里）且最冷（約 −78 °C）→ 赤道。</p>
+<p>c：對流層頂約 10 公里，平流層增溫最明顯、上層甚至高於 0 °C → 南緯 60 度（1 月是夏季，日照時間很長，臭氧吸收的紫外線多）。</p>
+<p>a：對流層頂約 10 公里，平流層下層一大段都很冷、增溫最弱 → 北緯 60 度（1 月冬季，日照很短）→ (A)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不要只看地面溫度，a、c 的低層溫度差不多；真正分得出來的是平流層。題目特別標註「1 月」，就是要你想到南北半球季節相反。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-42">
+<header class="qh"><span class="qn">第 42 題</span><span class="qtag">對流層頂高度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">a～c 之中，何者對流層頂最高？<span class="opts">(A) a　(B) b　(C) c　(D) a 和 b　(E) b 和 c</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_42.jpg" width="1075" height="108" loading="lazy" alt="原考卷 第 42 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(C) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>對流層頂＝氣溫由「隨高度遞減」轉為「不再遞減（等溫或增溫）」的轉折點。赤道對流旺盛，對流層頂最高。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>從圖上找每條線溫度停止下降的高度：</p>
+<p>a：約 10 公里處轉為近乎等溫；c：約 10 公里處就開始增溫；b：一路降到約 17 公里（−78 °C）才轉為增溫。</p>
+<p>所以 b 的對流層頂最高 → (B)，也和 b 代表赤道相符。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>c 在高空最暖、看起來「最高」，但題目問的是轉折點高度，不是溫度高低。找「溫度最低點（轉折）」所在的高度。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-43">
+<header class="qh"><span class="qn">第 43 題</span><span class="qtag">平流層增溫原因</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">高度 50 km 附近，無論在哪個緯度帶氣溫都高，其理由為何？<span class="opts">(A) 由於大氣中的二氧化碳吸收來自於太陽的紅外線　(B) 由於大氣中的二氧化碳吸收來自於地表的紅外線　(C) 由於大氣中的臭氧吸收來自於太陽的紫外線　(D) 由於大氣中的臭氧吸收來自於太陽的紅外線</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_43.jpg" width="1400" height="183" loading="lazy" alt="原考卷 第 43 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(B) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>50 公里附近是平流層頂，是平流層中最暖的地方，熱源是臭氧吸收太陽紫外線。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>臭氧（O<sub>3</sub>）能強烈吸收太陽的紫外線（波長約 0.2～0.3 微米），吸收的能量轉為熱，使平流層溫度隨高度上升，到約 50 公里達最高 → (C)。</p>
+<p>(A)(B) 二氧化碳吸收紅外線造成的是「溫室效應」，主要讓對流層低層變暖，與平流層頂的高溫無關 → 錯。</p>
+<p>(D) 臭氧吸收的是紫外線，不是紅外線 → 錯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>兩組要分清：CO<sub>2</sub>、水氣 ↔ 紅外線 ↔ 溫室效應（對流層）；O<sub>3</sub> ↔ 紫外線 ↔ 平流層增溫。為什麼最暖在 50 公里而不在臭氧最濃的 25 公里？因為上層空氣稀薄，同樣的吸熱能讓少量空氣升溫更多，且紫外線先被上層吸收。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g44"><div class="stem-h">題組 44–45 共同題幹</div><div class="qtext"><p>附表為某地氣壓與氣溫的垂直分布情形，回答 44–45 題。</p>
+<table>
+<tr><th>高度（公里）</th><th>氣壓（百帕）</th><th>氣溫（°C）</th></tr>
+<tr><td>0</td><td>1015.25</td><td>15.00</td></tr>
+<tr><td>5</td><td>550.25</td><td>−20.50</td></tr>
+<tr><td>10</td><td>275.25</td><td>−55.00</td></tr>
+<tr><td>15</td><td>135.25</td><td>−58.50</td></tr>
+<tr><td>20</td><td>55.25</td><td>−58.50</td></tr>
+<tr><td>25</td><td>26.25</td><td>−53.50</td></tr>
+<tr><td>30</td><td>12.25</td><td>−48.50</td></tr>
+</table></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g44.jpg" width="1400" height="422" loading="lazy" alt="原考卷 題組 44–45 共同題幹 第5頁"></div></details></section>
+
+<article class="q" id="earth-44">
+<header class="qh"><span class="qn">第 44 題</span><span class="qtag">氣溫遞減與對流</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">氣溫隨高度的變化會影響空氣的對流，根據表中的數據判斷，哪一高度範圍內空氣對流最旺盛？<span class="opts">(A) 地面到高空 10 公里內　(B) 離地面 10 到 15 公里內　(C) 離地面 15 到 20 公里內　(D) 離地面 20 到 30 公里內</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_44.jpg" width="926" height="188" loading="lazy" alt="原考卷 第 44 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>「下暖上冷」時，下方暖空氣較輕會上升，對流旺盛；氣溫隨高度遞減得越快，越不穩定。等溫或上暖下冷則很穩定。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>算各段每公里的溫度變化：</p>
+<p class="eq">0～10 公里：(−55.00 − 15.00) ÷ 10 ＝ −7.0 °C/公里（快速遞減）</p>
+<p class="eq">10～15 公里：(−58.50 − (−55.00)) ÷ 5 ＝ −0.7 °C/公里（幾乎不變）</p>
+<p class="eq">15～20 公里：(−58.50 − (−58.50)) ÷ 5 ＝ 0 °C/公里（等溫）</p>
+<p class="eq">20～30 公里：(−48.50 − (−58.50)) ÷ 10 ＝ ＋1.0 °C/公里（逆溫，上暖下冷）</p>
+<p>只有 0～10 公里下暖上冷且遞減最明顯，是對流層，對流最旺盛 → (A)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>20～30 公里溫度「上升」，有人誤以為變化大就是對流強；其實上暖下冷正是最穩定、最不對流的結構（平流層名稱由此而來）。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-45">
+<header class="qh"><span class="qn">第 45 題</span><span class="qtag">氣壓遞減率</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">由表格中不同高度的氣壓值可知<span class="opts">(A) 氣壓隨高度減少，氣壓隨高度遞減率增加　(B) 氣壓隨高度減少，氣壓隨高度遞減率減少　(C) 氣壓隨高度減少，氣壓隨高度遞減率不變　(D) 氣壓隨高度增加，氣壓隨高度遞減率減少</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_45.jpg" width="926" height="199" loading="lazy" alt="原考卷 第 45 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>看不清（左緣似寫「AB」，B 描得很重，(D) 有劃掉記號；若最後作答為 B 則 ✔）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>氣壓隨高度減少；而且因為空氣可壓縮，低層空氣被壓得最密，所以越往上，每升高 1 公里氣壓減少的量越小。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>每 5 公里的氣壓減少量與每公里遞減率：</p>
+<table>
+<tr><th>高度區間（公里）</th><th>氣壓減少（百帕）</th><th>遞減率（百帕/公里）</th></tr>
+<tr><td>0～5</td><td>1015.25 − 550.25 ＝ 465</td><td>93</td></tr>
+<tr><td>5～10</td><td>550.25 − 275.25 ＝ 275</td><td>55</td></tr>
+<tr><td>10～15</td><td>275.25 − 135.25 ＝ 140</td><td>28</td></tr>
+<tr><td>15～20</td><td>135.25 − 55.25 ＝ 80</td><td>16</td></tr>
+<tr><td>20～25</td><td>55.25 − 26.25 ＝ 29</td><td>5.8</td></tr>
+<tr><td>25～30</td><td>26.25 − 12.25 ＝ 14</td><td>2.8</td></tr>
+</table>
+<p>氣壓一直減少，且遞減率 93 → 55 → 28 → 16 → 5.8 → 2.8 越來越小 → (B)。</p>
+<p>(A) 遞減率增加錯；(C) 遞減率不變錯；(D) 氣壓隨高度增加錯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「遞減率」指每升高單位高度減少多少，不是氣壓本身。氣壓本身減少、遞減率也減少，兩個「減少」不要混淆。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="earth-g46"><div class="stem-h">題組 46–50 共同附圖</div><div class="qtext"><p>右圖為氣溫和飽和水氣壓的關係圖，請回答 46–50 題。</p>
+<p>（圖說：橫軸氣溫 −10～40 °C，縱軸飽和水氣壓 0～80 hPa，曲線向上彎曲遞增。讀圖約值：</p>
+<table>
+<tr><th>氣溫（°C）</th><td>−10</td><td>0</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td></tr>
+<tr><th>飽和水氣壓（hPa）</th><td>約 3</td><td>約 6</td><td>約 9</td><td>約 12</td><td>約 17</td><td>約 23</td><td>約 32</td><td>約 42</td><td>約 56</td><td>約 74</td></tr>
+</table>
+<p>）</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_g46.jpg" width="1400" height="611" loading="lazy" alt="原考卷 題組 46–50 共同附圖 第6頁"></div></details></section>
+
+<article class="q" id="earth-46">
+<header class="qh"><span class="qn">第 46 題</span><span class="qtag">飽和水氣壓與溫度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">根據圖形，當氣溫逐漸升高時，空氣的飽和水氣壓會如何變化？<span class="opts">(A) 逐漸降低　(B) 維持不變　(C) 逐漸增加　(D) 先增加後降低</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_46.jpg" width="479" height="328" loading="lazy" alt="原考卷 第 46 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>飽和水氣壓＝空氣達飽和時水氣所能產生的最大分壓，溫度越高，水分子越容易留在氣態，能容納的水氣越多。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>曲線從 −10 °C 約 3 hPa 一路上升到 40 °C 約 74 hPa，始終遞增，而且越熱增加得越快（曲線向上彎）→ (C)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>曲線不是直線：每升高 10 °C，飽和水氣壓大約變為 1.8～2 倍。這也是夏天悶熱、空氣能「裝」很多水氣的原因。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-47">
+<header class="qh"><span class="qn">第 47 題</span><span class="qtag">讀圖：飽和水氣壓</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">當氣溫為 20 °C 時，飽和水氣壓約為多少 hPa？<span class="opts">(A) 10　(B) 23　(C) 40　(D) 60</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_47.jpg" width="479" height="245" loading="lazy" alt="原考卷 第 47 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>讀圖題：由橫軸找到 20 °C，向上碰到曲線，再向左讀縱軸。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>從 20 °C 往上找到曲線，對應縱軸略高於 20 hPa、不到 25 hPa，約 23 hPa → (B)。（實際值 20 °C 飽和水氣壓約 23.4 hPa。）</p>
+<p>10 hPa 約是 7 °C 的值，40 hPa 約是 29 °C，60 hPa 約是 36 °C。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>讀圖時要對準格線，別把橫軸、縱軸看反。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-48">
+<header class="qh"><span class="qn">第 48 題</span><span class="qtag">相對溼度計算</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">若氣溫 20 °C，空氣中含有水氣壓 12 百帕（hPa），此時相對溼度為多少？<span class="opts">(A) 10%　(B) 30%　(C) 50%　(D) 70%</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_48.jpg" width="1400" height="105" loading="lazy" alt="原考卷 第 48 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>相對溼度＝實際水氣壓 ÷ 同溫度下的飽和水氣壓 × 100%。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>20 °C 時飽和水氣壓約 23 hPa（第 47 題）。</p>
+<p class="eq">相對溼度 ＝ 12 hPa ÷ 23 hPa × 100% ≈ 52% ≈ 50%</p>
+<p>→ (C)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>分母要用「當時氣溫」的飽和水氣壓，不是露點的；也不要把 12 和 23 倒過來除（會大於 100%，一看就不合理）。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-49">
+<header class="qh"><span class="qn">第 49 題</span><span class="qtag">露點判讀</span><span class="pend">待確認</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">承 48，這團空氣的露點溫度約攝氏幾度？<span class="opts">(A) 11　(B) 15　(C) 18　(D) 6</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_49.jpg" width="1108" height="58" loading="lazy" alt="原考卷 第 49 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)（最接近的選項）</div>
+<div class="pend-note"><b>待確認</b>讀圖：12 hPa 對應露點約 10°C，選項中沒有 10，(A) 11 最接近；兩位獨立讀圖結果相同，疑為出題數值瑕疵，請以老師公布答案為準。</div><div class="stu"><b>學生作答</b>(C) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>露點＝水氣含量不變下，把空氣冷卻到剛好飽和的溫度。也就是「實際水氣壓」等於「飽和水氣壓」時的那個溫度。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>空氣中實際水氣壓為 12 hPa，冷卻時水氣含量不變，所以要找「飽和水氣壓 ＝ 12 hPa」的溫度。</p>
+<p>在圖上縱軸 12 hPa 往右碰到曲線，往下讀橫軸約 10 °C。</p>
+<p>選項中最接近的是 11 °C → (A)。（核對：15 °C 飽和約 17 hPa、18 °C 約 21 hPa、6 °C 約 9 hPa，都和 12 hPa 差得較遠。）</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>選 18 °C 的同學可能是用「20 °C 時相對溼度約 50%」直覺地只降一點點溫度；其實溼度 50% 時，露點要比氣溫低約 10 °C。一定要回到圖上用 12 hPa 去找。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="earth-50">
+<header class="qh"><span class="qn">第 50 題</span><span class="qtag">冷卻至露點的現象</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">某地空氣原本溫度為 30 °C，水氣含量維持不變，當空氣逐漸冷卻至露點溫度時，最可能發生下列哪一種現象？<span class="opts">(A) 水氣蒸發　(B) 水氣凝結形成小水滴　(C) 水滴全部變成水蒸氣　(D) 空氣中的水氣消失</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/earth_50.jpg" width="1400" height="143" loading="lazy" alt="原考卷 第 50 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>冷卻到露點時空氣飽和（相對溼度 100%），再冷就容納不下，多餘水氣會凝結成小水滴（露、霧、雲）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>溫度下降 → 飽和水氣壓變小；到露點時，飽和水氣壓降到等於實際水氣壓，空氣飽和，水氣開始凝結成小水滴 → (B)。</p>
+<p>(A)(C) 蒸發是液態變氣態，方向相反 → 錯。</p>
+<p>(D) 只是部分水氣凝結成液態，不是「消失」→ 錯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>清晨草葉上的露水、冷飲杯外壁的水珠，都是空氣接觸冷表面降到露點以下而凝結的例子。</p></div></div>
+</details>
+</article>
+</div><div class="pager"><a href="bio.html">← 生物二段考卷</a><a href="index.html">二段檢討總覽 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "exam2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("openF"); if (!b) return;
+  if (!document.querySelector("details.formula")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var fs = document.querySelectorAll("details.formula"), anyClosed = [].some.call(fs, function(d){ return !d.open; });
+    fs.forEach(function(d){ d.open = anyClosed; });
+    this.textContent = anyClosed ? "收起全部公式解釋" : "展開全部公式解釋";
+  };
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script>
+<script src="../subjects.js"></script></body></html>

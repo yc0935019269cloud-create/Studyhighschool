@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物理二段考卷檢討｜高二上二段檢討</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+/* 圖解／動畫解 */
+.viz{margin:10px 16px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.viz-h{padding:3px 14px;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft)}
+.viz-anim .viz-h{color:var(--pr);background:var(--pr-soft)}
+.viz svg{display:block;width:100%;height:auto}
+.viz figcaption{padding:6px 16px 10px;font-size:14.5px;line-height:1.65;color:var(--muted);border-top:1px dashed var(--line)}
+.viz text{font-family:inherit;font-size:16px;fill:var(--ink);stroke:none}
+.viz .tm{fill:var(--muted);font-size:14px}.viz .ts{font-size:13px}.viz .tb{font-weight:700}.viz .tl{font-size:19px}
+.viz .tf{fill:var(--warn)}.viz .tv{fill:var(--ex)}.viz .ta{fill:var(--ok)}.viz .tp{fill:var(--pr)}.viz .tw{fill:var(--sim)}.viz .tc{fill:var(--accent)}
+.viz .o,.viz .axis,.viz .curve,.viz .curve2,.viz .curve3,.viz .curve4,.viz .dim,.viz .hatch,.viz .thin{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.viz .o{stroke:var(--ink);stroke-width:2}
+.viz .thin{stroke:var(--ink);stroke-width:1}
+.viz .axis{stroke:var(--ink);stroke-width:1.6}
+.viz .hatch{stroke:var(--muted);stroke-width:1.5}
+.viz .dim{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+.viz .f{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.viz .fb{fill:var(--ex-soft);stroke:var(--ex);stroke-width:2}
+.viz .fg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.viz .fy{fill:var(--sum-soft);stroke:var(--sum);stroke-width:2}
+.viz .fw{fill:var(--warn-soft);stroke:var(--warn);stroke-width:2}
+.viz .fp{fill:var(--pr-soft);stroke:var(--pr);stroke-width:2}
+.viz .fo{fill:var(--ink);stroke:none}
+.viz .fa{fill:var(--accent);stroke:none}
+.viz .fwo{fill:var(--warn);stroke:none}
+.viz .fxo{fill:var(--ex);stroke:none}
+.viz .fmu{fill:var(--muted);stroke:none}
+.viz .curve{stroke:var(--accent);stroke-width:2.6}
+.viz .curve2{stroke:var(--pr);stroke-width:2.6}
+.viz .curve3{stroke:var(--sim);stroke-width:2.6}
+.viz .curve4{stroke:var(--warn);stroke-width:2.6}
+.viz .dash{stroke-dasharray:6 5}
+.viz .shade{fill:var(--accent);fill-opacity:.18;stroke:none}
+.viz .shade2{fill:var(--warn);fill-opacity:.16;stroke:none}
+.viz [class^="a-"] line{stroke-width:2.6;stroke-linecap:round}
+.viz .a-force line{stroke:var(--warn)}.viz .a-force polygon{fill:var(--warn)}
+.viz .a-vel line{stroke:var(--ex)}.viz .a-vel polygon{fill:var(--ex)}
+.viz .a-acc line{stroke:var(--ok)}.viz .a-acc polygon{fill:var(--ok)}
+.viz .a-ink line{stroke:var(--ink)}.viz .a-ink polygon{fill:var(--ink)}
+.viz .a-mute line{stroke:var(--muted);stroke-width:1.5}.viz .a-mute polygon{fill:var(--muted)}
+.viz .a-pr line{stroke:var(--pr)}.viz .a-pr polygon{fill:var(--pr)}
+.viz .a-sim line{stroke:var(--sim)}.viz .a-sim polygon{fill:var(--sim)}
+.simctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 12px 8px;border-top:1px dashed var(--line)}
+.simctl input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.simctl .stime{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.simnote{padding:2px 16px 8px;font-size:15px;color:var(--ink);min-height:1.6em}
+@media print{.simctl{display:none}}
+.content .eq{font-size:1.05em;text-align:center;margin:10px 0;padding:6px 10px;background:var(--ex-soft);border-radius:10px}
+.content .exp .eq{text-align:left;background:none;padding:0}
+
+.content .qtext{margin:4px 0 10px;line-height:1.85}
+.content .qtext .opts{display:block;margin-top:4px}
+.content details.orig{margin:0 0 10px}
+.content details.orig>summary{cursor:pointer;color:var(--muted);font-size:14px}
+.content .qh .pend{background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.content .pend-note{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0}
+.content .pend-note b{color:var(--warn);margin-right:8px}
+.content .stu{background:var(--sum-soft);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:15px}
+.content .stu b{color:var(--sum);margin-right:8px}
+.content .part{margin:10px 0;padding:8px 12px;border-radius:10px;border-left:4px solid var(--line)}
+.content .part-h{font-weight:700;font-size:14px;margin-bottom:4px}
+.content .part-k{border-color:var(--accent);background:var(--accent-soft)}.content .part-k .part-h{color:var(--accent)}
+.content .part-s{border-color:var(--ex)}.content .part-s .part-h{color:var(--ex)}
+.content .part-t{border-color:var(--warn);background:var(--warn-soft)}.content .part-t .part-h{color:var(--warn)}
+.content .part p{margin:4px 0}
+.content .eq{font-size:1.05em;margin:6px 0;padding:4px 10px;background:var(--ex-soft);border-radius:8px;overflow-x:auto}
+.content .stem{margin:18px 0 10px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--paper)}
+.content .stem-h{font-weight:700;color:var(--sum);margin-bottom:4px}
+.content table{max-width:100%;overflow-x:auto;display:block}
+</style></head>
+<body>
+<button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">高二上二段檢討<small>各科題目・答案・詳解</small></a><div class="nch">段考科目</div><ul><li><a class="on" href="phy.html"><span>物</span>物理二段考卷</a><ul class="subtoc"><li><a href="#s1">一、填充題（每題 5 分）</a></li><li><a href="#s2">二、加分題（每題 5 分）</a></li></ul></li><li><a href="chem.html"><span>化</span>化學二段考卷</a></li><li><a href="bio.html"><span>生</span>生物二段考卷</a></li><li><a href="earth.html"><span>地</span>地科二段考卷</a></li></ul><div class="nch">其他</div><ul><li><a href="../index.html"><span>⌂</span>回科目首頁</a></li></ul></nav><main class="main"><header class="uh"><div class="crumb">高二上二段檢討・動量與衝量・萬有引力・克卜勒定律（填充 25 格＋加分題 6 格）</div>
+<h1><span class="uid">物</span>物理 二段考卷：逐題答案與詳解</h1>
+<div class="tools"><span class="cnt">共 31 題（1 題待確認）</span><button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button><button id="onlyMarked">只看☆標記題</button></div></header>
+<div class="content">
+<h2 class="section" id="s1">一、填充題（每題 5 分）</h2>
+<p>本卷 g＝10 m/s<sup>2</sup>。題號如 1-3、5-7 為跨格題組：一個空格算一題。</p>
+
+<section class="stem" id="phy-g1"><div class="stem-h">題組 1–3 共同題幹</div><div class="qtext">重力加速度 g＝10 m/s<sup>2</sup>。一保齡球質量 5 kg，自 20 m 高處自由落下。保齡球撞到地面後，以 10 m/s 鉛直向上反跳，假設保齡球與地面接觸時間為 0.01 s。</div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_g1.jpg" width="1400" height="257" loading="lazy" alt="原考卷 題組 1–3 共同題幹 第1頁"></div></details></section>
+
+<article class="q" id="phy-1">
+<header class="qh"><span class="qn">第 1 題</span><span class="qtag">動量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">請問該球將要落地的瞬間，其動量為＿＿＿＿ m/s。（考卷單位印成 m/s，應為 kg·m/s）</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_1.jpg" width="1400" height="257" loading="lazy" alt="原考卷 第 1 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>100 kg·m/s（方向鉛直向下）</div>
+<div class="stu"><b>學生作答</b>100 ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>自由落體求落地速度，再用 p＝mv。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>自由落下 20 m，由 v<sup>2</sup>＝2gh：</p>
+<p class="eq">v＝√(2gh)＝√(2×10×20)＝√400＝20 m/s（向下）</p>
+<p class="eq">p＝mv＝5 kg×20 m/s＝100 kg·m/s</p>
+<p>合理性檢查：單位 kg·m/s 才是動量；20 m 落下約 2 s、速度 20 m/s，數量級合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>考卷空格後印的「m/s」是誤植，自己作答時要寫 kg·m/s。動量是向量，落地瞬間方向向下，下一題會用到這個方向。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-2">
+<header class="qh"><span class="qn">第 2 題</span><span class="qtag">衝量與平均力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">請問反彈期間保齡球所受的平均力為＿＿＿＿ N。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_2.jpg" width="1400" height="257" loading="lazy" alt="原考卷 第 2 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>15000 N（向上；這是合力）</div>
+<div class="stu"><b>學生作答</b>15000 ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>衝量－動量定理：合力的衝量＝動量變化，F<sub>平均</sub>＝Δp／Δt。動量變化要考慮方向。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>取向上為正。撞地前 v<sub>1</sub>＝−20 m/s，反彈後 v<sub>2</sub>＝＋10 m/s。</p>
+<p class="eq">Δp＝m(v<sub>2</sub>−v<sub>1</sub>)＝5×[10−(−20)]＝5×30＝150 kg·m/s</p>
+<p class="eq">F<sub>合</sub>＝Δp／Δt＝150／0.01＝15000 N（向上）</p>
+<p>合理性檢查：接觸時間極短（0.01 s），所以平均力遠大於重力 50 N，約 300 倍，合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>最常見錯誤是把速度直接相減 20−10＝10，得到 5000 N。反彈時速度反向，變化量是 20＋10＝30 m/s。另外「所受的平均力」指合力，下一題才問地面的正向力。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-3">
+<header class="qh"><span class="qn">第 3 題</span><span class="qtag">衝量與平均力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">反彈期間地面對保齡球的平均正向力為＿＿＿＿ N。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_3.jpg" width="1400" height="257" loading="lazy" alt="原考卷 第 3 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>15050 N（向上）</div>
+<div class="stu"><b>學生作答</b>15050 ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>合力＝正向力 N 與重力 mg 的合成；不可忽略重力時要加回去。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>保齡球受向上正向力 N、向下重力 mg＝5×10＝50 N：</p>
+<p class="eq">N−mg＝F<sub>合</sub>　⇒　N＝15000＋50＝15050 N</p>
+<p>合理性檢查：N 比合力多 50 N，因為地面除了讓球反彈，還要撐住重力；兩者差距很小，所以短時間碰撞常可近似忽略重力。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不要把第 2、3 題寫成同一個答案；若題目沒說忽略重力，正向力要多加 mg。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-4">
+<header class="qh"><span class="qn">第 4 題</span><span class="qtag">動量變化率（流體）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">有一粗細均勻的水管，截面積 20 cm<sup>2</sup>，水管中水的流速為 5 m/s，當水管流經一段 L 型管的範圍，方向改變 90 度，若不考慮重力的影響，請問此段 L 型管對水的作用力大小為＿＿＿＿ N。（注意單位）</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_4.jpg" width="1400" height="109" loading="lazy" alt="原考卷 第 4 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>50√2 N（約 70.7 N）</div>
+<div class="stu"><b>學生作答</b>50√2（寫在空格下方，末字略潦草）✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>連續流體的作用力＝單位時間內通過的質量 × 速度變化：F＝(Δm／Δt)·Δv⃗，且 Δv⃗ 要做向量相減。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>單位換算：A＝20 cm<sup>2</sup>＝20×10<sup>−4</sup> m<sup>2</sup>＝2×10<sup>−3</sup> m<sup>2</sup>；水密度 ρ＝1000 kg/m<sup>3</sup>。</p>
+<p>每秒流過的水的質量：</p>
+<p class="eq">Δm／Δt＝ρAv＝1000×2×10<sup>−3</sup>×5＝10 kg/s</p>
+<p>速度由 5 m/s（例如向東）轉成 5 m/s（向北），大小不變但方向改變 90°：</p>
+<p class="eq">|Δv⃗|＝√(5<sup>2</sup>＋5<sup>2</sup>)＝5√2 m/s</p>
+<p class="eq">F＝(Δm／Δt)|Δv⃗|＝10×5√2＝50√2 N ≈ 70.7 N</p>
+<p>方向：沿 Δv⃗，即與原流向及新流向各夾 135° 與 45°，指向彎管「內側斜後方」。</p>
+<p>合理性檢查：單位 (kg/s)(m/s)＝kg·m/s<sup>2</sup>＝N；每秒 10 公斤水、速度變化數 m/s，力量幾十牛頓，合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>（1）截面積 cm<sup>2</sup> 要換成 m<sup>2</sup>（乘 10<sup>−4</sup>），題目特別提醒「注意單位」。（2）速度大小沒變不代表動量沒變，方向改變就有 Δv⃗；轉 90° 要用畢氏定理得 5√2，不是 0 也不是 10。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="phy-g5"><div class="stem-h">題組 5–7 共同題幹</div><div class="qtext">如左下圖，在光滑水平桌面上拉動一組原為靜止的連結體，兩物質量分別為 3 kg 和 7 kg（7 kg 在後，以繩子連接前方的 3 kg，水平力 F 拉 3 kg）。今自 t＝0 開始受一水平力 F 作用，施力 F 隨時間的關係如右下圖：
+<table><tr><th>時間</th><th>F</th></tr><tr><td>t＝0 s</td><td>4 N</td></tr><tr><td>t＝4 s</td><td>8 N（0–4 s 直線上升）</td></tr><tr><td>t＝8 s</td><td>0 N（4–8 s 直線下降）</td></tr></table></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_g5.jpg" width="1400" height="694" loading="lazy" alt="原考卷 題組 5–7 共同題幹 第1頁"></div></details></section>
+
+<article class="q" id="phy-5">
+<header class="qh"><span class="qn">第 5 題</span><span class="qtag">F–t 圖面積＝衝量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">請問在 0–8 秒的過程中，F 提供的衝量為＿＿＿＿ N·s。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_5.jpg" width="1400" height="694" loading="lazy" alt="原考卷 第 5 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>40 N·s</div>
+<div class="stu"><b>學生作答</b>空格內寫 30、旁邊另寫 40，最終以何者為準看不清</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>F–t 圖線下的面積就是衝量 J＝∫F dt。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>0–4 s：梯形面積</p>
+<p class="eq">J<sub>1</sub>＝(4＋8)／2×4＝24 N·s</p>
+<p>4–8 s：三角形面積</p>
+<p class="eq">J<sub>2</sub>＝½×4×8＝16 N·s</p>
+<p class="eq">J＝24＋16＝40 N·s</p>
+<p>合理性檢查：平均力約 5 N × 8 s ＝ 40 N·s，吻合。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>前段是梯形不是三角形，底下還有一塊 4 N×4 s 的長方形，漏掉就會算成 8＋16＝24 或其他錯數。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-6">
+<header class="qh"><span class="qn">第 6 題</span><span class="qtag">衝量－動量定理</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">若在 0–8 秒的過程中，兩物保持一起運動，兩物體的末速為＿＿＿＿ m/s。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_6.jpg" width="1400" height="694" loading="lazy" alt="原考卷 第 6 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>4 m/s</div>
+<div class="stu"><b>學生作答</b>4（有塗改）✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>把兩物體當成一個系統，繩子張力是內力，系統的外力衝量＝系統總動量變化。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">J＝(m<sub>1</sub>＋m<sub>2</sub>)v−0　⇒　40＝(3＋7)v　⇒　v＝4 m/s</p>
+<p>合理性檢查：方向與 F 同向；8 s 內平均加速度 0.5 m/s<sup>2</sup>，數量級合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>4–8 s 時 F 雖然在減小，但仍是正的，物體持續加速，所以 8 s 時速度最大，不是 4 s 時最大。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-7">
+<header class="qh"><span class="qn">第 7 題</span><span class="qtag">衝量－動量定理（系統）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">但若在 0–8 秒間，兩物體間的繩子斷掉，已知 3 kg 物體之末速為 11 m/s，請問 7 kg 物體之末速為＿＿＿＿ m/s。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_7.jpg" width="1400" height="694" loading="lazy" alt="原考卷 第 7 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>1 m/s</div>
+<div class="stu"><b>學生作答</b>1 ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>繩子不論斷不斷都是內力；只要外力 F 的總衝量已知，系統總動量變化就固定。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>以兩物為系統，水平外力只有 F（桌面光滑），所以</p>
+<p class="eq">3×11＋7×v<sub>7</sub>＝40　⇒　33＋7v<sub>7</sub>＝40　⇒　v<sub>7</sub>＝1 m/s</p>
+<p>合理性檢查：斷繩後 7 kg 不再受力，以斷繩時的速度等速前進，1 m/s 小於一起運動時的 4 m/s，合理；3 kg 獨得後段的衝量，速度 11 m/s 大於 4 m/s，也合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不需要知道何時斷，系統動量一招就解。不要誤以為斷繩後 7 kg 會停下來——光滑面上它會保持斷繩當下的速度（加分第 26 題就用這點）。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="phy-g8"><div class="stem-h">題組 8–10 共同題幹</div><div class="qtext">在牆上綁上一個力常數 K＝200 N/m 的彈簧，彈簧的另一端綁上質量 M＝2 kg 的物體，物體放在水平面上（視為光滑）。將物體自平衡點拉開 0.2 m 之後自由釋放，彈簧沒有超過彈性限度。請問自釋放回彈到平衡點：</div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_g8.jpg" width="1400" height="269" loading="lazy" alt="原考卷 題組 8–10 共同題幹 第1頁"></div></details></section>
+
+<article class="q" id="phy-8">
+<header class="qh"><span class="qn">第 8 題</span><span class="qtag">簡諧運動與衝量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">此過程彈簧對物體的衝量量值為＿＿＿＿ N·s。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_8.jpg" width="1400" height="269" loading="lazy" alt="原考卷 第 8 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>4 N·s</div>
+<div class="stu"><b>學生作答</b>字跡難辨（似「−120」或「√170」，非 4）✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>彈力是變力，衝量不好用 F×t 直接算；改用「衝量＝動量變化」，先用能量守恆求回到平衡點的速度。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>彈性位能全部轉成動能（平面光滑）：</p>
+<p class="eq">½KA<sup>2</sup>＝½Mv<sub>max</sub><sup>2</sup>　⇒　v<sub>max</sub>＝A√(K／M)＝0.2×√(200／2)＝0.2×10＝2 m/s</p>
+<p class="eq">J＝Δp＝Mv<sub>max</sub>−0＝2×2＝4 N·s</p>
+<p>合理性檢查：單位 kg·m/s＝N·s；方向指向平衡點（牆的方向）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不可用「最大力 KA＝40 N × 時間」或「平均力 20 N × 時間」硬算，彈力隨時間是正弦變化。最穩的路是 Δp。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-9">
+<header class="qh"><span class="qn">第 9 題</span><span class="qtag">彈力作功</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">此過程彈簧對物體的作功為＿＿＿＿ J。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_9.jpg" width="1400" height="269" loading="lazy" alt="原考卷 第 9 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>4 J</div>
+<div class="stu"><b>學生作答</b>4 ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>彈力作功＝彈性位能的減少量＝物體動能的增加量。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">W＝½KA<sup>2</sup>−0＝½×200×(0.2)<sup>2</sup>＝100×0.04＝4 J</p>
+<p>驗算：ΔK＝½×2×2<sup>2</sup>＝4 J，相同。</p>
+<p>合理性檢查：力與位移同向（都指向平衡點），作正功，數值與第 8 題的速度一致。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(0.2)<sup>2</sup>＝0.04，不是 0.4；也不要用 F×d＝40×0.2＝8 J，因為力不是固定 40 N。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-10">
+<header class="qh"><span class="qn">第 10 題</span><span class="qtag">平均力（對時間）</span><span class="pend">待確認</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">此過程彈簧對物體的平均力大小為＿＿＿＿ N。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_10.jpg" width="1400" height="269" loading="lazy" alt="原考卷 第 10 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>80／π N（約 25.5 N）</div>
+<div class="pend-note"><b>待確認</b>「平均力」依衝量脈絡應為對時間平均＝80／π N；若老師定義為對位移平均則為 W／d＝20 N，請對照老師答案</div><div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>接在衝量後面問的「平均力」是對時間平均：F<sub>平均</sub>＝J／Δt。需要簡諧運動的週期。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>角頻率與週期：</p>
+<p class="eq">ω＝√(K／M)＝√(200／2)＝10 rad/s，T＝2π／ω＝π／5 s</p>
+<p>從最大位移回到平衡點是 ¼ 週期：</p>
+<p class="eq">Δt＝T／4＝π／20 s ≈ 0.157 s</p>
+<p class="eq">F<sub>平均</sub>＝J／Δt＝4÷(π／20)＝80／π ≈ 25.5 N</p>
+<p>合理性檢查：彈力由 40 N 降到 0，平均值應介於 0 與 40 N 之間；正弦曲線的時間平均＝(2／π)×40≈25.5 N，比直線平均 20 N 大，合理（物體在大位移處速度慢、停留較久）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(1) 對時間的平均力不是 (40＋0)／2＝20 N，因為力對時間不是線性變化；20 N 是「對位移」的平均（W／d＝4／0.2）。(2) 回到平衡點只花 ¼ 週期，不是 ½ 週期。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-11">
+<header class="qh"><span class="qn">第 11 題</span><span class="qtag">萬有引力定律</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">萬有引力常數 G＝6.67×10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>。兩個質量 10 kg 的球，半徑 5 cm，兩球靠在一起時，兩者的萬有引力大小為＿＿＿＿ N。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_11.jpg" width="1400" height="92" loading="lazy" alt="原考卷 第 11 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>6.67×10<sup>−7</sup> N</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>均勻球體對外可視為質量集中在球心；距離要用「球心到球心」。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>兩球相切時球心距 r＝5＋5＝10 cm＝0.1 m。</p>
+<p class="eq">F＝Gm<sub>1</sub>m<sub>2</sub>／r<sup>2</sup>＝6.67×10<sup>−11</sup>×10×10／(0.1)<sup>2</sup>＝6.67×10<sup>−11</sup>×100／0.01＝6.67×10<sup>−7</sup> N</p>
+<p>合理性檢查：日常物體間的引力極小，10<sup>−7</sup> N 量級合理（遠小於各自重量 100 N）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>距離不是 5 cm（半徑）也不是 0（靠在一起），而是兩半徑相加 0.1 m；cm 要換成 m。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="phy-g12"><div class="stem-h">題組 12–13 共同題幹</div><div class="qtext">萬有引力常數 G。質量為 m 之行星繞質量為 M 之太陽公轉，公轉軌道為半徑為 r 的圓。</div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_g12.jpg" width="1400" height="99" loading="lazy" alt="原考卷 題組 12–13 共同題幹 第1頁"></div></details></section>
+
+<article class="q" id="phy-12">
+<header class="qh"><span class="qn">第 12 題</span><span class="qtag">圓軌道速率</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">則此行星之公轉速率為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_12.jpg" width="1400" height="99" loading="lazy" alt="原考卷 第 12 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>v＝√(GM／r)</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>萬有引力提供向心力。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">GMm／r<sup>2</sup>＝mv<sup>2</sup>／r　⇒　v＝√(GM／r)</p>
+<p>合理性檢查：與行星質量 m 無關；r 越大速度越小（外行星較慢），符合觀測。單位 √(N·m<sup>2</sup>/kg<sup>2</sup>·kg／m)＝√(m<sup>2</sup>/s<sup>2</sup>)＝m/s。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>m 會約掉，答案不應含 m。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-13">
+<header class="qh"><span class="qn">第 13 題</span><span class="qtag">圓軌道週期</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">週期為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_13.jpg" width="1400" height="99" loading="lazy" alt="原考卷 第 13 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>T＝2π√(r<sup>3</sup>／GM)</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>週期＝周長÷速率，或用 GMm／r<sup>2</sup>＝m(2π／T)<sup>2</sup>r。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">T＝2πr／v＝2πr÷√(GM／r)＝2π√(r<sup>3</sup>／GM)</p>
+<p>即 T<sup>2</sup>＝4π<sup>2</sup>r<sup>3</sup>／GM，就是克卜勒第三定律。</p>
+<p>合理性檢查：單位 √(m<sup>3</sup>÷(m<sup>3</sup>/s<sup>2</sup>))＝s。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>r 的次方是 3/2，不要寫成 √(r／GM)。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="phy-g14"><div class="stem-h">題組 14–17 共同題幹</div><div class="qtext">一對雙星質量分別為 m、M，相距為 D，繞著兩者的質心作圓周運動。</div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_g14.jpg" width="1400" height="150" loading="lazy" alt="原考卷 題組 14–17 共同題幹 第1頁"></div></details></section>
+
+<article class="q" id="phy-14">
+<header class="qh"><span class="qn">第 14 題</span><span class="qtag">雙星週期</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">請問 m 作圓周運動的週期為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_14.jpg" width="1400" height="150" loading="lazy" alt="原考卷 第 14 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>T＝2π√(D<sup>3</sup>／[G(M＋m)])</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>雙星繞共同質心轉，角速度相同；兩星間引力（距離 D）提供各自的向心力，但各自的軌道半徑不同。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>質心位置：m 的軌道半徑 r<sub>m</sub>＝MD／(M＋m)，M 的軌道半徑 r<sub>M</sub>＝mD／(M＋m)。</p>
+<p>對 m：</p>
+<p class="eq">GMm／D<sup>2</sup>＝mω<sup>2</sup>r<sub>m</sub>＝mω<sup>2</sup>·MD／(M＋m)</p>
+<p class="eq">ω<sup>2</sup>＝G(M＋m)／D<sup>3</sup>　⇒　T＝2π√(D<sup>3</sup>／[G(M＋m)])</p>
+<p>合理性檢查：若 M≫m，退化成 T＝2π√(D<sup>3</sup>／GM)，與第 13 題一致。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>萬有引力的距離用 D，向心力的半徑用 r<sub>m</sub>，兩個不能混為一談。兩星週期相同。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-15">
+<header class="qh"><span class="qn">第 15 題</span><span class="qtag">雙星速率</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">請問 m 的速率為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_15.jpg" width="1400" height="150" loading="lazy" alt="原考卷 第 15 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>v<sub>m</sub>＝M√(G／[(M＋m)D])</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>v＝ωr<sub>m</sub>，r<sub>m</sub> 是 m 到質心的距離。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">v<sub>m</sub>＝ωr<sub>m</sub>＝√(G(M＋m)／D<sup>3</sup>)×MD／(M＋m)＝M√(G／[(M＋m)D])</p>
+<p>合理性檢查：若 M≫m，v<sub>m</sub>≈√(GM／D)，回到一般行星公式；質量小的星離質心遠，速率較大，v<sub>m</sub>：v<sub>M</sub>＝M：m。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不能直接套 √(GM／D)，那是把 M 當成不動的情況。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-16">
+<header class="qh"><span class="qn">第 16 題</span><span class="qtag">質心與總動量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">兩星球的總動量為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_16.jpg" width="1400" height="150" loading="lazy" alt="原考卷 第 16 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>0（以質心為參考系）</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>系統只受內力（互相的引力），質心靜止，總動量為零。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>兩星永遠位於質心兩側、速度方向相反：</p>
+<p class="eq">mv<sub>m</sub>＝m×M√(G／[(M＋m)D])，Mv<sub>M</sub>＝M×m√(G／[(M＋m)D])</p>
+<p>兩動量大小相等、方向相反，向量和為 0。</p>
+<p>合理性檢查：質心不動（題目說繞著質心轉），總動量＝(M＋m)v<sub>cm</sub>＝0。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不要把兩個動量的「大小」相加；動量是向量。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-17">
+<header class="qh"><span class="qn">第 17 題</span><span class="qtag">重力平衡點</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">有一太空船停在此雙星的連線上，受到雙星的重力作用恰好抵銷，太空船和 m 相距為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_17.jpg" width="1400" height="150" loading="lazy" alt="原考卷 第 17 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>√m D／(√m＋√M)</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>兩引力方向相反、大小相等的點必在兩星之間，且靠近質量小的星。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>設太空船距 m 為 x，距 M 為 D−x：</p>
+<p class="eq">Gm m<sub>0</sub>／x<sup>2</sup>＝GM m<sub>0</sub>／(D−x)<sup>2</sup>　⇒　x／(D−x)＝√m／√M</p>
+<p class="eq">x＝√m D／(√m＋√M)</p>
+<p>合理性檢查：m＝M 時 x＝D／2；m 越小，x 越小（越靠近 m），合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>比例是質量開根號，不是質量本身；不要和質心位置 MD／(M＋m) 搞混。（題目問的是瞬時受力抵銷，不考慮旋轉座標的離心效應。）</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="phy-g18"><div class="stem-h">題組 18–21 共同題幹</div><div class="qtext">萬有引力常數 G。一質量為 m 之行星，繞質量為 M 之太陽作橢圓軌道運行，其橢圓軌道之近日點為 r，遠日點為 9r。</div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_g18.jpg" width="1400" height="263" loading="lazy" alt="原考卷 題組 18–21 共同題幹 第2頁"></div></details></section>
+
+<article class="q" id="phy-18">
+<header class="qh"><span class="qn">第 18 題</span><span class="qtag">克卜勒第三定律（橢圓）</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">則此行星之公轉週期為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_18.jpg" width="1400" height="263" loading="lazy" alt="原考卷 第 18 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>T＝2π√(125r<sup>3</sup>／GM)＝10√5 π√(r<sup>3</sup>／GM)</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>橢圓軌道的週期公式和圓軌道一樣，只要把半徑換成半長軸 a。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">a＝(r＋9r)／2＝5r</p>
+<p class="eq">T＝2π√(a<sup>3</sup>／GM)＝2π√(125r<sup>3</sup>／GM)＝10√5 π√(r<sup>3</sup>／GM)</p>
+<p>合理性檢查：介於半徑 r 與 9r 圓軌道的週期之間。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>半長軸是近日距與遠日距的平均（長軸長的一半），不是 9r 也不是 4r（4r 是焦距 c）。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-19">
+<header class="qh"><span class="qn">第 19 題</span><span class="qtag">萬有引力與距離</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">行星在『近日點』和『遠日點』的受力大小比為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_19.jpg" width="1400" height="263" loading="lazy" alt="原考卷 第 19 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>81：1</div>
+<div class="stu"><b>學生作答</b>81：1 ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>F＝GMm／d<sup>2</sup>，與距離平方成反比。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">F<sub>近</sub>：F<sub>遠</sub>＝1／r<sup>2</sup>：1／(9r)<sup>2</sup>＝81：1</p>
+<p>合理性檢查：近日點較近，受力較大。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>別寫成 9：1（忘了平方）。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-20">
+<header class="qh"><span class="qn">第 20 題</span><span class="qtag">克卜勒第二定律</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">行星在『近日點』和『遠日點』的速率大小比為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_20.jpg" width="1400" height="263" loading="lazy" alt="原考卷 第 20 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>9：1</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>面積速率一定（角動量守恆），近日點、遠日點速度與連心線垂直：r<sub>1</sub>v<sub>1</sub>＝r<sub>2</sub>v<sub>2</sub>。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">r·v<sub>近</sub>＝9r·v<sub>遠</sub>　⇒　v<sub>近</sub>：v<sub>遠</sub>＝9：1</p>
+<p>合理性檢查：近日點最快、遠日點最慢，符合克卜勒第二定律。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>rv＝定值只在速度與半徑垂直時成立（近日、遠日點剛好如此）；一般點要用 r v sinθ。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-21">
+<header class="qh"><span class="qn">第 21 題</span><span class="qtag">向心加速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">行星在『近日點』和『遠日點』的向心加速度大小比為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_21.jpg" width="1400" height="263" loading="lazy" alt="原考卷 第 21 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>81：1</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>在近日點與遠日點，引力方向恰與速度垂直，引力全部充當向心力，向心加速度＝GM／d<sup>2</sup>。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">a<sub>近</sub>：a<sub>遠</sub>＝(GM／r<sup>2</sup>)：(GM／81r<sup>2</sup>)＝81：1</p>
+<p>另法驗算：a＝v<sup>2</sup>／ρ，v 比 9：1，兩點曲率半徑相等（見第 28 題），所以 a 比＝81：1，一致。</p>
+<p>合理性檢查：與受力比相同（同一行星，a＝F／m）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不能用 v<sup>2</sup>／d 算（d 是到太陽距離，不是曲率半徑），否則會得 (81v<sup>2</sup>／r)：(v<sup>2</sup>／9r)＝729：1 的錯誤比值。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-22">
+<header class="qh"><span class="qn">第 22 題</span><span class="qtag">圓環軸線上的萬有引力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">萬有引力常數 G，在太空中有個質量為 M 的細圓環，半徑為 R。在通過環心且垂直環面的直線上、在距離環心 L 處，有個質量 m 的太空船。請問環和此太空船間之萬有引力為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_22.jpg" width="1400" height="149" loading="lazy" alt="原考卷 第 22 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>GMmL／(R<sup>2</sup>＋L<sup>2</sup>)<sup>3/2</sup>（指向環心）</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>把圓環切成許多小質量，每一小段到太空船距離都是 √(R<sup>2</sup>＋L<sup>2</sup>)；垂直軸的分量因對稱互相抵消，只剩沿軸分量。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>每小段 Δm 的引力大小 GmΔm／(R<sup>2</sup>＋L<sup>2</sup>)，沿軸分量要乘 cosθ＝L／√(R<sup>2</sup>＋L<sup>2</sup>)。全部相加（ΣΔm＝M）：</p>
+<p class="eq">F＝GMm／(R<sup>2</sup>＋L<sup>2</sup>)×L／√(R<sup>2</sup>＋L<sup>2</sup>)＝GMmL／(R<sup>2</sup>＋L<sup>2</sup>)<sup>3/2</sup></p>
+<p>合理性檢查：L＝0（在環心）時 F＝0，對稱抵消；L≫R 時 F→GMm／L<sup>2</sup>，像點質量。單位與 GMm／距離<sup>2</sup> 相同。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不能直接寫 GMm／(R<sup>2</sup>＋L<sup>2</sup>)——那是忘了橫向分量抵消、只取沿軸分量。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-23">
+<header class="qh"><span class="qn">第 23 題</span><span class="qtag">地球內部重力加速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">地球半徑為 6400 km，地表重力加速度 10 m/s<sup>2</sup>。假設挖一個通往地心的井，將一物體自井口自由放入，當物體掉落 1280 km 後，物體的重力加速度為＿＿＿＿ m/s<sup>2</sup>。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_23.jpg" width="1400" height="100" loading="lazy" alt="原考卷 第 23 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>8 m/s<sup>2</sup></div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>均勻地球內部，外層球殼對內部合力為零，只有半徑 d 以內的質量有作用：g(d)＝g<sub>0</sub>·d／R，與到地心距離成正比。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>距地心 d＝6400−1280＝5120 km。</p>
+<p class="eq">g＝G·M(d)／d<sup>2</sup>＝G·M(d<sup>3</sup>／R<sup>3</sup>)／d<sup>2</sup>＝(GM／R<sup>2</sup>)·(d／R)</p>
+<p class="eq">g＝10×5120／6400＝10×0.8＝8 m/s<sup>2</sup></p>
+<p>合理性檢查：往地心越深 g 越小，到地心為 0；8 &lt; 10，合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>地表外才用 1／r<sup>2</sup>；地表內是與 r 成正比。若誤用 1／r<sup>2</sup> 會得 10×(6400／5120)<sup>2</sup>≈15.6，反而變大，明顯不合理。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-24">
+<header class="qh"><span class="qn">第 24 題</span><span class="qtag">由衛星求行星密度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">萬有引力常數 G。觀測到木星的半徑為 R，其中一個衛星伊奧（Io）大約以半徑 6R 的圓形軌道繞木星運行，繞行週期為 T，請問木星的密度為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_24.jpg" width="1400" height="90" loading="lazy" alt="原考卷 第 24 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>ρ＝648π／(GT<sup>2</sup>)</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>由衛星軌道（半徑、週期）求出中心天體質量，再除以中心天體體積（用木星自己的半徑 R）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">GM m／(6R)<sup>2</sup>＝m(2π／T)<sup>2</sup>(6R)　⇒　M＝4π<sup>2</sup>(6R)<sup>3</sup>／(GT<sup>2</sup>)＝864π<sup>2</sup>R<sup>3</sup>／(GT<sup>2</sup>)</p>
+<p class="eq">ρ＝M／(4πR<sup>3</sup>／3)＝864π<sup>2</sup>R<sup>3</sup>／(GT<sup>2</sup>)×3／(4πR<sup>3</sup>)＝648π／(GT<sup>2</sup>)</p>
+<p>合理性檢查：單位 1／(N·m<sup>2</sup>/kg<sup>2</sup>·s<sup>2</sup>)＝kg/m<sup>3</sup>；R 約掉，代表只要知道軌道半徑是行星半徑的幾倍與週期，就能求密度。另可寫成 3π×6<sup>3</sup>／(GT<sup>2</sup>)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>軌道半徑用 6R，體積用 R，兩者不能混用；(6R)<sup>3</sup>＝216R<sup>3</sup>，不要只乘 6。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-25">
+<header class="qh"><span class="qn">第 25 題</span><span class="qtag">有限大小物體的萬有引力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">如圖 a：兩個質量皆為 m 的質點，相距為 r，質點間的萬有引力為 F<sub>1</sub>。如圖 b：一個質量為 m 的質點，一根均勻棍子質量為 m，棍子沿兩者連線放置，中點和質點相距為 r，質點和棍子間的萬有引力為 F<sub>2</sub>。如圖 c：一個質量為 m 的質點，一根均勻棍子質量為 m，棍子垂直兩者連線放置，中點和質點相距為 r，質點和棍子間的萬有引力為 F<sub>3</sub>。請問 F<sub>1</sub> 和 F<sub>2</sub> 和 F<sub>3</sub> 的大小關係。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_25.jpg" width="1400" height="705" loading="lazy" alt="原考卷 第 25 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>F<sub>2</sub> ＞ F<sub>1</sub> ＞ F<sub>3</sub></div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>萬有引力 ∝ 1／d<sup>2</sup> 是「凹向上」的函數：靠近的部分增加的引力，多於遠離的部分減少的引力；另外方向不同的分力會部分抵消。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>設棍長 L（L＜2r），線密度 λ＝m／L。</p>
+<p>圖 b（共線）：</p>
+<p class="eq">F<sub>2</sub>＝Gmλ∫<sub>r−L/2</sub><sup>r+L/2</sup>dx／x<sup>2</sup>＝(Gm<sup>2</sup>／L)[1／(r−L/2)−1／(r+L/2)]＝Gm<sup>2</sup>／(r<sup>2</sup>−L<sup>2</sup>/4)</p>
+<p>分母比 r<sup>2</sup> 小，所以 F<sub>2</sub>＞F<sub>1</sub>＝Gm<sup>2</sup>／r<sup>2</sup>。</p>
+<p>圖 c（垂直）：棍上每一點到質點的距離都 ≥ r，而且上下兩半的橫向分力抵消，只剩沿 r 方向的分量：</p>
+<p class="eq">F<sub>3</sub>＝Gm<sup>2</sup>／[r√(r<sup>2</sup>＋L<sup>2</sup>/4)]＜Gm<sup>2</sup>／r<sup>2</sup>＝F<sub>1</sub></p>
+<p>合理性檢查：L→0 時三者都趨近 F<sub>1</sub>；結果與棍長無關，只要 L＞0，大小順序不變。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不能把棍子一律「視為質量集中在中點」——只有均勻球體（或球殼）才能這樣等效；棍子的等效距離會隨擺放方向改變。</p></div></div>
+</details>
+</article>
+
+<h2 class="section" id="s2">二、加分題（每題 5 分）</h2>
+
+<article class="q" id="phy-26">
+<header class="qh"><span class="qn">第 26 題（續第 7 題）</span><span class="qtag">連結體張力與衝量</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">續第 7 題，兩物間的繩子在張力＝＿＿＿＿ N 時斷裂。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_26.jpg" width="1400" height="89" loading="lazy" alt="原考卷 第 26 題（續第 7 題） 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>4.2 N</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>斷繩後 7 kg 不再受力，末速 1 m/s 就是斷繩瞬間的速度；由此反推斷繩時刻，再求當時張力。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>（1）斷繩前兩物一起運動，系統動量＝F 的衝量。斷繩瞬間兩物共同速度 1 m/s：</p>
+<p class="eq">J(t<sub>b</sub>)＝(3＋7)×1＝10 N·s</p>
+<p>（2）0–4 s 時 F＝4＋t（N），衝量</p>
+<p class="eq">∫<sub>0</sub><sup>t</sup>(4＋t)dt＝4t＋t<sup>2</sup>/2＝10　⇒　t<sup>2</sup>＋8t−20＝0　⇒　t＝2 s</p>
+<p>此時 F＝4＋2＝6 N。</p>
+<p>（3）斷繩前一起加速：a＝F／10＝0.6 m/s<sup>2</sup>；繩子只負責拉 7 kg：</p>
+<p class="eq">T＝7a＝7×0.6＝4.2 N（即 T＝7F／10）</p>
+<p>（4）驗證：t＝2 s 前 F＜6 N，T＜4.2 N，繩子不會更早斷；之後 3 kg 獨得衝量 40−10＝30 N·s，3×1＋30＝33＝3×11，與題目「3 kg 末速 11 m/s」吻合。</p>
+<p>合理性檢查：張力 4.2 N 小於當時拉力 6 N（繩子只拉後面 7/10 的質量），合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>張力不是 F 本身，是 F×(後方質量／總質量)。也要確認繩子斷在 F 上升段：F 第一次達 6 N 就在 t＝2 s，此後張力才超過極限。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-27">
+<header class="qh"><span class="qn">第 27 題（續第 21 題）</span><span class="qtag">橢圓軌道的法向加速度</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">續 21 題，在『公轉軌道短軸端點』和『r 近日點』的向心加速度大小比為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_27.jpg" width="1400" height="116" loading="lazy" alt="原考卷 第 27 題（續第 21 題） 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>3：125</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>向心加速度＝加速度垂直於速度的分量。短軸端點處引力不垂直於速度，只有一部分充當向心力。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>橢圓參數：a＝5r，焦距 c＝a−r＝4r，b＝√(a<sup>2</sup>−c<sup>2</sup>)＝√(25−16)r＝3r。</p>
+<p>短軸端點到焦點（太陽）的距離＝a＝5r，總加速度 GM／(5r)<sup>2</sup>＝GM／(25r<sup>2</sup>)。</p>
+<p>該點速度平行長軸；引力指向焦點，與長軸夾角的正弦＝b／a＝3／5，所以垂直速度的分量：</p>
+<p class="eq">a<sub>n，短軸</sub>＝GM／(25r<sup>2</sup>)×3／5＝3GM／(125r<sup>2</sup>)</p>
+<p>近日點引力全為向心：a<sub>n，近</sub>＝GM／r<sup>2</sup>。</p>
+<p class="eq">比值＝3：125</p>
+<p>另法驗算：短軸端點曲率半徑 ρ＝a<sup>2</sup>／b＝25r／3，速率由能量式 v<sup>2</sup>＝GM(2／5r−1／5r)＝GM／(5r)，a<sub>n</sub>＝v<sup>2</sup>／ρ＝GM／(5r)×3／(25r)＝3GM／(125r<sup>2</sup>)，一致。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不要直接用 GM／(5r)<sup>2</sup> 得 1：25——那是總加速度，不是向心（法向）加速度。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-28">
+<header class="qh"><span class="qn">第 28 題（續第 21 題）</span><span class="qtag">曲率半徑</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">行星在『近日點』和『遠日點』的軌道曲率半徑大小比為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_28.jpg" width="1400" height="116" loading="lazy" alt="原考卷 第 28 題（續第 21 題） 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>1：1</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>曲率半徑 ρ＝v<sup>2</sup>／a<sub>n</sub>；橢圓長軸兩端點是對稱的，曲率半徑相同（皆為 b<sup>2</sup>／a）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">ρ<sub>近</sub>：ρ<sub>遠</sub>＝(v<sub>近</sub><sup>2</sup>／a<sub>近</sub>)：(v<sub>遠</sub><sup>2</sup>／a<sub>遠</sub>)＝(81／81)：(1／1)＝1：1</p>
+<p>（v 比 9：1 ⇒ v<sup>2</sup> 比 81：1；向心加速度比 81：1。）</p>
+<p>幾何驗算：ρ＝b<sup>2</sup>／a＝(3r)<sup>2</sup>／5r＝1.8r，兩端相同。</p>
+<p>合理性檢查：橢圓對中心對稱，長軸兩頂點形狀一樣彎，曲率半徑必然相等。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>曲率半徑不是到太陽的距離 r 與 9r；太陽在焦點，不在曲率中心。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-29">
+<header class="qh"><span class="qn">第 29 題（續第 22 題）</span><span class="qtag">圓環軸上的簡諧運動</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">續 22 題，若 L≪R，且太空船沒有偏離對稱軸，請問太空船作 SHM 的週期為＿＿＿＿。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_29.jpg" width="1400" height="62" loading="lazy" alt="原考卷 第 29 題（續第 22 題） 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>T＝2π√(R<sup>3</sup>／GM)</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>小位移時把回復力化成 F＝−kL 的形式，再用 T＝2π√(m／k)。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>L≪R 時 (R<sup>2</sup>＋L<sup>2</sup>)<sup>3/2</sup>≈R<sup>3</sup>：</p>
+<p class="eq">F≈−(GMm／R<sup>3</sup>)L　⇒　k＝GMm／R<sup>3</sup></p>
+<p class="eq">T＝2π√(m／k)＝2π√(R<sup>3</sup>／GM)</p>
+<p>合理性檢查：與太空船質量無關；形式與「半徑 R 圓軌道的週期」相同，單位為 s。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>負號表示力指向環心（回復力）；近似時分子的 L 要保留，只把分母的 L<sup>2</sup> 忽略。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-30">
+<header class="qh"><span class="qn">第 30 題（續第 23 題）</span><span class="qtag">地心隧道的簡諧運動</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">續 23 題，掉落 1280 km 需時＿＿＿＿ s。</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_30.jpg" width="1400" height="62" loading="lazy" alt="原考卷 第 30 題（續第 23 題） 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>t＝800·cos<sup>−1</sup>(0.8) s ≈ 515 s（若取 cos37°＝0.8，約 517 s）</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>隧道內 g 與距地心距離成正比，物體作以地心為中心的簡諧運動，ω＝√(g<sub>0</sub>／R)，振幅＝R。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">ω＝√(g<sub>0</sub>／R)＝√(10／6.4×10<sup>6</sup>)＝√(1.5625×10<sup>−6</sup>)＝1.25×10<sup>−3</sup> rad/s</p>
+<p>從井口（x＝R）靜止釋放：x＝R cosωt。掉落 1280 km 時 x＝5120 km＝0.8R：</p>
+<p class="eq">cosωt＝0.8　⇒　ωt＝cos<sup>−1</sup>0.8≈0.6435 rad（約 37°）</p>
+<p class="eq">t＝0.6435／(1.25×10<sup>−3</sup>)≈515 s</p>
+<p>若用 37°：週期 T＝2π／ω≈5027 s，t＝(37／360)T≈517 s。</p>
+<p>合理性檢查：到地心需 T／4≈1257 s（約 21 分鐘），走了 20% 的距離用了約 41% 的時間，因為一開始速度很慢，合理。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>g 一路在變，不能用 h＝½gt<sup>2</sup>（會得 √(2×1.28×10<sup>6</sup>／10)≈506 s，只是巧合接近，觀念錯誤）。角度要用弧度除以 ω。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="phy-31">
+<header class="qh"><span class="qn">第 31 題（續第 25 題）</span><span class="qtag">說明題：有限大小物體的萬有引力</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">續 25 題，三個力大小關係的理由：</div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/phy_31.jpg" width="1400" height="57" loading="lazy" alt="原考卷 第 31 題（續第 25 題） 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>共線棍：近端增加的引力多於遠端減少的引力，F<sub>2</sub>＞F<sub>1</sub>；垂直棍：各部分距離都 ≥ r 且分力方向互相抵消一部分，F<sub>3</sub>＜F<sub>1</sub>。</div>
+<div class="stu"><b>學生作答</b>未作答</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>用 1／d<sup>2</sup> 的非線性與向量分量兩個角度說明。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>（1）圖 b：把棍子對稱地分成成對的小段，一段在 r−x、一段在 r＋x。兩段平均引力 ∝ ½[1／(r−x)<sup>2</sup>＋1／(r＋x)<sup>2</sup>]，因為 1／d<sup>2</sup> 曲線凹向上，這個平均值大於 1／r<sup>2</sup>。所有成對小段都如此，故 F<sub>2</sub>＞F<sub>1</sub>（定量：F<sub>2</sub>＝Gm<sup>2</sup>／(r<sup>2</sup>−L<sup>2</sup>/4)）。</p>
+<p>（2）圖 c：棍上除中點外各點距離 √(r<sup>2</sup>＋y<sup>2</sup>)＞r，引力較弱；且上下對稱兩段的垂直分力抵消，只剩沿 r 方向分量（再乘 cosθ＜1）。兩個效果都使力變小，故 F<sub>3</sub>＜F<sub>1</sub>（定量：F<sub>3</sub>＝Gm<sup>2</sup>／[r√(r<sup>2</sup>＋L<sup>2</sup>/4)]）。</p>
+<p>（3）只有均勻球體可視為質量集中於球心；棍子不能直接用中點距離代入。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>只寫「因為距離不同」不夠，要說明為什麼 b 會變大（近端主導、1／d<sup>2</sup> 非線性）、c 會變小（距離變大＋方向抵消）。</p></div></div>
+</details>
+</article>
+</div><div class="pager"><a href="index.html">← 二段檢討總覽</a><a href="chem.html">化學二段考卷 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "exam2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("openF"); if (!b) return;
+  if (!document.querySelector("details.formula")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var fs = document.querySelectorAll("details.formula"), anyClosed = [].some.call(fs, function(d){ return !d.open; });
+    fs.forEach(function(d){ d.open = anyClosed; });
+    this.textContent = anyClosed ? "收起全部公式解釋" : "展開全部公式解釋";
+  };
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script>
+<script src="../subjects.js"></script></body></html>

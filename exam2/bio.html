@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生物二段考卷檢討｜高二上二段檢討</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+/* 圖解／動畫解 */
+.viz{margin:10px 16px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.viz-h{padding:3px 14px;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft)}
+.viz-anim .viz-h{color:var(--pr);background:var(--pr-soft)}
+.viz svg{display:block;width:100%;height:auto}
+.viz figcaption{padding:6px 16px 10px;font-size:14.5px;line-height:1.65;color:var(--muted);border-top:1px dashed var(--line)}
+.viz text{font-family:inherit;font-size:16px;fill:var(--ink);stroke:none}
+.viz .tm{fill:var(--muted);font-size:14px}.viz .ts{font-size:13px}.viz .tb{font-weight:700}.viz .tl{font-size:19px}
+.viz .tf{fill:var(--warn)}.viz .tv{fill:var(--ex)}.viz .ta{fill:var(--ok)}.viz .tp{fill:var(--pr)}.viz .tw{fill:var(--sim)}.viz .tc{fill:var(--accent)}
+.viz .o,.viz .axis,.viz .curve,.viz .curve2,.viz .curve3,.viz .curve4,.viz .dim,.viz .hatch,.viz .thin{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.viz .o{stroke:var(--ink);stroke-width:2}
+.viz .thin{stroke:var(--ink);stroke-width:1}
+.viz .axis{stroke:var(--ink);stroke-width:1.6}
+.viz .hatch{stroke:var(--muted);stroke-width:1.5}
+.viz .dim{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+.viz .f{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.viz .fb{fill:var(--ex-soft);stroke:var(--ex);stroke-width:2}
+.viz .fg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.viz .fy{fill:var(--sum-soft);stroke:var(--sum);stroke-width:2}
+.viz .fw{fill:var(--warn-soft);stroke:var(--warn);stroke-width:2}
+.viz .fp{fill:var(--pr-soft);stroke:var(--pr);stroke-width:2}
+.viz .fo{fill:var(--ink);stroke:none}
+.viz .fa{fill:var(--accent);stroke:none}
+.viz .fwo{fill:var(--warn);stroke:none}
+.viz .fxo{fill:var(--ex);stroke:none}
+.viz .fmu{fill:var(--muted);stroke:none}
+.viz .curve{stroke:var(--accent);stroke-width:2.6}
+.viz .curve2{stroke:var(--pr);stroke-width:2.6}
+.viz .curve3{stroke:var(--sim);stroke-width:2.6}
+.viz .curve4{stroke:var(--warn);stroke-width:2.6}
+.viz .dash{stroke-dasharray:6 5}
+.viz .shade{fill:var(--accent);fill-opacity:.18;stroke:none}
+.viz .shade2{fill:var(--warn);fill-opacity:.16;stroke:none}
+.viz [class^="a-"] line{stroke-width:2.6;stroke-linecap:round}
+.viz .a-force line{stroke:var(--warn)}.viz .a-force polygon{fill:var(--warn)}
+.viz .a-vel line{stroke:var(--ex)}.viz .a-vel polygon{fill:var(--ex)}
+.viz .a-acc line{stroke:var(--ok)}.viz .a-acc polygon{fill:var(--ok)}
+.viz .a-ink line{stroke:var(--ink)}.viz .a-ink polygon{fill:var(--ink)}
+.viz .a-mute line{stroke:var(--muted);stroke-width:1.5}.viz .a-mute polygon{fill:var(--muted)}
+.viz .a-pr line{stroke:var(--pr)}.viz .a-pr polygon{fill:var(--pr)}
+.viz .a-sim line{stroke:var(--sim)}.viz .a-sim polygon{fill:var(--sim)}
+.simctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 12px 8px;border-top:1px dashed var(--line)}
+.simctl input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.simctl .stime{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.simnote{padding:2px 16px 8px;font-size:15px;color:var(--ink);min-height:1.6em}
+@media print{.simctl{display:none}}
+.content .eq{font-size:1.05em;text-align:center;margin:10px 0;padding:6px 10px;background:var(--ex-soft);border-radius:10px}
+.content .exp .eq{text-align:left;background:none;padding:0}
+
+.content .qtext{margin:4px 0 10px;line-height:1.85}
+.content .qtext .opts{display:block;margin-top:4px}
+.content details.orig{margin:0 0 10px}
+.content details.orig>summary{cursor:pointer;color:var(--muted);font-size:14px}
+.content .qh .pend{background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.content .pend-note{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0}
+.content .pend-note b{color:var(--warn);margin-right:8px}
+.content .stu{background:var(--sum-soft);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:15px}
+.content .stu b{color:var(--sum);margin-right:8px}
+.content .part{margin:10px 0;padding:8px 12px;border-radius:10px;border-left:4px solid var(--line)}
+.content .part-h{font-weight:700;font-size:14px;margin-bottom:4px}
+.content .part-k{border-color:var(--accent);background:var(--accent-soft)}.content .part-k .part-h{color:var(--accent)}
+.content .part-s{border-color:var(--ex)}.content .part-s .part-h{color:var(--ex)}
+.content .part-t{border-color:var(--warn);background:var(--warn-soft)}.content .part-t .part-h{color:var(--warn)}
+.content .part p{margin:4px 0}
+.content .eq{font-size:1.05em;margin:6px 0;padding:4px 10px;background:var(--ex-soft);border-radius:8px;overflow-x:auto}
+.content .stem{margin:18px 0 10px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--paper)}
+.content .stem-h{font-weight:700;color:var(--sum);margin-bottom:4px}
+.content table{max-width:100%;overflow-x:auto;display:block}
+</style></head>
+<body>
+<button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">高二上二段檢討<small>各科題目・答案・詳解</small></a><div class="nch">段考科目</div><ul><li><a href="phy.html"><span>物</span>物理二段考卷</a></li><li><a href="chem.html"><span>化</span>化學二段考卷</a></li><li><a class="on" href="bio.html"><span>生</span>生物二段考卷</a><ul class="subtoc"><li><a href="#s1">一、單選題（每題 1.5 分）</a></li><li><a href="#s5">閱讀題（單選 1.5 分；多選 2.5 分，錯 1 項扣 1 分，錯 2 項扣 2 分，錯 3 項以上扣 2.5 分）</a></li><li><a href="#s6">多選題（2.5 分；錯 1 項扣 1 分，錯 2 項扣 2 分，錯 3 項以上扣 2.5 分）</a></li></ul></li><li><a href="earth.html"><span>地</span>地科二段考卷</a></li></ul><div class="nch">其他</div><ul><li><a href="../index.html"><span>⌂</span>回科目首頁</a></li></ul></nav><main class="main"><header class="uh"><div class="crumb">高二上二段檢討・遺傳學・DNA 構造與複製・基因表現・基因轉殖（單選＋閱讀題＋多選）</div>
+<h1><span class="uid">生</span>生物 二段考卷：逐題答案與詳解</h1>
+<div class="tools"><span class="cnt">共 56 題</span><button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button><button id="onlyMarked">只看☆標記題</button></div></header>
+<div class="content">
+<h2 class="section" id="s1">一、單選題（每題 1.5 分）</h2>
+<p>範圍：第二章（遺傳）。本區段為考卷第 1–37 題，全部是單選題。</p>
+
+<section class="stem" id="bio-g1-4"><div class="stem-h">題組 1–4 共同題幹</div><div class="qtext"><p>「DNA 粗萃取」需要用到的材料如【表一】。回答 1 至 4 題。</p>
+<p>【表一】(A) 奇異果汁　(B) 鳳梨汁　(C) 5M 食鹽水　(D) 95% 冰酒精　(E) 洗碗精</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_g1-4.jpg" width="1323" height="288" loading="lazy" alt="原考卷 題組 1–4 共同題幹 第1頁"></div></details></section>
+
+<article class="q" id="bio-1">
+<header class="qh"><span class="qn">第 1 題</span><span class="qtag">DNA 粗萃取：清潔劑</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">何項的功能是「去除細胞膜和核膜」？（選項見【表一】）<span class="opts">(A) 奇異果汁　(B) 鳳梨汁　(C) 5M 食鹽水　(D) 95% 冰酒精　(E) 洗碗精</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_1.jpg" width="976" height="61" loading="lazy" alt="原考卷 第 1 題 第1頁"><img class="qimg" src="img/bio_1_2.jpg" width="248" height="260" loading="lazy" alt="原考卷 第 1 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(E)</div>
+<div class="stu"><b>學生作答</b>(E) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>細胞膜、核膜的主成分是磷脂質雙層，要用「清潔劑（界面活性劑）」把膜溶掉，DNA 才放得出來。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>DNA 藏在細胞核裡，外面隔著細胞膜和核膜兩層膜。膜是磷脂質構成的，跟油脂很像；洗碗精能把油污溶解分散，同樣也能把磷脂質膜瓦解。</p>
+<p>(A)(B) 果汁提供蛋白酶（或作為萃取材料），不是溶膜；(C) 食鹽水是讓 DNA 與蛋白質分開；(D) 冰酒精是讓 DNA 析出。所以答 (E)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「破膜＝洗碗精」「析出＝冰酒精」「鬆開蛋白質＝食鹽水」「分解蛋白質＝蛋白酶（鳳梨汁）」四個功能一對一記清楚，題組 1–4 就是在考這張對照表。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-2">
+<header class="qh"><span class="qn">第 2 題</span><span class="qtag">DNA 粗萃取：蛋白酶</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">何項的功能是「提供蛋白酶，分解蛋白質」？（選項見【表一】）<span class="opts">(A) 奇異果汁　(B) 鳳梨汁　(C) 5M 食鹽水　(D) 95% 冰酒精　(E) 洗碗精</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_2.jpg" width="976" height="54" loading="lazy" alt="原考卷 第 2 題 第1頁"><img class="qimg" src="img/bio_2_2.jpg" width="248" height="260" loading="lazy" alt="原考卷 第 2 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>鳳梨含有鳳梨蛋白酶，可以分解和 DNA 纏在一起的蛋白質（組蛋白等），讓萃出的 DNA 比較純。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>染色質是 DNA 纏繞在組蛋白上形成的。實驗中加入鳳梨汁，利用其中的蛋白酶把蛋白質切碎，減少蛋白質雜質。</p>
+<p>本實驗的課本版本是以奇異果（或香蕉等）當作萃取 DNA 的材料來源，鳳梨汁才是「提供蛋白酶」的試劑，所以答 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>奇異果其實也含蛋白酶，但在這個實驗流程裡，它的角色是「被萃取 DNA 的材料」；題目問的是實驗中專門用來提供蛋白酶的試劑，選鳳梨汁。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-3">
+<header class="qh"><span class="qn">第 3 題</span><span class="qtag">DNA 粗萃取：冰酒精</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">何項的功能是「與 DNA 不相溶而析出粗 DNA」？（選項見【表一】）<span class="opts">(A) 奇異果汁　(B) 鳳梨汁　(C) 5M 食鹽水　(D) 95% 冰酒精　(E) 洗碗精</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_3.jpg" width="976" height="52" loading="lazy" alt="原考卷 第 3 題 第1頁"><img class="qimg" src="img/bio_3_2.jpg" width="248" height="260" loading="lazy" alt="原考卷 第 3 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>DNA 溶於水（鹽水）但不溶於酒精；沿杯壁緩緩加入冰酒精，DNA 會在兩層交界處析出成白色絲狀物。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>前面的步驟把 DNA 溶在鹽水溶液裡。加入 95% 酒精後，DNA 不溶於酒精而沉澱析出，可用玻棒捲起。</p>
+<p>用「冰」酒精的原因：低溫可降低酵素（DNA 分解酶）活性，也使 DNA 更容易析出。所以答 (D)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>酒精要「沿杯壁慢慢倒」形成分層，不要攪拌混勻，否則 DNA 絲狀物會被打斷、不好收集。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-4">
+<header class="qh"><span class="qn">第 4 題</span><span class="qtag">DNA 粗萃取：食鹽水</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">何項的功能是「溶解染色質，並鬆開染色質的 DNA 和蛋白質」？（選項見【表一】）<span class="opts">(A) 奇異果汁　(B) 鳳梨汁　(C) 5M 食鹽水　(D) 95% 冰酒精　(E) 洗碗精</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_4.jpg" width="1141" height="51" loading="lazy" alt="原考卷 第 4 題 第1頁"><img class="qimg" src="img/bio_4_2.jpg" width="248" height="260" loading="lazy" alt="原考卷 第 4 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>看不清（似先寫 (B) 後劃掉，旁邊另一字跡疑為 (C) 但也被劃過）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>高濃度食鹽水中的離子會干擾 DNA（帶負電）與組蛋白（帶正電）間的吸引力，使兩者鬆開，DNA 溶入鹽水中。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>DNA 的磷酸骨架帶負電，組蛋白帶正電，兩者靠靜電吸引緊緊纏在一起。加入高濃度的 Na<sup>+</sup>、Cl<sup>−</sup> 後，離子包圍這些電荷，削弱兩者的吸引，DNA 就從蛋白質上鬆脫並溶解在鹽水裡。</p>
+<p>所以「溶解染色質、鬆開 DNA 和蛋白質」的是 (C) 5M 食鹽水。(B) 鳳梨汁是「分解」蛋白質，不是「鬆開」。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「鬆開」（食鹽水）和「分解」（蛋白酶）很容易混淆：鹽水只是讓兩者分開，蛋白質沒被切斷；蛋白酶才會把蛋白質切成小片段。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-5">
+<header class="qh"><span class="qn">第 5 題</span><span class="qtag">DNA 粗萃取：「粗」的意義</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">「DNA 粗萃取」的「粗」字何意？<span class="opts">(A) 本實驗所萃取的 DNA 條狀物，其粗細比較粗　(B) 本實驗所使用的萃取方法，是比較粗糙的　(C) 本實驗所萃取的條狀物，不純為 DNA，還參有雜質</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_5.jpg" width="1339" height="154" loading="lazy" alt="原考卷 第 5 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>「粗萃取」指產物純度不高：析出的白色絲狀物以 DNA 為主，但還混有蛋白質、RNA、多醣等雜質。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：DNA 分子本身極細，肉眼看到的絲狀物是許多 DNA 分子聚集纏繞的結果，「粗」不是指粗細。</p>
+<p>(B) 錯：題意不在評價方法好壞。</p>
+<p>(C) 對：家用材料（洗碗精、鳳梨汁、鹽水、酒精）無法徹底去除其他分子，所以得到的是「粗」DNA。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>化學裡「粗產物」都是指「未純化」，不是物理上的粗細。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-6">
+<header class="qh"><span class="qn">第 6 題</span><span class="qtag">遺傳學史：孟德爾</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">【圖 6】（一位戴眼鏡、穿神職服裝的十九世紀男子肖像）科學家名稱？<span class="opts">(A) 孟德爾　(B) 華生　(C) 克里克</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_6.jpg" width="1025" height="61" loading="lazy" alt="原考卷 第 6 題 第1頁"><img class="qimg" src="img/bio_6_2.jpg" width="281" height="358" loading="lazy" alt="原考卷 第 6 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>認識遺傳學重要人物：孟德爾（豌豆雜交、遺傳法則）、華生與克里克（DNA 雙股螺旋模型）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>圖中是 19 世紀的修道士形象，即奧地利修道院的孟德爾，他在修道院花園以豌豆做雜交實驗，1865 年發表遺傳法則。華生、克里克是 1953 年提出 DNA 雙螺旋結構的 20 世紀科學家，照片風格完全不同。答 (A)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>順便記年代：孟德爾 1865 → 薩登、包法利染色體學說 1902–1903 → 摩根果蠅性聯遺傳 1910 → 華生、克里克 DNA 模型 1953。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-7">
+<header class="qh"><span class="qn">第 7 題</span><span class="qtag">孟德爾：豌豆的優點</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">以豌豆為材料，是孟德爾實驗成功主因。豌豆特性敘述，何項<u>錯誤</u>？<span class="opts">(A) 同一種性狀只有「兩種」表徵，容易記錄實驗數據　(B) 生命世代「長」，可做長期、完整的觀察　(C)「自花」授粉，能確定實驗材料是純品系</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_7.jpg" width="1025" height="217" loading="lazy" alt="原考卷 第 7 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>豌豆適合做遺傳實驗的原因：性狀對比明顯、自花授粉易得純品系、世代短、子代數量多。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對：例如種子只有圓或皺、花只有紫或白，容易分類計數。</p>
+<p>(B) 錯：豌豆是一年生植物，世代「短」，才能在幾年內觀察很多代。世代長反而不利於遺傳研究。</p>
+<p>(C) 對：豌豆自花授粉（且花瓣包住雌雄蕊），自然狀態下多為純品系；也可人工去雄做異花授粉控制雜交。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>好的遺傳材料都是「世代短、子代多」：豌豆、果蠅、細菌皆如此。看到「世代長」就要警覺。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-8">
+<header class="qh"><span class="qn">第 8 題</span><span class="qtag">豌豆性狀的顯隱性</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">豌豆性狀的顯隱性敘述，何項<u>錯誤</u>？<span class="opts">(A) 紫花顯性，白花隱性　(B) 綠種子顯性，黃種子隱性　(C) 高莖顯性，矮莖隱性　(D) 圓種子顯性，皺種子隱性</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_8.jpg" width="1372" height="114" loading="lazy" alt="原考卷 第 8 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>記住孟德爾七對性狀的顯隱性，其中種子顏色是「黃色顯性、綠色隱性」。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A)(C)(D) 都正確。(B) 顛倒了：豌豆子葉（種子）顏色黃色對綠色為顯性，純種黃 × 純種綠，F1 全為黃色。所以錯誤的是 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>豆莢顏色則是「綠色顯性、黃色隱性」，與種子顏色相反，最容易搞混。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-9">
+<header class="qh"><span class="qn">第 9 題</span><span class="qtag">試交的定義</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">何項意指「一個不明基因型個體與一個隱性同型合子（aa）個體交配或授粉」？（103 學測 7 題）<span class="opts">(A) 試交　(B) 互交　(C) 自交　(D) 雜交</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_9.jpg" width="1372" height="113" loading="lazy" alt="原考卷 第 9 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>試交（測交）：以隱性同型合子與未知個體交配，從子代表現型推知未知個體的基因型。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>aa 只能提供 a 配子，子代表現型就完全反映未知個體所給的配子：子代全顯性→未知者為 AA；顯：隱＝1：1→未知者為 Aa。這就是 (A) 試交。</p>
+<p>(B) 互交：雙方交換父母本角色再做一次；(C) 自交：同一個體（或同基因型）自己授粉；(D) 雜交：不同品系或基因型個體交配的總稱。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>試交對象一定是「隱性同型合子」，不是隨便找一個個體交配。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-10">
+<header class="qh"><span class="qn">第 10 題</span><span class="qtag">遺傳的染色體學說</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">薩登、包法利的「遺傳的染色體學說」敘述，何者正確？（100 指考 4 題）<span class="opts">(A) 推測孟德爾遺傳因子位於染色體上　(B) 描述基因控制遺傳性狀　(C) 描述同源染色體聯會　(D) 推測染色體變異影響個體性狀</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_10.jpg" width="1372" height="156" loading="lazy" alt="原考卷 第 10 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(D) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>染色體學說的核心：減數分裂時染色體的行為與孟德爾遺傳因子的行為平行，因此推測「遺傳因子在染色體上」。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對：薩登（觀察蝗蟲）與包法利（觀察海膽）發現染色體成對、配子中減半、受精後恢復成對，正好與孟德爾的遺傳因子一致，因而推論遺傳因子位於染色體上。</p>
+<p>(B) 錯：「基因控制性狀」是孟德爾因子概念及後來分子生物學的內容，不是此學說的主旨。</p>
+<p>(C) 錯：聯會是細胞學觀察到的現象，學說是用這類觀察來推論，並非「描述聯會」本身。</p>
+<p>(D) 錯：染色體變異影響性狀屬於後來的突變研究。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>學說的關鍵字是「推測因子在染色體上」；真正以實驗證明基因在染色體上的是摩根（果蠅白眼性聯遺傳）。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-11">
+<header class="qh"><span class="qn">第 11 題</span><span class="qtag">孟德爾法則與減數分裂</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">薩登、包法利觀察減數分裂形成配子時，染色體的移動現象，提出「遺傳的染色體學說」，聲援孟德爾的想像。孟德爾遺傳學與減數分裂的配對，何項<u>錯誤</u>？<span class="opts">(A) 形成配子時，成對的染色體分離到不同的配子中　(B) 第一次減數分裂呈現分離律　(C) 不同對的染色體，能在配子中自由組合　(D) 第二次減數分裂呈現獨立分配律</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_11.jpg" width="1372" height="220" loading="lazy" alt="原考卷 第 11 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(C) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>分離律與獨立分配律都發生在「第一次減數分裂」：同源染色體分離（分離律），而不同對同源染色體在赤道板的排列方向互不影響（獨立分配律）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對：同源染色體分開進入不同配子，對應等位基因分離。</p>
+<p>(B) 對：同源染色體在減數分裂 I 後期分離，等位基因隨之分開。</p>
+<p>(C) 對：不同對染色體各自獨立分配，對應獨立分配律。</p>
+<p>(D) 錯：減數分裂 II 分開的是「姊妹染色分體」，兩者帶的基因相同（不考慮互換），無法造成不同對基因的重新組合。獨立分配律發生在減數分裂 I。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>看到「第二次減數分裂」就想「姊妹分體分開，像有絲分裂」，與孟德爾兩大法則無關。(C) 是正確敘述，本身就是獨立分配律的染色體解釋。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-12">
+<header class="qh"><span class="qn">第 12 題</span><span class="qtag">試交判斷基因型</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">一株高莖紫花豌豆經試交，子代高莖：矮莖＝1：1，此高莖紫花豌豆的基因型？（103 指考 8 題）<span class="opts">(A) TT　(B) Tt　(C) tt</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_12.jpg" width="1372" height="108" loading="lazy" alt="原考卷 第 12 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>試交子代顯：隱＝1：1，表示受測個體為異型合子。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>試交是與 tt 交配。若受測者為 TT，子代全為 Tt（全高莖）；若為 Tt，產生 T、t 兩種配子各半，子代 Tt：tt＝1：1，即高：矮＝1：1。</p>
+<p class="eq">Tt × tt → 1 Tt（高）：1 tt（矮）</p>
+<p>(C) tt 本身是矮莖，與「高莖」矛盾。答 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>題目只問莖高的基因（T/t），花色是干擾資訊，不必理會。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-13">
+<header class="qh"><span class="qn">第 13 題</span><span class="qtag">不完全顯性</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">純品系紅花與黃花授粉，第一子代全橙花。第一子代自花授粉，第二子代有紅花、橙花、黃花。此花色遺傳為？<span class="opts">(A) 完全顯性（孟德爾標準版）　(B) 不完全顯性（半顯性）　(C) 共顯性（等顯性）　(D) 多基因遺傳</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_13.jpg" width="1372" height="166" loading="lazy" alt="原考卷 第 13 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>異型合子表現出介於兩親之間的「中間型」→ 不完全顯性。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>紅 × 黃 → F1 全橙（介於紅與黃之間的混合色），F2 又分離出紅、橙、黃三種，表示由一對等位基因控制，且兩者都不能完全遮蓋對方，是 (B) 不完全顯性。</p>
+<p>(A) 完全顯性的 F1 會和其中一個親代相同。(C) 共顯性是兩種性狀「同時、各自完整地」出現（如 AB 血型、紅白斑點花），不是混成中間色。(D) 多基因遺傳會出現連續分布的多種表現型。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>中間色＝不完全顯性；兩色並存（斑點、花斑）＝共顯性。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-14">
+<header class="qh"><span class="qn">第 14 題</span><span class="qtag">不完全顯性的 F2 比例</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">承上題，第二子代紅花：橙花：黃花的比例？<span class="opts">(A) 1：1：1　(B) 1：2：1　(C) 3：2：1　(D) 9：3：1</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_14.jpg" width="1372" height="84" loading="lazy" alt="原考卷 第 14 題 第1頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>不完全顯性時，基因型比＝表現型比＝1：2：1。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>設紅 RR、黃 rr，F1 為 Rr（橙）。F1 自交：</p>
+<p class="eq">Rr × Rr → 1 RR（紅）：2 Rr（橙）：1 rr（黃）</p>
+<p>因為 Rr 有自己的表現型（橙），三種基因型就對應三種表現型，比例 1：2：1。答 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>完全顯性時 RR 與 Rr 表現相同，才合併成 3：1；不完全顯性不能合併。9：3：1 是兩對基因的雙因子雜交比例。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-15">
+<header class="qh"><span class="qn">第 15 題</span><span class="qtag">X 性聯遺傳的傳遞</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">男性的紅綠色盲基因，遺傳給子代機率的敘述，何項正確？（101 指考 3 題）<span class="opts">(A) 女兒得到該基因機率 50%　(B) 兒子得到該基因機率 50%　(C) 女兒得到該基因機率 100%　(D) 兒子得到該基因機率 100%</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_15.jpg" width="1339" height="161" loading="lazy" alt="原考卷 第 15 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(A) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>紅綠色盲基因在 X 染色體上。父親只有一條 X，必定傳給每個女兒；給兒子的則是 Y。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>色盲男性的性染色體為 X<sup>b</sup>Y。</p>
+<p>生女兒：父親一定提供 X → 女兒 100% 得到 X<sup>b</sup>。</p>
+<p>生兒子：父親一定提供 Y → 兒子 0% 從父親得到該基因。</p>
+<p>所以 (C) 正確；(A)(B)(D) 都錯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「女兒得到基因」≠「女兒是色盲」：女兒還有母親給的一條 X，若母親給正常 X<sup>B</sup>，女兒是攜帶者（X<sup>B</sup>X<sup>b</sup>）而非患者。題目問的是「得到該基因」的機率。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-16">
+<header class="qh"><span class="qn">第 16 題</span><span class="qtag">摩根與果蠅</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">何項是摩根發現性聯遺傳的材料？<span class="opts">(A) 果蠅　(B) DNA　(C) 豌豆　(D) 蜥蜴</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_16.jpg" width="1339" height="56" loading="lazy" alt="原考卷 第 16 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>摩根以果蠅白眼突變的雜交實驗，發現性聯遺傳，並證明基因位於染色體上。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>果蠅世代短（約兩週一代）、子代多、染色體只有 4 對、容易飼養，是理想的遺傳材料。摩根發現白眼性狀與性別相關，推論白眼基因位於 X 染色體上。答 (A)。(C) 豌豆是孟德爾的材料；(B) DNA 不是生物材料。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>人物與材料配對：孟德爾—豌豆；摩根—果蠅；薩登—蝗蟲；包法利—海膽。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-17">
+<header class="qh"><span class="qn">第 17 題</span><span class="qtag">ABO 血型的本質</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">人類 ABO 血型的性狀是什麼？<span class="opts">(A) 血糖　(B) 血漿蛋白　(C) 白血球的抗體　(D) 紅血球細胞膜上的醣類</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_17.jpg" width="1339" height="105" loading="lazy" alt="原考卷 第 17 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>ABO 血型由紅血球膜表面的醣類抗原（A 抗原、B 抗原）決定。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>I<sup>A</sup>、I<sup>B</sup> 基因各自製造一種酵素，在紅血球膜表面的醣鏈末端加上不同的醣分子，形成 A 抗原或 B 抗原；i 基因產物無作用，所以 O 型沒有 A、B 抗原。因此 ABO 血型這個「性狀」指的是 (D) 紅血球細胞膜上的醣類。</p>
+<p>(A) 血糖與血型無關；(B)(C) 血漿中的抗 A、抗 B 抗體是「抗體」，由漿細胞製造，不是血型本身。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>基因不直接是醣，基因→酵素→決定醣的種類，這是「基因透過酵素控制性狀」的好例子。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-18">
+<header class="qh"><span class="qn">第 18 題</span><span class="qtag">核型判讀</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">某人的細胞染色體核型資料如【圖 18】，何項敘述<u>錯誤</u>？（97 指考 20 題）<br>【圖 18】核型圖排出編號 1～23 的 23 對染色體，每號皆為 2 條；第 21 號為 2 條；第 23 號的兩條大小明顯不同（一大一小）。<span class="opts">(A) 共有 23 對體染色體　(B) 此人為男性　(C) 未患唐氏症　(D) 此細胞不是配子</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_18.jpg" width="1339" height="107" loading="lazy" alt="原考卷 第 18 題 第2頁"><img class="qimg" src="img/bio_18_2.jpg" width="595" height="218" loading="lazy" alt="原考卷 第 18 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>人類 46 條染色體＝22 對體染色體＋1 對性染色體；從第 23 對判斷性別，從第 21 對判斷唐氏症。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：圖中 23 對中只有 1～22 號是體染色體，第 23 對是性染色體，所以體染色體是 22 對。</p>
+<p>(B) 對：第 23 對兩條一大一小，大的是 X、小的是 Y，XY 為男性。</p>
+<p>(C) 對：第 21 號只有 2 條（唐氏症為 21 號三條）。</p>
+<p>(D) 對：染色體成對（2n＝46），是二倍體細胞；配子為單倍體（n＝23），不會成對。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「23 對染色體」對，「23 對體染色體」錯，差一個「體」字就要小心。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-19">
+<header class="qh"><span class="qn">第 19 題</span><span class="qtag">族譜判斷遺傳模式</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">某遺傳疾病族譜如【圖 19】。○代表女性，□男性，●、■代表遺傳病患。此病的遺傳模式？（96 指考 28 題）<br>【圖 19】第一代：I（正常男）× J（患病女）。子代：L（患病男，與正常女 K 婚配，生正常兒子 Q）、M（正常男，與正常女 N 婚配，生正常女兒 R）、O（正常女，與正常男 P 婚配，生患病女兒 S）。<span class="opts">(A) X 性聯隱性　(B) X 性聯顯性　(C) 體染色體隱性　(D) 體染色體顯性</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_19.jpg" width="1289" height="166" loading="lazy" alt="原考卷 第 19 題 第2頁"><img class="qimg" src="img/bio_19_2.jpg" width="479" height="281" loading="lazy" alt="原考卷 第 19 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(A) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>判斷族譜的兩個關鍵口訣：「無中生有為隱性」；「隱性遺傳中，女兒患病而父親正常 → 不是 X 性聯，是體染色體」。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>第一步：看 O（正常）× P（正常）生出 S（患病女兒）。雙親都正常卻生出患者，表示雙親都是攜帶者 → 此病為「隱性」。(B)(D) 顯性排除。</p>
+<p>第二步：若為 X 性聯隱性，女兒 S 要患病（X<sup>a</sup>X<sup>a</sup>）必須從父親 P 得到 X<sup>a</sup>，則 P 應為 X<sup>a</sup>Y 而患病；但 P 正常，矛盾 → 排除 (A)。</p>
+<p>再補充驗證：J 若為 X 性聯隱性患者（X<sup>a</sup>X<sup>a</sup>），她的所有兒子都應患病，但兒子 M 正常，同樣矛盾。</p>
+<p>所以答 (C) 體染色體隱性：設 J 為 aa、I 為 Aa，可生出 L（aa）、M（A_）、O（Aa）；O（Aa）× P（Aa）可生 S（aa），全部吻合。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>看到「母親患病、兒子患病」就直覺選 X 性聯隱性是最常見的錯誤。要找「能排除」的個體：正常父親的患病女兒、患病母親的正常兒子，都能直接否定 X 性聯隱性。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-20">
+<header class="qh"><span class="qn">第 20 題</span><span class="qtag">多基因遺傳計算</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">南瓜果實重量為多基因遺傳，由兩對基因控制。南瓜果實表現型最重 12 公斤，其基因型 AABB，可推論每個顯性基因的表現型為 3 公斤；最輕 8 公斤，基因型 aabb。哪些敘述正確？<span class="opts">(A) 每個隱性基因的表現型為 1 公斤　(B) Aabb 的表現型為 7 公斤　(C) AABb 的表現型為 11 公斤</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_20.jpg" width="1339" height="208" loading="lazy" alt="原考卷 第 20 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>題目設定的「加成模型」：果實重量＝各等位基因貢獻的總和，四個等位基因各自貢獻一個固定重量。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>AABB＝12 公斤，四個顯性基因 → 每個顯性基因 12 ÷ 4＝3 公斤。</p>
+<p>aabb＝8 公斤，四個隱性基因 → 每個隱性基因 8 ÷ 4＝2 公斤。所以 (A)「1 公斤」錯。</p>
+<p class="eq">(B) Aabb＝3＋2＋2＋2＝9 公斤（不是 7）→ 錯</p>
+<p class="eq">(C) AABb＝3＋3＋3＋2＝11 公斤 → 對</p>
+<p>答 (C)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>最常見錯誤是以為隱性基因貢獻 0，或把 aabb 的 8 公斤當「基礎重」再加顯性。務必依照題目給的模型：「每個顯性 3 公斤」，那每個隱性就是 8 ÷ 4＝2 公斤。也可用規律檢查：每把一個 a 換成 A 多 1 公斤，Aabb＝8＋1＝9、AABb＝8＋3＝11。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-21">
+<header class="qh"><span class="qn">第 21 題</span><span class="qtag">含氮鹼基名稱</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">含氮鹼基 C 的中文名稱？<span class="opts">(A) 腺嘌呤　(B) 胸腺嘧啶　(C) 鳥糞嘌呤　(D) 胞嘧啶</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_21.jpg" width="1339" height="51" loading="lazy" alt="原考卷 第 21 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>五種含氮鹼基：A 腺嘌呤、G 鳥糞嘌呤、C 胞嘧啶、T 胸腺嘧啶、U 尿嘧啶。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>C＝Cytosine＝胞嘧啶，答 (D)。(A) 是 A，(B) 是 T，(C) 是 G。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>嘌呤（雙環）：A、G；嘧啶（單環）：C、T、U。記法：「嘌呤是 AG（阿姐），兩個環」。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-22">
+<header class="qh"><span class="qn">第 22 題</span><span class="qtag">核苷酸種類數</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">人體內組成 DNA 和 RNA 的核苷酸分子，共有幾種？（102 指考 18 題）<span class="opts">(A) 4　(B) 8　(C) 10　(D) 20</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_22.jpg" width="1339" height="98" loading="lazy" alt="原考卷 第 22 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>核苷酸＝磷酸＋五碳糖＋含氮鹼基；DNA 與 RNA 的五碳糖不同，所以核苷酸要分開算。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>DNA 核苷酸：去氧核糖 ＋ A、T、C、G → 4 種。</p>
+<p>RNA 核苷酸：核糖 ＋ A、U、C、G → 4 種。</p>
+<p class="eq">4 ＋ 4 ＝ 8 種</p>
+<p>答 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>若問「含氮鹼基有幾種」答案是 5（A、T、C、G、U）；問「核苷酸有幾種」則是 8，因為含 A 的去氧核苷酸與含 A 的核糖核苷酸是不同分子。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-23">
+<header class="qh"><span class="qn">第 23 題</span><span class="qtag">核苷酸的構造</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">核酸的基本單位如【圖 23】，何項敘述正確？<br>【圖 23】核苷酸示意圖：甲為左側圓形，連接中間的五角形乙，乙再連接右側的雙環構造丙。<span class="opts">(A) 甲：磷酸　(B) 乙：含氮鹼基　(C) 丙：雙糖　(D) 甲乙丙合稱：核酸</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_23.jpg" width="1025" height="117" loading="lazy" alt="原考卷 第 23 題 第2頁"><img class="qimg" src="img/bio_23_2.jpg" width="496" height="248" loading="lazy" alt="原考卷 第 23 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(D) ✘（字跡疑似 D，看不太清）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>核苷酸三部分：磷酸（常畫成圓）＋五碳糖（五角形）＋含氮鹼基（單環或雙環）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對：甲（圓形）是磷酸。</p>
+<p>(B) 錯：乙（五角形）是五碳糖（核糖或去氧核糖），不是鹼基。</p>
+<p>(C) 錯：丙（雙環）是含氮鹼基（嘌呤），不是雙糖。</p>
+<p>(D) 錯：甲乙丙合稱「核苷酸」；許多核苷酸連成長鏈才是「核酸」。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「核苷酸」是單體，「核酸」是聚合物，就像「胺基酸」與「蛋白質」的關係。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-24">
+<header class="qh"><span class="qn">第 24 題</span><span class="qtag">染色體構造：核小體</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">染色體由 DNA 和蛋白質組成，【圖 24】哪些構造為 DNA？<br>【圖 24】核小體示意圖：甲指向纏繞在珠狀團塊外圍的細線；乙指向由多顆小球組成的團塊（核心）；丙指向連接線上的一顆小圓球。<span class="opts">(A) 甲　(B) 甲乙　(C) 甲乙丙　(D) 乙丙</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_24.jpg" width="1256" height="115" loading="lazy" alt="原考卷 第 24 題 第2頁"><img class="qimg" src="img/bio_24_2.jpg" width="364" height="246" loading="lazy" alt="原考卷 第 24 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(C) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>核小體＝DNA 纏繞在組蛋白八聚體上；纏繞的「線」是 DNA，被纏的「珠子」是組蛋白（蛋白質）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>甲：纏繞在外圍的細線 → DNA。</p>
+<p>乙：由 8 顆小球組成的核心 → 組蛋白八聚體（蛋白質）。</p>
+<p>丙：連接 DNA 上的單顆小球 → 另一種組蛋白（H1，負責固定 DNA 進出核小體處），也是蛋白質。</p>
+<p>所以只有甲是 DNA，答 (A)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>丙的指線指的是「小圓球」而不是連接用的細線；細線（連接 DNA）是 DNA，但小球是蛋白質。看圖要看清指線末端碰到哪裡。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-25">
+<header class="qh"><span class="qn">第 25 題</span><span class="qtag">DNA 雙螺旋圖判讀</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">【圖 25】括弧段雙股 DNA 共含有多少個含氮鹼基？（101 學測 44 題）<br>【圖 25】DNA 雙股螺旋示意圖，括弧範圍內畫有 8 條橫檔（每條橫檔由兩段相接而成，代表一個鹼基對）。<span class="opts">(A) 0　(B) 8　(C) 16　(D) 20</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_25.jpg" width="1322" height="105" loading="lazy" alt="原考卷 第 25 題 第2頁"><img class="qimg" src="img/bio_25_2.jpg" width="231" height="412" loading="lazy" alt="原考卷 第 25 題 第2頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(B) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>雙螺旋中每一條「橫檔」是一個鹼基對，由兩個含氮鹼基（各來自一股）配對而成。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>數括弧範圍內的橫檔：共 8 條，即 8 個鹼基對。</p>
+<p class="eq">8 對 × 2 個／對＝16 個含氮鹼基</p>
+<p>答 (C)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>只數橫檔數就選 8 是陷阱：題目問的是「含氮鹼基」，每檔由兩個鹼基組成（圖中每檔中間有接合的凹凸處，就是兩個鹼基的交界）。(D) 20 是誤用「螺旋一圈約 10 個鹼基對」的課本數據，要以圖為準。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-26">
+<header class="qh"><span class="qn">第 26 題</span><span class="qtag">氫鍵數計算</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">已知 A 和 T 之間可形成兩條氫鍵，C 和 G 之間可形成三條氫鍵。一股 DNA 的序列為 AAGTCGCATCTCAT，則該段 DNA 兩股間有多少氫鍵？（101 學測 45 題）<span class="opts">(A) 14　(B) 34　(C) 42　(D) 46</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_26.jpg" width="1355" height="156" loading="lazy" alt="原考卷 第 26 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>一股序列決定互補股，兩股間氫鍵數＝A–T 對數 × 2 ＋ C–G 對數 × 3。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>序列共 14 個鹼基，就有 14 個鹼基對。逐一分類：</p>
+<p>A：位置 1、2、8、13 → 4 個；T：位置 4、9、11、14 → 4 個；共 8 個 A/T → 8 對 A–T。</p>
+<p>G：位置 3、6 → 2 個；C：位置 5、7、10、12 → 4 個；共 6 個 C/G → 6 對 C–G。</p>
+<p class="eq">氫鍵數＝8 × 2 ＋ 6 × 3＝16 ＋ 18＝34</p>
+<p>答 (B)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不要把另一股再算一次：鹼基對數就是單股的鹼基數，氫鍵是「配對之間」才有的。(C) 42＝14 × 3 是全部當 C–G 算的錯誤。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-27">
+<header class="qh"><span class="qn">第 27 題</span><span class="qtag">細胞分化與基因表現</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">為什麼妳／你的皮膚細胞和肌肉細胞的功能不同？<span class="opts">(A) 基因的數目不同　(B) 基因的類型不同　(C) 兩者基因相同，但染色體上的基因順序不同　(D) 兩者整體基因相同，但轉錄不同的特定基因</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_27.jpg" width="1355" height="156" loading="lazy" alt="原考卷 第 27 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>同一個體的體細胞都由受精卵經有絲分裂而來，基因組相同；細胞分化是「選擇性表現（轉錄）不同基因」的結果。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A)(B) 錯：有絲分裂把相同的 DNA 複製分給子細胞，所以基因數目和種類都一樣。</p>
+<p>(C) 錯：基因在染色體上的排列順序也相同。</p>
+<p>(D) 對：皮膚細胞大量轉錄角蛋白等基因，肌肉細胞則轉錄肌動蛋白、肌凝蛋白等基因，產生不同蛋白質，功能就不同。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>分化不是「丟掉」基因，而是「開關」不同基因；所以複製羊桃莉能用乳腺細胞的核發育成完整個體。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-28">
+<header class="qh"><span class="qn">第 28 題</span><span class="qtag">半保留複製</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">實線為舊股，虛線為新股。何項可表示「半保留複製」的涵義？<br>（A）一個雙股分子兩股皆為實線，另一個兩股皆為虛線。（B）每個雙股分子前半段兩股皆實線、後半段兩股皆虛線（新舊片段混雜）。（C）兩個雙股分子都是一股實線、一股虛線。<span class="opts">(A) 圖 A　(B) 圖 B　(C) 圖 C</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_28.jpg" width="1355" height="204" loading="lazy" alt="原考卷 第 28 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>半保留複製：DNA 兩股分開，各自當模板合成新股，所以每個子代 DNA 都是「一條舊股＋一條新股」。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 一個全舊、一個全新：這是「保留型複製」模型，錯。</p>
+<p>(B) 新舊片段混在同一股上：這是「分散型複製」模型，錯。</p>
+<p>(C) 每個雙股都是一實一虛，即一舊一新：正確，為半保留複製（梅塞爾森與史塔爾以 <sup>15</sup>N／<sup>14</sup>N 實驗證實）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「半保留」保留的是「一半（一條舊股）」，不是保留「半個分子的長度」。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-29">
+<header class="qh"><span class="qn">第 29 題</span><span class="qtag">轉錄的鹼基配對</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">DNA 片段 -AGTC-，可轉錄生成哪一 RNA 片段？（97 學測 59 題）<span class="opts">(A) -AGTC-　(B) -UCAG-　(C) -AGUC-　(D) -TCAG-</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_29.jpg" width="1355" height="112" loading="lazy" alt="原考卷 第 29 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(B) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>轉錄時以 DNA 為模板依互補配對合成 RNA：A→U、T→A、C→G、G→C（RNA 沒有 T，以 U 代替）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>以 -AGTC- 當模板逐一配對：</p>
+<p class="eq">A→U，G→C，T→A，C→G　⇒　-UCAG-</p>
+<p>答 (B)。(D) -TCAG- 是 DNA 複製的互補股（含 T，不可能是 RNA）；(C) 只是把 T 換成 U，沒做互補。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>RNA 中出現 T 的選項一律刪除；DNA 的 A 對應 RNA 的 U，不是 T。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-30">
+<header class="qh"><span class="qn">第 30 題</span><span class="qtag">中心法則</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">中心法則何義？<span class="opts">(A) DNA 轉錄 RNA，RNA 轉譯蛋白質　(B) 染色體由 DNA 和蛋白質組成　(C) 孟德爾遺傳因子位在染色體上</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_30.jpg" width="1355" height="105" loading="lazy" alt="原考卷 第 30 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>中心法則（克里克提出）：遺傳訊息的流向為 DNA →（轉錄）→ RNA →（轉譯）→ 蛋白質；DNA 也可自我複製。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 對，正是中心法則的內容。(B) 是染色體組成；(C) 是遺傳的染色體學說。答 (A)。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>後來發現反轉錄病毒（如 HIV）能由 RNA 反轉錄成 DNA，是中心法則的補充。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-31">
+<header class="qh"><span class="qn">第 31 題</span><span class="qtag">DNA 與 RNA 的比較</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">DNA 與 RNA 敘述，何項正確？（96 指考 27 題）<span class="opts">(A) DNA 含去氧核糖和鹼基 U　(B) DNA 含核糖和鹼基 T　(C) RNA 含去氧核糖和鹼基 A　(D) RNA 含核糖和鹼基 C</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_31.jpg" width="1355" height="110" loading="lazy" alt="原考卷 第 31 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>DNA：去氧核糖＋A、T、C、G；RNA：核糖＋A、U、C、G。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：DNA 沒有 U（DNA 用 T）。</p>
+<p>(B) 錯：DNA 的糖是去氧核糖，不是核糖。</p>
+<p>(C) 錯：RNA 的糖是核糖，不是去氧核糖。</p>
+<p>(D) 對：RNA 含核糖，且有鹼基 C。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>每個選項都有「糖」和「鹼基」兩個條件，兩者都對才算正確，要逐一檢查，不要只看其中一個。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-32">
+<header class="qh"><span class="qn">第 32 題</span><span class="qtag">密碼子種類數</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">已知 RNA（mRNA）的組成有四種含氮鹼基，「每三個含氮鹼基」稱為「密碼子」，則密碼子共有幾種？<span class="opts">(A) 12　(B) 16　(C) 20　(D) 64</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_32.jpg" width="1355" height="110" loading="lazy" alt="原考卷 第 32 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>密碼子三個位置各有 4 種鹼基可選，可重複、且順序有差 → 用乘法原理 4<sup>3</sup>。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p class="eq">4 × 4 × 4＝4<sup>3</sup>＝64 種</p>
+<p>答 (D)。其中 61 種對應胺基酸，3 種是終止密碼子。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不能用組合 C(4,3)＝4，也不是排列 4 × 3 × 2＝24：鹼基可以重複（如 UUU），而且順序不同就是不同密碼子（AUG ≠ GUA）。(C) 20 是胺基酸種類數。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-33">
+<header class="qh"><span class="qn">第 33 題</span><span class="qtag">轉譯</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">轉譯敘述，何項<u>錯誤</u>？<span class="opts">(A) 直接根據 DNA 上的遺傳訊息進行　(B) 材料為胺基酸　(C) 需要核糖體參與　(D) 真核細胞和原核細胞進行轉譯的位置都在細胞質</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_33.jpg" width="1355" height="110" loading="lazy" alt="原考卷 第 33 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>轉譯是核糖體依 mRNA 上的密碼子，把胺基酸接成多肽鏈的過程。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) 錯：轉譯依據的是 mRNA 的密碼子，不是直接讀 DNA；DNA 的訊息要先轉錄成 mRNA。</p>
+<p>(B) 對：原料是胺基酸，由 tRNA 攜帶。</p>
+<p>(C) 對：核糖體是轉譯的場所。</p>
+<p>(D) 對：真核細胞 mRNA 送出細胞核，在細胞質的核糖體轉譯；原核細胞無核膜，也在細胞質中轉譯。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>轉錄位置真核在細胞核、原核在細胞質；轉譯兩者都在細胞質。不要把轉錄和轉譯的位置混在一起。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-34">
+<header class="qh"><span class="qn">第 34 題</span><span class="qtag">基因工程：限制酶</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">基因工程過程如【圖 34】，使用何項酵素將甲切割成乙和丙？（98 指考 29 題）<br>【圖 34】環狀 DNA 甲 → 切開成有缺口的環乙，與一小段 DNA 丙 ＋ → 接合成新的環狀 DNA 丁。<span class="opts">(A) 解旋酶　(B) RNA 聚合酶　(C) 限制酶</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_34.jpg" width="1355" height="94" loading="lazy" alt="原考卷 第 34 題 第3頁"><img class="qimg" src="img/bio_34_2.jpg" width="611" height="171" loading="lazy" alt="原考卷 第 34 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>限制酶能辨識 DNA 上特定的鹼基序列並切斷，是基因工程的「剪刀」。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>甲（環狀 DNA，例如質體）被切開成乙，這是把 DNA 的磷酸雙酯鍵切斷，要用 (C) 限制酶。</p>
+<p>(A) 解旋酶只是打斷兩股間的氫鍵、把雙股解開，不會把 DNA 切斷；(B) RNA 聚合酶用於轉錄。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「剪刀＝限制酶，膠水＝DNA 連接酶，載體＝質體或病毒 DNA」，基因工程三要素要記熟。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-35">
+<header class="qh"><span class="qn">第 35 題</span><span class="qtag">基因工程：DNA 連接酶</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">承上題。使用何項酵素將乙和丙連接成丁？<span class="opts">(A) DNA 聚合酶　(B) RNA 聚合酶　(C) DNA 連接酶</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_35.jpg" width="1355" height="164" loading="lazy" alt="原考卷 第 35 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(A) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>DNA 連接酶負責把兩段 DNA 的切口（磷酸雙酯鍵）接起來，是基因工程的「膠水」。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>乙（切開的載體）與丙（目標基因片段）以黏性末端互補配對後，兩股骨架上仍有缺口，需由 (C) DNA 連接酶形成磷酸雙酯鍵，接成完整的重組 DNA 丁。</p>
+<p>(A) DNA 聚合酶是在 DNA 複製時依模板「一個一個加上核苷酸」延長新股，不是把兩段現成的 DNA 黏起來；(B) RNA 聚合酶用於轉錄。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「聚合酶」是逐一加入單體（核苷酸）；「連接酶」是把兩段已存在的片段接合。兩者都會形成磷酸雙酯鍵，但功能不同，是常考陷阱。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-36">
+<header class="qh"><span class="qn">第 36 題</span><span class="qtag">基因工程的載體</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">哪些為遺傳工程最常用載體？甲-病毒 DNA、乙-病毒外殼、丙-細菌染色體、丁-細菌質體。（99 指考 47 題）<span class="opts">(A) 甲丙　(B) 甲丁　(C) 乙丙　(D) 乙丁</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_36.jpg" width="1355" height="100" loading="lazy" alt="原考卷 第 36 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="stu"><b>學生作答</b>(A) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>載體是把目標基因「運送」進宿主細胞的 DNA 分子，常用的是質體和病毒 DNA。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>甲 病毒 DNA：病毒能感染細胞並把自己的 DNA 送入，適合當載體 → 是。</p>
+<p>乙 病毒外殼：是蛋白質，不能攜帶基因 → 不是。</p>
+<p>丙 細菌染色體：分子很大、不易操作，也無法在細胞間轉移 → 不是。</p>
+<p>丁 細菌質體：小型環狀 DNA，可獨立複製、容易被細菌吸收 → 是（最常用）。</p>
+<p>答 (B) 甲丁。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>載體必須是「DNA」才能把基因接上去；細菌染色體雖是 DNA，但太大且不能自主進出細胞，常被誤選。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-37">
+<header class="qh"><span class="qn">第 37 題</span><span class="qtag">黏性末端與 DNA 重組</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">環狀 DNA 經酶切割如【圖 37】。哪一選項的 DNA 片段可以與【圖 37】DNA 重組？（95 指考 19 題）<br>【圖 37】切開後的線狀 DNA：上股左端為 AATTC…，右端為 …G；下股左端為 G…，右端為 …CTTAA（左端上股突出 AATT，右端下股突出 TTAA）。<br>(A) 上股 TTAAC……G；下股 G……CAATT<br>(B) 上股 AATTC……G；下股 G……CAATT<br>(C) 上股 TTAAC……G；下股 G……CTTAA<br>(D) 上股 AATTC……G；下股 G……CTTAA<span class="opts">(A) 圖 A　(B) 圖 B　(C) 圖 C　(D) 圖 D</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_37.jpg" width="1372" height="251" loading="lazy" alt="原考卷 第 37 題 第3頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(A) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>同一種限制酶切出的黏性末端彼此互補，才能配對接合；所以插入片段必須帶有與載體「相同」的切口末端（本題是 EcoRI 的 G↓AATTC）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>圖 37 是 EcoRI 的切口：辨識序列 5'-GAATTC-3'，在 G 與 A 之間切開，兩端都留下 5'-AATT 的單股突出（左端上股的 AATT、右端下股由右往左讀 5'-AATT）。</p>
+<p>要接進這個缺口，片段的兩端也必須是同樣的 5'-AATT 突出：左端上股 AATTC…，右端下股 …CTTAA。</p>
+<p>(D) 與圖 37 完全相同的切口，左端可與載體右端配對、右端可與載體左端配對 → 可以重組。</p>
+<p>(A)(C) 左端上股突出為 5'-TTAA，與 5'-AATT 無法互補配對；(B) 右端下股為 CAATT（由右往左讀突出 5'-TTAA），同樣不互補。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>直覺會以為要找「互補的」字母（TTAA 對 AATT）而選 (A)，但要注意兩股方向相反；EcoRI 切口是迴文序列，同一種酶切出的末端本來就能互相配對，所以要選「與原切口相同」的片段。</p></div></div>
+</details>
+</article>
+
+<h2 class="section" id="s5">閱讀題（單選 1.5 分；多選 2.5 分，錯 1 項扣 1 分，錯 2 項扣 2 分，錯 3 項以上扣 2.5 分）</h2>
+
+<section class="stem" id="bio-g38"><div class="stem-h">閱讀一（第 38–41 題）共同文章</div><div class="qtext"><p><b>閱讀一（91 指考 44–47 題）</b></p>
+<p>孟德爾發表他的豌豆雜交實驗結果後 100 多年，我們終於在分子及基因的階層裡明白其典型的實驗結果之一：光滑種子與皺皮種子的豌豆株（P）進行種皮表型雜交試驗，其 F1 代全數為光滑型，而 F2 代則光滑型與皺皮型的豌豆株為 2.96：1 的緣由。</p>
+<p>有一段相當長的時間，生物學家相信光滑型與皺皮型種子之差異與澱粉的水解有關。相較於異對偶（等位）基因（Ss）種子和雙顯性對偶基因（SS）種子，含雙隱性對偶基因（ss）的種子在其發育過程中含有較多的蔗糖。這麼一來，ss 種子的滲透壓較高，在其發育的過程中有相對多的水分進入種子之中。當種子發育完成，水分減少，但種皮卻不相對縮小，因而形成皺皮型。進一步探討發現，蔗糖累積於 ss 型種子之中，係因單醣聚合為澱粉之酵素其基因產生缺陷所致。此隱性對偶基因（s）比顯性對偶基因（S）多出 800 個鹼基對，導致澱粉分支酶不活化，因而使較多的蔗糖累積在種子中。</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_g38.jpg" width="1400" height="385" loading="lazy" alt="原考卷 閱讀一（第 38–41 題）共同文章 第4頁"></div></details></section>
+
+<article class="q" id="bio-38">
+<header class="qh"><span class="qn">第 38 題</span><span class="qtag">孟德爾單性狀雜交</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">孟德爾典型實驗之敘述，何者正確？（單選）<span class="opts">(A) F1 基因型為 SS　(B) F2 有兩個基因型 SS 及 ss　(C) P 必須確定是純品系　(D) 皺皮型基因為顯性</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_38.jpg" width="1400" height="92" loading="lazy" alt="原考卷 第 38 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="stu"><b>學生作答</b>(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>考孟德爾單性狀雜交的標準流程：純品系親代 → F1 全為顯性（異型合子）→ F2 出現 3：1。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>先把文章的雜交寫成基因型：P：SS（光滑）× ss（皺皮）→ F1 全是 Ss（光滑）→ F1 自交，F2 基因型 SS：Ss：ss＝1：2：1，表現型光滑：皺皮＝3：1（實驗值 2.96：1）。</p>
+<p>(A) ✘ F1 一個 S 來自光滑親代、一個 s 來自皺皮親代，所以是 Ss，不是 SS。</p>
+<p>(B) ✘ F2 有三種基因型 SS、Ss、ss，題目漏掉了數量最多的 Ss。</p>
+<p>(C) ✔ 孟德爾先用連續自交確認親代是純品系，否則 F1 不會「全部」都是光滑型，後面的比例也無法解釋。</p>
+<p>(D) ✘ F1 全光滑，表示光滑是顯性、皺皮是隱性（ss 才皺）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>F2 的「表現型」只有兩種，但「基因型」有三種；看到「基因型」三個字要記得把異型合子 Ss 算進去。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-39">
+<header class="qh"><span class="qn">第 39 題</span><span class="qtag">閱讀理解：皺皮豌豆機制</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列發育完成之種子對應關係，何者正確？（單選）<span class="opts">(A) ss 種子：多水分　(B) SS 種子：少酵素　(C) ss 種子：多澱粉　(D) SS 種子：少蔗糖</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_39.jpg" width="1400" height="87" loading="lazy" alt="原考卷 第 39 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="stu"><b>學生作答</b>(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>把文章的因果鏈整理清楚：基因 → 酵素（澱粉分支酶）→ 蔗糖／澱粉多寡 → 滲透壓與水分 → 種皮外形。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>因果鏈：S 基因正常 → 有活性的澱粉分支酶 → 糖被聚合成澱粉 → 蔗糖少；s 基因有缺陷 → 酶不活化 → 糖無法變成澱粉 → 蔗糖多 → 發育時吸水多 → 成熟脫水後種皮相對過大 → 皺皮。</p>
+<p>(A) ✘ ss 種子是在「發育過程中」水分較多；題目問「發育完成」的種子，此時水分已經減少，文章並沒有說成熟後仍多水分。</p>
+<p>(B) ✘ SS 種子的酵素基因正常，有活性的酶並不少；缺少有活性酶的是 ss。</p>
+<p>(C) ✘ ss 種子因為酶不活化，糖無法聚合成澱粉，所以澱粉較少、蔗糖較多。</p>
+<p>(D) ✔ SS 種子能把糖聚合成澱粉，蔗糖累積少。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>注意題目限定「發育完成」：ss 多水分只發生在發育期間，這是本題最容易被誤選的陷阱。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-40">
+<header class="qh"><span class="qn">第 40 題</span><span class="qtag">閱讀理解：對偶基因</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列有關豌豆遺傳的敘述，何者正確？（單選）<span class="opts">(A) 孟德爾的典型基因對應兩個對偶基因　(B) F2 代之表型比 2.96：1 不符合顯隱性之關係　(C) 異對偶基因的種子表現皺皮型的外貌　(D) 皺皮型種子係因缺少蔗糖所致</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_40.jpg" width="1400" height="122" loading="lazy" alt="原考卷 第 40 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="stu"><b>學生作答</b>(A) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>一個性狀由一對對偶基因（等位基因）控制；實驗數據 2.96：1 就是 3：1 的近似。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✔ 種皮形狀這個基因有 S（光滑）與 s（皺皮）兩個對偶基因。</p>
+<p>(B) ✘ 實驗值本來就會有誤差，2.96：1 非常接近 3：1，正好符合「顯性完全遮蓋隱性」的關係。</p>
+<p>(C) ✘ 異對偶基因（Ss）帶有一個正常的 S，酶有活性，種子是光滑型。</p>
+<p>(D) ✘ 剛好相反，皺皮型是因為「蔗糖過多」，吸水多、成熟脫水後才皺。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>統計數據不會剛好是整數比，不要因為不是 3.00：1 就判定不符合孟德爾法則。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-41">
+<header class="qh"><span class="qn">第 41 題</span><span class="qtag">閱讀理解：基因→酶→性狀</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">下列有關種皮遺傳的敘述，哪些正確？（應選 2 項）<span class="opts">(A) 皺皮型種子因其內之澱粉被水解所致　(B) 隱性對偶基因的鹼基對較少，種子因而皺縮　(C) 皺皮型種子內缺少活性澱粉分支酶　(D) 皺皮型種子發育完成，種皮向內皺縮　(E) 基因控制酶的活性，再影響蔗糖多寡，以水分進出決定種子表型</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_41.jpg" width="1400" height="157" loading="lazy" alt="原考卷 第 41 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)(E)</div>
+<div class="stu"><b>學生作答</b>(C)(D) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>考閱讀細節：哪些是「舊的錯誤假說」、哪些是「新發現的真正機制」，以及數字方向（多或少）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✘ 文章說「有一段相當長的時間，生物學家相信」和澱粉水解有關，這是過去的看法；後來發現真正原因是澱粉合成用的酶有缺陷。</p>
+<p>(B) ✘ 文章明說隱性的 s 比 S「多出」800 個鹼基對（一段插入），方向寫反了。</p>
+<p>(C) ✔ 多出的 800 個鹼基對使澱粉分支酶不活化，所以皺皮種子缺少有活性的澱粉分支酶。</p>
+<p>(D) ✘ 文章說成熟時「水分減少，但種皮卻不相對縮小」：是裡面的內容物縮水，種皮沒有跟著縮小，所以種皮顯得鬆垮起皺；不是種皮本身主動向內皺縮。</p>
+<p>(E) ✔ 這正是整條因果鏈：基因 → 酶的活性 → 蔗糖多寡 → 滲透壓與水分進出 → 種子外形。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(D) 用字很像文章，但主詞與動作被偷換：「種皮不相對縮小」和「種皮向內皺縮」意思相反。閱讀題要回原文逐字比對，不能憑印象。</p></div></div>
+</details>
+</article>
+
+<section class="stem" id="bio-g42"><div class="stem-h">閱讀二（第 42–44 題）共同文章</div><div class="qtext"><p><b>閱讀二（93 指考 34–36 題）</b></p>
+<p>科學家利用「農桿菌」（<i>Agrobacterium tumefaciens</i>）能「感染植物」並「將其 DNA 插入植物基因體」的特殊機制，將人類喜好的目標基因轉殖到植物基因體，該植物便能合成原本自己不會產生的蛋白質。農桿菌可感染大部分雙子葉植物，且實驗操作相當簡易。</p>
+<p>目前，轉殖作物的基因，大多是抗蟲、抗病菌、抗殺草劑的基因。轉殖抗蟲基因的植物，能自行產生殺蟲蛋白質，不需噴灑殺蟲劑。未來，嘗試轉殖耐旱基因，期待能解決缺水地區的糧食問題。</p>
+<p>第一個正式上市的基因轉殖作物（GM 作物）是 1995 年 Calgene 公司生產的 FLAVR SAVR<sup>TM</sup> 蕃茄，利用基因轉殖將控制果實軟化的酵素活性降低，以延遲果實的軟化，方便採收，減低成本。近年，全球商業生產的 GM 作物共有 16 種，主要集中在大豆、玉米、棉花和油菜。</p></div><details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_g42.jpg" width="1372" height="503" loading="lazy" alt="原考卷 閱讀二（第 42–44 題）共同文章 第4頁"></div></details></section>
+
+<article class="q" id="bio-42">
+<header class="qh"><span class="qn">第 42 題</span><span class="qtag">閱讀理解：GM 作物</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">本文提及哪些 GM 作物？（應選 3 項）<span class="opts">(A) 蕃茄　(B) 蘋果　(C) 棉花　(D) 玉米　(E) 大麻</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_42.jpg" width="1372" height="63" loading="lazy" alt="原考卷 第 42 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)(C)(D)</div>
+<div class="stu"><b>學生作答</b>(A)(C)(D) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>題目限定「本文提及」，只能依文章內容作答。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>文章提到的 GM 作物有：FLAVR SAVR 蕃茄，以及主要的大豆、玉米、棉花、油菜。</p>
+<p>(A) ✔ 蕃茄（第一個上市的 GM 作物）。　(B) ✘ 文中沒有蘋果。　(C) ✔ 棉花。　(D) ✔ 玉米。　(E) ✘ 文中沒有大麻。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>現實中也許有基改蘋果，但題目問「本文提及」，課外知識不能算分。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-43">
+<header class="qh"><span class="qn">第 43 題</span><span class="qtag">閱讀理解：GM 作物優點</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">根據此文，哪些為目前 GM 作物優點？（應選 3 項）<span class="opts">(A) 增飽足感　(B) 減用殺蟲劑　(C) 可生長在乾旱環境　(D) 較易照顧　(E) 成本較低</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_43.jpg" width="1372" height="99" loading="lazy" alt="原考卷 第 43 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)(D)(E)</div>
+<div class="stu"><b>學生作答</b>看不清（(B)(E) 有勾；(D) 是否勾選看不清，若有勾 (D) 則 ✔，若只選 (B)(E) 則少選 (D)）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>分辨文章中「目前已做到」與「未來期待」的內容。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✘ 文章完全沒提飽足感。</p>
+<p>(B) ✔ 轉殖抗蟲基因的植物能自己產生殺蟲蛋白質，不需噴灑殺蟲劑。</p>
+<p>(C) ✘ 耐旱基因是「未來，嘗試轉殖」，屬於期待，不是目前的優點。</p>
+<p>(D) ✔ 目前轉殖的多是抗蟲、抗病菌、抗殺草劑基因，作物比較不怕蟲害、病害，也能直接噴殺草劑除雜草，栽培管理較省事。</p>
+<p>(E) ✔ FLAVR SAVR 蕃茄延遲軟化，方便採收，減低成本。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>題幹的「目前」是關鍵：文章裡帶有「未來」「嘗試」「期待」字眼的都不是現在的優點，(C) 是標準陷阱。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-44">
+<header class="qh"><span class="qn">第 44 題</span><span class="qtag">基因轉殖：農桿菌</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">植物基因轉殖利用農桿菌，原因有哪些？（應選 3 項）<span class="opts">(A) 可感染許多雙子葉植物　(B) 可將特定的 DNA 轉殖入植物的基因體中　(C) 利用農桿菌做植物基因轉殖的實驗簡易　(D) 能合成抗生素，幫助植物抵抗病菌　(E) 可以形成根瘤幫助植物固氮</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_44.jpg" width="1372" height="133" loading="lazy" alt="原考卷 第 44 題 第4頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)(B)(C)</div>
+<div class="stu"><b>學生作答</b>(A)(B)(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>農桿菌是植物基因轉殖的「載送工具」，原因都寫在文章第一段。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✔ 文中：「農桿菌可感染大部分雙子葉植物」。</p>
+<p>(B) ✔ 文中：能「將其 DNA 插入植物基因體」，所以可把目標基因帶進去。</p>
+<p>(C) ✔ 文中：「實驗操作相當簡易」。</p>
+<p>(D) ✘ 農桿菌本身是植物病原菌（會造成冠癭瘤），文中也沒說它能合成抗生素。</p>
+<p>(E) ✘ 形成根瘤、幫助固氮的是根瘤菌（與豆科植物共生），不是農桿菌。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>不要把「農桿菌」和「根瘤菌」搞混：兩者都和植物根部有關，但一個是基因轉殖工具，一個是固氮共生菌。</p></div></div>
+</details>
+</article>
+
+<h2 class="section" id="s6">多選題（2.5 分；錯 1 項扣 1 分，錯 2 項扣 2 分，錯 3 項以上扣 2.5 分）</h2>
+
+<article class="q" id="bio-45">
+<header class="qh"><span class="qn">第 45 題</span><span class="qtag">孟德爾單性狀雜交</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">孟德爾豌豆「單性狀雜交實驗」敘述，哪些正確？（應選 2 項）<span class="opts">(A) 先用連續自交的方式，獲得純品系　(B) 親代用紫花和紫花授粉　(C) 第一子代全部紫花　(D) 擇第一子代的紫花和白花再受粉　(E) 第二子代白花：紫花＝3：1</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_45.jpg" width="1400" height="168" loading="lazy" alt="原考卷 第 45 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)(C)</div>
+<div class="stu"><b>學生作答</b>(A)(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>單性狀雜交三步驟：純品系 → 顯性 × 隱性雜交得 F1 → F1 自花授粉得 F2。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>以紫花 P、白花 p 為例：P：PP（紫）× pp（白）→ F1：Pp 全紫 → F1 自交 → F2：紫：白＝3：1。</p>
+<p>(A) ✔ 孟德爾先讓豌豆連續自交數代，確認性狀穩定，才拿來當親代。</p>
+<p>(B) ✘ 親代是「紫花 × 白花」，兩種相對性狀雜交，不是紫 × 紫。</p>
+<p>(C) ✔ F1 全為 Pp，表現顯性的紫花。</p>
+<p>(D) ✘ F1 全是紫花，根本沒有白花可選；F2 是由 F1 自花授粉得到。</p>
+<p>(E) ✘ 比例寫反了，應為紫花：白花＝3：1。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(E) 是常見的「比例前後顛倒」陷阱，讀比例時一定要對準文字的順序。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-46">
+<header class="qh"><span class="qn">第 46 題</span><span class="qtag">獨立分配律</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">哪些為孟德爾「獨立分配律」？（應選 2 項）<span class="opts">(A) 豌豆每一性狀由一對遺傳因子決定　(B) 若成對的兩因子不同，表現為性狀者是顯性，另一是隱性　(C) 不同對的因子，隨機組合至配子中　(D) 形成配子時，一對因子的分離，不影響另一對因子的分離　(E) 遺傳過程中，親代成對因子互相分離，子代只得到其中一個</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_46.jpg" width="1400" height="225" loading="lazy" alt="原考卷 第 46 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)(D)</div>
+<div class="stu"><b>學生作答</b>看不清（題號旁沒有寫答案字母；選項上疑似在 (D)、(E) 附近有記號）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>區分孟德爾的三個概念：成對因子與顯隱性（基本假說）、分離律（同一對因子分離）、獨立分配律（不同對因子各自分離、自由組合）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✘ 「每一性狀由一對因子決定」是孟德爾的基本假說，也是分離律的前提，不是獨立分配律。</p>
+<p>(B) ✘ 這是顯隱性的概念（顯性原理）。</p>
+<p>(C) ✔ 不同對的因子在形成配子時隨機組合，例如 RrYy 產生 RY、Ry、rY、ry 四種配子，比例 1：1：1：1。</p>
+<p>(D) ✔ 一對因子的分離不影響另一對，這正是「獨立」兩字的意思。</p>
+<p>(E) ✘ 成對因子互相分離、配子只得其一，是「分離律」。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>關鍵字辨識：出現「不同對」「另一對」→ 獨立分配律；只講「成對因子分離」→ 分離律。另外，現代觀點下獨立分配只適用於位在不同對染色體上（或距離很遠）的基因。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-47">
+<header class="qh"><span class="qn">第 47 題</span><span class="qtag">雙性狀棋盤方格</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">孟德爾以棋盤方格分析豌豆兩對基因遺傳的基因型如【表 47】，各表徵與對應的遺傳因子為圓粒 R、皺粒 r、黃粒 Y、綠粒 y，哪些敘述正確？（應選 2 項）
+<table><tr><th>【表 47】</th><th>RY</th><th>Ry</th><th>rY</th><th>ry</th></tr>
+<tr><th>RY</th><td>RRYY</td><td>RRYy</td><td>RrYY</td><td>RrYy</td></tr>
+<tr><th>Ry</th><td>RRYy</td><td>RRyy</td><td>RrYy</td><td>乙</td></tr>
+<tr><th>rY</th><td>RrYY</td><td>甲</td><td>rrYY</td><td>rrYy</td></tr>
+<tr><th>ry</th><td>RrYy</td><td>Rryy</td><td>丙</td><td>丁</td></tr></table>
+<span class="opts">(A) 甲乙丙的基因型依序為 RrYy、rrYy、Rryy　(B) 基因型出現機率多寡的順序為甲＞乙＝丙＞丁　(C) 甲乙丙的表現型都一樣　(D) 棋盤方格中，RrYy 共出現六次　(E) 棋盤方格中，表現型圓綠粒共出現 3 次</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_47.jpg" width="1400" height="405" loading="lazy" alt="原考卷 第 47 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)(E)</div>
+<div class="stu"><b>學生作答</b>(B)(E) ✔（第二個字母寫得像 G，依該生其他題的寫法判讀為 E）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>棋盤方格：每格＝列的配子＋欄的配子；16 格中各基因型的格數就是它的機率（×1/16）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>先填空格：</p>
+<p class="eq">甲＝rY（列）＋Ry（欄）＝RrYy；乙＝Ry（列）＋ry（欄）＝Rryy；丙＝ry（列）＋rY（欄）＝rrYy；丁＝ry＋ry＝rryy</p>
+<p>(A) ✘ 正確順序是 RrYy、Rryy、rrYy，選項把乙、丙對調了。</p>
+<p>(B) ✔ 各基因型在 16 格中出現次數：RrYy 4 格（4/16）、Rryy 2 格（2/16）、rrYy 2 格（2/16）、rryy 1 格（1/16）。所以甲＞乙＝丙＞丁。</p>
+<p class="eq">也可用分開算：P(RrYy)＝1/2×1/2＝1/4；P(Rryy)＝1/2×1/4＝1/8；P(rrYy)＝1/4×1/2＝1/8；P(rryy)＝1/4×1/4＝1/16</p>
+<p>(C) ✘ 甲 RrYy 圓黃、乙 Rryy 圓綠、丙 rrYy 皺黃，三種都不同。</p>
+<p>(D) ✘ RrYy 只出現 4 次（對角線方向的 RY×ry、Ry×rY 及其對調）。</p>
+<p>(E) ✔ 圓綠＝R_yy：RRyy 1 格＋Rryy 2 格＝3 格，即 9：3：3：1 中的「3」。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>填格子時列與欄要各拿一個配子，最常見的錯是看錯行列把乙、丙填反。算機率時，用「兩對分開算再相乘」比數格子快又不易錯。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-48">
+<header class="qh"><span class="qn">第 48 題</span><span class="qtag">ABO 血型機率</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">林黛玉血型 A 型，雙親皆 AB 型。賈寶玉血型 B 型，其母 O 型。賈寶玉其父、林黛玉和賈寶玉的子代，可能有哪些血型？各血型機率？（應選 2 項）<span class="opts">(A) 賈父可能為 AB 型或 B 型　(B) 子代血型有四種可能　(C) B 型子代有 25% 機率　(D) A 型女兒機率 1／8　(E) AB 型兒子有 25% 機率</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_48.jpg" width="1400" height="236" loading="lazy" alt="原考卷 第 48 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)(E)</div>
+<div class="stu"><b>學生作答</b>(A)(D) ✘（題號旁字跡潦草，圈選處在 (C)(D)，判讀為 AD）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>ABO 為複對偶基因：I<sup>A</sup>、I<sup>B</sup> 共顯性，i 為隱性。先由家人推出基因型，再算機率；問「兒子／女兒」時要再乘 1/2。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>林黛玉：雙親都是 AB（I<sup>A</sup>I<sup>B</sup>），她是 A 型，只能拿到兩個 I<sup>A</sup> → I<sup>A</sup>I<sup>A</sup>。</p>
+<p>賈寶玉：B 型，母親 O 型（ii）一定給 i → 寶玉是 I<sup>B</sup>i；他的 I<sup>B</sup> 來自父親。</p>
+<p>(A) ✔ 賈父至少有一個 I<sup>B</sup>，可能是 I<sup>A</sup>I<sup>B</sup>（AB 型）、I<sup>B</sup>I<sup>B</sup> 或 I<sup>B</sup>i（B 型）。</p>
+<p>子代：I<sup>A</sup>I<sup>A</sup> × I<sup>B</sup>i</p>
+<p class="eq">I<sup>A</sup>I<sup>B</sup>（AB 型）1/2；I<sup>A</sup>i（A 型）1/2</p>
+<p>(B) ✘ 只有 AB、A 兩種。</p>
+<p>(C) ✘ 不可能出現 B 型（孩子一定從母親得到 I<sup>A</sup>）。</p>
+<p>(D) ✘ A 型女兒＝1/2 × 1/2＝1/4，不是 1/8。</p>
+<p>(E) ✔ AB 型兒子＝1/2 × 1/2＝1/4＝25%。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「A 型女兒」是「A 型」且「是女兒」兩件事同時發生，要乘上性別機率 1/2；但若問「女兒中 A 型的機率」就不用再乘。務必看清楚問法。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-49">
+<header class="qh"><span class="qn">第 49 題</span><span class="qtag">多基因遺傳</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">多基因遺傳敘述，哪些正確？（應選 3 項）<span class="opts">(A) 又稱質的遺傳　(B) 一種性狀由二對或二對以上的等位基因控制　(C) 各對等位基因的影響，有累加作用　(D) 族群調查該性狀，呈鐘形常態分佈曲線　(E) 例如人類 ABO 血型</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_49.jpg" width="1400" height="173" loading="lazy" alt="原考卷 第 49 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)(C)(D)</div>
+<div class="stu"><b>學生作答</b>(B)(D) ✘（少選 (C)）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>多基因遺傳：多對基因共同控制、效果累加，性狀呈連續變異（如身高、膚色），族群分布為常態曲線。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✘ 多基因遺傳的性狀是可以度量、連續變化的，稱為「量的遺傳」；像花色紫／白這種可明確分類的才叫質的遺傳。</p>
+<p>(B) ✔ 這就是多基因遺傳的定義。</p>
+<p>(C) ✔ 每個顯性（貢獻）基因各加一點效果，例如膚色基因越多膚色越深。</p>
+<p>(D) ✔ 中間型的人最多、兩極端最少，形成鐘形常態分布。</p>
+<p>(E) ✘ ABO 血型是「一對基因位置上有三種對偶基因」的複對偶基因遺傳，只有 4 種不連續的血型。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「多基因」（多對基因控制一個性狀）和「複對偶基因」（一個基因位置有三種以上對偶基因）名稱相近，最容易混淆，ABO 血型屬於後者。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-50">
+<header class="qh"><span class="qn">第 50 題</span><span class="qtag">性聯遺傳：紅綠色盲譜系</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">紅綠色盲譜系如【圖 50】。甲與乙皆辨色正常，婚後生有二男丙及丁，皆為紅綠色盲者。戊擬與丁結婚，且盼生一男一女為己及庚。何項敘述正確？（應選 2 項）<br>【圖 50】：甲（正常男）×乙（正常女）→ 丙、丁（皆為色盲男）；丁 × 戊（女）→ 己（男，?）、庚（女，?）。<span class="opts">(A) 甲帶有一個色盲等位基因　(B) 丙及丁都是同型合子的基因型　(C) 若己及庚皆正常，則戊一定是同型合子　(D) 若戊是同型合子，則己及庚皆辨色正常　(E) 庚必定帶有色盲基因</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_50.jpg" width="1400" height="383" loading="lazy" alt="原考卷 第 50 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)(E)</div>
+<div class="stu"><b>學生作答</b>(D)(E) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>紅綠色盲為 X 性聯隱性遺傳：男性只有一條 X（X<sup>?</sup>Y），女兒一定拿到父親的 X，兒子的 X 一定來自母親。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>以 X<sup>A</sup> 表正常、X<sup>a</sup> 表色盲。</p>
+<p>甲為正常男 → X<sup>A</sup>Y；丙、丁是色盲男 → X<sup>a</sup>Y，他們的 X<sup>a</sup> 來自母親乙，乙辨色正常 → 乙為 X<sup>A</sup>X<sup>a</sup>（攜帶者）。</p>
+<p>(A) ✘ 甲是 X<sup>A</sup>Y，男性只有一條 X，正常男性不可能帶色盲基因。</p>
+<p>(B) ✘ 男性的 X 只有一條、Y 上沒有對應基因，屬於「半合子」，不能稱為同型合子。</p>
+<p>(C) ✘ 戊若是攜帶者 X<sup>A</sup>X<sup>a</sup>，兒子仍有 1/2 機會正常，女兒（X<sup>a</sup> 來自丁）也有 1/2 機會正常（X<sup>A</sup>X<sup>a</sup>）；只生兩個孩子都正常，並不能斷定戊一定是同型合子。</p>
+<p>(D) ✔ 戊為 X<sup>A</sup>X<sup>A</sup>：兒子 X<sup>A</sup>Y 正常；女兒 X<sup>A</sup>X<sup>a</sup> 正常（攜帶者）。</p>
+<p>(E) ✔ 庚是女兒，一定從父親丁拿到 X<sup>a</sup>，所以必定帶有色盲基因。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>男性性聯基因既非同型也非異型合子；以及「少數子代都正常」只是機率結果，不能反推親代基因型一定是什麼。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-51">
+<header class="qh"><span class="qn">第 51 題</span><span class="qtag">性聯遺傳：摩根果蠅</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">摩根發現果蠅白眼基因為 X 性聯遺傳。純品系紅眼♀蠅與白眼♂蠅交配，F1 性狀為何？F1 自交，F2 性狀為何？（應選 2 項）<span class="opts">(A) F1：♀全紅眼，♂全紅眼　(B) F1：♀全紅眼，♂全白眼　(C) F2：♀紅白各半，♂紅白各半　(D) F2：♀全紅眼，♂紅白各半</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_51.jpg" width="1400" height="175" loading="lazy" alt="原考卷 第 51 題 第5頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)(D)</div>
+<div class="stu"><b>學生作答</b>(A)(C) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>X 性聯：雄蠅的 X 來自母親；雌蠅一條 X 來自父親、一條來自母親。逐代寫出配子即可。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>以 X<sup>R</sup> 表紅眼（顯性）、X<sup>r</sup> 表白眼。</p>
+<p class="eq">P：X<sup>R</sup>X<sup>R</sup>（紅♀）× X<sup>r</sup>Y（白♂）</p>
+<p class="eq">F1：♀ X<sup>R</sup>X<sup>r</sup>（紅眼）；♂ X<sup>R</sup>Y（紅眼）</p>
+<p>(A) ✔ F1 雌雄全為紅眼。　(B) ✘ F1 雄蠅的 X 來自純紅眼母親，是紅眼。</p>
+<p class="eq">F1 互交：X<sup>R</sup>X<sup>r</sup> × X<sup>R</sup>Y → ♀：X<sup>R</sup>X<sup>R</sup>、X<sup>R</sup>X<sup>r</sup>（全紅）；♂：X<sup>R</sup>Y、X<sup>r</sup>Y（紅：白＝1：1）</p>
+<p>(C) ✘ F2 雌蠅都從父親拿到 X<sup>R</sup>，全為紅眼，不會紅白各半。</p>
+<p>(D) ✔ F2 雌全紅眼、雄紅白各半；整體紅：白＝3：1，但白眼只出現在雄蠅。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>F2 整體仍是 3：1，所以很容易誤以為雌雄都各有白眼；性聯遺傳一定要「分性別」寫，雌性的一條 X 必定來自父親。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-52">
+<header class="qh"><span class="qn">第 52 題</span><span class="qtag">雙性狀雜交：由比例推親代</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">「高莖（T）腋花（A）的豌豆」與「高莖（T）頂花（a）的豌豆」雜交，第一子代（F<sub>1</sub>）表現型的比例為高莖腋花：高莖頂花：矮莖腋花：矮莖頂花＝3：3：1：1。哪些選項正確？（應選 2 項）<span class="opts">(A) 親代基因型為 TTAa × Ttaa　(B) F<sub>1</sub> 中高莖腋花基因型可能為 TTAa　(C) F<sub>1</sub> 兩基因皆為同型合子的機率為 1／4　(D) F<sub>1</sub> 兩種性狀皆為隱性性狀的機率為 1／4　(E) 高莖與腋花互為相對的性狀</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_52.jpg" width="1400" height="299" loading="lazy" alt="原考卷 第 52 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)(C)</div>
+<div class="stu"><b>學生作答</b>(B)(C) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>把兩對性狀拆開看比例：3：1 代表 Aa×Aa 型、1：1 代表 Aa×aa 型（測交）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>莖高：高：矮＝(3＋3)：(1＋1)＝3：1 → Tt × Tt。</p>
+<p>花位：腋：頂＝(3＋1)：(3＋1)＝1：1 → Aa × aa。</p>
+<p class="eq">親代：TtAa（高莖腋花）× Ttaa（高莖頂花）</p>
+<p>(A) ✘ 若是 TT × Tt，子代全部高莖，不會出現矮莖；應為 TtAa × Ttaa。</p>
+<p>(B) ✔ Tt × Tt 可得 TT，Aa × aa 可得 Aa，所以 TTAa 是可能的高莖腋花基因型。</p>
+<p>(C) ✔ 莖高同型合子（TT 或 tt）＝1/4＋1/4＝1/2；花位同型合子（只能是 aa）＝1/2。</p>
+<p class="eq">1/2 × 1/2 ＝ 1/4</p>
+<p>(D) ✘ 兩性狀都隱性＝矮莖頂花 ttaa＝1/4 × 1/2＝1/8（比例中的 1/8 也可直接看出：1/(3＋3＋1＋1)）。</p>
+<p>(E) ✘ 相對性狀是「同一性狀的不同表現」，如高莖 vs 矮莖、腋花 vs 頂花；高莖與腋花是不同性狀。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>「同型合子」包含顯性同型（TT）與隱性同型（tt），不要只算其中一種；Aa × aa 的子代只有 aa 是同型合子。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-53">
+<header class="qh"><span class="qn">第 53 題</span><span class="qtag">DNA 鹼基配對計算</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">分析一「雙股 DNA」，共含「90 個磷酸和 20 個腺嘌呤」，哪些選項正確？（應選 3 項）<span class="opts">(A) 五碳糖 45 個　(B) 鳥糞嘌呤 25 個　(C) 脲嘧啶 20 個　(D) A／C＝T／G　(E) 核苷酸 90 個</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_53.jpg" width="1400" height="150" loading="lazy" alt="原考卷 第 53 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)(D)(E)</div>
+<div class="stu"><b>學生作答</b>(A)(D)(E) ✘</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>一個核苷酸＝1 磷酸＋1 五碳糖＋1 含氮鹼基；雙股 DNA 依 A＝T、G＝C 配對。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>90 個磷酸 → 90 個核苷酸 → 90 個去氧核糖、90 個鹼基。</p>
+<p class="eq">A＝T＝20；G＋C＝90－20－20＝50 → G＝C＝25</p>
+<p>(A) ✘ 五碳糖數＝核苷酸數＝90，不是 45（45 是「鹼基對」數）。</p>
+<p>(B) ✔ 鳥糞嘌呤 G＝25。</p>
+<p>(C) ✘ 脲嘧啶（＝尿嘧啶 U）只存在於 RNA，DNA 中沒有，應該是胸腺嘧啶 T＝20。</p>
+<p>(D) ✔ A＝T、C＝G，所以 A／C＝T／G（20／25＝20／25）。</p>
+<p>(E) ✔ 核苷酸數＝磷酸數＝90。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>兩個陷阱：把「鹼基對 45」誤當成「五碳糖 45」；以及看到「嘧啶 20 個」就直接選，沒注意到是 RNA 才有的尿（脲）嘧啶。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-54">
+<header class="qh"><span class="qn">第 54 題</span><span class="qtag">DNA 複製與轉錄</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">人類基因複製及轉錄的敘述，哪些正確？（應選 3 項）<span class="opts">(A) 複製時，兩股 DNA 都用為模板　(B) 轉錄時，只用一股 DNA 為模板，稱為半保留複製　(C) 複製時，DNA 聚合酶合成新股　(D) 複製新合成的核苷酸鏈，與模板序列相同　(E) 轉錄新合成的核苷酸鏈，與模板序列互補</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_54.jpg" width="727" height="480" loading="lazy" alt="原考卷 第 54 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)(C)(E)</div>
+<div class="stu"><b>學生作答</b>(B)(C)(D)(E) ✘（選了 4 項）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>比較複製（DNA→DNA，兩股都當模板，半保留）與轉錄（DNA→RNA，只用一股當模板）。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✔ DNA 雙股解開後，兩股各自當模板合成新股。</p>
+<p>(B) ✘ 前半句「轉錄只用一股為模板」對，但「半保留複製」指的是 DNA 複製後，每個子代 DNA 含一條舊股、一條新股，和轉錄無關。</p>
+<p>(C) ✔ 複製時由 DNA 聚合酶依配對原則接上核苷酸，合成新股。</p>
+<p>(D) ✘ 新合成的股與模板股「互補」（A 對 T、G 對 C），與模板序列相同的是「模板的那條互補舊股」。</p>
+<p>(E) ✔ 轉錄出的 RNA 與模板股互補（模板的 A 對 RNA 的 U）。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>(B) 是「半對半錯」的拼接句，前半正確不代表整句正確；(D) 要分清楚「與模板互補」和「與非模板股相同」。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-55">
+<header class="qh"><span class="qn">第 55 題</span><span class="qtag">遺傳密碼表</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">尼倫伯格與科羅納以【表 55】闡明 RNA 鹼基序列對應蛋白質合成的胺基酸，共獲 1968 年諾貝爾獎。尼倫伯格以體外蛋白質合成系統，利用人工合成的「全 U（Poly-U）」mRNA 為模板，成功合成出僅由「苯丙胺酸（Phe）」組成的多肽鏈。即密碼子 UUU 對應胺基酸 Phe，首次證實連續三個鹼基對應一個胺基酸，為解開生命遺傳密碼打開了突破口。科羅納最終完成【表 55】完整密碼表，例如「UUA 對應 Leu」、「UCU 對應 Ser」。請問哪些敘述正確？（應選 3 項）<br>【表 55】為標準遺傳密碼表（第一鹼基為列、第二鹼基為欄、第三鹼基為列內小行）；本題用到的格子：AUG＝Met（AUU、AUC、AUA 為 Ile）；GAU、GAC＝Asp，GAA、GAG＝Glu；GGU～GGG＝Gly；CAU、CAC＝His，CAA、CAG＝Gln。<span class="opts">(A) 胺基酸 Met 只對應一種密碼子 AUG　(B) 密碼子 GAA 對應胺基酸 Asp　(C) 密碼子 GAA 對應胺基酸 Gly　(D) 密碼子 CAA 對應胺基酸 Gln　(E) 密碼子 CAG 對應胺基酸 Gln</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_55.jpg" width="661" height="515" loading="lazy" alt="原考卷 第 55 題 第6頁"><img class="qimg" src="img/bio_55_2.jpg" width="1400" height="456" loading="lazy" alt="原考卷 第 55 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)(D)(E)</div>
+<div class="stu"><b>學生作答</b>(A)(D)(E) ✔</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>會查密碼表：第一鹼基找大列、第二鹼基找欄、第三鹼基找大列中的小行。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✔ 表中 Met 只出現一次：第一 A、第二 U、第三 G → AUG（它同時也是起始密碼子）。</p>
+<p>(B) ✘ GAA：第一 G、第二 A → 該格為 Asp、Asp、Glu、Glu；第三 A 對應 Glu，不是 Asp（Asp 是 GAU、GAC）。</p>
+<p>(C) ✘ Gly 在第二鹼基 G 那一欄（GGN），GAA 不是 Gly。</p>
+<p>(D) ✔ CAA：第一 C、第二 A、第三 A → Gln。</p>
+<p>(E) ✔ CAG：第一 C、第二 A、第三 G → Gln。（一種胺基酸可對應多個密碼子，稱為密碼的簡併性。）</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>查表最常犯的錯是第二、第三鹼基看反，或在同一格四個小行中對錯行；可以先用題目給的例子（UUA＝Leu、UCU＝Ser）驗證自己的查法。</p></div></div>
+</details>
+</article>
+
+<article class="q" id="bio-56">
+<header class="qh"><span class="qn">第 56 題</span><span class="qtag">基因轉殖：載體與篩選基因</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext">含有什麼篩選基因的質體，會被科學家利用為載體？（應選 3 項）<span class="opts">(A) 人類胰島素基因　(B) 抗抗生素基因　(C) 抗重金屬基因　(D) 羊乳基因　(E) 螢光基因</span></div>
+<details class="orig"><summary>看原考卷截圖（含學生手寫）</summary><div class="qimgs"><img class="qimg" src="img/bio_56.jpg" width="1400" height="204" loading="lazy" alt="原考卷 第 56 題 第6頁"></div></details>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)(C)(E)</div>
+<div class="stu"><b>學生作答</b>(A)(B)(C)(E) ✘（中間一個字母塗改，看起來為 ABC?E，選了 (A)）</div><div class="exp"><div class="part part-k"><div class="part-h">考的觀念</div><p>載體上的「篩選基因（標記基因）」用來分辨哪些細胞成功帶有質體，必須能讓研究者「挑出來」或「看得出來」；它和要表現的「目標基因」是兩回事。</p></div>
+<div class="part part-s"><div class="part-h">推導與說理</div><p>(A) ✘ 人類胰島素基因是想讓細菌生產胰島素的「目標基因」，不是用來篩選的基因。</p>
+<p>(B) ✔ 抗抗生素基因：把細菌培養在含抗生素的培養基，只有帶質體的細菌能存活，最常用。</p>
+<p>(C) ✔ 抗重金屬基因：同理，在含重金屬的環境中只有帶質體者能存活，可作為篩選。</p>
+<p>(D) ✘ 羊乳相關基因同樣屬於目標產物，沒有篩選功能。</p>
+<p>(E) ✔ 螢光基因（如 GFP）：帶有質體的細胞會發出螢光，可直接用肉眼／儀器辨認。</p></div>
+<div class="part part-t"><div class="part-h">常見陷阱・易錯點</div><p>判斷原則：能「讓帶質體的細胞活下來或被看見」才是篩選基因；能「做出我們想要的產品」是目標基因。</p></div></div>
+</details>
+</article>
+</div><div class="pager"><a href="chem.html">← 化學二段考卷</a><a href="earth.html">地科二段考卷 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "exam2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("openF"); if (!b) return;
+  if (!document.querySelector("details.formula")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var fs = document.querySelectorAll("details.formula"), anyClosed = [].some.call(fs, function(d){ return !d.open; });
+    fs.forEach(function(d){ d.open = anyClosed; });
+    this.textContent = anyClosed ? "收起全部公式解釋" : "展開全部公式解釋";
+  };
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script>
+<script src="../subjects.js"></script></body></html>

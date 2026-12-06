@@ -26,6 +26,10 @@ python _src/validate_handouts.py
 - 新章節已融合在首頁原有科目卡片、各科chgrid目錄及側欄，移除獨立追加區。
 - 裁圖規格：_src/layout-figures.json；版型：_src/rebuild_layout.py；導覽：_src/integrate_navigation.py。build_handouts.py會依序呼叫重建。
 
+## 高二上二段檢討
+- exam2/：115 上第二次段考物理 31、化學 36、生物 56、地科 50 題，逐題題目、原卷裁圖、答案、學生作答與詳解。
+- 原稿 _src/exam2/<科>.src.txt（格式 _src/exam2/FORMAT.md），重建 `python _src/build_exam2.py`，檢查 `python _src/check_exam2.py`。
+
 ## 逐單元品質重做
 逐篇精修完成：生物3-1、地科4-1、生物3-2；其餘13篇新增單元仍為待重寫草稿。
 精修版沿用原Claude單元的字體、色帶、比較表、原圖與完整詳解，不套用批次短句。
