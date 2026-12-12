@@ -1,0 +1,1 @@
+[{"worker": "gemini", "lane": "rv-earth3-ocr", "brief": "_src/review/briefs/earth3-ocr.md", "owns": ["_src/review/cache/earth3-ocr/"], "expect": ["_src/review/cache/earth3-ocr/_done.txt"], "timeout": 5400}]

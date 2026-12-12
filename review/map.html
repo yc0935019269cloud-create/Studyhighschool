@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心智圖｜段考複習</title>
+<link rel="stylesheet" href="assets/review.css">
+</head>
+<body class="map">
+<div class="mm-top">
+  <a class="back" href="index.html">‹ 段考複習</a>
+  <h1 id="ttl">載入中…</h1>
+  <div class="tools">
+    <button type="button" data-act="open">全部展開</button>
+    <button type="button" data-act="close">全部收起</button>
+    <button type="button" data-act="fit">置中</button>
+    <button type="button" data-act="out">－</button>
+    <button type="button" data-act="in">＋</button>
+  </div>
+</div>
+<div id="stage"><div id="world"><svg id="edges" width="1" height="1"></svg></div></div>
+<div class="hint">拖曳平移・滾輪／雙指縮放・點格子看說明與題目</div>
+<div id="msg" hidden></div>
+<aside id="drawer" aria-label="題目抽屜">
+  <div class="grip" role="separator" aria-label="拖曳調整大小"></div>
+  <div class="dhead"><span class="dtl">考點與練習題</span><button type="button" class="dx" aria-label="關閉">×</button></div>
+  <div class="dbody"></div>
+  <div class="dnav"><button type="button" class="pv">‹ 上一格</button><span class="pos"></span><button type="button" class="nx">下一格 ›</button></div>
+</aside>
+<script src="assets/review.js"></script>
+<script>REVIEW.initMap(new URLSearchParams(location.search).get("m"));</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+[
+ {
+  "worker": "claude",
+  "lane": "rv-chem3",
+  "brief": "_src/review/briefs/r4.md",
+  "owns": [
+   "review/data/chem3.map.js",
+   "review/data/chem3.q.js",
+   "review/img/chem3/",
+   "_src/review/cache/chem3/"
+  ],
+  "expect": [
+   "review/data/chem3.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ },
+ {
+  "worker": "claude",
+  "lane": "rv-bio3",
+  "brief": "_src/review/briefs/r4.md",
+  "owns": [
+   "review/data/bio3.map.js",
+   "review/data/bio3.q.js",
+   "review/img/bio3/",
+   "_src/review/cache/bio3/"
+  ],
+  "expect": [
+   "review/data/bio3.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ }
+]

@@ -319,3 +319,19 @@ PDF頁碼不同於印刷頁碼；例如地科2接續地科1書頁，生物PDF頁
 - 注意：地科3-1 陰影帶依講義寫 103°～142°；講義的「章格納」心智圖寫通用譯名「韋格納」。
 - 2026-11-23 發布：使用者說「都推上」。commit 5de331f（物理6講，含 L6_* 裁圖、_src 原始檔與建置腳本）、d89f3d9（心智圖生物3、地科3＋首頁）已推送 main；Pages build=built，線上 bio3、earth3、mindmap/index、physics/u6講.html 與裁圖皆 200，首頁顯示「8 張單元樹狀圖」與 6講連結。
 - 物理講義.pdf 刻意不提交（原稿 p.142 有學生真名、7MB），仍留在工作目錄未追蹤。
+
+### 2026-11-29 段考複習站（Claude 中控，帳號 B 八工人平行）
+- 開始：新增獨立站 review/（Netlify），約定 _src/review/CONTRACT.md，briefs 在 _src/review/briefs/，plan _src/review/plan.json。規格：側邊抽屜、純瀏覽、每格2–3題偏難、生地學測範圍、物化到分科、物理另有老師講義區（u6講搬移重核）、化學新做第二章心智圖、生物動畫醒目。全部做完一次上線。
+- 12:55 使用者：老師講義不重算照搬；地科拆兩人。另開 rv-physhf（輸出 physhf.*，整合時改名為 physh）、rv-earth4（輸出 earth4.alt.q.js）；原 rv-physh／rv-earth 停不掉照跑，整合時取先完成者。
+- 第一輪 7 分鐘全部完成但品質薄（全自編、每格2題、少圖）；開第二輪 plan3（7 條，補到3題、1/3非自編、lv3半數配圖；earth4 兩版由 rv-earth4 合併）。physh 採原版（16題有圖），physhf 不用。
+- 外殼實測通過（桌面抽屜／詳解／上下格、手機下方面板、動畫按鈕、anim 獨立頁、physh 清單）；派 rv-shell 第二輪：分支題數、分支動畫標記、手機縮放與自動平移、題目依出處排序、刪 shots。
+- 使用者：這波結束後改為『講義題優先於自編題』（自編常沒抓到考點、太簡單）→ 第三輪。
+- 使用者：講義題與自編題不顯示出處，只有考古題顯示。已改 review.js 只顯示考題出處；第三輪 brief 改為講義 src 只寫「講義」。
+- 13:03 第二輪完成：phys6 69、chem2 68、chem3 105、bio3 97、bio4 153、earth3 80、earth4 111（兩版已合併）、physh 68；刪除 physhf。派第三輪 plan5（講義題優先、題幹圖用原圖）。
+- 13:08 第三輪：phys6 82（講義55真題8）、chem2 68（講義53）、bio4 142（講義55真題32）、earth3 76（講義54）、earth4 111（講義40真題14）；chem3、bio3 沒替換→第四輪 plan6 只派這兩條。
+- 抽查發現 earth3 講義題直接用掃描裁圖（A0xx_*.jpg）含手寫答案；earth4／bio4 用 _src/units 打字題＋乾淨 figs 沒問題，phys6／chem2 裁圖乾淨。派 Gemini 看圖轉寫（plan7a）→ rv-earth 換成打字題幹＋去紅筆圖（plan7b）。
+- 13:15 第四輪：chem3 111（講義87）、bio3 100（講義34真題13）。chem3 舊裁圖有部分夾到鄰題內容（主站舊批次座標），未處理。使用者同意發布 Netlify 新站 duankao-review（site id 6f619b87-4edd-441b-857e-22aad8ac8727，https://duankao-review.netlify.app），已建站，待 earth3 修完再部署。review/ 不 commit（Pages 會一起公開）。
+- earth3 去紅筆自動處理破壞了 9 張印刷紅橘色圖表（板塊陸地、密度曲線、海床年齡），已改回未去色的原裁圖；只有選項小圖保留去紅版。圖內殘留少量手寫（GPS 圖紅線、板塊類型表格下排）。
+- 13:30 已部署 Netlify：https://duankao-review.netlify.app （deploy 6b0bb6d0754b3f7a13816dad），首頁、map/list、資料、動畫、圖片線上皆 200。.netlify/ 已加入 .gitignore。review/ 與 _src/review/ 未 commit。最終題數：phys6 82、physh 68、chem2 68、chem3 111、bio3 100、bio4 142、earth3 76、earth4 111，共 758 題。
+- 使用者畫圖要求：點格子後說明卡長在心智圖上該格右邊，有題目再在下方長題目卡，點題目卡才開抽屜；抽屜不再放說明。派 rv-shell 第三輪（plan8）。
+- 13:35 說明卡／題目卡長在心智圖上（rv-shell 第三輪）實測桌面與 390px 可用，已重新部署（deploy 6b0bb8d71e25a6abce0956c5），線上 review.js 與本機一致。已知：手機上寬節點＋說明卡放不下時，節點本身會被平移到畫面左外；抽屜打開時說明卡可能部分被抽屜蓋住。

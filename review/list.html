@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>題目清單｜段考複習</title>
+<link rel="stylesheet" href="assets/review.css">
+</head>
+<body class="list">
+<div class="mm-top">
+  <a class="back" href="index.html">‹ 段考複習</a>
+  <h1 id="ttl">載入中…</h1>
+  <div class="tools"><button type="button" id="tocbtn">目錄</button></div>
+</div>
+<div id="msg" hidden></div>
+<div class="lwrap">
+  <nav id="toc" aria-label="段落目錄"></nav>
+  <main id="list"></main>
+</div>
+<script src="assets/review.js"></script>
+<script>REVIEW.initList(new URLSearchParams(location.search).get("m"));</script>
+</body>
+</html>

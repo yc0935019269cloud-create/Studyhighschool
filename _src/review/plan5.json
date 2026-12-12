@@ -1,0 +1,114 @@
+[
+ {
+  "worker": "claude",
+  "lane": "rv-phys6",
+  "brief": "_src/review/briefs/r3-phys6.md",
+  "owns": [
+   "review/data/phys6.map.js",
+   "review/data/phys6.q.js",
+   "review/img/phys6/",
+   "_src/review/cache/phys6/"
+  ],
+  "expect": [
+   "review/data/phys6.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ },
+ {
+  "worker": "claude",
+  "lane": "rv-chem2",
+  "brief": "_src/review/briefs/r3-chem2.md",
+  "owns": [
+   "review/data/chem2.map.js",
+   "review/data/chem2.q.js",
+   "review/img/chem2/",
+   "_src/review/cache/chem2/"
+  ],
+  "expect": [
+   "review/data/chem2.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ },
+ {
+  "worker": "claude",
+  "lane": "rv-chem3",
+  "brief": "_src/review/briefs/r3-chem3.md",
+  "owns": [
+   "review/data/chem3.map.js",
+   "review/data/chem3.q.js",
+   "review/img/chem3/",
+   "_src/review/cache/chem3/"
+  ],
+  "expect": [
+   "review/data/chem3.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ },
+ {
+  "worker": "claude",
+  "lane": "rv-bio3",
+  "brief": "_src/review/briefs/r3-bio3.md",
+  "owns": [
+   "review/data/bio3.map.js",
+   "review/data/bio3.q.js",
+   "review/img/bio3/",
+   "_src/review/cache/bio3/"
+  ],
+  "expect": [
+   "review/data/bio3.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ },
+ {
+  "worker": "claude",
+  "lane": "rv-bio4",
+  "brief": "_src/review/briefs/r3-bio4.md",
+  "owns": [
+   "review/data/bio4.map.js",
+   "review/data/bio4.q.js",
+   "review/img/bio4/",
+   "review/anim/",
+   "_src/review/cache/bio4/"
+  ],
+  "expect": [
+   "review/data/bio4.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ },
+ {
+  "worker": "claude",
+  "lane": "rv-earth",
+  "brief": "_src/review/briefs/r3-earth.md",
+  "owns": [
+   "review/data/earth3.map.js",
+   "review/data/earth3.q.js",
+   "review/img/earth3/",
+   "_src/review/cache/earth/"
+  ],
+  "expect": [
+   "review/data/earth3.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ },
+ {
+  "worker": "claude",
+  "lane": "rv-earth4",
+  "brief": "_src/review/briefs/r3-earth4.md",
+  "owns": [
+   "review/data/earth4.q.js",
+   "review/img/earth4/",
+   "review/img/earth4alt/"
+  ],
+  "expect": [
+   "review/data/earth4.q.js"
+  ],
+  "network": true,
+  "timeout": 12600
+ }
+]

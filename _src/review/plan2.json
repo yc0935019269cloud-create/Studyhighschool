@@ -1,0 +1,31 @@
+[
+ {
+  "worker": "claude",
+  "lane": "rv-physhf",
+  "brief": "_src/review/briefs/physhf.md",
+  "owns": [
+   "review/data/physhf.map.js",
+   "review/data/physhf.q.js",
+   "review/img/physhf/"
+  ],
+  "expect": [
+   "review/data/physhf.q.js"
+  ],
+  "network": false,
+  "timeout": 10800
+ },
+ {
+  "worker": "claude",
+  "lane": "rv-earth4",
+  "brief": "_src/review/briefs/earth4.md",
+  "owns": [
+   "review/data/earth4.alt.q.js",
+   "review/img/earth4alt/"
+  ],
+  "expect": [
+   "review/data/earth4.alt.q.js"
+  ],
+  "network": true,
+  "timeout": 14400
+ }
+]

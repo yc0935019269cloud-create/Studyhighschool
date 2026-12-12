@@ -1,0 +1,1 @@
+[{"worker": "claude", "lane": "rv-earth", "brief": "_src/review/briefs/r5-earth3.md", "owns": ["review/data/earth3.q.js", "review/img/earth3/"], "expect": ["review/data/earth3.q.js"], "timeout": 5400}]

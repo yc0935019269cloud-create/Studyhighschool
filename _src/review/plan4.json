@@ -1,0 +1,1 @@
+[{"worker": "claude", "lane": "rv-shell", "brief": "_src/review/briefs/r2-shell.md", "owns": ["review/index.html", "review/map.html", "review/list.html", "review/assets/", "review/data/_sample.map.js", "review/data/_sample.q.js", "review/netlify.toml"], "expect": ["review/assets/review.js"], "network": false, "timeout": 5400}]

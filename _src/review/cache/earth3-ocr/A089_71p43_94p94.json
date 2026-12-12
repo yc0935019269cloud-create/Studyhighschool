@@ -1,0 +1,15 @@
+{
+  "file": "A089_71p43_94p94.jpg",
+  "stem_html": "關於圖二各區域的敘述，正確的選項有哪些？<br>(a)甲處的火成岩主要為安山岩<br>(b)丙處位於菲律賓海板塊<br>(c)丁處的岩石主要為變質岩，東側變質度低於西側<br>(d)戊有逆斷層分布<br>(e)西部地震帶的震源深度最深<br>(f)己處位於張裂型板塊邊界，岩石主要為玄武岩",
+  "opts": [
+    "僅abc",
+    "僅cef",
+    "僅abcd",
+    "僅adf",
+    "僅abd。"
+  ],
+  "figure": null,
+  "figure_marked": false,
+  "multi": false,
+  "unclear": ""
+}

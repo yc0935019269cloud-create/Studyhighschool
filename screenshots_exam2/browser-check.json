@@ -1,0 +1,62 @@
+{
+  "homeCard": 1,
+  "afterHomeClick": "exam2/index.html",
+  "phy": {
+    "questions": 31,
+    "openAll": 31,
+    "closeAllLeft": 0,
+    "markedAfterReload": 1,
+    "onlyMarkedVisible": 1,
+    "lightbox": 1,
+    "imgs": 37,
+    "brokenImgs": 0,
+    "tocLinks": 2
+  },
+  "chem": {
+    "questions": 36,
+    "openAll": 36,
+    "closeAllLeft": 0,
+    "markedAfterReload": 1,
+    "onlyMarkedVisible": 1,
+    "lightbox": 1,
+    "imgs": 38,
+    "brokenImgs": 0,
+    "tocLinks": 3
+  },
+  "bio": {
+    "questions": 56,
+    "openAll": 56,
+    "closeAllLeft": 0,
+    "markedAfterReload": 1,
+    "onlyMarkedVisible": 1,
+    "lightbox": 1,
+    "imgs": 71,
+    "brokenImgs": 0,
+    "tocLinks": 3
+  },
+  "earth": {
+    "questions": 50,
+    "openAll": 50,
+    "closeAllLeft": 0,
+    "markedAfterReload": 1,
+    "onlyMarkedVisible": 1,
+    "lightbox": 1,
+    "imgs": 66,
+    "brokenImgs": 0,
+    "tocLinks": 2
+  },
+  "mobile_phy": {
+    "scrollWidth": 390
+  },
+  "mobile_chem": {
+    "scrollWidth": 390
+  },
+  "mobile_bio": {
+    "scrollWidth": 390
+  },
+  "mobile_earth": {
+    "scrollWidth": 390
+  },
+  "mobileMenuOpen": 1,
+  "errors": []
+}
