@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>5題 用題目學會演化｜生物</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+</style><link href="../favicon.svg" rel="icon" type="image/svg+xml"/><style id="individual-unit">.authored-unit .fine-note{font-size:14.5px;line-height:1.8;color:var(--muted)}
+.authored-unit .authored-figure{margin:22px auto 26px}
+.authored-unit .authored-figure .figimg{max-width:100%;max-height:580px;width:auto;height:auto;border-radius:6px}
+.authored-unit .fig-composition .figimg,.authored-unit .fig-pressure .figimg{max-height:none}
+.authored-unit figcaption{line-height:1.65;margin-top:7px}
+.authored-unit figcaption span{display:block;font-size:12px;margin-top:3px}
+.authored-unit li{margin-top:7px;margin-bottom:7px}
+.authored-unit .exp ol{margin:10px 0}
+.authored-unit .qsum{font-size:16px}
+.authored-unit .reading-table td{text-align:left;vertical-align:top}
+.authored-unit .reading-table th:first-child{white-space:nowrap}
+.authored-unit .punnett-static{display:table;width:min(100%,520px);margin:18px auto}
+.authored-unit .punnett-static td{padding:12px 8px}
+.authored-unit .punnett-static code{background:none}
+.authored-unit .source-originals{margin:30px 0 10px;padding:12px 16px;border:1px solid var(--line);border-radius:10px}
+.authored-unit .source-originals>summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.authored-unit .original-page .figimg{width:100%;height:auto;max-height:none}
+.authored-unit .ref-list{font-size:14px}
+.authored-unit .fig-chromosome .figimg{max-height:none}
+@media(max-width:900px){
+.authored-unit .authored-figure .figimg{max-height:none}
+.authored-unit .qh{flex-wrap:wrap;gap:6px}
+.authored-unit .qtag{white-space:normal;max-width:calc(100% - 36px);font-size:12px}
+.authored-unit .mark{flex-shrink:0}
+.authored-unit .punnett-static{font-size:15px}
+.authored-unit .punnett-static td,.authored-unit .punnett-static th{padding:8px 5px}
+.authored-unit .source-originals{padding:10px}
+}
+@media print{.authored-unit h2.section{break-after:avoid}.authored-unit .fig{break-inside:avoid}.authored-unit .q{break-inside:auto}.authored-unit .source-originals{display:none}}
+
+.authored-unit .dominance-table td:first-child{white-space:nowrap;font-weight:600}
+.authored-unit .abo-table td:nth-child(2){white-space:nowrap}
+</style><link href="../handout.css" rel="stylesheet"/><style>
+.step{margin:12px 0}.step-h{color:var(--ok);font-weight:700}.step-h b{display:inline-block;background:var(--ok-soft);padding:2px 9px;border-radius:6px}
+.content{overflow-wrap:anywhere}.qtext p,.exp p{margin:.45em 0}.tree{display:block;width:100%;max-width:430px;margin:auto;color:var(--ink)}.content td{white-space:normal}.content .box-h{line-height:1.6}
+</style></head>
+<body>
+<button aria-label="目錄" class="menu" id="menu">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">生物<small>講義電子化</small></a><div class="nch">第1單元　細胞學</div><ul><li><a href="u1-1.html"><span>1-1</span>生命現象與細胞學說</a></li><li><a href="u1-2.html"><span>1-2</span>維持生物體的基本物質（原生質）</a></li><li><a href="u1-3.html"><span>1-3</span>酵素與輔酶</a></li><li><a href="u1-4.html"><span>1-4</span>細胞的構造與功能</a></li><li><a href="u1-5.html"><span>1-5</span>物質進出細胞的方式</a></li><li><a href="u1-6.html"><span>1-6</span>細胞的生殖與分化</a></li><li><a href="u1-7.html"><span>1-7</span>探討活動：顯微觀察、有機物檢測、膜通透性、酵素活性</a></li><li><a href="u1-8.html"><span>1-8</span>單元 1 練習題：滿貫強試出擊＋歷屆考題</a></li></ul><div class="nch">第2單元　維持生命現象的能量</div><ul><li><a href="u2-1.html"><span>2-1</span>光合作用</a></li><li><a href="u2-2.html"><span>2-2</span>呼吸作用</a></li><li><a href="u2-3.html"><span>2-3</span>細胞代謝與能量</a></li><li><a href="u2-4.html"><span>2-4</span>探討活動：色素層析、希爾反應、酵母菌發酵</a></li><li><a href="u2-5.html"><span>2-5</span>單元 2 練習題：滿貫強試出擊＋歷屆考題</a></li></ul><div class="nch">第一次段考復習　單元 1 細胞學＋單元 2 維持生命現象的能量</div><ul><li><a href="u復0.html"><span>復0</span>考前地圖：範圍・脈絡・規則速查</a></li><li><a href="u復1.html"><span>復1</span>細胞學難題（上）：學說、物質、胞器、膜與運輸</a></li><li><a href="u復2.html"><span>復2</span>細胞學難題（下）：酵素、細胞週期、分裂與分化</a></li><li><a href="u復3.html"><span>復3</span>能量難題：光合作用、呼吸作用、ATP</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：單元 1 細胞學＋單元 2 能量</a></li></ul><!-- integrated-nav START --><div class="nch">第3單元　遺傳學</div><ul><li><a href="u3-1.html"><span>3-1</span>孟德爾遺傳：配子與子代機率</a></li><li><a href="u3-2.html"><span>3-2</span>顯性關係的延伸：血型、多基因與環境</a></li><li><a href="u3-3.html"><span>3-3</span>染色體、核型與性別決定</a></li><li><a href="u3-4.html"><span>3-4</span>基因的連鎖與互換：重組率與遺傳圖譜</a></li><li><a href="u3-5.html"><span>3-5</span>單元 3 練習題：滿貫強試出擊＋歷屆考題</a></li></ul><!-- u4-nav START --><div class="nch">第4單元　分子生物學</div><ul><li><a href="u4-1.html"><span>4-1</span>核酸的發現：轉形作用與噬菌體實驗</a></li><li><a href="u4-2.html"><span>4-2</span>核酸的構造與 DNA 複製</a></li><li><a href="u4-3.html"><span>4-3</span>基因表現：轉錄、轉譯與調控</a></li><li><a href="u4-4.html"><span>4-4</span>遺傳變異：染色體變異與基因突變</a></li><li><a href="u4-5.html"><span>4-5</span>生物科技：PCR、重組 DNA 與基因轉殖</a></li><li><a href="u4-6.html"><span>4-6</span>單元 4 練習題：滿貫強試出擊＋歷屆考題</a></li><li><a href="u4-考.html"><span>4-考</span>考點教學：考試會怎麼問</a></li><li><a href="u4-聊.html"><span>4-聊</span>聊天學完第4單元：分子生物學</a></li><li><a href="u4題.html"><span>4題</span>用題目學會分子生物學</a></li></ul><!-- u4-nav END --><!-- u5-nav START --><div class="nch">第5單元　演化</div><ul><li><a href="u5-1.html"><span>5-1</span>生命的起源</a></li><li><a href="u5-2.html"><span>5-2</span>演化觀念與機制</a></li><li><a href="u5-3.html"><span>5-3</span>演化的證據與分類</a></li><li><a href="u5-4.html"><span>5-4</span>族群遺傳與哈溫定律</a></li><li><a href="u5-5.html"><span>5-5</span>樺尺蛾探討活動與病毒</a></li><li><a href="u5-6.html"><span>5-6</span>單元 5 練習題：滿貫強試出擊＋歷屆考題</a></li><li><a class="on" href="u5題.html"><span>5題</span>用題目學會演化</a><ul class="subtoc"><li><a href="#s1">生命起源</a></li><li><a href="#s2">天擇</a></li><li><a href="#s3">族群分開</a></li><li><a href="#s4">演化證據</a></li><li><a href="#s5">支序與分類</a></li><li><a href="#s6">等位基因</a></li><li><a href="#s7">哈溫平衡</a></li><li><a href="#s8">反推頻率</a></li><li><a href="#s9">樺尺蛾</a></li><li><a href="#s10">病毒</a></li><li><a href="#s11">綜合題</a></li><li><a href="#s12">一張表收尾</a></li></ul></li></ul><!-- u5-nav END --><p class="source-note"><a href="../sources.html#book=生物1&amp;page=1">完整原講義逐頁對照</a></p><!-- integrated-nav END --></nav>
+<main class="main"><header class="uh"><div class="crumb">第5單元 演化</div><h1><span class="uid">5題</span>用題目學會演化</h1><div class="tools"><span class="cnt">41 題・示範 14 題＋換你試 27 題</span><button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button><button id="onlyMarked">只看☆標記題</button></div></header><div class="content"><p>一隻蛾變黑，和一座森林裡黑蛾的比例變高，說的是同一件事嗎？先想想看，第九段再回來對答案。</p><div class="analogy"><b>練習方式</b>　示範先讀「怎麼想」，自己說出理由再展開。換你試請先作答，卡住的題目按 ☆，最後用「只看標記題」重做。</div><h2 class="section" id="s1">1　生命起源｜實驗能證明到哪裡？</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-1.html">回看 5-1</a></div><p>先圈出「阻擋了什麼」和「最後得到什麼」。蛆、微生物、胺基酸，是三種不同的觀察結果。</p></aside>
+<article class="q q-pr" id="p1"><header class="qh"><span class="qn">示範 1</span><span class="qtag">腐肉生蛆</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>雷迪把肉分裝在敞口瓶和紗布封口瓶。兩瓶都有空氣，只有敞口瓶的肉上有蛆。為什麼用紗布比直接封死更有說服力？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">假如瓶口封死，你還能拿什麼理由反駁？</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>封死時，蒼蠅和外界空氣都進不去。改用紗布，空氣可通過，蒼蠅卻碰不到肉。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>差別指向蒼蠅能否產卵，支持蛆來自蠅卵的生源說。</p></div></div></details></article>
+<article class="q q-pr" id="t1"><header class="qh"><span class="qn">換你試 1</span><span class="qtag">鵝頸瓶</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>巴斯德將肉湯煮沸，瓶頸彎曲時湯保持澄清，傾斜使湯碰到彎處積塵後才混濁。瓶頸擋住什麼？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　兩次都有空氣進入。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>灰塵及附著的微生物原先留在彎處，碰到肉湯後微生物才大量繁殖。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>瓶頸攔下帶菌微粒。這個結果無法排除早期地球曾發生化學演化。</p></div></div></details></article>
+<article class="q q-pr" id="t2"><header class="qh"><span class="qn">換你試 2</span><span class="qtag">放電實驗</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>米勒模擬早期地球的某些條件，放電後驗出胺基酸。可以說他做出第一個細胞了嗎？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　把原料和成品分開。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>胺基酸能組成蛋白質，但光有胺基酸，還沒有能維持自身、繁殖的細胞系統。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>只能說在這組條件下，簡單物質能形成有機物。</p></div></div></details></article>
+<article class="q q-pr" id="t3"><header class="qh"><span class="qn">換你試 3</span><span class="qtag">RNA 世界</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若早期只有一類分子負責保存資訊，又得幫忙加快反應，為什麼會想到 RNA？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　兩項工作要各找一個依據。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>鹼基排列能記錄資訊。有些 RNA 摺出特定形狀後還能催化反應，稱為核酶。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>RNA 兼具這兩種潛力，支持 RNA 世界假說，出現順序仍屬推論。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　實驗做到哪一步，結論就寫到哪一步。</aside><h2 class="section" id="s2">2　天擇｜誰留下更多後代？</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-2.html">回看 5-2</a></div><p>先有可遺傳的差異，再看環境讓哪一群平均留下較多後代。</p></aside>
+<article class="q q-pr" id="p2"><header class="qh"><span class="qn">示範 2</span><span class="qtag">抗藥性</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>使用 DDT 前，蚊群裡已有少數抗藥個體。連續噴藥幾代後，為什麼同一劑量愈來愈沒效？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">先把時間停在第一次噴藥前。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>原本就有可遺傳的抗藥差異。噴藥後，抗藥蚊較容易活到繁殖，牠們的後代占比上升。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>DDT 篩選了既有變異，沒有讓每隻蚊子練出抗藥性。</p></div></div></details></article>
+<article class="q q-pr" id="t4"><header class="qh"><span class="qn">換你試 4</span><span class="qtag">兩種說法</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>甲說長頸鹿常伸脖子，伸長後傳給子女。乙說原有頸長差異，食物高掛時長頸者留下更多子女。各是哪一派？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　看差異是在使用器官之後才產生，還是原先就有。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>甲把後天取得的改變傳下去。乙從個體間既有且可遺傳的差異出發。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>甲是拉馬克的用進廢退與獲得性遺傳，乙是達爾文的天擇。</p></div></div></details></article>
+<article class="q q-pr" id="t5"><header class="qh"><span class="qn">換你試 5</span><span class="qtag">捕大放小</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若魚成熟時的體長可遺傳，大魚常在第一次產卵前就被捕走。長期下來，哪類魚可能增加？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　比較誰來得及繁殖。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>體型還小就成熟的魚，有機會在達到捕撈尺寸前產卵，把相關基因傳下去。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>成熟體長偏小者可能增加，屬於往一端偏移的定向天擇。</p></div></div></details></article>
+<article class="q q-pr" id="t6"><header class="qh"><span class="qn">換你試 6</span><span class="qtag">天擇類型</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某鳥能吃小軟籽或大硬籽，中等大小的喙兩邊都吃得差。若兩端的鳥都留下較多後代，屬於哪類天擇？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　想像把喙從小到大排成一列。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>小喙和大喙各有優勢，中間型相對吃虧。穩定天擇則剛好相反，中間型占優勢。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>這是分裂天擇，單靠這項資料還不能說已分成兩個物種。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　把「為了生存所以改變」改寫成「原本有差異，繁殖成果不同」。</aside><h2 class="section" id="s3">3　族群分開｜靠運氣，還是有優勢？</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-2.html">回看 5-2</a></div><p>抽籤般的變動叫遺傳漂變。外來個體把等位基因傳進當地族群叫基因流動。</p></aside>
+<article class="q q-pr" id="p3"><header class="qh"><span class="qn">示範 3</span><span class="qtag">小島上的鳥</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>暴風把幾隻鳥吹到無鳥小島，恰好全是灰羽 aa。原族群有 A 和 a。能推論灰羽在島上比較有利嗎？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">先看登島當下，有沒有比較兩種鳥的繁殖成果。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>新族群只抽到少數個體。牠們都沒有 A，所以即使羽色不影響生存，起始族群也缺 A。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>不能推論灰羽有利。這種少數個體建立族群造成的抽樣差異叫創始者效應。</p></div></div></details></article>
+<article class="q q-pr" id="t7"><header class="qh"><span class="qn">換你試 7</span><span class="qtag">災後倖存</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>大火隨機殺死九成鳥，某等位基因在倖存者中消失。這和少數鳥移居新島有何不同？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　問原地剩很少，還是另起一群。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>大火使原族群驟減，倖存個體只保留原基因庫的一部分。移居則是少數個體另建族群。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>前者是瓶頸效應，後者是創始者效應，兩者都可能造成遺傳漂變。</p></div></div></details></article>
+<article class="q q-pr" id="t8"><header class="qh"><span class="qn">換你試 8</span><span class="qtag">畫眉雜交</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>外地畫眉飛過臺灣，和牠們在臺灣留下可繁殖的雜交後代，哪件事直接支持基因流動？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　追蹤外來等位基因有沒有進入下一代。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>飛過當地不一定交配。若產生可繁殖的雜交後代，外來等位基因就有機會持續傳下去。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>留下可繁殖的雜交後代，才是這兩項中直接的證據。</p></div></div></details></article>
+<article class="q q-pr" id="t9"><header class="qh"><span class="qn">換你試 9</span><span class="qtag">山脈兩側</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>同種動物被山脈隔開，千年後再相遇，仍可自然交配並持續產生可育後代。能單憑分開千年判定已種化嗎？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　採生物種概念，先問基因還能不能交流。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>地理障礙曾阻斷交配，但重逢後仍能正常繁殖，沒有顯示完整的生殖隔離。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>不能。若重逢後因求偶訊號不同而不再交配，才更支持異域種化。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　地理隔離讓交流變少，判斷是否種化還要看生殖隔離。</aside><h2 class="section" id="s4">4　演化證據｜先說清楚在比哪個構造</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-3.html">回看 5-3</a></div><p>同源看共同來源，同功看相似功能如何獨立出現。比較的層次一換，答案也可能跟著換。</p></aside>
+<article class="q q-pr" id="p4"><header class="qh"><span class="qn">示範 4</span><span class="qtag">翅膀的兩種答案</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>鳥和蝙蝠的翅膀，為什麼老師一下說同源，一下又說同功？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">把「裡面的前肢骨架」和「用來飛的翼」分開看。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>兩者都有肱骨、橈骨和尺骨，沿用共同祖先的前肢。鳥靠羽毛形成翼面，蝙蝠靠細長手指撐開翼膜，飛行能力各自演化。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>以前肢來比是同源，以飛行翼來比是同功。</p></div></div></details></article>
+<article class="q q-pr" id="t10"><header class="qh"><span class="qn">換你試 10</span><span class="qtag">鯨與人</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>鯨的胸鰭拿來游泳，人的手拿來抓東西。功能不同能否排除同源？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　找骨頭的相對位置。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>鯨胸鰭內也有對應上臂、前臂和手指的骨頭，顯示共同的前肢基本構造。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>不能排除。這是同源構造因用途不同而趨異演化的例子。</p></div></div></details></article>
+<article class="q q-pr" id="t11"><header class="qh"><span class="qn">換你試 11</span><span class="qtag">化石先後</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在未翻轉、未受擾動的沉積岩層，下層發現甲化石，上層發現乙化石。甲一定是乙的直接祖先嗎？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　把年代先後和親子關係分成兩個問題。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>下層較早沉積，表示甲的化石年代較早。但甲也可能是另一條已滅絕的旁支。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>只能排出這兩件化石的相對年代，不能指定直接祖先。</p></div></div></details></article>
+<article class="q q-pr" id="t12"><header class="qh"><span class="qn">換你試 12</span><span class="qtag">內共生</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>粒線體有自己的環狀 DNA、類似細菌的核糖體，還會分裂。這些線索合起來支持哪種起源？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　想想哪些構造像能獨立生活的細菌。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>這些特徵與細菌相似，符合祖先細胞納入細菌、雙方長期共生，細菌逐漸成為胞器的推論。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>支持內共生說。現今粒線體仍仰賴細胞核提供許多蛋白質。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　先把題目中的構造名稱畫線，再說它從哪裡來。</aside><h2 class="section" id="s5">5　支序與分類｜沿樹枝往回走</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-3.html">回看 5-3</a></div><p>讀下面這棵簡化的樹。從右邊兩個名字往左走，第一次碰頭的點，就是最近共同祖先。</p></aside><svg aria-label="甲分出蜥蜴和乙，乙分出鱷與鳥" class="tree" role="img" viewBox="0 0 320 178"><path d="M12 90H72V30H238 M72 90V128H162V100H238 M162 128V156H238" fill="none" stroke="var(--accent)" stroke-width="3"></path><g fill="currentColor" font-size="17"><circle cx="72" cy="90" r="4"></circle><circle cx="162" cy="128" r="4"></circle><text x="82" y="85">甲</text><text x="172" y="124">乙</text><text x="250" y="36">蜥蜴</text><text x="250" y="106">鱷</text><text x="250" y="162">鳥</text></g></svg>
+<article class="q q-pr" id="p5"><header class="qh"><span class="qn">示範 5</span><span class="qtag">誰跟誰近</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>圖中鳥和鱷、鳥和蜥蜴，哪一對親緣較近？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">從鳥出發，記下先經過乙還是甲。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>鳥和鱷在乙就相遇。要走到蜥蜴那一支，還得再往回走到甲。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>鳥和鱷較近。乙是甲的後代，代表較近期的共同祖先。</p></div></div></details></article>
+<article class="q q-pr" id="t13"><header class="qh"><span class="qn">換你試 13</span><span class="qtag">旋轉樹枝</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若把乙分出的兩枝上下對調，讓鱷排在最下面，鳥和蜥蜴會因此比較近嗎？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　用手指蓋住名字以外的空白，只沿線走。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>轉動後鳥和鱷仍在乙會合，鳥和蜥蜴仍在甲會合。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>不會。末端排列可以改變，分叉關係沒有改變。</p></div></div></details></article>
+<article class="q q-pr" id="t14"><header class="qh"><span class="qn">換你試 14</span><span class="qtag">單系群</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在圖示三群裡，只選蜥蜴和鱷，連同牠們的最近共同祖先，能組成單系群嗎？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　從甲往右列出全部後代。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>甲分出蜥蜴和通往乙的支系。乙再分出鱷和鳥，所以原選法漏了鳥。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>不能。若只選鱷和鳥並納入乙，在這張圖中就能整枝取下。</p></div></div></details></article>
+<article class="q q-pr" id="t15"><header class="qh"><span class="qn">換你試 15</span><span class="qtag">分子比對</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>同一段同源 DNA 已對齊，甲 AACTGA、乙 AATTGA、丙 GATCCT。若各支演化速率相近，哪一對最可能較近？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　逐格比對，每個不同位置算一次。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>甲乙只差第 3 位。甲丙差第 1、3、4、5、6 位，乙丙差第 1、4、5、6 位。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>甲乙最接近。短片段只能初步推測，還要比對更多序列。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　親緣看分叉點，單系群要從某一點往右整枝取下。</aside><h2 class="section" id="s6">6　等位基因｜先把每株拆成兩份</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-4.html">回看 5-4</a></div><p>本段海茄苳都是二倍體。把兩種等位基因簡寫成 A 和 a，頻率分別記成 p 和 q。</p></aside>
+<article class="q q-pr" id="p6"><header class="qh"><span class="qn">示範 6</span><span class="qtag">海茄苳甲群</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>甲群有 AA 365 株、Aa 470 株、aa 165 株。共有幾份等位基因？其中 A 占多少？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">想像每株交兩張字母卡。AA 交兩張 A，Aa 只交一張 A。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>合計 365＋470＋165＝1,000 株，共 2,000 張。A 有 365×2＋470＝1,200 張。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>p＝1,200÷2,000＝0.60。餘下 800 張是 a，q＝0.40。</p></div></div></details></article>
+<article class="q q-pr" id="p7"><header class="qh"><span class="qn">示範 7</span><span class="qtag">海茄苳乙群</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>乙群有 AA 205 株、Aa 590 株、aa 205 株。求 A 的份數及 p、q。</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">先核對三種株數總和。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>共 1,000 株，A 有 205×2＋590＝1,000 份，a 也有 205×2＋590＝1,000 份。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>兩者各占 2,000 份的一半，p＝q＝0.50。</p></div></div></details></article>
+<article class="q q-pr" id="t16"><header class="qh"><span class="qn">換你試 16</span><span class="qtag">比較多樣性</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>甲群 p＝0.6、q＝0.4，乙群 p＝q＝0.5。各自隨機獨立抽兩份等位基因，哪群抽到不同字母的機率高？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　不同字母有先 A 後 a、先 a 後 A 兩條路。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>機率＝pq＋qp。甲為 2×0.6×0.4＝0.48，乙為 2×0.5×0.5＝0.50。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>乙較高。這是在比較此基因座的多樣性，不能推及所有基因。</p></div></div></details></article>
+<article class="q q-pr" id="t17"><header class="qh"><span class="qn">換你試 17</span><span class="qtag">只見顯性</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>100 株中有 64 株顯性紅花，36 株隱性白花。完全顯性，未說是否平衡。能直接算出紅花基因 R 的頻率嗎？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　讓紅花全是 RR，再讓紅花全是 Rr。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>前一種情況有 128 份 R，頻率 0.64。後一種只有 64 份 R，頻率 0.32。兩種都看見 64 株紅花。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>無法唯一決定。還要有基因型資料，或加上平衡假設。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　知道三種基因型的數量就能直接數，無須假設哈溫平衡。</aside><h2 class="section" id="s7">7　哈溫平衡｜從配子拼回個體</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-4.html">回看 5-4</a></div><p>兩種等位基因的頻率 p＋q＝1。隨機結合後，AA、Aa、aa 的預期頻率依序為 p²、2pq、q²。</p></aside>
+<article class="q q-pr" id="p8"><header class="qh"><span class="qn">示範 8</span><span class="qtag">從配子出發</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>甲群 p＝0.6、q＝0.4，雌雄配子頻率相同且隨機結合。1,000 株子代中預期各基因型有幾株？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">先算雙方都給 A，再算只有一方給 A。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>AA 為 0.6×0.6＝0.36。Aa 有兩種順序，合計 2×0.6×0.4＝0.48。aa 為 0.4×0.4＝0.16。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>依序為 360、480、160 株。三者相加剛好 1,000 株。</p></div></div></details></article>
+<article class="q q-pr" id="p9"><header class="qh"><span class="qn">示範 9</span><span class="qtag">比對觀察值</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>甲群實測 365、470、165 株，預期 360、480、160 株。乙群實測 205、590、205 株，p＝q＝0.5。哪群較接近平衡比例？順序均為 AA、Aa、aa。</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">先補出乙群 1,000 株的預期值。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>乙預期 250、500、250 株，實測各差 45、90、45 株。甲只差 5、10、5 株。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>甲較接近。只比較差距，還不能證明所有平衡條件都成立。</p></div></div></details></article>
+<article class="q q-pr" id="t18"><header class="qh"><span class="qn">換你試 18</span><span class="qtag">畫眉的比例</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>AA、Aa、aa 依序占 9%、42%、49%。這組數字符合哈溫預期嗎？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　先直接數 A，別把 9% 當 p。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>p＝0.09＋0.42÷2＝0.30，q＝0.70。平方得到 0.09、0.49，中間為 2×0.3×0.7＝0.42。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>三項都吻合。單代吻合仍無法保證下一代不受天擇。</p></div></div></details></article>
+<article class="q q-pr" id="t19"><header class="qh"><span class="qn">換你試 19</span><span class="qtag">平衡條件</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>族群非常大、隨機交配，沒有突變或遷移，但 aa 個體全在繁殖前死亡且族群原有三種基因型。少了哪個條件？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　比較三種基因型能否同樣留下後代。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>aa 完全沒有繁殖機會，其他兩型仍能繁殖，傳入下一代的等位基因比例會受影響。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>少了「無天擇」。族群很大可以減弱漂變，無法抵銷這種選擇。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　先數出 p、q，再算預期值，最後才拿實際觀察來比。</aside><h2 class="section" id="s8">8　反推頻率｜何時要開根號？</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-4.html">回看 5-4</a></div><p>以下各題假設哈溫平衡、完全顯性。體染色體隱性表現型占 q²，帶因者占 2pq。</p></aside>
+<article class="q q-pr" id="p10"><header class="qh"><span class="qn">示範 10</span><span class="qtag">紅白花再挑戰</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>紅花 64 株、白花 36 株，紅色 R 顯性，白色 rr 隱性。這次加上平衡假設，求 R 頻率及 Rr 預期株數。</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">先找一眼能確定基因型的花色。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>白花必為 rr，所以 q²＝36÷100＝0.36，q＝0.6，p＝1－0.6＝0.4。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>R 頻率為 0.4。Rr 占 2×0.4×0.6＝0.48，預期 48 株。另有 RR 16 株，合起來正好 64 株紅花。</p></div></div></details></article>
+<article class="q q-pr" id="p11"><header class="qh"><span class="qn">示範 11</span><span class="qtag">帶因者</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>假設某體染色體隱性疾病患者占萬分之一，10,000 人中預期有多少位未發病帶因者？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">患者是 aa，帶因者是 Aa，先分兩欄。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>q²＝0.0001，q＝0.01，p＝0.99。帶因者比例為 2×0.99×0.01＝0.0198。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>10,000×0.0198＝198 人。患者那 1 人不列入 Aa。</p></div></div></details></article>
+<article class="q q-pr" id="t20"><header class="qh"><span class="qn">換你試 20</span><span class="qtag">已知是紅花</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>平衡族群中 RR、Rr、rr 預期比例為 16%、48%、36%。從紅花中隨機選一株，它是 Rr 的機率是多少？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　「從紅花中」把分母縮小了。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>每 100 株預期有 16＋48＝64 株紅花，其中 48 株是 Rr。白花已經不在抽選範圍內。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>48÷64＝75%。若從全體抽才是 48%。</p></div></div></details></article>
+<article class="q q-pr" id="t21"><header class="qh"><span class="qn">換你試 21</span><span class="qtag">性聯例外</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某 X 染色體隱性性狀在 XY 男性中占 8%。假設男女的 X 上等位基因頻率相同，XX 女性中表現此性狀的比例是多少？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　先數男性有幾條 X。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>男性只有一條 X，因此 8% 直接給出 q＝0.08。女性要兩條 X 都帶該等位基因才表現。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>女性比例為 0.08²＝0.0064＝0.64%。男性的 8% 不需要再開根號。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　先寫出題目給的是 q 還是 q²，再決定要不要開根號。</aside><h2 class="section" id="s9">9　樺尺蛾｜把保護色變成可檢驗的預測</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-5.html">回看 5-5</a></div><p>「深色蛾變多」是觀察。「深色蛾比較不易被鳥發現」是解釋，要另外找證據。</p></aside>
+<article class="q q-pr" id="p12"><header class="qh"><span class="qn">示範 12</span><span class="qtag">背景換色</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>曼徹斯特曾觀察到深色樺尺蛾占 98%。若樹幹逐漸變淺，鳥靠視覺捕食，體色可遺傳，預測幾代後會怎樣？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">把自己當成鳥，先找和樹皮反差大的蛾。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>深色蛾在淺背景比較顯眼。若較常被吃，能留下後代的深色蛾相對減少。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>預測淺色蛾比例上升。改變的是整群蛾的組成，個別蛾不必變色。98% 是原先的族群比例，無法直接推算幾代後的數字。</p></div></div></details></article>
+<article class="q q-pr" id="t22"><header class="qh"><span class="qn">換你試 22</span><span class="qtag">公平比較</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>想測試保護色，甲把深色模型放在高處、淺色放低處。乙在每種樹皮上都隨機放等量兩色模型，高度相同、時間一樣。哪種較好？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　如果鳥只喜歡停在低處，會發生什麼事？</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>甲的高度跟顏色一起改變，難以區分原因。乙在相同背景下比較兩色，還能看換背景後結果會不會反轉。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>選乙。重複多棵樹，分別記錄兩色模型受到鳥啄的比例。</p></div></div></details></article>
+<article class="q q-pr" id="t23"><header class="qh"><span class="qn">換你試 23</span><span class="qtag">讀取數據</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>深色樹皮上，深色模型 80 隻有 16 隻被啄，淺色模型 40 隻有 12 隻被啄。有人說深色遭攻擊的風險較高，對嗎？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　兩組起始數量不同，先換成每百隻。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>深色被啄比例＝16÷80＝20%，淺色＝12÷40＝30%。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>這批資料中深色低了 10 個百分點。模型能測攻擊痕跡，不能直接測繁殖成功率。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　先用比例比較，再問有沒有排除其他解釋。</aside><h2 class="section" id="s10">10　病毒｜進到細胞才能做什麼？</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-5.html">回看 5-5</a></div><p>病毒的遺傳物質是 DNA 或 RNA，外有蛋白質殼體。複製病毒時，製造蛋白質要借用宿主的核糖體。</p></aside>
+<article class="q q-pr" id="p13"><header class="qh"><span class="qn">示範 13</span><span class="qtag">有養分就夠嗎</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>同一批噬菌體分別放進無菌營養液和含有適合活細菌的營養液。哪瓶能產生大量新噬菌體？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">營養液提供原料，還缺了哪套工具？</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>噬菌體本身沒有核糖體。感染合適細菌後，才能利用細胞的合成系統製造殼體蛋白，再組裝出新病毒。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>含有適合活細菌的那瓶。單靠營養液無法完成增殖。</p></div></div></details></article>
+<article class="q q-pr" id="t24"><header class="qh"><span class="qn">換你試 24</span><span class="qtag">生活史</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>噬菌體的 DNA 進入細菌後整合到細菌染色體，隨細菌分裂傳下去。這屬於溶菌還是溶原？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　看宿主有沒有立刻破裂釋出子代。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>整合的病毒 DNA 隨宿主複製，細菌仍能分裂。在某些條件下才可能轉入大量製造病毒並裂解細胞的階段。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>屬於溶原週期。大量組裝後使細菌破裂釋出病毒，才是溶菌週期的結局。</p></div></div></details></article>
+<article class="q q-pr" id="t25"><header class="qh"><span class="qn">換你試 25</span><span class="qtag">基因載體</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>要把目標基因接到一段能送入宿主的 DNA 上，病毒 DNA、空蛋白質殼、細菌質體中，哪兩種最適合當這段 DNA？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　先把運送的外殼和能接上基因的分子分開。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>病毒 DNA 和質體都能經改造接上目標基因。空殼可以參與運送，但本身由蛋白質構成。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>選病毒 DNA 和細菌質體。題目限定的是能接上基因的 DNA 分子。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　分開看三件事，誰帶資訊、誰負責合成、誰負責進入細胞。</aside><h2 class="section" id="s11">11　綜合題｜一題換兩次思路</h2><aside class="box box-concept"><div class="box-h">觀念小卡　<a href="u5-6.html">回看 5-6</a></div><p>先寫下資料能直接告訴你的事，再圈出下一步需要的假設。</p></aside>
+<article class="q q-pr" id="p14"><header class="qh"><span class="qn">示範 14</span><span class="qtag">從本代推下一代</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某二倍體族群有 AA 77 隻、Aa 94 隻、aa 29 隻。若雌雄配子頻率相同且隨機結合，沒有其他演化因素，下一代 1,000 隻中預期幾隻 Aa？</p></div><details class="pre" open=""><summary><span class="pre-h">怎麼想</span></summary><div class="pre-body">這一代先數字母，下一代才拼配子。</div></details>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>推理</b></div><p>共 200 隻，p＝(77×2＋94)÷400＝0.62，q＝0.38。下一代 Aa 頻率＝2×0.62×0.38＝0.4712。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>預期 471.2 隻，約 471 隻。直接用本代 94÷200 會得到接近的數字，卻沒算出隨機結合的預期值。</p></div></div></details></article>
+<article class="q q-pr" id="t26"><header class="qh"><span class="qn">換你試 26</span><span class="qtag">瘧疾與鐮形血球</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某地成人有 80% AA、20% AS，沒有 SS。若男女各自的基因型分布相同並隨機婚配，受精卵中 SS 預期占多少？為何 S 可能長期存在？</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　先算成人能提供多少 S 配子，再想瘧疾盛行時哪一型占優勢。</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>AS 只有一半配子帶 S，所以 S 頻率＝0.2×0.5＝0.1。兩方都給 S 的機率＝0.1²＝0.01。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>受精卵約 1% 是 SS。若 AS 在瘧疾盛行區比兩種同型合子留下更多後代，天擇可維持兩種等位基因。</p></div></div></details></article>
+<article class="q q-pr" id="t27"><header class="qh"><span class="qn">換你試 27</span><span class="qtag">反駁單一解釋</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>海島鳥族群在颱風後只剩 12 隻，灰羽比例上升。有人說灰羽一定更耐風。請給另一種解釋，並設計一項比較來區分兩者。</p></div>
+<details class="sol"><summary>展開答案與詳解</summary><div class="exp">
+<p><b>怎麼想</b>　小族群可能剛好抽偏。要怎麼看出結果能否重複？</p>
+<div class="step"><div class="step-h"><b>推理</b></div><p>可能發生瓶頸效應。可在多座條件相似的島，追蹤風災前已標記的各色鳥，分別以各色原有數量為分母算存活率。</p></div>
+<div class="step"><div class="step-h"><b>答案</b></div><p>若灰羽在多次獨立觀察都較易存活，較支持有存活優勢。若各島變化方向不一，則與漂變相容，仍須排除遷移等因素。</p></div></div></details></article>
+<aside class="box box-sum"><b>一句話記住</b>　看見比例先找分母，看見改變先找原因。</aside><h2 class="section" id="s12">一張表收尾</h2><table><thead><tr><th>題目線索</th><th>先問自己</th></tr></thead><tbody><tr><td>生命起源</td><td>實驗得到的是有機物，還是完整細胞？</td></tr><tr><td>天擇與漂變</td><td>有穩定的繁殖差異，還是隨機抽樣？</td></tr><tr><td>新物種</td><td>重逢後仍能自然交配並產生可育後代嗎？</td></tr><tr><td>同源與同功</td><td>比的是前肢骨架，還是飛行功能？</td></tr><tr><td>支序圖</td><td>最近在哪裡碰頭？有沒有漏掉後代？</td></tr><tr><td>三種基因型已知</td><td>A 有幾份？分母是二倍體個體數的兩倍。</td></tr><tr><td>隱性表現型</td><td>符合平衡嗎？體染色體看 q²，XY 男性的 X 聯遺傳看 q。</td></tr><tr><td>樺尺蛾</td><td>個體體色改變和族群比例改變是兩件事。哪一色留下更多後代？</td></tr><tr><td>病毒</td><td>遺傳資訊在哪裡？核糖體由誰提供？</td></tr></tbody></table></div><div class="pager"><a href="u5-6.html">← 5-6 單元練習題</a><a href="index.html">回生物目錄 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""/></div>
+<script>(function(){
+  var KEY = "bio-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script>
+<script src="../subjects.js"></script><script src="../handout.js"></script></body></html>
