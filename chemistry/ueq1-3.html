@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影響化學平衡的因素｜新一冊化學｜第 1 章 化學平衡</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a class="on" href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a><ul class="subtoc"><li><a href="#s1">濃度</a></li><li><a href="#s2">壓力</a></li><li><a href="#s3">溫度與催化</a></li><li><a href="#s4">哈柏法製氨</a></li><li><a href="#s5">單元練習</a></li></ul></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 1 章 化學平衡</div>
+<h1><span class="uid">1-3</span>影響化學平衡的因素</h1>
+<p><a href="../mindmap/chem-eq1.html">化學平衡心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 45 題</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content">
+<h2 class="section " id="s1">濃度</h2>
+<p>同一杯呈血紅色的鐵離子與硫氰酸根混合液，加料後可能變深，加水後可能變淡。判讀時記錄三個時點，先看哪一種濃度在操作瞬間跳變，再看放著不動時各濃度如何回調。</p>
+<aside class="box box-concept"><div class="box-h">觀念</div><p>勒沙特列原理：平衡受到擾動後，系統的淨反應會部分抵消擾動。對定溫的系統，先寫原先的 K，再把操作瞬間的數值代入同一個式子算 Q。Q＜K 向右，Q＞K 向左，Q＝K 維持平衡。</p></aside>
+
+<details class="formula"><summary><span class="f-eq">Q′＝Q × f<sup>Σν</sup></span><span class="f-tag">同倍縮放</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>Q 的分子放生成物、分母放反應物，指數是配平係數。某些濃度乘上 f 時，每個分子項帶來 f<sup>係數</sup>，每個分母項帶來 f<sup>−係數</sup>。Σν 只算有被縮放的項，生成物取正、反應物取負。純固體或作為溶劑的純液態水不列入。<br />
+例如加入等體積水，Fe<sup>3+</sup>＋SCN<sup>−</sup> ⇌ FeSCN<sup>2+</sup> 的三種溶質都先減半，Q′＝(1/2)/(1/2)² × K＝2K，因此淨反應向左。</p></div></details>
+<table>
+<thead>
+<tr>
+<th>操作（定溫、定容）</th>
+<th>原平衡</th>
+<th>操作瞬間</th>
+<th>再平衡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A＋B ⇌ C＋D，加入 A</td>
+<td>Q＝K</td>
+<td>[A] 上跳，其餘不跳，Q＜K</td>
+<td>[A]、[B] 自瞬間值下降，[C]、[D] 上升。[A] 仍高於原值。</td>
+</tr>
+<tr>
+<td>A＋B ⇌ C＋D，移去 A</td>
+<td>Q＝K</td>
+<td>[A] 下跳，其餘不跳，Q＞K</td>
+<td>[A]、[B] 自瞬間值上升，[C]、[D] 下降。[A] 仍低於原值。</td>
+</tr>
+</tbody>
+</table>
+<figure class="fig"><img class="figimg" src="img/eq1/PDF22_%E5%A2%9E%E5%8A%A0A.png" loading="lazy" alt="PDF22_增加A"><figcaption>加 A 後，A 先跳高再回落，B 逐漸減少，C、D 逐漸增加。圖示採正向速率受 A 濃度影響的模型。</figcaption></figure>
+<figure class="fig"><img class="figimg" src="img/eq1/PDF22_%E6%B8%9B%E5%B0%91A.png" loading="lazy" alt="PDF22_減少A"><figcaption>移去 A 後，A 先跳低再回升，B 逐漸增加，C、D 逐漸減少。</figcaption></figure>
+<p>加入 A 若最後恰好消耗全部加料，B 已低於原值，C、D 卻高於原值，此時 Q 仍大於 K，可見回調在這之前就停止。移去 A 的情形可用相反方向檢查。純固體只要仍有剩餘，增減固體的量不直接改變 Q。稀釋飽和 BaSO₄ 溶液時，若只有溶解帶來的等量 Ba²⁺、SO₄²⁻，且固體足夠，兩種離子終濃度回到原值。稀釋醋酸時，解離比例提高，但離子濃度可比原先低。</p>
+<article class="q q-ex" id="q73"><span id="src-C-ex1"></span>
+<header class="qh"><span class="qn">例題 1</span><span class="qtag">濃度與勒沙特列｜PDF p23｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應 Ag₂CrO₄(s) ⇌ 2Ag⁺(aq)＋CrO₄²⁻(aq) 已達平衡，下列何措施可使平衡向右移動？</p>
+<ul>
+<li>(A) 加入 NaCl(s)</li>
+<li>(B) 加入少量水</li>
+<li>(C) 加入 HNO₃(aq)</li>
+<li>(D) 加入 AgNO₃(s)</li>
+<li>(E) 加入 Ag₂CrO₄(s)。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、B、C</div>
+<div class="exp"><b class="exp-h">解</b><p>先寫 Q＝[Ag⁺]²[CrO₄²⁻]。A 正，Cl⁻ 使 Ag⁺ 形成 AgCl 沉澱，Q 下降。B 正，三個濃度因子都被稀釋，若濃度乘 f＜1，Q′＝f³K。C 正，酸使 CrO₄²⁻ 質子化並可促成重鉻酸根，游離 CrO₄²⁻ 降低。D 錯，AgNO₃ 溶解增加 Ag⁺，Q 上升而左移。E 錯，已存在的純固體加量不改變 Q。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q74"><span id="src-C-like1"></span>
+<header class="qh"><span class="qn">類題 1</span><span class="qtag">PDF p23｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應 Fe³⁺(aq)＋SCN⁻(aq) ⇌ FeSCN²⁺(aq) 之平衡系中，下列何條件可使平衡向右移動？</p>
+<ul>
+<li>(A) 加入 Fe(NO₃)₃(s)</li>
+<li>(B) 加入等量的水稀釋</li>
+<li>(C) 加入 KSCN(s)</li>
+<li>(D) 加入 NaOH(s)。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、C</div>
+<div class="exp"><b class="exp-h">解</b><p>Q＝[FeSCN²⁺]/([Fe³⁺][SCN⁻])。A 正，增加分母的 Fe³⁺。B 錯，等體積水令各濃度減半，Q′＝2K，向左。C 正，增加分母的 SCN⁻。D 錯，OH⁻ 使 Fe³⁺ 形成 Fe(OH)₃ 沉澱，分母變小而左移。原問法允許兩個措施。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q75"><span id="src-C-ex2"></span>
+<header class="qh"><span class="qn">例題 2</span><span class="qtag">濃度與勒沙特列｜PDF p23</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>定溫下，下列平衡採取（　）內措施，達新平衡時，何項劃線物質的濃度增大？</p>
+<ul>
+<li>(A) NH₄Cl(s) ⇌ NH₃(g)＋<u>HCl(g)</u>（定容下，加入氯化銨固體）</li>
+<li>(B) PCl₅(g) ⇌ PCl₃(g)＋<u>Cl₂(g)</u>（定容下，加 Cl₂）</li>
+<li>(C) CaCO₃(s) ⇌ CaO(s)＋<u>CO₂(g)</u>（定容下，加入少量 CO₂）</li>
+<li>(D) CH₃COOH(aq) ⇌ <u>CH₃COO⁻(aq)</u>＋H⁺(aq)（加水）。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B</div>
+<div class="exp"><b class="exp-h">解</b><p>A 錯，原有 NH₄Cl 固體，加量不改變 HCl 濃度。B 正，Cl₂ 先跳升再因左移而部分消耗。若剛好消耗到原濃度，PCl₃ 已較少、PCl₅ 已較多，Q＜K，故新平衡在 Cl₂ 回到原值之前就達成。C 錯，兩固相共存時 Q＝[CO₂]，加進的 CO₂ 被逆反應消耗至原濃度。D 錯，加水使醋酸解離程度提高，但每公升的 CH₃COO⁻ 減少。用簡化模型 K＝x²/(c−x) 回查，c＝x＋x²/K 隨 x 增加，因此稀釋使分析濃度 c 和離子濃度 x 一起降低。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q76"><span id="src-C-like2"></span>
+<header class="qh"><span class="qn">類題 2</span><span class="qtag">PDF p24</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>N₂O 之分解反應如右：2N₂O(g) ⇌ 2N₂(g)＋O₂(g)，在定溫下達成平衡，於溫度及容器體積不變下充入 O₂，重新形成另一平衡狀態，則有關此新平衡與原平衡比較，下列敘述何者正確？</p>
+<ul>
+<li>(A) [N₂O] 減小</li>
+<li>(B) [N₂] 減小</li>
+<li>(C) [O₂] 減小</li>
+<li>(D) 平衡常數減小。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B</div>
+<div class="exp"><b class="exp-h">解</b><p>注入 O₂ 瞬間 Q＝[N₂]²[O₂]/[N₂O]² 大於 K，向左。A 錯，N₂O 增加。B 正，N₂ 減少。C 錯，O₂ 從瞬間值回落，但仍高於原值。若回到原值，N₂ 已減、N₂O 已增，代回 Q＜K，超過了所需的回調。D 錯，定溫 K 固定。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s2">壓力</h2>
+<p>針筒活塞壓下去的一瞬間，裡面的氣體莫耳數來不及變，分壓卻會先跳高。定溫下觀察分壓、總壓和顏色，再把容積改變的效果和後續淨反應分開。</p>
+<details class="formula"><summary><span class="f-eq">Q′<sub>p</sub>＝K<sub>p</sub>(V<sub>舊</sub>/V<sub>新</sub>)<sup>Δn氣</sup></span><span class="f-tag">定溫改體積</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>理想氣體 P<sub>i</sub>＝n<sub>i</sub>RT/V。操作瞬間各反應氣體的分壓同乘 f＝V<sub>舊</sub>/V<sub>新</sub>，Δn氣＝生成物氣體係數和−反應物氣體係數和。壓縮時 f＞1，向氣體係數和較小的一側回調。膨脹時 f＜1，向較大的一側回調。Δn氣＝0 時，Q<sub>p</sub> 仍等於 K<sub>p</sub>。</p></div></details>
+
+<figure class="fig"><img class="figimg" src="img/eq1/PDF24_%E5%8A%A0%E5%A3%93.png" loading="lazy" alt="PDF24_加壓"><figcaption>製氨系統壓縮時三條濃度先跳升，右移期間 N₂、H₂ 從瞬間值下降，NH₃ 從瞬間值上升。</figcaption></figure>
+<figure class="fig"><img class="figimg" src="img/eq1/PDF24_%E6%B8%9B%E5%A3%93.png" loading="lazy" alt="PDF24_減壓"><figcaption>製氨系統膨脹時三條濃度先跳降，左移期間 N₂、H₂ 回升，NH₃ 繼續下降。</figcaption></figure>
+<figure class="fig"><img class="figimg" src="img/eq1/PDF24_%E4%BF%82%E6%95%B8%E5%92%8C%E7%9B%B8%E7%AD%89.png" loading="lazy" alt="PDF24_係數和相等"><figcaption>2HI ⇌ H₂＋I₂ 壓縮時各濃度同比跳升，組成比例和各物種莫耳數維持原值。</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>定溫加鈍氣</th>
+<th>總壓</th>
+<th>體積</th>
+<th>反應氣體分壓（瞬間）</th>
+<th>如何判斷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定容</td>
+<td>上升</td>
+<td>不變</td>
+<td>不變</td>
+<td>Q<sub>p</sub>＝K<sub>p</sub></td>
+</tr>
+<tr>
+<td>定壓</td>
+<td>不變</td>
+<td>增加</td>
+<td>同比下降</td>
+<td>依膨脹判斷，Δn氣＝0 時仍不移動</td>
+</tr>
+</tbody>
+</table>
+<aside class="box box-warn"><div class="box-h">注意</div><p>只知道總壓增大，先查是壓縮還是加入鈍氣。純固體不計入 Δn氣，只要共存固相未耗盡，CaCO₃(s) ⇌ CaO(s)＋CO₂(g) 的 P<sub>CO₂</sub> 會在定溫調回 K<sub>p</sub>。壓縮 N₂O₄ ⇌ 2NO₂ 時，NO₂ 莫耳數下降而濃度仍上升，同一光程下顏色加深。</p></aside>
+
+<article class="q q-ex" id="q77"><span id="src-C-ex3"></span>
+<header class="qh"><span class="qn">例題 3</span><span class="qtag">壓力與勒沙特列｜PDF p25</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列平衡採取（　）內措施，平衡各向何方向移動？（填向左、向右或不移動）</p>
+<ol>
+<li>2NOBr(g) ⇌ 2NO(g)＋Br₂(g)（定溫下，擴大容器體積）</li>
+<li>2NOBr(g) ⇌ 2NO(g)＋Br₂(g)（定溫定容下加入氦氣）</li>
+<li>3Fe(s)＋4H₂O(g) ⇌ Fe₃O₄(s)＋4H₂(g)（定溫下，增壓）</li>
+<li>C(s)＋CO₂(g) ⇌ 2CO(g)（定溫定壓下，加入氦氣）</li>
+</ol></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 向右　(2) 不移動　(3) 不移動　(4) 向右</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 體積增大，f＜1，Δn氣＝3−2＝1，Q′＝fK＜K。(2) 定容加 He，反應氣體的 n、T、V 都沒有變，Q′＝K。(3) 定溫壓縮，兩邊只各計 4 mol 氣體，Q′＝f⁰K＝K。(4) 定壓加 He 使容器膨脹，f＜1，Δn氣＝2−1＝1，Q′＜K。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q78"><span id="src-C-like3"></span>
+<header class="qh"><span class="qn">類題 3</span><span class="qtag">PDF p26｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列反應已達平衡，哪些會在溫度固定，反應容器的體積減半時，向右移動？（94 指考）</p>
+<ul>
+<li>(A) 2H₂S(g) ⇌ 2H₂(g)＋S₂(g)</li>
+<li>(B) CO(g)＋Cl₂(g) ⇌ COCl₂(g)</li>
+<li>(C) CaO(s)＋3C(s) ⇌ CaC₂(s)＋CO(g)</li>
+<li>(D) SO₂(g)＋NO₂(g) ⇌ SO₃(g)＋NO(g)</li>
+<li>(E) CO₂(g)＋NaOH(s) ⇌ NaHCO₃(s)。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、E</div>
+<div class="exp"><b class="exp-h">解</b><p>體積減半，氣體分壓先加倍，Q′/K＝2<sup>Δn氣</sup>。A 錯，Δn氣＝＋1，Q′/K＝2，左移。B 正，Δn氣＝−1，Q′/K＝1/2，右移。C 錯，固體略去後 Δn氣＝＋1，左移。D 錯，Δn氣＝0，不移動。E 正，只有左邊有氣體，Δn氣＝−1，右移。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q79"><span id="src-C-ex4"></span>
+<header class="qh"><span class="qn">例題 4</span><span class="qtag">壓力與勒沙特列｜PDF p26</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>平衡系 N₂O₄(g) ⇌ 2NO₂(g)。定溫下，將容器體積擴大，下列敘述何者正確？</p>
+<ul>
+<li>(A) N₂O₄ 的分解速率增大，平衡向右移動</li>
+<li>(B) 平衡時，NO₂ 莫耳數增加，紅棕色加深</li>
+<li>(C) 平衡時，平衡常數不變</li>
+<li>(D) 平衡時，平衡系的混合氣體平均分子量變大。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>A 錯在分解速率增大。按題目的常見速率模型，膨脹使 [N₂O₄] 降低，分解速率瞬間下降，但逆速率降得更多，淨反應右移。B 錯在顏色加深。令 [NO₂]＝x，則 [N₂O₄]＝x²/K，固定總質量下 n<sub>NO₂</sub>＋2n<sub>N₂O₄</sub>＝V(x＋2x²/K) 固定。V 增大時，x 變小，同光程紅棕色變淡。C 正，定溫 K 不變。D 錯，正向使總莫耳數增加，平均莫耳質量＝總質量/總莫耳數，因而下降。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q80"><span id="src-C-like4"></span>
+<header class="qh"><span class="qn">類題 4</span><span class="qtag">PDF p26</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 H₂(g)＋I₂(g) ⇌ 2HI(g) 平衡系中，壓縮容器的體積，則：</p>
+<ul>
+<li>(A) 氣體的總莫耳數不變</li>
+<li>(B) 氣體的總壓力不變</li>
+<li>(C) H₂ 的分壓不變</li>
+<li>(D) I₂ 的平衡濃度不變</li>
+<li>(E) HI 的生成速率不變。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><p>定溫壓縮時，Q′＝K，兩邊各為 2 mol 氣體。A 正，各氣體莫耳數不變，總莫耳數不變。B 錯，V 減小使總壓升高。C 錯，H₂ 分壓升高。D 錯，I₂ 濃度升高。E 錯，按本題通常採用的正級數模型，壓縮使 HI 生成與分解都加快，兩向速率仍相等。未給速率律時無法單憑反應式定量求倍率。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s3">溫度與催化</h2>
+<p>密封管中的 NO₂ 是紅棕色，N₂O₄ 近乎無色。在定容下溫熱這支管，顏色逐漸變深，表示吸熱的解離方向產生更多 NO₂。若觀察的是速率圖，操作瞬間看跳點，跳點後看哪一向較快，最後找正逆速率重新相等的平臺。</p>
+<details class="formula"><summary><span class="f-eq">升溫：正向吸熱時 K 增大，正向放熱時 K 減小</span><span class="f-tag">溫度改變 K</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>在定容的濃度圖，升溫瞬間各物種濃度還在原值，Q<sub>c</sub> 仍是舊的 K<sub>c</sub>。對題設的常見系統，正向吸熱時新 K<sub>c</sub> 較大，Q<sub>c</sub>＜新 K<sub>c</sub>，所以向右。用分壓時，應把溫度對分壓的影響也帶進瞬間的 Q<sub>p</sub>。降溫則有利放熱方向。</p></div></details>
+
+<figure class="fig"><img class="figimg" src="img/eq1/PDF26_%E5%8D%87%E6%BA%AB.png" loading="lazy" alt="PDF26_升溫"><figcaption>定容升溫的典型圖。2HI 分解為吸熱方向，逆速率先較大，HI 隨後逐漸下降。</figcaption></figure>
+<figure class="fig"><img class="figimg" src="img/eq1/PDF27_%E9%99%8D%E6%BA%AB.png" loading="lazy" alt="PDF27_降溫"><figcaption>定容降溫的典型圖。正、逆速率先下降，生成 HI 的正向暫時較快，HI 逐漸增加。</figcaption></figure>
+<figure class="fig"><img class="figimg" src="img/eq1/PDF28_%E5%82%AC%E5%8C%96%E5%8A%91.png" loading="lazy" alt="PDF28_催化劑"><figcaption>已達平衡時加催化劑，兩向速率升到同一平臺，濃度曲線維持水平。</figcaption></figure>
+
+<aside class="box box-warn"><div class="box-h">注意</div><p>催化劑提供較容易進行的反應途徑，同時加快正逆反應，定溫下 K、平衡組成皆不變。速率圖中若兩向同跳且始終相等，也可能是等氣體係數和的反應被壓縮。總反應式的係數用於寫 Q 和物料守恆。速率的確切跳升倍數要有速率律或實測資料。</p></aside>
+
+<article class="q q-ex" id="q81"><span id="src-C-ex5"></span>
+<header class="qh"><span class="qn">例題 5</span><span class="qtag">溫度與勒沙特列｜PDF p27｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>N₂(g)＋3H₂(g) ⇌ 2NH₃(g)＋91.5 kJ 之平衡系中，體積不變，提高反應器內之溫度，則下列何者亦隨之增加？</p>
+<ul>
+<li>(A) NH₃ 的生成速率</li>
+<li>(B) NH₃ 的分解速率</li>
+<li>(C) NH₃ 之莫耳數</li>
+<li>(D) N₂ 之平衡濃度</li>
+<li>(E) 平衡常數。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、B、D（A、B 指升溫瞬間的通常速率判讀）</div>
+<div class="exp"><b class="exp-h">解</b><p>A、B 正，定容升溫瞬間濃度未變，按本題的普通正活化能模型，生成與分解都加快，分解暫時較快。C 錯，正向放熱，升溫後左移，NH₃ 莫耳數下降。D 正，左移生成 N₂，定容 [N₂] 上升。E 錯，升溫使正向的平衡常數變小。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q82"><span id="src-C-like5"></span>
+<header class="qh"><span class="qn">類題 5</span><span class="qtag">PDF p27</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某化學反應 A＋B ⇌ C＋D 之平衡常數 K＝[C][D]/([A][B])。若反應之溫度與平衡常數間有如右之關係，則下列敘述何者正確？</p>
+<table>
+<thead>
+<tr>
+<th>溫度</th>
+<th>20℃</th>
+<th>50℃</th>
+<th>80℃</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K</td>
+<td>0.50</td>
+<td>2.5</td>
+<td>8.9</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>(A) 正向為吸熱反應，逆向為放熱反應</li>
+<li>(B) 正向為放熱反應，逆向為吸熱反應</li>
+<li>(C) 正、逆向都為吸熱反應</li>
+<li>(D) 正、逆向都為放熱反應。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><p>升溫時 K 由 0.50 增至 2.5、再增至 8.9，熱有利正向，故正向吸熱、逆向放熱。A 正。B 的熱效應顛倒。C、D 都錯，反向 ΔH 的符號與正向相反。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q83"><span id="src-C-ex6"></span>
+<header class="qh"><span class="qn">例題 6</span><span class="qtag">催化劑與勒沙特列｜PDF p28｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>N₂(g)＋3H₂(g) ⇌ 2NH₃(g) 未加催化劑（鐵粉）進行反應的情形，與再加入鐵粉當催化劑使反應速率變快的情形比較，關於催化劑的影響，下列敘述正確者為何？</p>
+<ul>
+<li>(A) 降低正反應活化能，使 NH₃ 的生成速率變快</li>
+<li>(B) 升高逆反應活化能，使 NH₃ 的分解速率變慢</li>
+<li>(C) 不影響平衡位置，平衡常數不變</li>
+<li>(D) 可縮短達到平衡所需的時間，增加 NH₃ 的產量</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、C</div>
+<div class="exp"><b class="exp-h">解</b><p>A 正，鐵提供活化障礙較低的途徑，使同條件下的生成速率加快。B 錯，逆向也被催化。C 正，定溫的 K 與平衡位置固定。D 錯在增加平衡產量。較早達平衡，或在相同有限操作時間內做出較多氨，和提高平衡產量是兩件事。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q84"><span id="src-C-ex7"></span>
+<header class="qh"><span class="qn">例題 7</span><span class="qtag">勒沙特列綜合題｜PDF p28｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>對 N₂O₄(g) ⇌ 2NO₂(g) ΔH＞0 之平衡系統施加下列何措施後，可使物系之顏色變深？</p>
+<ul>
+<li>(A) 定容下升高溫度</li>
+<li>(B) 定溫定容下，加入二氧化氮</li>
+<li>(C) 定溫下壓縮容積</li>
+<li>(D) 定溫定容下，加入氦氣。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、B、C（同光程）</div>
+<div class="exp"><b class="exp-h">解</b><p>紅棕色由 NO₂ 造成。A 正，定容升溫促進吸熱的正向，[NO₂] 上升。B 正，加 NO₂ 先跳升再被部分消耗。若 [NO₂] 回到原值而 [N₂O₄] 已增，Q＝[NO₂]²/[N₂O₄]＜K，故實際終值較高。C 正，壓縮雖然左移，固定 n<sub>NO₂</sub>＋2n<sub>N₂O₄</sub>＝V(x＋2x²/K) 中的 V 變小，x＝[NO₂] 必須變大。D 錯，定溫定容加 He 不動到反應氣體的濃度。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q85"><span id="src-C-like6"></span>
+<header class="qh"><span class="qn">類題 6</span><span class="qtag">PDF p28</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應 2SO₃(g)＋CO₂(g)＋熱量 ⇌ CS₂(g)＋4O₂(g) 在定溫下達成一平衡狀態，則〔下，待確認〕列何項措施可使 CS₂ 的濃度增加？</p>
+<ul>
+<li>(A) 擴大反應容器的體積</li>
+<li>(B) 定容下再加入 O₂</li>
+<li>(C) 加入催化劑</li>
+<li>(D) 定容下再加〔入，待確認〕 CS₂。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>通常取 D，未限制原有組成時 A 也可能成立</div>
+<div class="exp"><b class="exp-h">解</b><p>Q＝[CS₂][O₂]⁴/([SO₃]²[CO₂])。A：膨脹時 Q′＝f²K＜K，先稀釋再右移。若起初只投反應物，兩產物保持 1:4。當 CS₂ 回到原濃度時 O₂ 也回到原濃度，但反應物低於原濃度，Q 已大於 K，所以此模型下終值較低。B 錯，加 O₂ 使 Q 增大，左移消耗 CS₂。C 錯，催化劑不改變平衡濃度。D 按裁字所示的加料操作判讀：CS₂ 先跳升再回落。若恰回到原值，O₂ 已減少、反應物增加，Q＜K，因此會在回到原值之前停止。<br />
+原題未說起初只投反應物。以原平衡 [SO₃]、[CO₂]、[O₂] 均為 0.10 M、[CS₂]＝0.0010 M 為例，膨脹至兩倍體積後，當正向進度為 0.00050 mol/L 時，[CS₂] 回到 0.0010 M，另外三種依序為 0.049、0.0495、0.052 M。代回 Q/K＝0.52⁴/(0.49²×0.495)≈0.615＜1，正向仍會進行，A 在這組初始條件也會提高 [CS₂]。兩處裁字保留待確認。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q86"><span id="src-C-ex8"></span>
+<header class="qh"><span class="qn">例題 8</span><span class="qtag">反應速率變化圖｜PDF p29｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知平衡系 N₂(g)＋2O₂(g)＋67 kJ ⇌ 2NO₂(g)，若只改變下列一項變因時，有關正、逆向反應速率的變化，哪些選項可借用右圖加以說明？</p>
+<p>圖的縱軸為反應速率，橫軸為時間。綠實線是正向，紅虛線是逆向。</p>
+<ul>
+<li>(A) 升高反應溫度</li>
+<li>(B) 壓縮反應系容器容積</li>
+<li>(C) 加入催化劑</li>
+<li>(D) 加入純氧</li>
+<li>(E) 加入 NO₂(g)。</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF29_%E4%BE%8B%E9%A1%8C8.png" loading="lazy" alt="PDF29_例題8"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、B（按圖的通常速率模型）</div>
+<div class="exp"><b class="exp-h">解</b><p>圖中兩向速率都瞬間跳高，正向跳得較高，之後重新相等。A 可，按定容加熱的常見模型，正向吸熱，升溫後正向暫占優勢。B 可，定溫壓縮時 Δn氣＝−1、Q′＜K，兩向在通常正級數模型下都加快。C 不可，兩向同升且仍相等。D 不可，若定容加 O₂，只使正向速率先跳升。E 不可，若定容加入 NO₂，先提高逆向速率，淨反應方向也相反。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q87"><span id="src-C-like7"></span>
+<header class="qh"><span class="qn">類題 7</span><span class="qtag">PDF p29</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某反應 aA(g)＋bB(g) ⇌ dD(g)＋eE(g)，原已達平衡，若突然升高反應系之溫度（壓力不變），則正逆反應速率變化如圖(一)，又若再突然增大壓力（溫度不變），則正逆反應速率變化如圖(二)，由此可判斷出此反應：</p>
+<p>圖（一）是突然加熱，圖（二）是突然加壓。縱軸為速率，兩圖皆由正、逆速率重合的原平衡開始。</p>
+<ul>
+<li>(A) ΔH＞0，且 a＋b＜d＋e</li>
+<li>(B) ΔH＞0，且 a＋b＞d＋e</li>
+<li>(C) ΔH＜0，且 a＋b＜d＋e</li>
+<li>(D) ΔH＜0，且 a＋b＞d＋e</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF29_%E9%A1%9E%E9%A1%8C7.png" loading="lazy" alt="PDF29_類題7"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>圖（一）加熱後逆速率先高於正速率，升溫有利逆向，正向放熱，ΔH＜0。圖（二）定溫加壓後正向先較快，氣體較少的一側在右，a＋b＞d＋e。A 兩項皆反。B 只對係數。C 只對 ΔH。D 兩項皆對。溫度圖以題給定壓條件判斷，不能用跳點大小去算級數。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s4">哈柏法製氨</h2>
+<p>氨可用來製作含氮肥料。設計反應器時要同時量「多久生成」和「到平衡能生成多少」。N₂(g)＋3H₂(g) ⇌ 2NH₃(g) 為放熱反應，氣體係數和由 4 降到 2。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>對速率或操作時間</th>
+<th>對平衡產量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定溫壓縮</td>
+<td>通常提高碰撞頻率</td>
+<td>Q′<sub>p</sub>＝K<sub>p</sub>/f²，平衡右移</td>
+</tr>
+<tr>
+<td>降低溫度</td>
+<td>通常使反應變慢</td>
+<td>放熱正向受益，平衡氨較多</td>
+</tr>
+<tr>
+<td>加鐵催化劑</td>
+<td>縮短達平衡所需時間</td>
+<td>K 和同條件的平衡產量不變</td>
+</tr>
+<tr>
+<td>從反應混合物移出 NH₃</td>
+<td>降低逆反應相關的氨濃度</td>
+<td>Q 下降，剩餘混合物繼續生成氨</td>
+</tr>
+</tbody>
+</table>
+<p>上游先備好氮、氫並加壓，混合氣體通過鐵催化的反應器，再冷卻分離液氨，未反應的氮、氫回收循環。操作溫度需兼顧速率與平衡，壓力需兼顧產量與設備成本。</p>
+<figure class="fig"><img class="figimg" src="img/eq1/PDF29_%E5%93%88%E6%9F%8F%E6%B3%95.png" loading="lazy" alt="PDF29_哈柏法"><figcaption>原教材製氨曲線。相同溫度下提高壓力，縱軸值上升。相同壓力下，300℃ 曲線高於 500℃、700℃。</figcaption></figure>
+
+<details class="formula"><summary><span class="f-eq">產率＝實得量/理論最大量 × 100%</span><span class="f-tag">與體積百分率分開</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>理論最大量由限量試劑按係數算出。例如 1 mol N₂ 和 3 mol H₂ 最多形成 2 mol NH₃，若實得 1 mol，產率為 50%。代回物料守恆，此時剩 0.5 mol N₂、1.5 mol H₂，總量 3 mol。同溫同壓理想氣體的氨體積百分率等於莫耳百分率，因此是 1/3≈33.3%。</p></div></details>
+
+<article class="q q-ex" id="q88"><span id="src-C-ex9"></span>
+<header class="qh"><span class="qn">例題 9</span><span class="qtag">哈柏法｜PDF p30</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>工業上哈柏法製氨（N₂(g)＋3H₂(g) ⇌ 2NH₃(g)）在不同溫度下，平衡系中氨的莫耳百分率（%）與總壓力的關係圖如右，下列敘述何者<u>錯誤</u>？</p>
+<p>圖以總壓力（atm）為橫軸、氨的莫耳百分率為縱軸。三條曲線分別為 200℃、400℃、600℃。</p>
+<ul>
+<li>(A) 氨的生成反應是放熱反應</li>
+<li>(B) 溫度越低，氨的生成速率越快</li>
+<li>(C) 增加總壓力，可增加氨的產率</li>
+<li>(D) 氨生成反應的平衡常數隨著溫度之上升而變小。</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF30_%E4%BE%8B%E9%A1%8C9.png" loading="lazy" alt="PDF30_例題9"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B（題問錯誤）</div>
+<div class="exp"><b class="exp-h">解</b><p>固定壓力，圖上 200℃ 的氨百分率高於 400℃、600℃。A 正，降溫有利生成氨，正向放熱。B 錯，圖是平衡組成，低溫通常使生成速率變慢。C 正，同溫提高壓力時氨百分率增大，在同起料下代表更多氨生成。D 正，放熱正向升溫時 K 減小。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q89"><span id="src-C-ex10"></span>
+<header class="qh"><span class="qn">例題 10</span><span class="qtag">產率與溫度、壓力關係圖｜PDF p30</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>右圖甲、乙之縱軸表 Z 之體積百分率，氣相反應的平衡系：aX＋bY ⇌ cZ＋dW（a，b，c，d 表係數，X，Y，Z，W 表氣體分子式），則：</p>
+<p>甲圖橫軸為壓力，標示 100℃、200℃。乙圖橫軸為溫度，標示 1 atm、2 atm。</p>
+<ol>
+<li>甲圖表示 a＋b＿＿＿＿c＋d，＿＿＿＿熱反應。</li>
+<li>乙圖表示 a＋b＿＿＿＿c＋d，＿＿＿＿熱反應。</li>
+</ol></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF30_%E4%BE%8B%E9%A1%8C10.png" loading="lazy" alt="PDF30_例題10"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) a＋b＜c＋d，放熱　(2) a＋b＞c＋d，吸熱</div>
+<div class="exp"><b class="exp-h">解</b><p>以下判讀假設各次只放入相同初量的 X、Y，不含 Z、W。產物從零開始時，莫耳分率隨正向進度增加。甲圖固定一條溫度曲線，增壓使 Z％ 下降，壓縮促進左向，因此 a＋b＜c＋d。固定同一壓力，100℃ 曲線較高，低溫促進右向，正向放熱。乙圖固定同一溫度，2 atm 的 Z％ 較高，右側氣體係數和較小。沿同一壓力曲線升溫，Z％ 上升，正向吸熱。按題意把甲乙視為各自獨立的判讀情境。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q90"><span id="src-C-like8"></span>
+<header class="qh"><span class="qn">類題 8</span><span class="qtag">PDF p31</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>由氮氣和氫氣合成氨的反應式如下：N₂(g)＋3H₂(g) ⇌ 2NH₃(g)＋92 kJ。取一定體積之氮氣及氫氣，在不同溫度及壓力下進行反應，並達到平衡。下列哪一個圖可以表示出氨之體積百分率與溫度及壓力的關係？</p>
+<p>四圖的橫軸都是溫度、縱軸都是氨的體積百分率，各曲線旁標示壓力。</p></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF31_8.png" loading="lazy" alt="PDF31_8"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B</div>
+<div class="exp"><b class="exp-h">解</b><p>固定壓力時，放熱的製氨反應隨升溫而降低氨體積百分率。固定溫度時，氣體係數和由 4 降到 2，壓力較高的曲線要在上方。A 錯，隨溫度上升而上升。B 正，高壓在上且各曲線向右下降。C 錯，各曲線雖下降，壓力高低排序相反。D 錯，曲線隨溫度上升而上升。</p></div>
+</details>
+</article>
+
+<h2 class="section sec-practice" id="s5">單元練習</h2>
+<p>題幹保留原書單選、多選及題組。先作答，再展開答案與詳解。</p>
+<article class="q q-pr" id="q91"><span id="src-C-q1"></span>
+<header class="qh"><span class="qn">練習 1</span><span class="qtag">PDF p31｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>血紅素（Hb）在血液中扮演輸送氧氣的重要角色，其與氧氣的結合會受血液中 pH 值與溶氧量的影響。下式為血紅素、氧氣和氫離子間的平衡關係：</p>
+<p>HbH⁺(aq)＋O₂(aq) ⇌ HbO₂(aq)＋H⁺(aq)</p>
+<p>下列有關血紅素攜氧量的敘述，哪些正確？</p>
+<ul>
+<li>(A) 在高壓氧氣下，血紅素的攜氧量會下降</li>
+<li>(B) 由上式可知，在氧分壓高的情況下，血紅素的攜氧量較高</li>
+<li>(C) 某人登上玉山頂時，血液中血紅素的攜氧量，會比在平地時高</li>
+<li>(D) 若血液 pH 值為 7.4，則血紅素的攜氧量，會比 pH 值為 7.0 時高</li>
+<li>(E) 運動時，血液中的二氧化碳會增加，此時血紅素的攜氧量，會比運動前低。（99 指考）</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、D、E</div>
+<div class="exp"><b class="exp-h">解</b><p>由反應式整理得 [HbO₂]/[HbH⁺]＝K[O₂]/[H⁺]。A 錯，氧分壓增大使溶氧升高，促進結合。B 正，溶氧增加提高上述比值。C 錯，依同一人的題設比較，高山氧分壓較低，有利釋氧。D 正，pH 由 7.0 升至 7.4 表示 [H⁺] 變成 10<sup>−0.4</sup>≈0.40 倍，其他條件相同時上述比值約變 2.5 倍。E 正，在運動組織處，CO₂ 增加使 H⁺ 增加，平衡向左，血紅素釋氧。這裡比較題設的平衡趨勢。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q92"><span id="src-C-q2"></span>
+<header class="qh"><span class="qn">練習 2</span><span class="qtag">PDF p31</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>有關反應系 Fe³⁺(aq)＋SCN⁻(aq) ⇌ FeSCN²⁺(aq) 的資料如下圖，對比虛線右邊的圖示，下列於虛線處加入的物質何者是正確的？</p>
+<p>甲、乙、丙的縱軸為濃度（莫耳/公升），橫軸為時間。紅線為 Fe³⁺，綠線為 FeSCN²⁺，藍線為 SCN⁻。</p>
+<ul>
+<li>(A) 甲：KSCN(s)、乙：Fe(NO₃)₃(s)、丙：NaOH(s)</li>
+<li>(B) 甲：NaOH(s)、乙：KSCN(s)、丙：Fe(NO₃)₃(s)</li>
+<li>(C) 甲：水、乙：Fe(NO₃)₃(s)、丙：NaOH(s)</li>
+<li>(D) 甲：NaOH(s)、乙：Fe(NO₃)₃(s)、丙：水</li>
+<li>(E) 甲：水、乙：KSCN(s)、丙：NaOH(s)。</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF31_2.png" loading="lazy" alt="PDF31_2"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>讀虛線兩側。甲三條濃度同時跳降，之後 FeSCN²⁺ 繼續下降、兩反應物回升，對應加水。乙只有 Fe³⁺ 跳升，之後 FeSCN²⁺ 增加、SCN⁻ 消耗，對應 Fe(NO₃)₃。丙 Fe³⁺ 跳降，另兩者才逐漸回調，對應 NaOH 沉澱 Fe³⁺。A 的甲錯，KSCN 會使 SCN⁻ 跳升。B 的三項都錯，沉澱應在丙、加鐵鹽應在乙。C 全對。D 把甲丙互換。E 的乙錯，跳升的線是 Fe³⁺。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q93"><span id="src-C-q3"></span>
+<header class="qh"><span class="qn">練習 3</span><span class="qtag">PDF p32</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在固定溫度與體積時，於密閉系統中進行下列反應且也達到平衡：</p>
+<p>H₂(g)＋I₂(g) ⇌ 2HI(g)</p>
+<p>若所有的氣體均符合理想氣體的條件，而加入少量的 Ar(g) 使系統的總壓力增大，則下列敘述何者正確？</p>
+<ul>
+<li>(A) 加入 Ar(g) 後，各反應物的濃度不變</li>
+<li>(B) 當再加入更多的 Ar(g) 後，達到平衡時會產生更多的 HI(g)</li>
+<li>(C) 反應會向左進行而達到平衡</li>
+<li>(D) 反應的平衡常數會變大</li>
+<li>(E) Ar(g) 會參與反應。（100 指考）</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><p>理想氣體的 P<sub>i</sub>＝n<sub>i</sub>RT/V。A 正，定溫定容加 Ar，反應氣體的 n、濃度和分壓都保持原值。B 錯，再加 Ar 一樣不影響 HI 量。C 錯，Q＝K，不移動。D 錯，溫度固定。E 錯，Ar 不參與題設反應。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q94"><span id="src-C-q4"></span>
+<header class="qh"><span class="qn">練習 4</span><span class="qtag">PDF p32</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列各反應系，定溫下體積增加平衡會向右移者為何？</p>
+<ul>
+<li>(A) 2NO₂(g) ⇌ N₂O₄(g)</li>
+<li>(B) 2SO₂(g)＋O₂(g) ⇌ 2SO₃(g)</li>
+<li>(C) NO₂(g)＋CO(g) ⇌ NO(g)＋CO₂(g)</li>
+<li>(D) CaCO₃(s) ⇌ CaO(s)＋CO₂(g)。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>膨脹有利氣體係數和較大的一側。A 錯，2→1，左移。B 錯，3→2，左移。C 錯，2→2，不移動。D 正，純固體不計，0→1，右移。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q95"><span id="src-C-q5"></span>
+<header class="qh"><span class="qn">練習 5</span><span class="qtag">PDF p32｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>平衡系統 N₂O₄(g) ⇌ 2NO₂(g)，定溫下將容器體積縮小為原來 ½ 倍，則達新平衡時：</p>
+<ul>
+<li>(A) 物系顏色變深</li>
+<li>(B) PV 乘積變大</li>
+<li>(C) 壓力變為原來 2 倍</li>
+<li>(D) [N₂O₄] 變大</li>
+<li>(E) NO₂ 莫耳數會增加。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、D</div>
+<div class="exp"><b class="exp-h">解</b><p>體積減半瞬間 [NO₂] 與 [N₂O₄] 都加倍，Q′＝2K，隨後左移。設 x＝[NO₂]，守恆式 V(x＋2x²/K) 固定，V 減半必使 x 上升。A 正，同光程下 x 變大使紅棕色加深。B 錯，左移總莫耳數減少，PV＝nRT 減小。C 錯，瞬間壓力達 2P，回到平衡時小於 2P。D 正，[N₂O₄] 先跳至兩倍又因左移繼續增加。E 錯，左移消耗 NO₂，莫耳數下降。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q96"><span id="src-C-q6"></span>
+<header class="qh"><span class="qn">練習 6</span><span class="qtag">PDF p32</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列平衡系統中：CaCO₃(s) ⇌ CaO(s)＋CO₂(g)；僅含有足量的 CaCO₃(s)、CaO(s) 及 CO₂(g)。原壓力為 P，體積為 V，在 t₀ 時間，容器體積減半為 1/2V，並維持為 1/2V。若固體所佔體積可忽略，且溫度維持不變，則此系統壓力與時間的關係為：</p>
+<p>四圖均以壓力為縱軸，虛線標 t₀，縱軸標出原壓 P 和 2P。</p></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF32_6.png" loading="lazy" alt="PDF32_6"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B</div>
+<div class="exp"><b class="exp-h">解</b><p>圖的縱軸是總壓，本題氣體只有 CO₂。壓縮前 P＝K<sub>p</sub>，t₀ 瞬間由 PV＝nRT 算得 2P。接著左移消耗 CO₂，降回 P。驗算終態 n′＝P(V/2)/(RT)＝n/2，代回分壓恰為 P。A 錯，停在 2P。B 正，先跳到 2P 再回到 P。C 錯，終點仍高於 P，題設固相足量。D 錯，跳升後應下降。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q97"><span id="src-C-q7"></span>
+<header class="qh"><span class="qn">練習 7</span><span class="qtag">PDF p32</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在平衡反應 N₂(g)＋3H₂(g) ⇌ 2NH₃(g) 中，下列哪一個濃度變化關係圖，可以表示定壓下加入定量 Ar(g) 的變化？</p>
+<p>四圖均以濃度（M）為縱軸，虛線標出加入 Ar 的時刻。</p></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF32_7.png" loading="lazy" alt="PDF32_7"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A（定溫定壓，且加 Ar 後瞬間 N₂ 的莫耳分率小於 1/2）</div>
+<div class="exp"><b class="exp-h">解</b><p>定溫定壓加 Ar，體積先增，三種反應氣體濃度同比跳降。若瞬間濃度均乘 f＜1，則 Q′＝K f<sup>−2</sup>＞K，反應隨後向左。每分解 2 mol NH₃，N₂、H₂ 各增加 1、3 mol，總氣體增加 2 mol。同一總壓、溫度下，[氣體]＝莫耳分率×P/(RT)。設加氬瞬間的總莫耳數為 n，N₂ 的量為 n<sub>N₂</sub>；再分解 2x mol NH₃ 後，N₂ 的莫耳分率是 (n<sub>N₂</sub>＋x)/(n＋2x)。和起始值 n<sub>N₂</sub>/n 比較，當 n<sub>N₂</sub>/n＜1/2 就回升。H₂ 增加量比總氣體多，因此濃度回升；NH₃ 莫耳數減少且總量增加，濃度續降。<br />
+(A) 符合這些變化，即使圖中起初 [N₂]＞[H₂] 也可能成立。(B) 缺少三條曲線同步跳降，回調方向也相反。(C)、(D) 都畫出 N₂ 瞬間上跳，和稀釋判據不符。若加氬後 N₂ 的莫耳分率正好等於 1/2，後續濃度持平；若高於 1/2，則會繼續下降。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q98"><span id="src-C-q8"></span>
+<header class="qh"><span class="qn">練習 8</span><span class="qtag">PDF p32｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>定溫下，可變體積之密閉容器其初體積為 V，將足量 CaCO₃(s) 置於容器中受熱分解，反應式為：CaCO₃(s) ⇌ CaO(s)＋CO₂(g)。達平衡時 CO₂ 之壓力為 1 atm。下列敘述何者正確？</p>
+<ul>
+<li>(A) 如果壓力以 atm 表示時，則平衡常數 K<sub>p</sub>＝1</li>
+<li>(B) 容器體積壓縮成 V/2，則平衡時 CO₂ 之壓力為 2 atm</li>
+<li>(C) 容器體積壓縮成 V/2，若 CaO(s) 不足則不能達成平衡，系統壓力大於 1 atm</li>
+<li>(D) 加 2 倍量的碳酸鈣置入容器，則平衡時 CO₂ 之壓力為 2 atm</li>
+<li>(E) 容器體積被擴張為 2V 後，經長時間後系統壓力為 0.6 atm，則表示 CaCO₃(s) 完全分解。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)、(E)（依原投料）；若將 (C) 視為獨立假設，考場可選 (A)、(C)、(E)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 正確。兩固相共存時 K<sub>p</sub> 的數值等於以 atm 表示的 P<sub>CO₂</sub>，為 1。(B) 錯誤。2 atm 是壓縮瞬間的值；回到 1 atm 時，V/2 只需原有 CO₂ 的一半。<br />
+(C) 依原投料無法出現 CaO 不足。原先只放 CaCO₃，分解生成 n mol CO₂ 的同時也生成 n mol CaO。壓縮至 V/2 要回到 1 atm，只需消耗 n/2 mol CO₂ 和 n/2 mol CaO，CaO 一定夠。若另設「壓縮前移除部分 CaO，使其剩量不足 n/2 mol」，壓縮後 CaO 才會耗盡，留下超過 n/2 mol 的 CO₂，使壓力高於 1 atm。此時無法恢復兩固相共存的平衡平台，系統可停在缺少 CaO 的狀態。<br />
+(D) 錯誤。只增加純固體，定溫下兩固相共存的 P<sub>CO₂</sub> 仍是 1 atm。(E) 正確。擴張後瞬間為 0.5 atm，久置到 0.6 atm 時，CO₂ 為 0.6×2n＝1.2n。要回到 1 atm 須有 2n，既然久置後仍僅 0.6 atm，表示可再分解的 CaCO₃ 已耗盡。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q99"><span id="src-C-q9"></span>
+<header class="qh"><span class="qn">練習 9</span><span class="qtag">PDF p33｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列各平衡系，於恆溫狀態下壓縮反應系統容積使其減半，再達新平衡時，劃線部分的物質之新平衡濃度 M₂ 與原初平衡濃度 M₁ 之關係，何者正確？</p>
+<ul>
+<li>(A) N₂O₄(g) ⇌ 2<u>NO₂(g)</u>，1＜M₂/M₁＜2</li>
+<li>(B) H₂(g)＋I₂(g) ⇌ 2<u>HI(g)</u>，M₂/M₁＝2</li>
+<li>(C) H₂O(l) ⇌ <u>H₂O(g)</u>，M₂/M₁＝1</li>
+<li>(D) CaCO₃(s) ⇌ CaO(s)＋<u>CO₂(g)</u>，M₂/M₁＝2</li>
+<li>(E) N₂(g)＋3H₂(g) ⇌ 2<u>NH₃(g)</u>，1＜M₂/M₁＜2。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、B、C</div>
+<div class="exp"><b class="exp-h">解</b><p>A 正，NO₂ 先跳成兩倍、再因左移回落。原子守恆 V(x＋2x²/K) 固定，所以 V 變小後 x 仍大於原值。B 正，氣體係數和相等，莫耳數固定，體積減半使 [HI] 恰兩倍。C 正，液水仍在時定溫飽和蒸氣壓固定，濃度比為 1。D 錯，兩固相共存，CO₂ 濃度比為 1。E 錯，NH₃ 先跳成兩倍，Q′＝K/4＜K，右移後再上升，濃度比大於 2。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q100"><span id="src-C-q10"></span>
+<header class="qh"><span class="qn">練習 10</span><span class="qtag">PDF p33</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在密閉容器中，某氣體 X 可分解成氣體 Y 和氣體 Z。此一可逆反應如下：</p>
+<p>mX(g) ⇌ nY(g)＋pZ(g)　ΔH＝q kJ/mol</p>
+<p>反應式中的 m、n、p 為係數。假設 X、Y、Z 均為理想氣體，反應的濃度平衡常數為 K<sub>c</sub>，而以分壓表示的平衡常數為 K<sub>p</sub>。若 K<sub>c</sub> 等於 K<sub>p</sub>，且溫度上升時平衡常數也會增大，則下列敘述，哪一項正確？</p>
+<ul>
+<li>(A) q＜0</li>
+<li>(B) m＜n＋p</li>
+<li>(C) 反應達平衡後，定溫下若容器體積加倍，則平衡會向左移動</li>
+<li>(D) 反應達平衡後，定溫定容下加入 Ar(g)，則平衡會向右移動</li>
+<li>(E) 反應達平衡後，定溫定容下若加入 Y 氣體，則當系統達到新的平衡時，Z 氣體的分壓會降低。（104 指考）</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>E</div>
+<div class="exp"><b class="exp-h">解</b><p>按題意將 K<sub>p</sub>＝K<sub>c</sub> 視為氣體係數和相同的關係。由 K<sub>p</sub>/K<sub>c</sub>＝(RT)<sup>n＋p−m</sup> 得 n＋p＝m。A 錯，升溫 K 上升，q＞0。B 錯，兩側氣體係數和相等。C 錯，體積改變時分子與分母同次方縮放，Q 不變。D 錯，定溫定容加 Ar 不改反應氣體分壓。E 正，加 Y 提高 Q，左移消耗 Z，定容定溫下 Z 分壓下降。若只說在某一溫度、某一套單位下數值偶然相同，無法單靠這個數值推出係數關係。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q101"><span id="src-C-q11"></span>
+<header class="qh"><span class="qn">練習 11</span><span class="qtag">PDF p33｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列五個反應式，何者同時具有（甲）、（乙）所敘述的性質？</p>
+<p>（甲）當反應達平衡後，增加反應容器的體積，可使反應向右移動。</p>
+<p>（乙）若將反應溫度由 300 K 提高到 600 K，其壓力平衡常數和濃度平衡常數的比值（K<sub>p</sub>/K<sub>c</sub>）變為原來的兩倍</p>
+<ul>
+<li>(A) N₂O₄(g) ⇌ 2NO₂(g)</li>
+<li>(B) 2NH₃(g) ⇌ N₂(g)＋3H₂(g)</li>
+<li>(C) 2SO₂(g)＋O₂(g) ⇌ 2SO₃(g)</li>
+<li>(D) CaCO₃(s) ⇌ CaO(s)＋CO₂(g)</li>
+<li>(E) C₂H₄(g)＋H₂(g) ⇌ C₂H₆(g)。（101 指考）</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、D</div>
+<div class="exp"><b class="exp-h">解</b><p>（甲）需 Δn氣＞0。（乙）由 K<sub>p</sub>/K<sub>c</sub>＝(RT)<sup>Δn氣</sup>，溫度加倍須使 2<sup>Δn氣</sup>＝2，所以 Δn氣＝1。A 正，Δn氣＝1。B 錯，Δn氣＝2，倍數為 4。C 錯，Δn氣＝−1，倍數為 1/2，膨脹左移。D 正，只算 CO₂，Δn氣＝1。E 錯，Δn氣＝−1，倍數為 1/2，也左移。將 A、D 的指數 1 代回，600R/(300R)＝2，符合測試條件。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q102"><span id="src-C-q12"></span>
+<header class="qh"><span class="qn">練習 12</span><span class="qtag">PDF p33</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若某氣體的化學反應：aA(g)＋bB(g) ⇌ cC(g)＋dD(g) 其平衡常數可用 K<sub>c</sub> 與 K<sub>p</sub> 表示，則下列關於此化學反應與其平衡常數的敘述，哪一項正確？</p>
+<ul>
+<li>(A) 當 a＋b＝c＋d 時，K<sub>c</sub>＝K<sub>p</sub></li>
+<li>(B) 改變反應溫度，平衡常數不變</li>
+<li>(C) 平衡常數大小可藉由添加催化劑來改變</li>
+<li>(D) 平衡常數中的 K<sub>c</sub> 可由化學反應式來決定，但 K<sub>p</sub> 則不能</li>
+<li>(E) 反應達到平衡時，正反應與逆反應的反應速率皆等於零。（106 指考）</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><p>A 正，Δn氣＝0，代入 K<sub>p</sub>＝K<sub>c</sub>(RT)⁰。B 錯，溫度通常會改變 K。C 錯，催化劑只能改變到達平衡的快慢。D 錯，兩種 K 的式子都由配平反應式決定，數值需再知道該溫度的平衡資料。E 錯，動態平衡時正、逆速率相等，通常都非零。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q103"><span id="src-C-q13"></span>
+<header class="qh"><span class="qn">練習 13</span><span class="qtag">PDF p33｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應 H₂(g)＋I₂(g) ⇌ 2HI(g)　ΔH＜0 中，反應速率與時間之關係圖如右（r₁、r₁′ 代表正反應速率，r₂、r₂′ 代表逆反應速率），則在 t₂ 時間時，反應速率如右圖改變之因素為何？</p>
+<p>縱軸為反應速率。t₂ 前兩向曲線重合，t₂ 後兩向曲線仍重合且位於較高平臺。</p>
+<ul>
+<li>(A) 升高溫度</li>
+<li>(B) 加入催化劑</li>
+<li>(C) 擴大容器體積</li>
+<li>(D) 加入 H₂</li>
+<li>(E) 壓縮容器體積。</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF33_13.png" loading="lazy" alt="PDF33_13"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、E</div>
+<div class="exp"><b class="exp-h">解</b><p>圖上 t₂ 時兩向同時跳到相同的較高平臺，且沒有回調。A 錯，正向放熱，升溫促進逆向，兩速率會暫時分開。B 正，催化使兩向同時加快，原平衡保持。C 錯，依題用的普通正級數模型，膨脹是兩向下降。D 錯，加 H₂ 先使正向占優勢，需要右移回調。E 正，Δn氣＝0，壓縮不改變 Q，依同一速率模型兩向一起加快且仍相等。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q104"><span id="src-C-q14"></span>
+<header class="qh"><span class="qn">練習 14</span><span class="qtag">PDF p34</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 HCl(g) 分解產生 H₂ 和 Cl₂(g) 為一吸熱反應，其反應式如下：</p>
+<p>2HCl(g) ⇌ H₂(g)＋Cl₂(g)</p>
+<p>下列哪一個因素會使 HCl(g) 的分解百分率增高？</p>
+<ul>
+<li>(A) 升溫</li>
+<li>(B) 加壓</li>
+<li>(C) 減壓</li>
+<li>(D) 降溫</li>
+<li>(E) 添加催化劑。（94 指考）</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><p>A 正，正向吸熱，升溫使平衡右移，分解百分率上升。B、C 錯，氣體係數和都是 2，定溫壓縮或膨脹均無法改變組成比例。D 錯，降溫有利逆反應，分解百分率下降。E 錯，催化劑縮短達平衡所需時間，終態分解百分率不變。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q105"><span id="src-C-q15"></span>
+<header class="qh"><span class="qn">練習 15</span><span class="qtag">PDF p34｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列有關平衡系的說明，何者敘述正確？</p>
+<ul>
+<li>(A) 2SO₂(g)＋O₂(g) ⇌ 2SO₃(g)，定容下加入 He 氣，則平衡系不移動</li>
+<li>(B) BaCrO₄(s) ⇌ Ba²⁺(aq)＋CrO₄²⁻(aq)，加入少量強酸，BaCrO₄ 溶解度增加</li>
+<li>(C) N₂O₄(g) ⇌ 2NO₂(g)　ΔH＞0，對系統加熱，則平衡向左移，顏色變淡</li>
+<li>(D) CH₃COOH(aq) ⇌ CH₃COO⁻(aq)＋H⁺(aq)，加入蒸餾水，則平衡向右移，H⁺ 濃度增加</li>
+<li>(E) CaCO₃(s) ⇌ CaO(s)＋CO₂(g)，壓縮反應系體積，則平衡向左移，平衡常數變小。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、B</div>
+<div class="exp"><b class="exp-h">解</b><p>A 正，定溫定容加 He，反應氣體分壓不變。B 正，少量強酸降低游離 CrO₄²⁻，Q 降低而溶解更多 BaCrO₄。C 錯，正向吸熱，升溫向右，定容、同光程下紅棕色變深。D 錯在 [H⁺] 增加，雖然右移，稀釋後 [H⁺] 仍較低。E 錯在 K 變小，壓縮時 Q＞K、左移，但定溫 K 固定。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q106"><span id="src-C-q16"></span>
+<header class="qh"><span class="qn">練習 16</span><span class="qtag">PDF p34｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>新平衡與原平衡比較，下列敘述何者正確？</p>
+<table>
+<thead>
+<tr>
+<th>選項</th>
+<th>化學反應方程式</th>
+<th>改變條件</th>
+<th>新平衡與原平衡比較</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A)</td>
+<td>CaCO₃(s) ⇌ CaO(s)＋CO₂(g)</td>
+<td>定溫下擴大體積</td>
+<td>CO₂ 的莫耳數增大</td>
+</tr>
+<tr>
+<td>(B)</td>
+<td>H₂(g)＋Br₂(g) ⇌ 2HBr(g)</td>
+<td>定溫、定壓下加入氦氣</td>
+<td>[H₂] 不變</td>
+</tr>
+<tr>
+<td>(C)</td>
+<td>HF(aq) ⇌ H⁺(aq)＋F⁻(aq)</td>
+<td>定溫添加水</td>
+<td>[F⁻] 減小</td>
+</tr>
+<tr>
+<td>(D)</td>
+<td>PbI₂(s) ⇌ Pb²⁺(aq)＋2I⁻(aq)</td>
+<td>定溫添加 Pb(NO₃)₂(s)</td>
+<td>[I⁻] 不變</td>
+</tr>
+<tr>
+<td>(E)</td>
+<td>H₂O(l) ⇌ H₂O(g)</td>
+<td>定溫下縮小體積</td>
+<td>[H₂O(g)] 增大</td>
+</tr>
+</tbody>
+</table></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、C</div>
+<div class="exp"><b class="exp-h">解</b><p>A 正，膨脹讓 CO₂ 分壓下降，兩固相足夠時，右移增加 CO₂ 莫耳數，直至分壓回到原值。B 錯，定壓加 He 使體積增大，Q 不變、平衡不移動，但 [H₂] 隨稀釋下降。C 正，稀釋使 HF 解離比例上升，F⁻ 濃度下降。若 c 是 HF 的分析濃度、x 是 [F⁻]，近似式 c＝x＋x²/K 中的 c 降低時 x 也降低。D 錯，加 Pb²⁺ 使 Q＞K，沉澱消耗 I⁻。E 錯，定溫下液水仍在，飽和蒸氣壓和 [H₂O(g)] 固定。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q107"><span id="src-C-q17"></span>
+<header class="qh"><span class="qn">練習 17</span><span class="qtag">PDF p34</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列反應是製造氫氣的重要方法之一</p>
+<p>CH₄(g)＋H₂O(g) ⇌ CO(g)＋3H₂(g)　ΔH＜0<br />
+（平衡箭頭上方：Ni，700 K）</p>
+<p>當反應達平衡後，若改變此反應的條件，則下列有關反應平衡位置移動的敘述，哪一個正確？</p>
+<ul>
+<li>(A) 增加壓力，平衡向產物方向移動</li>
+<li>(B) 將溫度提高，平衡向反應物方向移動</li>
+<li>(C) 加入鈍氣，平衡向反應物方向移動</li>
+<li>(D) 增加 Ni 的量，平衡向反應物方向移動</li>
+<li>(E) 將 H₂O(g) 完全移除，不會改變平衡位置。（105 指考）</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>依印刷 ΔH＜0 選 B。若校正為 ΔH＞0，無合適選項</div>
+<div class="exp"><b class="exp-h">解</b><p>A 錯，將增壓理解為定溫壓縮，氣體係數和 2→4，壓縮有利反應物。B 依題印刷為正，正向放熱，升溫左移。C 錯，定容加鈍氣不移動，定壓加鈍氣則膨脹而右移，兩種都不會左移。D 錯，Ni 催化不改平衡位置。E 錯，移除全部水蒸氣後分母降至零，逆向會生成水，舊平衡無法維持。<br />
+題載反應為甲烷蒸氣重組，實際正向吸熱。按 ΔH＞0 重新用 K 判斷，升溫提高正向 K，B 所述的左移應改成右移。其餘選項判斷不受熱效應改號影響。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q108"><span id="src-C-q18"></span>
+<header class="qh"><span class="qn">練習 18</span><span class="qtag">PDF p34</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 2NH₃(g) ⇌ 3H₂(g)＋N₂(g) 為吸熱反應，在上述平衡系中進行下表所列 (A)～(E) 五組實驗，則何者可以符合右圖之關係？</p>
+<table>
+<thead>
+<tr>
+<th>實驗＼時刻</th>
+<th>t₁</th>
+<th>t₂</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A)</td>
+<td>升高溫度</td>
+<td>移去 NH₃</td>
+</tr>
+<tr>
+<td>(B)</td>
+<td>加入 H₂</td>
+<td>降低溫度</td>
+</tr>
+<tr>
+<td>(C)</td>
+<td>減小體積以增大總壓</td>
+<td>充入 He(g)，保持體積不變</td>
+</tr>
+<tr>
+<td>(D)</td>
+<td>加入 H₂</td>
+<td>移去 NH₃</td>
+</tr>
+<tr>
+<td>(E)</td>
+<td>降低溫度</td>
+<td>擴大體積以減少總壓</td>
+</tr>
+</tbody>
+</table>
+<p>縱軸為濃度。由上而下為 NH₃、N₂、H₂，橫軸標 t₁ 和 t₂。</p></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF34_18.png" loading="lazy" alt="PDF34_18"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>圖上 t₁ 只有 H₂ 瞬間跳升，其後 H₂、N₂ 逐漸降低，NH₃ 升高，符合加 H₂ 後左移。t₂ 只有 NH₃ 瞬間下降，其後 NH₃ 回升、H₂ 和 N₂ 繼續下降，符合移去 NH₃ 後左移。A 錯在 t₁，升溫不會使 H₂ 單獨跳升。B 錯在 t₂，降溫不會讓 NH₃ 單獨跳降。C 兩處都錯，壓縮使三條同跳，定容加 He 則沒有跳點。D 兩處皆合。E 兩處都錯，降溫沒有 H₂ 單獨跳升，擴容三條皆下降。圖右緣雖截斷，跳點與回調仍可判讀。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q109"><span id="src-C-q19"></span>
+<header class="qh"><span class="qn">練習 19</span><span class="qtag">PDF p35</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在下面氣體反應系中：aA(g)＋bB(g) ⇌ cC(g)＋dD(g)＋Q kJ；a、b、c、d 表反應式之係數、A、B、C、D 表各氣體分子式，Q 代表反應熱，此反應在不同壓力，不同溫度下 D 的體積百分率如右圖所示，則上列熱化學反應式應以下列哪一項表達？</p>
+<p>縱軸為 D 的體積百分率，橫軸為壓力（atm），三條曲線標示 300℃、500℃、700℃。</p>
+<ul>
+<li>(A) a＋b＜c＋d，Q＜0</li>
+<li>(B) a＋b＜c＋d，Q＞0</li>
+<li>(C) a＋b＞c＋d，Q＞0</li>
+<li>(D) a＋b＞c＋d，Q＜0。</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF35_19.png" loading="lazy" alt="PDF35_19"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>以下判讀假設各次只放入相同初量的 A、B，不含 C、D，故 D 的莫耳分率隨正向進度增大。固定溫度，D％ 隨壓力增大而增大，壓縮促進右向，a＋b＞c＋d。固定壓力，D％ 依序 300℃＞500℃＞700℃，正向放熱。熱放在反應式右側，故 Q＞0。A 兩項皆錯。B 只對 Q。C 兩項皆對。D 只對係數。此題把 Q 寫在生成物側，符號約定與直接寫 ΔH 相反。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q110"><span id="src-C-q20"></span>
+<header class="qh"><span class="qn">練習 20</span><span class="qtag">PDF p35｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>碳酸鈣固體溶於水為一放熱反應。下列甲、乙、丙三種圖形分別代表碳酸鈣固體在水中溶解量與施加變因的關係圖。下列相敘述，哪些正確？</p>
+<p>甲為水平線，乙隨變因增加而下降，丙隨變因增加而上升。縱軸都表示碳酸鈣溶解量。</p>
+<ul>
+<li>(A) 通入二氧化碳氣體，應為關係圖乙</li>
+<li>(B) 添加硝酸，應為關係圖丙</li>
+<li>(C) 添加硝酸鈉，應為關係圖乙</li>
+<li>(D) 添加碳酸鈉，應為關係圖乙</li>
+<li>(E) 升高溫度，應為關係圖甲。（112 分科）</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF35_20.png" loading="lazy" alt="PDF35_20"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、D（依高中近似模型）</div>
+<div class="exp"><b class="exp-h">解</b><p>圖甲是不變，乙下降，丙上升。A 錯，題設水溶液中通 CO₂ 會使碳酸根轉成碳酸氫根，促進溶解，配丙。B 正，加硝酸消耗碳酸根，配丙。C 錯，近似忽略離子強度與加液稀釋時，NaNO₃ 沒提供共同離子，配甲。D 正，Na₂CO₃ 提供共同離子，使更多碳酸鈣保留固態，配乙。E 錯，依題設溶解放熱，升溫減少溶解量，配乙。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q111"><span id="src-C-q21"></span>
+<header class="qh"><span class="qn">練習 21</span><span class="qtag">PDF p35</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應：3X(g)＋Y(g) ⇌ 2Z(g)，ΔH＜0。於溫度 t℃ 時，氣體 Z 的重量（克）與時間的關係如實線 a 所示；若重新操作，並將反應條件做下列 (A)～(D) 中的某一種改變（其他因素不變），Z 的重量（克）與時間的關係如虛線 b。請問是何種改變？</p>
+<p>縱軸為 Z 的重量，橫軸為時間。實線 a 與虛線 b 最後各自到達不同平臺。</p>
+<ul>
+<li>(A) 升高溫度</li>
+<li>(B) 降低溫度</li>
+<li>(C) 加入催化劑</li>
+<li>(D) 縮小反應容器的體積。</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF35_21.png" loading="lazy" alt="PDF35_21"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><p>b 的初段較陡、較早達平衡，但最後重量比 a 小。A 正，升溫通常加快反應，且不利放熱正向，所以 Z 的平衡重量較低。B 錯，降溫通常較慢，且放熱正向受益。C 錯，催化能加快，最後重量應相同。D 錯，壓縮有利氣體較少的右側，Z 終點應更高。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q112"><span id="src-C-q22"></span>
+<header class="qh"><span class="qn">練習 22</span><span class="qtag">PDF p35</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p><strong>※ 第 22-23 題為題組：</strong></p>
+<p>反應 A(g)＋xB(g) ⇌ 2C(g)＋2D(g)　ΔH＝Q，在不同溫度下，C 莫耳數與時間關係如圖（一），C 莫耳數與壓力關係如圖（二），回答第 22～23 題：</p>
+<p>兩圖的縱軸皆為 C 的莫耳數。圖（一）橫軸為時間，曲線標 T₁、T₂。圖（二）橫軸為壓力，曲線標 T₃、T₄。</p>
+<p>由圖（一）可判斷溫度 T₁、T₂ 的高低？反應熱 Q 的正負？</p>
+<ul>
+<li>(A) T₁＞T₂，Q＞0</li>
+<li>(B) T₁＜T₂，Q＞0</li>
+<li>(C) T₁＞T₂，Q＜0</li>
+<li>(D) T₁＜T₂，Q＜0。</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF35_22-23.png" loading="lazy" alt="PDF35_22-23"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>圖（一）的 T₂ 初段較陡、較早達平衡，依題設同起料的通常速率模型，T₂ 較高。T₂ 的 C 平臺較低，因此高溫抑制正向，正向放熱，ΔH＝Q＜0。A 兩項皆反。B 只對溫度。C 只對熱效應。D 兩項皆對。這裡 Q 是題幹的反應熱，與反應商的符號用途不同。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q113"><span id="src-C-q23"></span>
+<header class="qh"><span class="qn">練習 23</span><span class="qtag">PDF p35</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p><strong>※ 第 22-23 題為題組：</strong></p>
+<p>反應 A(g)＋xB(g) ⇌ 2C(g)＋2D(g)　ΔH＝Q，在不同溫度下，C 莫耳數與時間關係如圖（一），C 莫耳數與壓力關係如圖（二），回答第 22～23 題：</p>
+<p>兩圖的縱軸皆為 C 的莫耳數。圖（一）橫軸為時間，曲線標 T₁、T₂。圖（二）橫軸為壓力，曲線標 T₃、T₄。</p>
+<p>由圖（二）可判斷溫度 T₃、T₄ 的高低及係數 x 的範圍？</p>
+<ul>
+<li>(A) T₃＞T₄，x＞3</li>
+<li>(B) T₃＞T₄，x＜3</li>
+<li>(C) T₃＜T₄，x＞3</li>
+<li>(D) T₃＜T₄，x＜3。</li>
+</ul></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF35_22-23.png" loading="lazy" alt="PDF35_22-23"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>圖（二）固定壓力時，T₃ 曲線的 C 量較高。由前題正向放熱，較冷生成較多 C，故 T₃＜T₄。同一曲線壓力越高，C 越少，左側的氣體係數和較小，1＋x＜4，故 x＜3。A 兩項皆反。B 只對係數。C 只對溫度。D 兩項皆對。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q114"><span id="src-C-q24"></span>
+<header class="qh"><span class="qn">練習 24</span><span class="qtag">PDF p36｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p><strong>※ 第 24-25 題為題組：</strong></p>
+<p>將同溫、同壓、同體積的氣體 A 與氣體 B 共同置入一體積為 V 之密閉容器內，已知 A 與 B 會發生化學反應產生氣體 C，化學平衡反應式為 2A(g)＋B(g) ⇌ 2C(g)，回答下列問題：</p>
+<p>定溫下，下列關係圖哪些正確？（111 分科）</p>
+<p>五圖的橫軸均為時間。A～D 縱軸為個別氣體分壓，E 縱軸為容器總壓。</p></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF36_24.png" loading="lazy" alt="PDF36_24"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C、D</div>
+<div class="exp"><b class="exp-h">解</b><p>同溫同壓同體積的 A、B 都是 n mol，混合瞬間在同一 V 中有相等分壓 p₀。令正向進度為 ξ mol，定溫定容下壓力變化正比於莫耳變化，所以 ΔP<sub>A</sub>:ΔP<sub>B</sub>:ΔP<sub>C</sub>＝−2:−1:＋2。A 錯，B 起初與 A 同分壓，且 B 應下降。B 錯，畫成 B 的下降量較大。C 正，兩者同起點，A 降幅較大。D 正，C 從零增長，增加量等於 A 的減少量。E 錯，總莫耳數 (n−2ξ)＋(n−ξ)＋2ξ＝2n−ξ，定容總壓應下降。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q115"><span id="src-C-q25"></span>
+<header class="qh"><span class="qn">練習 25</span><span class="qtag">PDF p36｜多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p><strong>※ 第 24-25 題為題組：</strong></p>
+<p>將同溫、同壓、同體積的氣體 A 與氣體 B 共同置入一體積為 V 之密閉容器內，已知 A 與 B 會發生化學反應產生氣體 C，化學平衡反應式為 2A(g)＋B(g) ⇌ 2C(g)，回答下列問題：</p>
+<p>上述反應達平衡後，於時間 t₁ 時，在定溫下將容器體積瞬間變成 2V，則下列關係圖哪些正確？（111 分科）</p>
+<p>五圖的橫軸均為時間。A 比較 A、B 分壓，B～D 比較正向、逆向速率，E 表示容器總壓。</p></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF36_25.png" loading="lazy" alt="PDF36_25"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D、E（速率圖採題目的通常正級數模型）</div>
+<div class="exp"><b class="exp-h">解</b><p>體積從 V 變成 2V，分壓先一律減半，Δn氣＝−1，Q′＝2K＞K，於是左移。A 錯，A、B 分壓應先跳降，再因逆反應回升。B 錯，兩速率不應因膨脹而上跳，其淨方向也畫反。C 錯，兩速率雖跳降，但實線是正向，圖上把正向畫得較快。D 正，兩速率跳降，虛線的逆向暫較快，之後匯到同一平臺。E 正，總壓先從 P 跳到 P/2，接著因左移增加總莫耳數而稍升。以舊進度 ξ₁、新進度 ξ₂ 檢查，新總壓/P＝(2n−ξ₂)/(2(2n−ξ₁))。因 0≤ξ₂＜ξ₁≤n/2，故大於 1/2、至多 2/3。這也排除了回到原壓的情形。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q116"><span id="src-C-q26"></span>
+<header class="qh"><span class="qn">練習 26</span><span class="qtag">PDF p36</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>當下列四個平衡系 ①～④ 在反應時間 t₀ 受到某一因素或反應條件（列於括號內）的瞬間改變，而使正向反應速率（r<sub>正</sub>）及逆向反應速率（r<sub>逆</sub>）發生了變化。</p>
+<p>① N₂(g)＋3H₂(g) ⇌ 2NH₃(g)（定溫下，壓縮平衡系容積）<br />
+② H₂(g)＋I₂(g) ⇌ 2HI(g)（定溫下，壓縮平衡系容積）<br />
+③ 2SO₂(g)＋O₂(g) ⇌ 2SO₃(g)（定溫定容下，自平衡系分離出 SO₃）<br />
+④ 2NO(g)＋O₂(g) ⇌ 2NO₂(g)　ΔH＜0（定容下，升高平衡系溫度）</p>
+<p>試問各個平衡系的 r<sub>正</sub> 及 r<sub>逆</sub> 的變化情形如下面哪一個圖形所示？（選出「平衡系-圖形」的正確組合）</p>
+<p>四圖的縱軸是速率 r，橫軸是反應過程。虛線為改變條件的 t₀。</p></div><div class="qimgs"><img class="qimg" src="img/eq1/PDF36_26.png" loading="lazy" alt="PDF36_26"></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>① d　② b　③ a　④ c</div>
+<div class="exp"><b class="exp-h">解</b><p>四圖在 t₀ 前皆為正逆速率相等。按題目的通常速率圖模型讀取 t₀ 的跳點。① 壓縮使兩速率上升，Δn氣＝−2 使 Q′＜K，正向暫較快，配 d。② 壓縮使兩速率上升，但 Δn氣＝0，Q′＝K，速度立刻落在同一較高平臺，配 b。③ 移出 SO₃ 只使逆速率先跳降，正向暫較快，配 a。④ 定容升溫使兩速率上升，放熱正向的 K 降低，逆向暫較快，配 c。辨圖時只需判斷誰先跳與淨方向，無須假定速率與係數成正比。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q117"><span id="src-C-q27"></span>
+<header class="qh"><span class="qn">練習 27</span><span class="qtag">PDF p36</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 N₂O₄(g)＋59 kJ ⇌ 2NO₂(g) 的平衡系中，如下各項操作：（以甲乙丙丁戊代號回答）</p>
+<p>甲：定容下升高溫度　乙：定溫、定容下加入 NO₂　丙：定溫、定容下加入 Ar<br />
+丁：定溫下縮小容積　戊：定溫定容下加催化劑。</p>
+<p>(1) 上列哪個操作使反應向右而達新平衡？<br />
+(2) 上列哪些操作達新平衡時 NO₂ 莫耳數比原平衡時多？<br />
+(3) 上列哪些操作達新平衡時系統顏色比原平衡時深？<br />
+(4) 上列哪個操作可改變反應 N₂O₄(g) ⇌ 2NO₂(g) 的平衡常數？</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 甲　(2) 甲、乙　(3) 甲、乙、丁　(4) 甲</div>
+<div class="exp"><b class="exp-h">解</b><p>甲：正向吸熱，升溫使 K 增加而右移，定容 NO₂ 的 n 與濃度都上升。乙：加 NO₂ 使 Q＞K 而左移，但只消耗部分加料。若 [NO₂] 回到原值而 N₂O₄ 已增加，代回 Q＜K，可知終值必較原值高。丙：定容加 Ar，反應氣體原分壓不變。丁：壓縮使 Q＞K，左移使 NO₂ 莫耳數減少。固定原子數時 V(x＋2x²/K) 不變，x＝[NO₂]，V 下降會使 x 上升，因此同光程顏色加深。戊：催化同時加快兩向，終態組成與 K 不變。</p></div>
+</details>
+</article>
+</div><div class="pager"><a href="ueq1-2.html">← 1-2 平衡常數</a><a href="ueq1-4.html">1-4 溶解平衡 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq1-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

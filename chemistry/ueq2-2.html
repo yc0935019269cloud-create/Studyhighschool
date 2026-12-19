@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>布－洛酸鹼學說｜新一冊化學｜第 2 章 酸鹼反應</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a class="on" href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a><ul class="subtoc"><li><a href="#s1">跟著質子找酸與鹼</a></li><li><a href="#s2">酸愈強，共軛鹼愈弱</a></li><li><a href="#s3">從組成與鍵結判讀名稱和強弱</a></li><li><a href="#s4">一分子能交出或接受幾個質子</a></li><li><a href="#s5">單元練習</a></li></ul></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 2 章 酸鹼反應</div>
+<h1><span class="uid">2-2</span>布－洛酸鹼學說</h1>
+<p><a href="../mindmap/chem-eq2.html">酸鹼反應心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 27 題</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content">
+<h2 class="section " id="s1">跟著質子找酸與鹼</h2>
+<p>把 HCl 通入水，原來的水溶液導電能力會提高。用粒子解讀，HCl 把 H⁺ 交給 H₂O，產生 Cl⁻ 和 H₃O⁺。兩個產物都帶電，但角色要由質子的移動判斷。</p>
+<table>
+<thead>
+<tr>
+<th>正向每轉移 1 mol H⁺</th>
+<th>原物種減少</th>
+<th>生成物種增加</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提供質子（酸）</td>
+<td>HA 1 mol</td>
+<td>A⁻ 1 mol</td>
+</tr>
+<tr>
+<td>接受質子（鹼）</td>
+<td>B 1 mol</td>
+<td>BH⁺ 1 mol</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">HA＋B ⇌ A⁻＋BH⁺</span><span class="f-tag">正向和逆向各判一次</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>共軛對只差一個 H⁺，所以接質子後氫原子數與電荷都加 1，失去質子則都減 1。正向的酸 HA 和逆向的鹼 A⁻ 是一對，正向的鹼 B 和逆向的酸 BH⁺ 是另一對。</p></div></details>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF65_%E5%85%B1%E8%BB%9B%E9%85%B8%E9%B9%BC%E5%B0%8D.png" alt="醋酸交出質子，硫氫根接收質子，箭頭各自標出兩組共軛對" /></p>
+<p>圖中 CH₃COOH／CH₃COO⁻ 是一對，H₂S／HS⁻ 是另一對。兩個反應物 CH₃COOH 和 HS⁻ 彼此會反應，但它們骨架不同，不能成為共軛對。H₂O 碰到 HCl 會接 H⁺，碰到 NH₃ 則可給 H⁺ 形成 NH₄⁺、OH⁻，所以水具有兩性。</p>
+<p><span id="src-B-ex1"></span></p>
+<article class="q q-ex" id="q12">
+<header class="qh"><span class="qn">例題 1</span><span class="qtag">布－洛酸鹼學說・方向依題意判讀・PDF p.66</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>依布－洛理論，下列畫有橫線的物質何者為「鹼」？</p>
+<ul>
+<li>(A) NH₃＋<u>H₂O</u> ⇌ NH₄⁺＋OH⁻</li>
+<li>(B) H₂CO₃＋H₂O ⇌ <u>HCO₃⁻</u>＋H₃O⁺</li>
+<li>(C) NH₃＋<u>HCl</u> ⇌ NH₄Cl</li>
+<li>(D) NH₂⁻＋H₂O ⇌ <u>NH₃</u>＋OH⁻</li>
+<li>(E) HClO₄＋<u>HSO₄⁻</u> ⇌ ClO₄⁻＋H₂SO₄。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、E（同時考慮正逆反應）；只看正向的受質子者則選 E</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　H₂O 給出 H⁺，由 H₂O 變成 OH⁻，是正向的酸。</li>
+<li>(B) ○　HCO₃⁻ 是 H₂CO₃ 的共軛鹼，在逆向可接受 H⁺。</li>
+<li>(C) ✗　HCl 給出 H⁺，使 NH₃ 成為 NH₄⁺。</li>
+<li>(D) ✗　NH₃ 是 NH₂⁻ 接收 H⁺ 後形成的共軛酸。依此反應的逆向，NH₃ 會交回 H⁺。</li>
+<li>(E) ○　HSO₄⁻ 接受 H⁺ 成為 H₂SO₄，是正向的鹼。</li>
+</ul>
+<p>編註：原題用可逆箭頭，並劃線標出產物。第 65 頁也判讀逆向的酸與鹼，因此兩個方向都計入時有兩解。</p></div>
+</details>
+</article>
+<p><span id="src-B-like1"></span></p>
+<article class="q q-sim" id="q13">
+<header class="qh"><span class="qn">類題 1</span><span class="qtag">PDF p.66</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在下列各反應中，H₂O 在那一項顯出酸的行為？</p>
+<ul>
+<li>(A) HCOOH＋H₂O ⇌ HCOO⁻＋H₃O⁺</li>
+<li>(B) HCOOH＋OH⁻ ⇌ HCOO⁻＋H₂O</li>
+<li>(C) NH₄⁺＋H₂O ⇌ NH₃＋H₃O⁺</li>
+<li>(D) HCO₃⁻＋H₃O⁺ ⇌ H₂O＋H₂CO₃。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B（依可逆反應判讀）</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　H₂O 接受 H⁺ 成為 H₃O⁺，是鹼。</li>
+<li>(B) ○　反向的 HCOO⁻＋H₂O ⇌ HCOOH＋OH⁻ 中，H₂O 給出 H⁺，是酸。</li>
+<li>(C) ✗　H₂O 接受 NH₄⁺ 的 H⁺，是鹼。</li>
+<li>(D) ✗　H₂O 是 H₃O⁺ 失去 H⁺ 後的共軛鹼，反向會接回 H⁺。</li>
+</ul>
+<p>編註：B 的水在右側。若只判由左至右的反應物，本題沒有正確選項。</p></div>
+</details>
+</article>
+<p><span id="src-B-ex2"></span></p>
+<article class="q q-ex" id="q14">
+<header class="qh"><span class="qn">例題 2</span><span class="qtag">共軛酸鹼對・多選・多個選項成立・PDF p.66</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列何者為共軛酸鹼對？</p>
+<ul>
+<li>(A) HCl，H⁺</li>
+<li>(B) NH₃，NH₄⁺</li>
+<li>(C) NH₄⁺，OH⁻</li>
+<li>(D) CH₃COO⁻，CH₃COOH</li>
+<li>(E) NaOH，OH⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、D（依化學定義均成立）</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　HCl 減去 H⁺ 得 Cl⁻，H⁺ 是移走的質子。</li>
+<li>(B) ○　NH₄⁺ 減去 H⁺ 成為 NH₃。</li>
+<li>(C) ✗　NH₄⁺ 的共軛鹼為 NH₃，OH⁻ 的共軛酸為 H₂O。</li>
+<li>(D) ○　CH₃COOH 減去 H⁺ 成為 CH₃COO⁻。</li>
+<li>(E) ✗　NaOH 解離生成 OH⁻ 與 Na⁺，兩者之間的差異不是一個 H⁺。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-like2"></span></p>
+<article class="q q-sim" id="q15">
+<header class="qh"><span class="qn">類題 2</span><span class="qtag">PDF p.66</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>(1) 寫出① H₂O、② HS⁻、③ NH₄⁺ 的共軛鹼。<br />
+(2) 寫出① H₂O、② HS⁻、③ HPO₄²⁻ 的共軛酸。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>（1）① OH⁻、② S²⁻、③ NH₃　（2）① H₃O⁺、② H₂S、③ H₂PO₄⁻</div>
+<div class="exp"><b class="exp-h">解</b><p>（1）各減一個 H⁺，氫原子數及電荷各減 1。（2）各加一個 H⁺，氫原子數及電荷各加 1。例如 HPO₄²⁻＋H⁺ → H₂PO₄⁻，左右合計電荷皆 −1。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s2">酸愈強，共軛鹼愈弱</h2>
+<p>往含醋酸根的溶液加入鹽酸，pH 會下降。先用收支表看酸把質子交給誰，再判斷平衡偏哪邊。</p>
+<table>
+<thead>
+<tr>
+<th>HCl＋CH₃COO⁻ → Cl⁻＋CH₃COOH</th>
+<th>HCl</th>
+<th>CH₃COO⁻</th>
+<th>Cl⁻</th>
+<th>CH₃COOH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每轉移 1 mol H⁺</td>
+<td>−1 mol</td>
+<td>−1 mol</td>
+<td>＋1 mol</td>
+<td>＋1 mol</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">K＝K<sub>a</sub>(HA)/K<sub>a</sub>(BH⁺)</span><span class="f-tag">比較當前反應的兩個酸</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>HA 的解離式為 HA ⇌ H⁺＋A⁻。把 BH⁺ 的解離式 BH⁺ ⇌ H⁺＋B 倒過來再相加，H⁺ 消去，便得 HA＋B ⇌ A⁻＋BH⁺。倒寫反應時常數取倒數，所以兩式相加後得到這個比值。比較時用同一溶劑、同一溫度及一致的標準態，稀水溶液才可用濃度近似活性。</p></div></details>
+<p>K＞1 表示平衡有利於生成物。給質子較容易的酸在左，右側形成較弱的酸，留下的共軛鹼也較弱。濃度是配了多少，強弱是給質子或接質子的能力。濃醋酸仍是弱酸，稀鹽酸仍是強酸。題目若給特定酸序，依題給的物種及條件判斷。</p>
+<p><span id="src-B-ex3"></span></p>
+<article class="q q-ex" id="q16">
+<header class="qh"><span class="qn">例題 3</span><span class="qtag">布－洛酸鹼強度・PDF p.67</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知以下反應均利於右向反應，則關於酸鹼強度，下列敘述何者「錯誤」？</p>
+<p>① H₂CO₃＋HS⁻ ⇌ HCO₃⁻＋H₂S、② HI＋HSO₄⁻ ⇌ I⁻＋H₂SO₄<br />
+③ HF＋HCO₃⁻ ⇌ F⁻＋H₂CO₃、④ H₂SO₄＋F⁻ ⇌ HSO₄⁻＋HF</p>
+<ul>
+<li>(A) 酸強度以 HI 最強</li>
+<li>(B) 鹼強度以 HS⁻ 最強</li>
+<li>(C) 可預測 HI＋F⁻ ⇌ HF＋I⁻ 反應方向是利於向左</li>
+<li>(D) 可預測 H₂SO₄＋HCO₃⁻ ⇌ HSO₄⁻＋H₂CO₃ 反應方向是利於向右。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>由②、④、③、①相接，得酸強度 HI＞H₂SO₄＞HF＞H₂CO₃＞H₂S。相應共軛鹼的順序反過來。</p>
+<ul>
+<li>(A) ○　題列酸之中 HI 最強。</li>
+<li>(B) ○　HS⁻ 對應最弱的 H₂S，所以是所列最強的鹼。</li>
+<li>(C) ✗　HI 比 HF 強，且 F⁻ 比 I⁻ 強，平衡偏右。</li>
+<li>(D) ○　H₂SO₄ 比 H₂CO₃ 強，且 HCO₃⁻ 比 HSO₄⁻ 強，平衡偏右。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-like3"></span></p>
+<article class="q q-sim" id="q17">
+<header class="qh"><span class="qn">類題 3</span><span class="qtag">PDF p.67</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知酸強度為 HI＞HNO₂＞HC₂H₃O₂＞HClO，依布－洛學說下列何者為最弱鹼？</p>
+<ul>
+<li>(A) I⁻</li>
+<li>(B) NO₂⁻</li>
+<li>(C) C₂H₃O₂⁻</li>
+<li>(D) ClO⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ○　I⁻ 的共軛酸 HI 最強，I⁻ 最弱。</li>
+<li>(B) ✗　HNO₂ 比 HI 弱，NO₂⁻ 比 I⁻ 強。</li>
+<li>(C) ✗　HC₂H₃O₂ 比 HI 弱，C₂H₃O₂⁻ 比 I⁻ 強。</li>
+<li>(D) ✗　HClO 是所列最弱酸，ClO⁻ 是所列最強鹼。</li>
+</ul></div>
+</details>
+</article>
+
+<h2 class="section " id="s3">從組成與鍵結判讀名稱和強弱</h2>
+<p>氯化氫是氣態分子，溶於水後形成可測到酸性的溶液，名稱也隨題給狀態變成氫氯酸。HF、H₂S、HCN 的氣相分別叫氟化氫、硫化氫、氰化氫，水溶液分別叫氫氟酸、氫硫酸、氫氰酸。</p>
+<table>
+<thead>
+<tr>
+<th>同一中心元素的含氧酸</th>
+<th>Cl 氧化數</th>
+<th>名稱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HClO₄</td>
+<td>＋7</td>
+<td>過氯酸</td>
+</tr>
+<tr>
+<td>HClO₃</td>
+<td>＋5</td>
+<td>氯酸</td>
+</tr>
+<tr>
+<td>HClO₂</td>
+<td>＋3</td>
+<td>亞氯酸</td>
+</tr>
+<tr>
+<td>HClO</td>
+<td>＋1</td>
+<td>次氯酸</td>
+</tr>
+</tbody>
+</table>
+<p>按本講義用名，HNO₃／HNO₂ 為硝酸／亞硝酸，H₂SO₄／H₂SO₃ 為硫酸／亞硫酸，HMnO₄／H₂MnO₄ 為過錳酸／錳酸。H₂CrO₄ 是鉻酸，H₂Cr₂O₇ 是二鉻酸。</p>
+<table>
+<thead>
+<tr>
+<th>脫水及逆向加水的例子</th>
+<th>莫耳收支</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>焦酸</td>
+<td>2 mol H₃PO₄ → 1 mol H₄P₂O₇（焦磷酸）＋1 mol H₂O。2 mol H₂SO₄ → 1 mol H₂S₂O₇（焦硫酸）＋1 mol H₂O。</td>
+</tr>
+<tr>
+<td>偏酸</td>
+<td>1 mol H₃PO₄ → 1 mol HPO₃（偏磷酸）＋1 mol H₂O。</td>
+</tr>
+<tr>
+<td>酸酐</td>
+<td>1 mol P₄O₁₀＋6 mol H₂O → 4 mol H₃PO₄。SO₂、SO₃ 各加 1 mol H₂O 對應 H₂SO₃、H₂SO₄。</td>
+</tr>
+</tbody>
+</table>
+<p>金屬氫氧化物叫「氫氧化某」。有多種氧化態時，可在名稱後用羅馬數字寫氧化數。Fe(OH)₂／Fe(OH)₃ 為氫氧化鐵（Ⅱ）／（Ⅲ），也稱氫氧化亞鐵／氫氧化鐵。Sn(OH)₂／Sn(OH)₄ 的 Sn 分別為 ＋2／＋4，可寫氫氧化亞錫／氫氧化錫。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF68_%E7%A3%B7%E9%85%B8%E7%B5%90%E6%A7%8B.png" alt="磷酸及不穩定的亞磷酸、次磷酸構造與相對應異構物" /></p>
+<p>圖中磷酸是 O＝P(OH)₃，另外兩欄各畫了兩種鍵結。穩定形式的異亞磷酸是 O＝P(H)(OH)₂，異次磷酸是 O＝P(H)₂(OH)。</p>
+<aside class="box box-concept"><div class="box-h">結構比較</div><p>同中心的含氧酸，末端非羥基氧愈多，通常愈能拉電子、穩定去質子後的共軛鹼。例如 HClO₄＞HClO₃＞HClO₂＞HClO。同型且末端氧數相同時再比較中心電負度，例如 HClO₃＞HBrO₃＞HIO₃。H₃PO₃、H₃PO₂ 有 P–H，直接以氧數減總氫數會漏掉實際結構。</p></aside>
+<p>同週期非金屬氫化物比較中心原子電負度，例如 HF＞H₂O＞NH₃＞CH₄。同族鹵化氫往下 H–X 鍵較易斷，反而是 HI＞HBr＞HCl＞HF。用 F 的高電負度直接推出 HF 強於 HI，會忽略同族鍵強差異。同一金屬的氧化物可用氧化數比較，例如 CrO（＋2）偏鹼、Cr₂O₃（＋3）兩性、CrO₃（＋6）偏酸。</p>
+<p>依本節比較，金屬氫化物同週期可舉 NaH＞MgH₂＞AlH₃，同族可舉 RbH＞KH＞NaH；氫氧化物同週期可舉 NaOH＞Mg(OH)₂＞Al(OH)₃，同族可舉 KOH＞NaOH＞LiOH。這些是課本對化合物形成與表現鹼性的比較，計算水溶液 pH 仍須看溶解度和溶入的 OH⁻ 莫耳數。</p>
+<p><span id="src-B-ex4"></span></p>
+<article class="q q-ex" id="q18">
+<header class="qh"><span class="qn">例題 4</span><span class="qtag">酸的命名・多選・多個選項成立・PDF p.68</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列有關酸鹼的命名，何項正確？</p>
+<ul>
+<li>(A) H₂MnO₄：過錳酸</li>
+<li>(B) H₂S(aq)：氫硫酸</li>
+<li>(C) H₃PO₃：磷酸</li>
+<li>(D) Sn(OH)₄：氫氧化亞錫</li>
+<li>(E) Fe(OH)₂：氫氧化鐵（Ⅱ）</li>
+<li>(F) HCl(g)：氫氯酸</li>
+<li>(G) HClO₂：次氯酸。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、E（依命名均成立）</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　H₂MnO₄ 為錳酸，HMnO₄ 才是過錳酸。</li>
+<li>(B) ○　H₂S 的水溶液稱氫硫酸。</li>
+<li>(C) ✗　依本書用名，H₃PO₃ 為異亞磷酸，H₃PO₄ 才是磷酸。</li>
+<li>(D) ✗　Sn(OH)₄ 的 Sn 為 +4，叫氫氧化錫（Ⅳ）。</li>
+<li>(E) ○　兩個 OH⁻ 各為 −1，Fe 為 +2，叫氫氧化鐵（Ⅱ）。</li>
+<li>(F) ✗　HCl(g) 是氯化氫，HCl(aq) 才稱氫氯酸。</li>
+<li>(G) ✗　HClO₂ 是亞氯酸，次氯酸為 HClO。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-ex5"></span></p>
+<article class="q q-ex" id="q19">
+<header class="qh"><span class="qn">例題 5</span><span class="qtag">酸性強度・多選・多個選項成立・PDF p.69</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列各組化合物中，酸性強弱之次序何者正確？</p>
+<ul>
+<li>(A) H₃PO₄＞H₂SO₃＞HClO₂</li>
+<li>(B) HClO₄＞H₂SO₄＞H₃PO₄</li>
+<li>(C) H₃PO₄＞H₃PO₃＞H₃PO₂</li>
+<li>(D) HF＞HCl＞HBr</li>
+<li>(E) HF＞H₂O＞NH₃。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、E（兩個排序均成立）</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　H₃PO₄ 比 H₂SO₃ 弱，第一個不等號已不成立。</li>
+<li>(B) ○　依課本含氧酸近似，末端非羥基氧數依序是 3、2、1，第一步給質子的能力依序減弱。</li>
+<li>(C) ✗　依講義列出的比較，H₃PO₃、H₃PO₂ 都比 H₃PO₄ 強。要看實際鍵結，這兩個分子都有 P–H 鍵。</li>
+<li>(D) ✗　鹵化氫往族下方 H–X 鍵愈易斷，所列三者應為 HBr＞HCl＞HF。</li>
+<li>(E) ○　同週期這三種氫化物的中心原子電負度 F＞O＞N，給質子能力依序減弱。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-ex6"></span></p>
+<article class="q q-ex" id="q20">
+<header class="qh"><span class="qn">例題 6</span><span class="qtag">酸鹼強度・PDF p.70</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列有關鹼性強弱之比較，何項正確？</p>
+<ul>
+<li>(A) 鹼性：MgH₂＜NaH</li>
+<li>(B) 鹼性：NaH＞KH</li>
+<li>(C) 鹼性：Ca(OH)₂＜Al(OH)₃</li>
+<li>(D) 鹼性：CN⁻＜ClO₄⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ○　依課本金屬氫化物的同週期比較，NaH 的鹼性比 MgH₂ 強。</li>
+<li>(B) ✗　同族往下，課本排序為 KH＞NaH。</li>
+<li>(C) ✗　Ca(OH)₂ 提供 OH⁻，Al(OH)₃ 是難溶的兩性氫氧化物，本題排序為 Ca(OH)₂＞Al(OH)₃。</li>
+<li>(D) ✗　HClO₄ 遠比 HCN 強，故 ClO₄⁻ 比 CN⁻ 弱。</li>
+</ul></div>
+</details>
+</article>
+
+<h2 class="section " id="s4">一分子能交出或接受幾個質子</h2>
+<p>以足量鹼讓同莫耳的三種磷含氧酸完全轉成對應陰離子，消耗的 OH⁻ 不同。把結構攤開，先找 O–H，再數能轉移的 H⁺。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF71_%E7%A3%B7%E9%85%B8%E7%B5%90%E6%A7%8B%E5%BC%8F.png" alt="H₃PO₄、H₃PO₃、H₃PO₂ 的 P＝O、O–H 與 P–H 結構" /></p>
+<table>
+<thead>
+<tr>
+<th>1 mol 酸</th>
+<th>結構</th>
+<th>可交出 H⁺</th>
+<th>完全中和耗 OH⁻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H₃PO₄ 磷酸</td>
+<td>O＝P(OH)₃</td>
+<td>3 mol</td>
+<td>3 mol</td>
+</tr>
+<tr>
+<td>H₃PO₃ 異亞磷酸</td>
+<td>O＝P(H)(OH)₂</td>
+<td>2 mol</td>
+<td>2 mol</td>
+</tr>
+<tr>
+<td>H₃PO₂ 異次磷酸</td>
+<td>O＝P(H)₂(OH)</td>
+<td>1 mol</td>
+<td>1 mol</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">可中和的 H⁺ 莫耳數＝酸的莫耳數×可解離的質子數</span><span class="f-tag">完全中和計量</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>在這三例，能給出的氫接在 O 上。每轉移 1 mol H⁺ 消耗 1 mol OH⁻。CH₃COOH 也不能按總氫數判成四元酸。多元酸可以分步解離，例如 H₃PO₄ 依序成 H₂PO₄⁻、HPO₄²⁻、PO₄³⁻。這條完整中和的收支式不能用來假定各級質子都會在水中完全游離。</p></div></details>
+<p>一元酸如 HCl、HNO₃、CH₃COOH；二元酸如 H₂SO₄、H₂S、H₂SO₃、H₂C₂O₄。鹼也要看實際可接受幾個質子：NH₃ 每 mol 可接受 1 mol H⁺，和水反應形成 NH₄⁺、OH⁻。NaOH、Ca(OH)₂、Ba(OH)₂ 可分別按其 OH⁻ 當量判斷，Fe(OH)₃、Al(OH)₃ 每式量完全與酸中和可用 3 mol H⁺，不能假定這些氫氧化物在水中都完全溶解。</p>
+<details class="formula"><summary><span class="f-eq">先試：2 mmol H₃PO₃ 完全中和，需要幾 mmol OH⁻？</span><span class="f-tag">自我檢查</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>結構有兩個 O–H，按 1 mol 酸耗 2 mol OH⁻，故需 4 mmol。若只加 2 mmol OH⁻，只供應第一個質子的酸鹼當量。</p></div></details>
+
+<h2 class="section sec-practice" id="s5">單元練習</h2>
+<p>題號前 🔍 表示多重選擇題。開始時先找清楚題目問哪個方向或哪一步解離，配對後再比較強弱。</p>
+<h3>主題 1　布忍斯特及洛瑞酸鹼學說</h3>
+<p><span id="src-B-q1"></span></p>
+<article class="q q-pr" id="q21">
+<header class="qh"><span class="qn">練習 1</span><span class="qtag">PDF p.71</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列哪一選項所列的物質<u>不</u>互為共軛酸鹼對？</p>
+<ul>
+<li>(A) H₂O，H₃O⁺</li>
+<li>(B) HCO₃⁻，CO₃²⁻</li>
+<li>(C) NH₃，NH₄⁺</li>
+<li>(D) H₂PO₄⁻，HPO₃²⁻</li>
+<li>(E) NO₃⁻，HNO₃</li>
+</ul>
+<p>來源：112 分科。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　H₃O⁺−H⁺ 得 H₂O，互為共軛。</li>
+<li>(B) ✗　HCO₃⁻−H⁺ 得 CO₃²⁻，互為共軛。</li>
+<li>(C) ✗　NH₄⁺−H⁺ 得 NH₃，互為共軛。</li>
+<li>(D) ○　H₂PO₄⁻−H⁺ 應得 HPO₄²⁻。題列 HPO₃²⁻ 還少一個氧。</li>
+<li>(E) ✗　HNO₃−H⁺ 得 NO₃⁻，互為共軛。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q2"></span></p>
+<article class="q q-pr" id="q22">
+<header class="qh"><span class="qn">練習 2</span><span class="qtag">PDF p.71</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列何者為氯酸的共軛鹼？</p>
+<ul>
+<li>(A) Cl⁻</li>
+<li>(B) ClO⁻</li>
+<li>(C) ClO₂⁻</li>
+<li>(D) ClO₃⁻</li>
+<li>(E) ClO₄⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　Cl⁻ 來自 HCl。</li>
+<li>(B) ✗　ClO⁻ 來自 HClO（次氯酸）。</li>
+<li>(C) ✗　ClO₂⁻ 來自 HClO₂（亞氯酸）。</li>
+<li>(D) ○　氯酸 HClO₃ 去一個 H⁺，其餘原子不變，成為 ClO₃⁻。</li>
+<li>(E) ✗　ClO₄⁻ 來自 HClO₄（過氯酸）。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q3"></span></p>
+<article class="q q-pr" id="q23">
+<header class="qh"><span class="qn">練習 3</span><span class="qtag">多選・PDF p.71</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>🔍 依布忍斯特－洛瑞學說，下列哪些劃有橫線物質為鹼？</p>
+<ul>
+<li>(A) <u>HSO₄⁻</u>＋CN⁻ ⇄ HCN＋SO₄²⁻</li>
+<li>(B) HCO₃⁻＋<u>H₂O</u> ⇄ CO₃²⁻＋H₃O⁺</li>
+<li>(C) NH₃＋H₂O ⇄ <u>NH₄⁺</u>＋OH⁻</li>
+<li>(D) <u>NH₂⁻</u>＋H₂O ⇄ NH₃＋OH⁻</li>
+<li>(E) H₂SO₃＋<u>SO₃²⁻</u> ⇄ 2HSO₃⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、D、E</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　HSO₄⁻ 給出 H⁺ 成 SO₄²⁻，是酸。</li>
+<li>(B) ○　H₂O 接受 H⁺ 成 H₃O⁺，是鹼。</li>
+<li>(C) ✗　NH₄⁺ 是 NH₃ 接受 H⁺ 後的共軛酸。</li>
+<li>(D) ○　NH₂⁻ 接受 H⁺ 成 NH₃，是鹼。</li>
+<li>(E) ○　SO₃²⁻ 接受 H₂SO₃ 給出的 H⁺ 成 HSO₃⁻，是鹼。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q4"></span></p>
+<article class="q q-pr" id="q24">
+<header class="qh"><span class="qn">練習 4</span><span class="qtag">PDF p.71</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應 H₂O＋(CH₃)₃N ⇄ (CH₃)₃NH⁺＋OH⁻ 中，下列何者屬共軛酸鹼對？</p>
+<ul>
+<li>(A) H₂O，(CH₃)₃N</li>
+<li>(B) (CH₃)₃NH⁺，OH⁻</li>
+<li>(C) H₂O，(CH₃)₃NH⁺</li>
+<li>(D) H₂O，OH⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　H₂O 給出 H⁺，(CH₃)₃N 接收它，兩者是不同的一對反應物。</li>
+<li>(B) ✗　(CH₃)₃NH⁺ 去掉 H⁺ 應得 (CH₃)₃N。</li>
+<li>(C) ✗　水的共軛酸是 H₃O⁺。</li>
+<li>(D) ○　H₂O 交出 H⁺ 形成 OH⁻，只少一個 H 且電荷少 1。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q5"></span></p>
+<article class="q q-pr" id="q25">
+<header class="qh"><span class="qn">練習 5</span><span class="qtag">PDF p.71</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知酸性強度：CH₃COOH＞H₂S＞HCN＞HCO₃⁻，試回答下列問題：</p>
+<p>(1) 下列哪一物質為最「弱」鹼？</p>
+<ul>
+<li>(A) CH₃COO⁻</li>
+<li>(B) HS⁻</li>
+<li>(C) CN⁻</li>
+<li>(D) CO₃²⁻。</li>
+</ul>
+<p>(2) 下列何者在水溶液中對氫離子之結合趨勢最大？</p>
+<ul>
+<li>(A) CH₃COO⁻</li>
+<li>(B) HS⁻</li>
+<li>(C) CN⁻</li>
+<li>(D) CO₃²⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>（1）A　（2）D</div>
+<div class="exp"><b class="exp-h">解</b><p>四個選項的共軛酸分別為 A 的 CH₃COOH、B 的 H₂S、C 的 HCN、D 的 HCO₃⁻。把題給酸序反轉可知 D＞C＞B＞A 是接受 H⁺ 的傾向。</p>
+<p>（1）A 最弱。B、C、D 對應較弱的酸，接 H⁺ 的傾向都比 A 強。</p>
+<p>（2）D 傾向最大。A、B、C 的共軛酸都比 HCO₃⁻ 強，所以它們較不易結合 H⁺。</p></div>
+</details>
+</article>
+<p><span id="src-B-q6"></span></p>
+<article class="q q-pr" id="q26">
+<header class="qh"><span class="qn">練習 6</span><span class="qtag">PDF p.71</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若將下列各物質當作酸，則何者之共軛鹼的鹼性最強？</p>
+<ul>
+<li>(A) H₂O</li>
+<li>(B) HCl</li>
+<li>(C) CH₃COOH</li>
+<li>(D) NH₃。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　H₂O 的共軛鹼是 OH⁻，比 NH₂⁻ 弱。</li>
+<li>(B) ✗　HCl 是四者中最強的酸，Cl⁻ 最弱。</li>
+<li>(C) ✗　CH₃COOH 比 NH₃ 更易給出 H⁺，CH₃COO⁻ 比 NH₂⁻ 弱。</li>
+<li>(D) ○　NH₃ 作酸時四者中最難給出 H⁺，形式共軛鹼 NH₂⁻ 最強，遇水會奪取 H⁺。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q7"></span></p>
+<article class="q q-pr" id="q27">
+<header class="qh"><span class="qn">練習 7</span><span class="qtag">多選・PDF p.72</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>🔍 在 CH₃COOH(aq)＋HS⁻(aq) ⇄ H₂S(aq)＋CH₃COO⁻(aq) 反應中，下列有關酸鹼之敘述，哪些正確？</p>
+<ul>
+<li>(A) HS⁻ 為酸，CH₃COOH 為鹼</li>
+<li>(B) H₂S 為 HS⁻ 之共軛酸</li>
+<li>(C) CH₃COO⁻ 為 CH₃COOH 之共軛鹼</li>
+<li>(D) HS⁻ 較 CH₃COO⁻ 鹼性強，故反應之趨勢由左到右</li>
+<li>(E) H₂S 較 CH₃COOH 酸性強，故反應之趨勢由右到左。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、C、D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　CH₃COOH 給出 H⁺，HS⁻ 接收。</li>
+<li>(B) ○　HS⁻ 加 H⁺ 成 H₂S。</li>
+<li>(C) ○　CH₃COOH 去 H⁺ 成 CH₃COO⁻。</li>
+<li>(D) ○　HS⁻ 比 CH₃COO⁻ 強，且 CH₃COOH 比 H₂S 強，平衡偏向右側。</li>
+<li>(E) ✗　H₂S 比 CH₃COOH 弱，所以題給的酸強弱和方向都顛倒。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q8"></span></p>
+<article class="q q-pr" id="q28">
+<header class="qh"><span class="qn">練習 8</span><span class="qtag">PDF p.72</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列反應均有利於生成物：</p>
+<p>(1) CH₃COOH＋HS⁻ ⇄ CH₃COO⁻＋H₂S</p>
+<p>(2) H₃O⁺＋H₂PO₄⁻ ⇄ H₂O＋H₃PO₄</p>
+<p>(3) H₂S＋OH⁻ ⇄ H₂O＋HS⁻</p>
+<p>(4) H₃PO₄＋CH₃COO⁻ ⇄ CH₃COOH＋H₂PO₄⁻</p>
+<p>根據上述反應分析比較，所有布－洛學說中的<u>鹼</u>強度大小順序為何？</p>
+<ul>
+<li>(A) H₃O⁺＞H₃PO₄＞CH₃COOH＞H₂S＞H₂O</li>
+<li>(B) H₂PO₄⁻＞CH₃COO⁻＞OH⁻＞H₂O＞HS⁻</li>
+<li>(C) H₃PO₄＞H₂S＞H₃O⁺＞CH₃COOH＞H₂O</li>
+<li>(D) OH⁻＞HS⁻＞CH₃COO⁻＞H₂PO₄⁻＞H₂O</li>
+<li>(E) CH₃COOH＞H₃O⁺＞H₃PO₄＞H₂S＞H₂O。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>由（1）得 HS⁻＞CH₃COO⁻，（2）得 H₂PO₄⁻＞H₂O，（3）得 OH⁻＞HS⁻，（4）得 CH₃COO⁻＞H₂PO₄⁻。</p>
+<ul>
+<li>(A) ✗　前四項在題給反應中扮演酸。</li>
+<li>(B) ✗　H₂PO₄⁻ 比 CH₃COO⁻ 弱，且 OH⁻ 比 HS⁻ 強，排序不合。</li>
+<li>(C) ✗　前四項在題給反應中扮演酸。</li>
+<li>(D) ○　把四個不等式首尾接起來，即為此排序。</li>
+<li>(E) ✗　前四項在題給反應中扮演酸。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q9"></span></p>
+<article class="q q-pr" id="q29">
+<header class="qh"><span class="qn">練習 9</span><span class="qtag">多選・PDF p.72</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>🔍 已知相對酸強度：HClO₄＞HCl＞H₃PO₄＞HF＞CH₃COOH＞H₂CO₃＞HCN＞H₂O＞NH₃，下列相關的敘述，哪些正確？</p>
+<ul>
+<li>(A) 鹼強度的大小：NH₂⁻＞OH⁻＞Cl⁻</li>
+<li>(B) HPO₄²⁻ 可為布－洛酸，亦可為布-洛鹼</li>
+<li>(C) NH₂⁻＋H₂O → NH₃＋OH⁻ 反應中，H₂O 為酸</li>
+<li>(D) CH₃COOH＋ClO₄⁻ → CH₃COO⁻＋HClO₄ 反應利於向右</li>
+<li>(E) F⁻、CN⁻、HCO₃⁻ 對氫離子的結合力大小：CN⁻＞HCO₃⁻＞F⁻</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、B、C、E</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ○　對應酸的順序為 HCl＞H₂O＞NH₃，共軛鹼反序。</li>
+<li>(B) ○　HPO₄²⁻ 可去 H⁺ 成 PO₄³⁻，也可加 H⁺ 成 H₂PO₄⁻。</li>
+<li>(C) ○　H₂O 交出 H⁺ 成 OH⁻。</li>
+<li>(D) ✗　HClO₄ 比 CH₃COOH 強，平衡偏左。</li>
+<li>(E) ○　對應酸依強到弱為 HF＞H₂CO₃＞HCN，共軛鹼反序。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q10"></span></p>
+<article class="q q-pr" id="q30">
+<header class="qh"><span class="qn">練習 10</span><span class="qtag">多選・PDF p.72</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>🔍 依<u>布忍斯特－洛瑞</u>酸鹼定義，下列哪些物質可以反應為酸，亦可以反應為鹼？</p>
+<ul>
+<li>(A) H₂PO₄⁻</li>
+<li>(B) HPO₃²⁻</li>
+<li>(C) H₂O</li>
+<li>(D) NH₄⁺</li>
+<li>(E) HCO₃⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、C、E</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ○　H₂PO₄⁻ 可去 H⁺ 成 HPO₄²⁻，也可加 H⁺ 成 H₃PO₄。</li>
+<li>(B) ✗　HPO₃²⁻ 可接 H⁺ 形成 H₂PO₃⁻，剩下的 H 接在 P 上，依水溶液模型不當作可解離的質子。</li>
+<li>(C) ○　H₂O 可去 H⁺ 成 OH⁻，也可加 H⁺ 成 H₃O⁺。</li>
+<li>(D) ✗　NH₄⁺ 可去 H⁺ 成 NH₃，N 已與四個 H 成鍵，在本題的水溶液範圍內無可用孤對電子接受 H⁺。</li>
+<li>(E) ○　HCO₃⁻ 可去 H⁺ 成 CO₃²⁻，也可加 H⁺ 成 H₂CO₃。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q11"></span></p>
+<article class="q q-pr" id="q31">
+<header class="qh"><span class="qn">練習 11</span><span class="qtag">PDF p.72</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>相同的溫度下，下列五種物質在水中之酸性強弱順序為 HClO₄＞CH₃COOH＞HCN＞H₂〔待確認：右緣裁切〕＞NH₃。試問下列哪一個反應式的平衡常數最小？</p>
+<ul>
+<li>(A) HClO₄(aq)＋CN⁻(aq) ⇄ HCN(aq)＋ClO₄⁻(aq)</li>
+<li>(B) HClO₄(aq)＋H₂O ⇄ H₃O⁺(aq)＋ClO₄⁻(aq)</li>
+<li>(C) CH₃COOH(aq)＋OH⁻(aq) ⇄ H₂O(l)＋CH₃COO⁻(aq)</li>
+<li>(D) NH₂⁻(aq)＋H₂O(l) ⇄ NH₃(aq)＋OH⁻(aq)</li>
+<li>(E) HCN(aq)＋CH₃COO⁻(aq) ⇄ CN⁻(aq)＋CH₃COOH(aq)。</li>
+</ul>
+<p>來源：107 指考。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>依裁切處推定為 H₂O，選 E</div>
+<div class="exp"><b class="exp-h">解</b><p>編註：依題目物種及選項推定 H₂ 後為 O，原字仍待確認。在同溶劑、同溫、採一致標準態時，K 可由反應物酸與產物酸的 K<sub>a</sub> 相除。</p>
+<ul>
+<li>(A) ✗　HClO₄ 強於 HCN，K＞1。</li>
+<li>(B) ✗　HClO₄ 在水中有利於將 H⁺ 轉給 H₂O，形成 H₃O⁺，K＞1。</li>
+<li>(C) ✗　CH₃COOH 強於 H₂O，OH⁻ 取走 H⁺ 的反應有利，K＞1。</li>
+<li>(D) ✗　H₂O 比 NH₃ 更易給 H⁺，NH₂⁻ 在水中有利於生成 NH₃，K＞1。</li>
+<li>(E) ○　K＝K<sub>a</sub>(HCN)/K<sub>a</sub>(CH₃COOH)＜1，是唯一逆向較有利者。</li>
+</ul></div>
+</details>
+</article>
+<h3>主題 2　酸鹼命名、強度與分類</h3>
+<p><span id="src-B-q12"></span></p>
+<article class="q q-pr" id="q32">
+<header class="qh"><span class="qn">練習 12</span><span class="qtag">PDF p.72</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列何者<u>不是</u>多質子酸？</p>
+<ul>
+<li>(A) H₃PO₂</li>
+<li>(B) H₃PO₄</li>
+<li>(C) H₂SO₄</li>
+<li>(D) H₂CO₃</li>
+<li>(E) H₂C₂O₄。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ○　H₃PO₂ 只有一個 O–H，另兩個 H 都接在 P 上，是一元酸。</li>
+<li>(B) ✗　H₃PO₄ 有三個 O–H，可分三級解離。</li>
+<li>(C) ✗　H₂SO₄ 有兩個可逐步解離的 H⁺。</li>
+<li>(D) ✗　H₂CO₃ 有兩個可逐步解離的 H⁺。</li>
+<li>(E) ✗　草酸 HOOC–COOH 有兩個羧基，各能給一個 H⁺。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q13"></span></p>
+<article class="q q-pr" id="q33">
+<header class="qh"><span class="qn">練習 13</span><span class="qtag">多選・PDF p.72</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>🔍 下列酸的命名，哪些正確？</p>
+<ul>
+<li>(A) HClO₂(aq) 次氯酸</li>
+<li>(B) H₂S(aq) 硫氫酸</li>
+<li>(C) H₂SO₃(aq) 亞硫酸</li>
+<li>(D) H₂MnO₄(aq) 錳酸</li>
+<li>(E) H₂Cr₂O₇(aq) 二鉻酸。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C、D、E</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　HClO₂ 為亞氯酸，HClO 才是次氯酸。</li>
+<li>(B) ✗　依本講義命名為氫硫酸。</li>
+<li>(C) ○　H₂SO₃ 為亞硫酸，S 的氧化數比硫酸低。</li>
+<li>(D) ○　H₂MnO₄ 為錳酸，HMnO₄ 為過錳酸。</li>
+<li>(E) ○　H₂Cr₂O₇ 為二鉻酸。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q14"></span></p>
+<article class="q q-pr" id="q34">
+<header class="qh"><span class="qn">練習 14</span><span class="qtag">PDF p.72</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>Cr₂O₃，CrO₃，CrO 三化合物依酸性增加方向排列為何？</p>
+<ul>
+<li>(A) Cr₂O₃＜CrO₃＜CrO</li>
+<li>(B) CrO₃＜Cr₂O₃＜CrO</li>
+<li>(C) Cr₂O₃＜CrO＜CrO₃</li>
+<li>(D) CrO＜Cr₂O₃＜CrO₃。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>以 O 為 −2 算出 CrO、Cr₂O₃、CrO₃ 之 Cr 分別為 +2、+3、+6。同一金屬這組氧化物中，CrO 偏鹼，Cr₂O₃ 兩性，CrO₃ 偏酸。</p>
+<ul>
+<li>(A) ✗　把偏鹼的 CrO 放在酸性最強。</li>
+<li>(B) ✗　把酸性最強的 CrO₃ 放在最弱。</li>
+<li>(C) ✗　顛倒 CrO 與 Cr₂O₃。</li>
+<li>(D) ○　由 +2、+3 到 +6，與題目所問酸性增加方向一致。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q15"></span></p>
+<article class="q q-pr" id="q35">
+<header class="qh"><span class="qn">練習 15</span><span class="qtag">多選・PDF p.73</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>🔍 下列酸或鹼的強弱順序，哪些正確？</p>
+<ul>
+<li>(A) 酸性：NH₃＞PH₃</li>
+<li>(B) 酸性：CrO₃＞Cr₂O₃</li>
+<li>(C) 鹼性：NaH＞KH</li>
+<li>(D) 鹼性：OH⁻＞HS⁻</li>
+<li>(E) 鹼性：OCl⁻＞OBr⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　同族往下 H–E 鍵較易斷，本題取 PH₃＞NH₃。</li>
+<li>(B) ○　CrO₃ 的 Cr 為 +6，較 Cr₂O₃ 的 +3 氧化物偏酸。</li>
+<li>(C) ✗　依金屬氫化物同族比較，KH＞NaH。</li>
+<li>(D) ○　H₂O 比 H₂S 弱，共軛鹼 OH⁻ 比 HS⁻ 強。</li>
+<li>(E) ✗　同型含氧酸 HOCl＞HOBr，故 OCl⁻＜OBr⁻。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q16"></span></p>
+<article class="q q-pr" id="q36">
+<header class="qh"><span class="qn">練習 16</span><span class="qtag">多選・PDF p.73</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>🔍 有關酸之強度，下列各項關係中，哪些正確？</p>
+<ul>
+<li>(A) H₃PO₄＞H₃PO₃＞H₃PO₂</li>
+<li>(B) HI＞HBr＞HCl＞HF</li>
+<li>(C) H₂SiO₃＞HClO₃＞HNO₂＞HClO₂</li>
+<li>(D) HClO₄＞H₂SO₄＞H₃PO₄</li>
+<li>(E) HClO₄＞HClO₃＞HClO₂＞HClO＞HCl。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) ✗　H₃PO₃、H₃PO₂ 都比 H₃PO₄ 強，不能按分子式氧數硬排。</li>
+<li>(B) ○　同族鹵化氫向下 H–X 鍵較易斷，得到 HI＞HBr＞HCl＞HF。</li>
+<li>(C) ✗　H₂SiO₃ 是弱酸，HClO₃ 是強酸，第一個不等號即錯。</li>
+<li>(D) ○　依本節含氧酸結構比較，末端非羥基氧數分別為 3、2、1，依序減弱。</li>
+<li>(E) ✗　前四者是同中心的含氧酸系列，HCl 是鹵化氫，且 HCl 強於 HClO。</li>
+</ul></div>
+</details>
+</article>
+<p><span id="src-B-q17"></span></p>
+<article class="q q-pr" id="q37">
+<header class="qh"><span class="qn">練習 17</span><span class="qtag">PDF p.73</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>寫出下列化合物的中文名稱：</p>
+<p>(1) HCl(g)；(2) H₂S(aq)；(3) HNO₂；(4) HMnO₄；(5) Fe(OH)₂</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>（1）氯化氫　（2）氫硫酸　（3）亞硝酸　（4）過錳酸　（5）氫氧化亞鐵或氫氧化鐵（Ⅱ）</div>
+<div class="exp"><b class="exp-h">解</b><p>（1）HCl(g) 按氣態分子命名。（2）H₂S(aq) 是水溶液，按氫某酸命名。（3）HNO₂ 的 N 氧化數 +3，低於硝酸。（4）HMnO₄ 的 Mn 氧化數 +7，高於錳酸。（5）兩個 OH⁻ 配 Fe²⁺，所以鐵為二價。</p></div>
+</details>
+</article>
+<p><span id="src-B-q18"></span></p>
+<article class="q q-pr" id="q38">
+<header class="qh"><span class="qn">練習 18</span><span class="qtag">PDF p.73</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>寫出下列所對應的共軛酸或共軛鹼。</p>
+<table>
+<thead>
+<tr>
+<th>共軛酸</th>
+<th>NH₃</th>
+<th>②</th>
+<th>③</th>
+<th>H₂CO₃</th>
+<th>⑤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共軛鹼</td>
+<td>①</td>
+<td>OH⁻</td>
+<td>HPO₄²⁻</td>
+<td>④</td>
+<td>SO₃²⁻</td>
+</tr>
+</tbody>
+</table></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>① NH₂⁻　② H₂O　③ H₂PO₄⁻　④ HCO₃⁻　⑤ HSO₃⁻</div>
+<div class="exp"><b class="exp-h">解</b><p>① NH₃、④ H₂CO₃ 各去一個 H⁺。② OH⁻、③ HPO₄²⁻、⑤ SO₃²⁻ 各加一個 H⁺。逐欄核對，酸比鹼多一個 H，電荷多 +1，例如 HSO₃⁻ 比 SO₃²⁻ 多 +1。</p></div>
+</details>
+</article>
+</div><div class="pager"><a href="ueq2-1.html">← 2-1 水的解離平衡</a><a href="ueq2-3.html">2-3 弱酸、弱鹼的解離常數 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

@@ -1,7 +1,7 @@
 /* 科目切換：插入到每一科講義側邊欄最上方 */
 (function () {
   var SUBJECTS = [
-    { dir: "chemistry", name: "選修化學 II" },
+    { dir: "chemistry", name: "化學" },
     { dir: "physics", name: "選修物理" },
     { dir: "biology", name: "生物" },
     { dir: "earth", name: "地球科學" },

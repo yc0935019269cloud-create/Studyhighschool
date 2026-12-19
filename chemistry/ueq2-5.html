@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>酸鹼滴定與滴定曲線｜新一冊化學｜第 2 章 酸鹼反應</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a class="on" href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a><ul class="subtoc"><li><a href="#s1">滴定裝置與三個判定點</a></li><li><a href="#s2">酸鹼當量、淨離子式與中和熱</a></li><li><a href="#s3">分取與逆滴定</a></li><li><a href="#s4">強酸、強鹼滴定曲線</a></li><li><a href="#s5">含弱酸或弱鹼的滴定曲線</a></li><li><a href="#s6">單元練習</a></li></ul></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 2 章 酸鹼反應</div>
+<h1><span class="uid">2-5</span>酸鹼滴定與滴定曲線</h1>
+<p><a href="../mindmap/chem-eq2.html">酸鹼反應心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 29 題</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content">
+<h2 class="section " id="s1">滴定裝置與三個判定點</h2>
+<p>一滴 NaOH 落進加了酚酞的鹽酸，會先在滴落處顯淡粉紅，搖一搖又褪去。此時瓶內還有 H⁺。滴定接近終點時，淡粉紅才會維持。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF92_%E6%BB%B4%E5%AE%9A%E8%A3%9D%E7%BD%AE.png" alt="滴定裝置，標示滴定管與錐形瓶" /></p>
+<p>滴定管裝已知濃度的<strong>標準液</strong>，錐形瓶用移液管加入固定體積的<strong>待測液</strong>。先用蒸餾水洗，再用標準液潤洗滴定管並排除尖端氣泡。錐形瓶用蒸餾水洗即可。讀無色液體時，視線和液面等高，取凹液面最低處標度。刻度向下增加，消耗體積為末讀數減初讀數。</p>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th style="text-align: right;">瓶內 H⁺</th>
+<th style="text-align: right;">加入的 OH⁻</th>
+<th>搖勻後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>滴定前</td>
+<td style="text-align: right;">1.00 mmol</td>
+<td style="text-align: right;">0</td>
+<td>溶液呈酸性</td>
+</tr>
+<tr>
+<td>加入一部分鹼</td>
+<td style="text-align: right;">1.00 mmol</td>
+<td style="text-align: right;">0.60 mmol</td>
+<td>H⁺ 過量 0.40 mmol</td>
+</tr>
+<tr>
+<td>恰好反應</td>
+<td style="text-align: right;">1.00 mmol</td>
+<td style="text-align: right;">1.00 mmol</td>
+<td>強酸、強鹼的溶液回到中性</td>
+</tr>
+</tbody>
+</table>
+<aside class="box box-concept"><div class="box-h">觀念</div><p><strong>當量點</strong>看酸鹼恰好反應的莫耳收支。<strong>終點</strong>看指示劑是否持續變色。<strong>中性點</strong>看 [H⁺]＝[OH⁻]，pH＝pK<sub>w</sub>/2，在 25 ℃ 時才是 pH 7。適當的指示劑能讓終點接近當量點。強鹼滴定弱酸時，當量點已有使溶液呈鹼性的共軛鹼。</p></aside>
+<div id="src-E-ex1"></div>
+<article class="q q-ex" id="q97">
+<header class="qh"><span class="qn">例題 1</span><span class="qtag">酸鹼滴定操作・多選・PDF p.92</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>用標準 NaOH 溶液滴定未知濃度 HCl 溶液的操作及觀察，哪些是「錯誤」的？</p>
+<ul>
+<li>(A) 用蒸餾水洗淨錐形瓶，再用待測鹽酸潤洗錐形瓶</li>
+<li>(B) 取定量待測鹽酸，放入錐形瓶</li>
+<li>(C) 待測鹽酸中加入幾滴酚酞當指示劑</li>
+<li>(D) 用蒸餾水洗刷滴定管，再用標準 NaOH 溶液潤洗滴定管</li>
+<li>(E) 取定量 NaOH 溶液，注入滴定管</li>
+<li>(F) 進行滴定，直到錐形瓶中溶液由粉紅色變成無色</li>
+<li>(G) 讀取滴定管中標準 NaOH 溶液的消耗量。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、E、F（E 依「定量」的操作要求判讀）</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) 錯。用待測鹽酸潤洗後，瓶壁殘酸會額外消耗 NaOH。</li>
+<li>(B) 對。用移液管量取指定體積，決定送入錐形瓶的酸量。</li>
+<li>(C) 對。酚酞加幾滴即可。</li>
+<li>(D) 對。用 NaOH 潤洗可排除殘水稀釋。</li>
+<li>(E) 依教材操作判錯。滴定管加到適合的刻度後讀初值，靠末讀數減初讀數計用量，無須預先精量一份 NaOH。若只是先量好再倒入，且仍有足量藥液、排泡並讀初末刻度，額外量取本身不會使結果失準。</li>
+<li>(F) 錯。原本的鹽酸使酚酞無色，滴定至持續淡粉紅。</li>
+<li>(G) 對。讀初、末刻度求消耗量。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-like1"></div>
+<article class="q q-sim" id="q98">
+<header class="qh"><span class="qn">類題 1</span><span class="qtag">排氣泡與潤洗・PDF p.93</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>用右圖的裝置進行酸鹼滴定實驗，測定 NaOH 的含量時，下列何者會降低實驗的準確度？</p>
+<ul>
+<li>(A) 滴定前，從滴定管尖端除去氣泡或欲滴下的酸液</li>
+<li>(B) 將標準酸液濃度稀釋成一半</li>
+<li>(C) 在 NaOH 溶液中加入蒸餾水</li>
+<li>(D) 將 NaOH 溶液留置桌上，隔數日後再滴定。</li>
+</ul>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF93_%E6%BB%B4%E5%AE%9A%E8%A3%9D%E7%BD%AE%E7%B7%B4%E7%BF%92.png" alt="滴定裝置，標示標準酸液與 NaOH 溶液" /></p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) 排氣泡可防止讀數把填滿尖端的體積也算進去。</li>
+<li>(B) 稀釋後若知道新濃度、滴定管容量足夠，消耗酸的體積加倍，同一讀數誤差的相對影響反而較小。</li>
+<li>(C) 蒸餾水只改變瓶內濃度，原來 NaOH 的莫耳數不變。</li>
+<li>(D) 依酚酞剛褪色為終點、只部分碳酸化且忽略蒸發的模型，每 2 mol OH⁻ 吸收 CO₂ 形成 1 mol CO₃²⁻。到酚酞終點時，這 1 mol CO₃²⁻ 主要只接受 1 mol H⁺ 成為 HCO₃⁻，耗酸量比原先少，回推原 NaOH 濃度偏低。若改滴到碳酸根完全酸化，總酸當量可以維持原值。</li>
+</ul></div>
+</details>
+</article>
+
+<h2 class="section " id="s2">酸鹼當量、淨離子式與中和熱</h2>
+<p>把等體積的 0.10 M 鹽酸與硫酸分開滴定，完全中和時硫酸那杯會耗掉兩倍的 NaOH。比較時先看每個粒子在這一步實際能供出或接收幾個質子。</p>
+<details class="formula"><summary><span class="f-eq">z<sub>酸</sub>C<sub>酸</sub>V<sub>酸</sub>＝z<sub>鹼</sub>C<sub>鹼</sub>V<sub>鹼</sub></span><span class="f-tag">當量點</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>C 用 mol/L，V 用 L 可得 mol。若兩邊都用 mL，計算量為 mmol。z 是此階段每個酸鹼粒子轉移的質子數。1 mol CO₃²⁻ 若只反應成 HCO₃⁻，z＝1，完全酸化成 CO₂ 和 H₂O 時，z＝2。終點作為當量點的近似時，要先確定指示劑適合。</p></div></details>
+<p>H₃PO₄ 若反應計到 PO₄³⁻，每 mol 供 3 mol 質子，CO₂ 若依 CO₂＋2NaOH → Na₂CO₃＋H₂O 計量，每 mol 耗 2 mol NaOH。NaOH 每 mol 供 1 mol OH⁻，NaHCO₃ 完全酸化每 mol 耗 1 mol H⁺。</p>
+<table>
+<thead>
+<tr>
+<th>組合（PDF p.94）</th>
+<th>抵銷的旁觀離子</th>
+<th>淨離子式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HCl 與 NaOH</td>
+<td>Na⁺、Cl⁻</td>
+<td>H⁺＋OH⁻ → H₂O</td>
+</tr>
+<tr>
+<td>CH₃COOH 與 NaOH</td>
+<td>Na⁺</td>
+<td>CH₃COOH＋OH⁻ → CH₃COO⁻＋H₂O</td>
+</tr>
+<tr>
+<td>HCl 與 NH₃</td>
+<td>Cl⁻</td>
+<td>NH₃＋H⁺ → NH₄⁺</td>
+</tr>
+</tbody>
+</table>
+<p>強電解質以離子表示，弱酸、弱鹼保留分子式。強酸強鹼形成 1 mol 水，原書取放熱約 56 kJ。H₂SO₄ 完全中和若按原書模型生成 2 mol 水，放熱約 112 kJ。原書另列醋酸與 NaOH 反應約 −54 kJ/mol、HCl 與 NH₃ 反應約 −51 kJ/mol，弱酸的解離與弱鹼的質子化會影響反應熱。NH₃＋H⁺ 的淨反應沒有生成水，該例按每 mol NH₃ 反應來比較。</p>
+<div id="src-E-ex2"></div>
+<article class="q q-ex" id="q99">
+<header class="qh"><span class="qn">例題 2</span><span class="qtag">酸鹼強弱與酸鹼滴定・多選・PDF p.95</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某生在實驗室中配製了甲、乙兩溶液，甲：0.5 M HCl(aq)，乙：0.5 M CH₃COOH(aq)，某生取 1 升之甲、乙兩溶液，同時以 0.5 M 的 NaOH(aq) 滴定，下列有關此兩種滴定之敘述何者正確？</p>
+<ul>
+<li>(A) 滴定前甲、乙兩溶液之 pH 值：甲＜乙</li>
+<li>(B) 達當量點時所消耗之 NaOH 體積：甲＞乙</li>
+<li>(C) NaOH 與甲、乙兩溶液反應之淨離子反應式相同</li>
+<li>(D) 達當量點時之 pH 值：甲＜乙</li>
+<li>(E) 達中性點時所消耗之 NaOH 體積：甲＞乙。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、D、E</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) 對。甲為強酸，乙為弱酸，同濃度時甲的 [H⁺] 較大。</li>
+<li>(B) 錯。各有 0.50 mol 一元酸，都要 1 L 0.5 M NaOH。代回都是 0.50 mol OH⁻。</li>
+<li>(C) 錯。甲為 H⁺＋OH⁻ → H₂O，乙為 CH₃COOH＋OH⁻ → CH₃COO⁻＋H₂O。</li>
+<li>(D) 對。甲在 25 ℃ 為 pH 7，乙的 CH₃COO⁻ 水解產生 OH⁻。</li>
+<li>(E) 對。甲在當量點才到 pH 7，乙在當量點前已到 pH 7。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-like2"></div>
+<article class="q q-sim" id="q100">
+<header class="qh"><span class="qn">類題 2</span><span class="qtag">當量點與中性點・PDF p.95</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>回答下列有關等體積、等濃度的氨溶液（甲）與氫氧化鈉溶液（乙）之問題：<br />
+(1) 以同濃度的 HCl 滴定時，達當量點所需酸的體積：甲＿＿乙。<br />
+(2) 以同濃度的 HCl 滴定達當量點時，溶液的 pH 值：甲＿＿乙。<br />
+(3) 以同濃度的 HCl 滴定，達中性點所需酸的體積：甲＿＿乙。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) ＝　(2) ＜　(3) ＜</div>
+<div class="exp"><b class="exp-h">解</b><ol>
+<li>取等體積且濃度相同，兩杯各有相同的鹼莫耳數，NH₃ 和 NaOH 都按 1：1 消耗 HCl。</li>
+<li>當量點甲主要為 NH₄Cl，NH₄⁺ 水解使溶液呈酸性。乙主要為 NaCl，按稀溶液模型呈中性。</li>
+<li>加酸時 pH 下降。甲在當量點以前已到中性，乙在當量點才到中性，故甲較早到中性。</li>
+</ol></div>
+</details>
+</article>
+
+<h2 class="section " id="s3">分取與逆滴定</h2>
+<p>胃藥與過量鹽酸反應可見氣泡。等樣品和酸反應完，再用鹼量出剩餘的酸，就能回推胃藥耗酸多少。</p>
+<table>
+<thead>
+<tr>
+<th>酸當量收支</th>
+<th style="text-align: right;">加入</th>
+<th style="text-align: right;">被樣品消耗</th>
+<th style="text-align: right;">回滴測得剩餘</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>示例（mmol）</td>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">5.0−2.0＝3.0</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">n<sub>樣品所耗當量</sub>＝n<sub>原加當量</sub>−n<sub>回滴所測剩餘當量</sub></span><span class="f-tag">已知過量試劑</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>先寫反應式，再用係數把樣品耗掉的當量換回樣品莫耳數。多次回滴時，先合計加進去的酸和鹼，再列總收支。</p></div></details>
+<p>溶液充分混勻後，若從 50 mL 取 30 mL，分取液只有原樣品莫耳數的 30/50。滴定量直接給分取液的結果，全量應乘 50/30。若一開始已把固體質量換算成分取液所含質量，就不用再乘一次。</p>
+<div id="src-E-ex3"></div>
+<article class="q q-ex" id="q101">
+<header class="qh"><span class="qn">例題 3</span><span class="qtag">酸鹼滴定・PDF p.96</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>取某雙質子酸固體 1.50 克溶於水配成 50 mL 水溶液，取出 30 mL，以 0.5 M NaOH 溶液滴定，加入 40 mL 之 NaOH 溶液，恰達當量點，該雙質子酸之分子量為若干？</p>
+<ul>
+<li>(A) 45　(B) 90　(C) 135　(D) 180。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B，分子量 90</div>
+<div class="exp"><b class="exp-h">解</b><p>40 mL × 0.5 M＝20 mmol OH⁻。完全中和時，30 mL 分取液含 20÷2＝10 mmol 酸，質量為 1.50×30/50＝0.900 g。莫耳質量是 0.900/0.010＝90 g/mol。</p>
+<ul>
+<li>(A)、(C)、(D) 若取 45、135、180 g/mol，0.900 g 樣品依序要消耗 40.0、13.3、10.0 mmol OH⁻。</li>
+<li>(B) 代回 2×(0.900/90)＝0.020 mol，符合滴定量。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-like3"></div>
+<article class="q q-sim" id="q102">
+<header class="qh"><span class="qn">類題 3</span><span class="qtag">食醋的質量百分率・PDF p.96</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>食醋 20 克，可與 1 M 氫氧化鈉溶液 10 毫升中和。則食醋含純醋酸之重量百分率濃度為若干？（醋酸分子量為 60）</p>
+<ul>
+<li>(A) 0.3%　(B) 2%　(C) 3%　(D) 6%。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C，3%</div>
+<div class="exp"><b class="exp-h">解</b><p>醋酸與 NaOH 以 1：1 反應。10 mL × 1 M＝10 mmol，醋酸質量 0.010×60＝0.60 g，質量百分率為 0.60/20×100%＝3%。</p>
+<ul>
+<li>(A)、(B)、(D) 分別對應 0.060、0.40、1.20 g 醋酸，需 1.0、6.7、20 mL 的 1 M NaOH。</li>
+<li>(C) 0.60 g 對應 10 mL，符合題意。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-ex4"></div>
+<article class="q q-ex" id="q103">
+<header class="qh"><span class="qn">例題 4</span><span class="qtag">逆滴定・PDF p.96</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知某一種胃藥的制酸劑成分僅有碳酸鈣，其含量測定如下：取 0.1 克胃藥研磨成粉放入錐形瓶，再加入過量 0.1 M HCl 溶液 25 毫升，待胃藥全部溶解後，加入數滴酚酞指示劑，並以 0.1 M NaOH 溶液滴定，當滴入 18 毫升 NaOH 後達滴定終點，試求胃藥中的碳酸鈣重量百分率濃度為何？（原子量：Ca＝40）</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>35%</div>
+<div class="exp"><b class="exp-h">解</b><p>CaCO₃＋2HCl → CaCl₂＋CO₂＋H₂O。按題設把回滴量視為剩餘 HCl，並以生成的 CO₂ 已逸出近似。原加 2.50 mmol HCl，回滴測得剩 1.80 mmol，胃藥耗 0.70 mmol。CaCO₃ 為 0.35 mmol，質量 0.00035×100＝0.035 g，占 0.10 g 的 35%。代回 2×0.35＋1.80＝2.50 mmol。若溶液仍留有溶解的 CO₂，它也可能耗掉回滴用的鹼。</p></div>
+</details>
+</article>
+<div id="src-E-like4"></div>
+<article class="q q-sim" id="q104">
+<header class="qh"><span class="qn">類題 4</span><span class="qtag">回滴剩餘的鹼・PDF p.96</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某稀鹽酸 300 mL，加入 0.5 M 氫氧化鈉溶液 200 mL 後，溶液呈鹼性。要中和此鹼性溶液需要加入 1 M 硫酸 25 mL。此稀鹽酸的濃度為多少 M？</p>
+<ul>
+<li>(A) 1/2　(B) 1/3　(C) 1/6　(D) 1/12。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C，1/6 M</div>
+<div class="exp"><b class="exp-h">解</b><p>原加 NaOH 為 200×0.5＝100 mmol。回滴硫酸供 25×1×2＝50 mmol 酸當量，故原鹽酸耗了 50 mmol 鹼，濃度 50/300＝1/6 M。</p>
+<ul>
+<li>(A)、(B)、(D) 對應原鹽酸 150、100、25 mmol，混合後依序剩酸 50、無過量、剩鹼 75 mmol。</li>
+<li>(C) 剩鹼 50 mmol，恰與回滴相抵。</li>
+</ul></div>
+</details>
+</article>
+
+<h2 class="section " id="s4">強酸、強鹼滴定曲線</h2>
+<p>把 0.10 M NaOH 滴進 25.00 mL 的 0.10 M HCl，pH 計在 25 mL 左右會跳得很快。酸與鹼的投入量仍平順地變化。接近當量時，少量滴定液就能把「剩酸」換成「剩鹼」。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF97_%E5%BC%B7%E9%85%B8%E5%BC%B7%E9%B9%BC%E6%BB%B4%E5%AE%9A%E6%9B%B2%E7%B7%9A.png" alt="強鹼滴定強酸曲線，縱軸 pH，橫軸加入 NaOH 之體積（mL），標示當量點、酚酞、溴瑞香草酚藍、甲基橙" /></p>
+<p><strong>滴定表（PDF p.97）</strong>。H⁺、OH⁻ 的莫耳數欄是混合前加入量。26.00 mL 的濃度與 pH 已按未取整的中間值重算。</p>
+<table>
+<thead>
+<tr>
+<th>HCl 的體積（mL）</th>
+<th>NaOH 的體積（mL）</th>
+<th>總體積（mL）</th>
+<th>H⁺ 的莫耳數</th>
+<th>OH⁻ 的莫耳數</th>
+<th>過量離子的莫耳濃度（M）</th>
+<th>pH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25.00</td>
+<td>0.00</td>
+<td>25.00</td>
+<td>2.5×10⁻³</td>
+<td>0</td>
+<td>[H⁺]＝0.1</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>25.00</td>
+<td>10.00 ❶</td>
+<td>35.00</td>
+<td>2.5×10⁻³</td>
+<td>1.0×10⁻³</td>
+<td>[H⁺]＝4.3×10⁻²</td>
+<td>1.37</td>
+</tr>
+<tr>
+<td>25.00</td>
+<td>24.99</td>
+<td>49.99</td>
+<td>2.5×10⁻³</td>
+<td>2.499×10⁻³</td>
+<td>[H⁺]＝2.0×10⁻⁵</td>
+<td>4.70</td>
+</tr>
+<tr>
+<td>25.00</td>
+<td>25.00</td>
+<td>50.00</td>
+<td>2.5×10⁻³</td>
+<td>2.50×10⁻³</td>
+<td>0</td>
+<td>7.00</td>
+</tr>
+<tr>
+<td>25.00</td>
+<td>25.01</td>
+<td>50.01</td>
+<td>2.5×10⁻³</td>
+<td>2.501×10⁻³</td>
+<td>[OH⁻]＝2.0×10⁻⁵</td>
+<td>9.30</td>
+</tr>
+<tr>
+<td>25.00</td>
+<td>26.00</td>
+<td>51.00</td>
+<td>2.5×10⁻³</td>
+<td>2.6×10⁻³</td>
+<td>[OH⁻]≈1.961×10⁻³</td>
+<td>11.29</td>
+</tr>
+<tr>
+<td>25.00</td>
+<td>50.00 ❷</td>
+<td>75.00</td>
+<td>2.5×10⁻³</td>
+<td>5.0×10⁻³</td>
+<td>[OH⁻]＝3.3×10⁻²</td>
+<td>12.52</td>
+</tr>
+</tbody>
+</table>
+<p>10.00 mL 時，[H⁺]≈(2.50−1.00)/35.00＝0.043 M，pH≈1.37。26.00 mL 時，[OH⁻]＝0.100 mmol／51.00 mL≈1.961×10⁻³ M，保留中間值算得 pH≈11.29。50.00 mL 時，[OH⁻]≈(5.00−2.50)/75.00＝0.033 M，pH≈12.52。25.00 mL 時過量離子欄的 0 指酸鹼投入量之差為零，此時仍有水解離產生的 H⁺ 與 OH⁻。若算出的過量濃度已接近 10⁻⁷ M，應同時用水的離子積。</p>
+<p><strong>無編號示例</strong>。若混合 C₁、V₁ 的 HCl 與 C₂、V₂ 的 NaOH，且 HCl 過量，用 L 計體積時：</p>
+<table>
+<thead>
+<tr>
+<th>mol</th>
+<th style="text-align: right;">HCl</th>
+<th style="text-align: right;">NaOH</th>
+<th style="text-align: right;">NaCl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加入</td>
+<td style="text-align: right;">C₁V₁</td>
+<td style="text-align: right;">C₂V₂</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>反應變化</td>
+<td style="text-align: right;">−C₂V₂</td>
+<td style="text-align: right;">−C₂V₂</td>
+<td style="text-align: right;">＋C₂V₂</td>
+</tr>
+<tr>
+<td>剩餘或生成</td>
+<td style="text-align: right;">C₁V₁−C₂V₂</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">C₂V₂</td>
+</tr>
+</tbody>
+</table>
+<p>故 [H⁺]≈(C₁V₁−C₂V₂)/(V₁＋V₂)，NaCl 的計量濃度為 C₂V₂/(V₁＋V₂)。若只除以 V₁，就漏了滴定液帶進來的水。</p>
+<p>下圖橫軸都用同一組 NaOH 體積。每列各用自己的縱軸尺度，格高示意相對變化。當量附近的細節可用上表三點放大比較。</p>
+<pre><code>V（mL）   0  10  20  25  30  40  50
+[H⁺]     █   ▄   ▂   ▁   ▁   ▁   ▁   （0～0.10 M）
+[OH⁻]    ▁   ▁   ▁   ▁   ▃   ▆   █   （0～0.033 M）
+pH       ▁   ▁   ▂   ▅   ▇   █   █   （0～14）
+</code></pre>
+<div id="src-E-ex5"></div>
+<article class="q q-ex" id="q105">
+<header class="qh"><span class="qn">例題 5</span><span class="qtag">強酸強鹼滴定・PDF p.98</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>以 0.10 M NaOH 標準溶液滴定 25.0 mL 0.10 M HCl 溶液：首先取 25.0 mL 0.10 M HCl 溶液注入 250 mL 錐形瓶中，再把 HCl 溶液以蒸餾水稀釋到 100 mL，然後加入三滴適當之指示劑。最後從滴定管加 0.10 M NaOH 標準溶液，直到溶液之顏色變色為止。試問：<br />
+(1) 稀釋到 100 mL 後，此 HCl 溶液的 [H⁺] 為多少？<br />
+(2) 加入 10.0 mL 0.10 M NaOH 標準溶液時，此溶液的 [H⁺] 為多少？<br />
+(3) 在滴定終點時，此溶液中氯化鈉濃度為多少？<br />
+(4) 在當量點以後，再加入 1.0 mL 的 NaOH 溶液時，此溶液的 [H⁺] 為多少？（25℃時）</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 0.025 M　(2) 0.0136 M　(3) 約 0.020 M　(4) 約 1.26×10⁻¹¹ M</div>
+<div class="exp"><b class="exp-h">解</b><p>原有 25.0×0.10＝2.50 mmol HCl，滴定終點按接近當量點處理，忽略指示劑體積。</p>
+<ol>
+<li>加水後 2.50/100＝0.025 M。代回 100 mL 仍為 2.50 mmol。</li>
+<li>加 1.00 mmol OH⁻，剩 1.50 mmol H⁺，總體積 110.0 mL，得 [H⁺]＝1.50/110.0＝0.0136 M。驗算 1.50＋1.00＝2.50 mmol。</li>
+<li>當量需 25.0 mL NaOH，生成 2.50 mmol NaCl，2.50/125.0＝0.020 M。乘回總體積可得原酸全數化為 NaCl 的計量量。</li>
+<li>共加 26.0 mL，過量 OH⁻ 為 0.10 mmol，除以 126 mL 得 7.94×10⁻⁴ M。[H⁺]＝10⁻¹⁴/[OH⁻]≈1.26×10⁻¹¹ M，兩濃度相乘約 10⁻¹⁴。</li>
+</ol></div>
+</details>
+</article>
+<div id="src-E-like5"></div>
+<article class="q q-sim" id="q106">
+<header class="qh"><span class="qn">類題 5</span><span class="qtag">用 pH 反求滴定體積・PDF p.98</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>以 0.1 M NaOH(aq) 滴定 0.1 M HCl(aq) 50 mL 時，當溶液呈現 pH＝2.0 時，則用去 NaOH(aq) 若干 mL？</p>
+<ul>
+<li>(A) 25　(B) 41　(C) 32　(D) 28。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B，約 41 mL</div>
+<div class="exp"><b class="exp-h">解</b><p>pH 2.0 時 [H⁺]＝0.010 M，酸還過量。設加 V mL 鹼，(5.0−0.1V)/(50＋V)＝0.010，得 V＝40.91 mL。代回 0.909/90.91＝0.010 M。</p>
+<ul>
+<li>(A)、(C)、(D) 代 25、32、28 mL，pH 約 1.48、1.66、1.55。</li>
+<li>(B) 代 41 mL 得 pH 約 2.00。</li>
+</ul></div>
+</details>
+</article>
+
+<h2 class="section " id="s5">含弱酸或弱鹼的滴定曲線</h2>
+<p>分別用 NaOH 滴定等莫耳的鹽酸與醋酸，曲線跳躍的體積相同，但跳躍前的 pH 和跳躍中心不同。讀圖先看滴入酸還是鹼，再看起點、陡變中心與終點附近的變色範圍。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF99_%E5%BC%B7%E9%B9%BC%E6%BB%B4%E5%AE%9A%E5%BC%B1%E9%85%B8.png" alt="強鹼滴定弱酸曲線，縱軸 pH，橫軸加入 NaOH 之體積（mL），標示當量點、酚酞、溴瑞香草酚藍、甲基橙" /></p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF99_%E5%BC%B7%E9%85%B8%E6%BB%B4%E5%AE%9A%E5%BC%B1%E9%B9%BC.png" alt="強酸滴定弱鹼曲線，縱軸 pH，橫軸加入 HCl 之體積（mL），標示當量點、酚酞、溴瑞香草酚藍、甲基紅" /></p>
+<table>
+<thead>
+<tr>
+<th>被滴定液與滴定液</th>
+<th>當量點主要剩下的酸鹼粒子</th>
+<th>25 ℃ 當量點與指示劑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>醋酸加 NaOH</td>
+<td>CH₃COO⁻</td>
+<td>醋酸根使溶液偏鹼，圖約 pH 9，可用酚酞</td>
+</tr>
+<tr>
+<td>氨水加 HCl</td>
+<td>NH₄⁺</td>
+<td>銨根使溶液偏酸，圖約 pH 5，可用甲基紅</td>
+</tr>
+<tr>
+<td>鹽酸加 NaOH</td>
+<td>Na⁺、Cl⁻（近似不水解）</td>
+<td>中性，溴瑞香草酚藍的變色區涵蓋 pH 7</td>
+</tr>
+</tbody>
+</table>
+<p>例如 5.0 mmol 醋酸配 5.0 mmol OH⁻，化學計量上留下 5.0 mmol CH₃COO⁻，接著看它和水的平衡。指示劑要選變色區落在陡變段的種類。舉例來說，用酚酞觀察氨水被 HCl 滴定時，顏色可能早在當量附近的陡降前就消失。</p>
+<div id="src-E-ex6"></div>
+<article class="q q-ex" id="q107">
+<header class="qh"><span class="qn">例題 6</span><span class="qtag">滴定曲線・PDF p.99</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>以 HCl 溶液（0.1 M）滴定 25 毫升 NaHCO₃ 溶液（0.1 M），下列何圖最能代表其滴定曲線？（縱軸為 pH 值，橫軸為添加 HCl 溶液之毫升數）</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF99_%E6%BB%B4%E5%AE%9A%E6%9B%B2%E7%B7%9A%E7%B5%84.png" alt="例題 6 的 (A)、(B)、(C)、(D) 滴定曲線選項" /></p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>原有 25×0.1＝2.5 mmol HCO₃⁻，HCO₃⁻＋H⁺ → H₂CO₃，故當量約 25 mL。起始的 HCO₃⁻ 水溶液弱鹼性，當量附近生成 H₂CO₃ 而呈酸性，過量 HCl 再使 pH 下降。</p>
+<ul>
+<li>(A)、(B) 曲線上升，與加酸不符。</li>
+<li>(C) 起點接近 pH 13，當量在中性附近，類似強酸滴強鹼。</li>
+<li>(D) 起點弱鹼且往下，當量在酸性區，最符合。圖的 pH 只作定性判讀。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-like6"></div>
+<article class="q q-sim" id="q108">
+<header class="qh"><span class="qn">類題 6</span><span class="qtag">指示劑變色範圍・PDF p.99</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>右圖之甲、乙二條曲線是以鹼性水溶液，分別滴定二個酸性水溶液的 pH 值變化圖，而丙、丁二條曲線則是以酸性水溶液分別滴定二個鹼性水溶液。試問上述哪些酸鹼滴定反應，適合以酚酞作為指示劑？（酚酞的變色範圍：pH 8.2～pH 10.0）</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF99_%E9%A1%9E%E9%A1%8C6%E6%BB%B4%E5%AE%9A%E6%9B%B2%E7%B7%9A.png" alt="類題 6 的甲、乙、丙、丁曲線，縱軸 pH，橫軸分別為加入的鹼（mL）、加入的酸（mL）" /></p>
+<ul>
+<li>(A) 甲乙丙丁　(B) 乙丙丁　(C) 甲乙丁　(D) 甲丙丁　(E) 甲乙丙。　【98.學測】</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>E，甲、乙、丙</div>
+<div class="exp"><b class="exp-h">解</b><p>把 pH 8.2～10.0 想成橫帶。甲、乙、丙的陡變段通過這一帶，變色時所加體積接近當量體積。丁在陡降前就緩慢經過這一帶，會提早變色。</p>
+<ul>
+<li>(A) 多列丁，(B) 漏甲、加丁，(C) 漏丙、加丁，(D) 漏乙、加丁，(E) 符合。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-like7"></div>
+<article class="q q-sim" id="q109">
+<header class="qh"><span class="qn">類題 7</span><span class="qtag">強酸滴定強鹼・PDF p.100</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某生做酸鹼滴定實驗，在錐形瓶中裝入定量未知濃度之試料，再自滴定管中逐一滴下標準溶液來測定錐形瓶內溶液的 pH 值，並以 pH 值為縱軸，所加標準液之體積為橫軸作圖，其實驗資料如下所示。實驗：試料 NaOH(aq) 之體積 20 mL，標準溶液 HCl(aq) 之濃度 0.01 M，則實驗之滴定圖形為下列何者才合理？</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF100_%E6%BB%B4%E5%AE%9A%E6%9B%B2%E7%B7%9A%E9%81%B8%E9%A0%85.png" alt="類題 7 的 (A)、(B)、(C)、(D) 滴定曲線選項，縱軸 pH 值，橫軸 V（mL）" /></p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>圖示起點 pH 12，在 25 ℃ 對應 [OH⁻]≈0.010 M。20 mL 試料有約 0.20 mmol OH⁻，需要 20 mL 0.01 M HCl，強酸強鹼當量點應在 pH 7。</p>
+<ul>
+<li>(A) 加酸反而使 pH 上升，錯。</li>
+<li>(B) 當量標在 pH 5.8，錯。</li>
+<li>(C) 20 mL × 0.01 M＝0.20 mmol，且當量點 pH 7，符合。</li>
+<li>(D) 10 mL 酸只有 0.10 mmol，仍有 OH⁻ 過量。</li>
+</ul></div>
+</details>
+</article>
+
+<h2 class="section sec-practice" id="s6">單元練習</h2>
+<h3>主題 1　酸鹼滴定</h3>
+<div id="src-E-q1"></div>
+<article class="q q-pr" id="q110">
+<header class="qh"><span class="qn">單元練習 1</span><span class="qtag">PDF p.100</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 50 mL 的滴定管中裝有某已知濃度的 NaOH(aq)，用來滴定某未知濃度的 HCl(aq)，下列何項操作<u>不影響</u>實驗的準確度？</p>
+<ul>
+<li>(A) 滴定管用蒸餾水洗淨後，隨即裝入 NaOH 溶液</li>
+<li>(B) 錐形瓶用蒸餾水洗淨後，未加以烘乾即裝入待分析的 HCl(aq)</li>
+<li>(C) 待分析的 HCl(aq) 用量筒量取</li>
+<li>(D) 滴定前，在待測的 HCl(aq) 中加入酚酞 1 mL 作為指示劑。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) 管壁殘水稀釋 NaOH。</li>
+<li>(B) 瓶內殘留蒸餾水只增加溶劑，待測 HCl 的莫耳數不變。</li>
+<li>(C) 量筒量取的體積精度低於移液管。</li>
+<li>(D) 過多指示劑本身可能參與酸鹼反應，使終點體積偏移。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q2"></div>
+<article class="q q-pr" id="q111">
+<header class="qh"><span class="qn">單元練習 2</span><span class="qtag">多選・PDF p.100</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>用 0.1 M HCl(aq) 滴定（甲）0.1 M NaOH(aq) 及（乙）0.1 M NH₃(aq) 各 1 升，下列敘述何者正確？</p>
+<ul>
+<li>(A) 均可選用酚酞為指示劑</li>
+<li>(B) 滴定前的 pH 值大小：（甲）＞（乙）</li>
+<li>(C) 達當量點時，所需 HCl(aq) 的體積：（甲）＞（乙）</li>
+<li>(D) 達中和點時，所需 HCl(aq) 的體積：（甲）＞（乙）</li>
+<li>(E) 達當量點時的中和熱：（甲）＝（乙）。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、D（D 將「中和點」讀作中性點）</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) 甲可用酚酞，乙的當量點呈酸性，酚酞會過早變色。</li>
+<li>(B) 同為 0.1 M，NaOH 供應的 OH⁻ 較多，甲的 pH 較高。</li>
+<li>(C) 各有 0.10 mol 鹼，均以 1：1 消耗 HCl，各需 1 L。</li>
+<li>(D) 若指 pH 7，乙先到中性再到當量，甲到當量才中性，甲用酸較多。若「中和點」意指計量當量點，兩者相等，則選 B。</li>
+<li>(E) NH₃ 的質子化與強酸強鹼生成水的反應不同，依原文數據分別約放出 5.1 與 5.6 kJ。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q3"></div>
+<article class="q q-pr" id="q112">
+<header class="qh"><span class="qn">單元練習 3</span><span class="qtag">PDF p.100</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列有關滴定的敘述，何者正確？</p>
+<ul>
+<li>(A) 將強酸裝在滴定管中滴定弱鹼，達到當量點時，溶液呈中性</li>
+<li>(B) 將強酸裝在滴定管中滴定強鹼時，酚酞是最佳的指示劑</li>
+<li>(C) 0.1 M 硫酸 500 毫升恰好可以中和同體積 0.1 M 氫氧化鈉溶液</li>
+<li>(D) 滴定終點和當量點不一定是相同的。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) 弱鹼的共軛酸水解使當量點偏酸。</li>
+<li>(B) 酚酞通常可用，25 ℃ 時溴瑞香草酚藍變色範圍更接近 pH 7。</li>
+<li>(C) 硫酸提供 100 mmol 酸當量，NaOH 只提供 50 mmol 鹼。</li>
+<li>(D) 終點靠顏色觀察，當量點由化學計量決定。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q4"></div>
+<article class="q q-pr" id="q113">
+<header class="qh"><span class="qn">單元練習 4</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列有關酸鹼滴定實驗的敘述，何者正確？</p>
+<ul>
+<li>(A) 加入指示劑量的多寡，不會影響滴定的結果</li>
+<li>(B) 達到滴定終點時，溶液不一定呈中性</li>
+<li>(C) 達到滴定終點時，酸的莫耳數等於鹼的莫耳數</li>
+<li>(D) 達到滴定終點時，酸的重量等於鹼的重量</li>
+<li>(E) 不論待測溶液的性質如何，為了安全，滴定液的濃度愈稀愈好。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>(A) 指示劑加多了本身也會參與反應。</li>
+<li>(B) 終點取決於指示劑變色，pH 可偏酸或偏鹼。</li>
+<li>(C) 即使達當量點，也比較酸鹼當量，硫酸與 NaOH 的莫耳比就是 1：2。</li>
+<li>(D) 質量取決於莫耳數和莫耳質量，無須相等。</li>
+<li>(E) 太稀會用掉大量滴定液，也可能使當量附近的 pH 跳躍縮小。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q5"></div>
+<article class="q q-pr" id="q114">
+<header class="qh"><span class="qn">單元練習 5</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列相同質量的制酸劑，哪一個能中和最多的鹽酸？（式量：NaHCO₃＝84、CaCO₃＝100、Mg(OH)₂＝58、AlPO₄＝122、[Al(H₂O)₅(OH)]SO₄＝230）</p>
+<ul>
+<li>(A) NaHCO₃　(B) CaCO₃　(C) Mg(OH)₂　(D) AlPO₄　(E) [Al(H₂O)₅(OH)]SO₄。〔101 指考〕</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C，Mg(OH)₂</div>
+<div class="exp"><b class="exp-h">解</b><p>比較每克能消耗的 HCl 莫耳數。把每莫耳制酸劑可接收的 H⁺ 數除以莫耳質量。</p>
+<ul>
+<li>(A) HCO₃⁻ 接 1 個，1/84≈0.0119 mol/g。</li>
+<li>(B) CO₃²⁻ 接 2 個，2/100＝0.0200 mol/g。</li>
+<li>(C) 2 個 OH⁻ 各接 1 個，2/58≈0.0345 mol/g，最大。</li>
+<li>(D) 即使讓 PO₄³⁻ 接滿 3 個，3/122≈0.0246 mol/g。</li>
+<li>(E) 配位 OH 接 1 個，按 1/230≈0.00435 mol/g。即使再計 SO₄²⁻ 的第一步質子化，2/230 也小於 (C)。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q6"></div>
+<article class="q q-pr" id="q115">
+<header class="qh"><span class="qn">單元練習 6</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>常溫下，某酸溶液 35.0 毫升，其中含此酸 0.512 克，以 0.100 M 的氫氧化鈉溶液滴定至當量點時，用去 40.0 毫升的氫氧化鈉溶液，則此酸最可能為下列何種酸？</p>
+<ul>
+<li>(A) 氫硫酸　(B) 鹽酸　(C) 氫碘酸　(D) 氫氰酸。（S＝32，Cl＝35.5，I＝127）</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C，氫碘酸</div>
+<div class="exp"><b class="exp-h">解</b><p>0.100×0.0400＝0.00400 mol OH⁻。每 mol 酸當量對應 0.512/0.00400＝128 g。</p>
+<ul>
+<li>(A) H₂S 式量 34，即使只算第一步，0.512 g 也需約 15.1 mmol。</li>
+<li>(B) HCl 式量 36.5，需約 14.0 mmol。</li>
+<li>(C) HI 式量 128，0.512/128＝0.00400 mol，恰好。</li>
+<li>(D) HCN 式量 27，按一元酸當量約 19.0 mmol。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q7"></div>
+<article class="q q-pr" id="q116">
+<header class="qh"><span class="qn">單元練習 7</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>小明以酚酞為指示劑，用標準的氫氧化鈉溶液，滴定一體積為 25.00 mL 的硫酸溶液，其滴定曲線如右圖中的曲線甲。若事先於硫酸溶液中，加入 1.00 M 的鹽酸 3.00 mL，則滴定曲線如曲線乙。根據這位同學的實驗，則下列敘述何者正確？</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF101_%E6%B7%B7%E5%90%88%E6%BA%B6%E6%B6%B2%E6%BB%B4%E5%AE%9A%E6%9B%B2%E7%B7%9A.png" alt="同一硫酸原液的甲、乙滴定曲線，乙另加鹽酸，橫軸為 NaOH 體積" /></p>
+<ul>
+<li>(A) 硫酸濃度為 0.15 M</li>
+<li>(B) 硫酸濃度為 0.30 M</li>
+<li>(C) 氫氧化鈉濃度為 0.20 M</li>
+<li>(D) 氫氧化鈉濃度為 0.30 M</li>
+<li>(E) 到達滴定終點時，則兩溶液顏色皆由無色變成紅色。</li>
+</ul>
+<p>原圖題號旁有手寫紅色圈點。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A，E 視「紅色」所指而定</div>
+<div class="exp"><b class="exp-h">解</b><p>同一份硫酸，圖乙多加 3.00×1.00＝3.00 mmol HCl，當量體積約從 50 增至 70 mL。因此 NaOH 為 3.00/20＝0.150 M。甲的酸當量為 50×0.150＝7.50 mmol，硫酸濃度是 7.50/(2×25.00)＝0.150 M。</p>
+<ul>
+<li>(A) 對。代回 2×25.00×0.150＋3.00＝10.50 mmol，與 70×0.150 一致。</li>
+<li>(B) 0.30 M 把硫酸的雙質子計量漏掉了。</li>
+<li>(C)、(D) 代回 20 mL 體積差則分別對應 4、6 mmol，和加的 3 mmol 不合。</li>
+<li>(E) 酚酞終點是無色轉成持續淡粉紅。若「紅色」包含淡粉紅，E 也成立，若指明顯深紅，則已滴過頭。題號旁的手寫圈點無法判定選項。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q8"></div>
+<article class="q q-pr" id="q117">
+<header class="qh"><span class="qn">單元練習 8</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若干 3 M H₂SO₄ 溶液與若干 1 M NaOH 溶液混合所得中性溶液中 Na₂SO₄ 的莫耳濃度約為：</p>
+<ul>
+<li>(A) 0.75 M　(B) 0.68 M　(C) 0.43 M　(D) 0.36 M。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C，約 0.43 M</div>
+<div class="exp"><b class="exp-h">解</b><p>按完全中和、體積可相加及忽略硫酸根水解的課本近似，取 1 L 3 M 硫酸有 3 mol，需 6 mol NaOH 即 6 L 指定鹼。生成 3 mol Na₂SO₄，濃度 3/7≈0.43 M。</p>
+<ul>
+<li>(A)、(B)、(D) 乘回 7 L 得 5.25、4.76、2.52 mol，與生成 3 mol 不合。</li>
+<li>(C) 0.43×7≈3 mol。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q9"></div>
+<article class="q q-pr" id="q118">
+<header class="qh"><span class="qn">單元練習 9</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>維生素 C 又名抗壞血酸，分子式為 C₆H₈O₆（分子量＝176），是一種單質子弱酸。今取某維生素 C 藥丸 0.8 g 完全溶於 40.0 mL 0.10 M NaOH 水溶液中，再以 0.10 M 稀鹽酸滴定多餘的 NaOH，達當量點時共消耗稀鹽酸 15.0 mL。則此藥丸含維生素 C 之重量百分率濃度為多少％？</p>
+<ul>
+<li>(A) 55　(B) 66　(C) 72　(D) 88。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A，55%</div>
+<div class="exp"><b class="exp-h">解</b><p>依題設當作單質子酸計。原加 4.00 mmol OH⁻，剩 1.50 mmol，因此抗壞血酸消耗 2.50 mmol，質量 0.00250×176＝0.440 g，占 0.800 g 的 55%。</p>
+<ul>
+<li>(A) 代回 2.50＋1.50＝4.00 mmol。</li>
+<li>(B)、(C)、(D) 分別推得酸 3.00、3.27、4.00 mmol，再加剩餘 1.50 mmol 均超過原加的 4.00 mmol。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q10"></div>
+<article class="q q-pr" id="q119">
+<header class="qh"><span class="qn">單元練習 10</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>以 1.06 克的碳酸鈉溶成於水配 100 毫升溶液，取其中 50 毫升以未知濃度鹽酸滴定，用去鹽酸 25 毫升達當量點，求此鹽酸的濃度為若干？（式量：Na₂CO₃＝106）</p>
+<ul>
+<li>(A) 0.10 M　(B) 0.25 M　(C) 0.30 M　(D) 0.40 M。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D，0.40 M（完全中和）</div>
+<div class="exp"><b class="exp-h">解</b><p>100 mL 有 1.06/106＝0.0100 mol Na₂CO₃，取一半得 5.00 mmol。CO₃²⁻＋2H⁺ → CO₂＋H₂O，完全中和需要 10.0 mmol，濃度 10.0/25＝0.40 M。</p>
+<ul>
+<li>(A)、(B)、(C) 各只給 2.50、6.25、7.50 mmol HCl。</li>
+<li>(D) 25×0.40＝10.0 mmol，吻合。若題意只滴到第一當量點 HCO₃⁻，會得到 5.00/25＝0.20 M，選項未列。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q11"></div>
+<article class="q q-pr" id="q120">
+<header class="qh"><span class="qn">單元練習 11</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某生欲分析奶粉中的氮元素含量，設計以下流程測定：</p>
+<p>步驟Ⅰ：以化學方法將 0.5 克奶粉的氮元素全轉換成氨。<br />
+步驟Ⅱ：以 0.10 M 鹽酸溶液 10 毫升完全吸收步驟Ⅰ的氨，未反應的鹽酸再以 0.10 M 氫氧化鈉溶液滴定，當氫氧化鈉用掉 2.5 毫升時，恰達當量點。<br />
+由 0.5 克的奶粉轉換成氨的莫耳數為何？</p>
+<ul>
+<li>(A) 2.5×10⁻⁴　(B) 3.6×10⁻⁴　(C) 5.0×10⁻⁴　(D) 7.5×10⁻⁴。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D，7.5×10⁻⁴ mol</div>
+<div class="exp"><b class="exp-h">解</b><p>起初有 10×0.10＝1.00 mmol HCl，回滴測出剩 2.5×0.10＝0.25 mmol，故 NH₃ 吸收了 0.75 mmol HCl。NH₃＋H⁺ → NH₄⁺ 以 1：1 反應。</p>
+<ul>
+<li>(A)、(B)、(C) 各加回 0.25 mmol 為 0.50、0.61、0.75 mmol，均非原加 1.00 mmol。</li>
+<li>(D) 0.75＋0.25＝1.00 mmol。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q12"></div>
+<article class="q q-pr" id="q121">
+<header class="qh"><span class="qn">單元練習 12</span><span class="qtag">PDF p.101</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>張同學以 0.100 M 的 NaOH 水溶液滴定未知濃度的 50.0 mL 鹽酸溶液甲，當滴入 48.0 mL 的 NaOH 溶液時，發覺忘了加入酚酞指示劑。待加入指示劑後，發現溶液已呈現桃紅色。於是進行反滴定，先加入 1.80 mL 的 0.100 M 鹽酸溶液後，再滴入 0.20 mL 的 NaOH 溶液，即達到滴定終點，則此鹽酸溶液甲的濃度（M）為何？</p>
+<ul>
+<li>(A) 0.093　(B) 0.103　(C) 0.156　(D) 0.186　(E) 0.206。〔110 指考〕</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A，0.093 M</div>
+<div class="exp"><b class="exp-h">解</b><p>原樣品的酸當量＋後加鹽酸當量＝兩次所加的鹼當量。原酸為 0.100×(48.0＋0.20−1.80)＝4.64 mmol，除以 50.0 mL 得 0.0928 M。</p>
+<ul>
+<li>(A) 由 4.64/50.0 四捨五入得 0.093 M，驗算 4.64＋0.180＝4.82 mmol。</li>
+<li>(B)、(C)、(D)、(E) 代回原樣品體積，酸當量依序為 5.15、7.80、9.30、10.30 mmol，皆不能用淨加入的 4.64 mmol OH⁻ 中和。</li>
+</ul></div>
+</details>
+</article>
+<h3>主題 2　滴定曲線</h3>
+<div id="src-E-q13"></div>
+<article class="q q-pr" id="q122">
+<header class="qh"><span class="qn">單元練習 13</span><span class="qtag">PDF p.102</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>氫氧化鈉是實驗常用的強鹼，其溶液的濃度，可用已知濃度的鹽酸進行標定。氫氧化鈉溶液若經長期使用，則因與空氣中的二氧化碳反應，其酸鹼值會改變，所以必須在實驗前重新標定。在下列選項的滴定曲線圖中，實線與虛線分別代表使用新配製的與已配製五週後的氫氧化鈉溶液滴定同體積、同濃度的鹽酸所得的滴定曲線。試問哪一個滴定圖較為合理？</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF102_%E6%BB%B4%E5%AE%9A%E6%9B%B2%E7%B7%9A%E9%81%B8%E9%A0%85.png" alt="第 13 題圖形選項 (A)～(E)" /></p>
+<p>〔106 指考〕</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A（依題圖的有效滴定濃度模型）</div>
+<div class="exp"><b class="exp-h">解</b><p>同一鹽酸起點重合。NaOH 久置後有部分 OH⁻ 轉為 CO₃²⁻，滴過當量後同加液體積下，久置液的 pH 應較低。圖 (A) 的虛線陡變位置稍向右，表示以圖示終點判斷需多加一些久置液。</p>
+<ul>
+<li>(A) 起點一致，虛線稍右移且末段較低。</li>
+<li>(B) 起點不同，與同濃度 HCl 不符。</li>
+<li>(C) 虛線左移且末段較高，方向相反。</li>
+<li>(D) 虛線起點偏高，且向左移。</li>
+<li>(E) 虛線向左移，與有效滴定濃度降低的判斷不合。<br />
+若封閉系統中碳酸鹽全部保留，且以接受兩個 H⁺ 的完全酸化來算，2OH⁻ 轉成 1CO₃²⁻ 後總受質子容量守恆。曲線的終點位移須連同判定的終點與溶液組成解讀。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q14"></div>
+<article class="q q-pr" id="q123">
+<header class="qh"><span class="qn">單元練習 14</span><span class="qtag">多選・PDF p.102</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某生以 0.010 M 的 HCl 溶液與 20.0 毫升 0.010 M 的 NaOH 溶液進行反應，反應時每次加入 HCl 溶液 1.0 毫升，總計加入 25 次。若將燒杯內 [OH⁻]、[H⁺] 與 pH 值和加入的 HCl 體積作圖，試問下列五個圖中，哪些正確？（注意各圖的縱座標）</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF102_%E4%BD%9C%E5%9C%96%E6%A0%BC%E9%81%B8%E9%A0%85.png" alt="第 14 題圖形選項 (A)～(E)" /></p>
+<p>〔112 分科〕</p>
+<p>原圖題號旁有手寫紅色圈點。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C、E</div>
+<div class="exp"><b class="exp-h">解</b><p>當量在 20.0 mL。設加入 V mL HCl，當量前 [OH⁻]≈0.010(20−V)/(20＋V)，當量後 [H⁺]≈0.010(V−20)/(20＋V)。恰當量時兩者皆為 10⁻⁷ M（25 ℃），在圖的濃度刻度上接近 0。代 10 mL 得 [OH⁻]≈0.00333 M，代 25 mL 得 [H⁺]≈0.00111 M。</p>
+<ul>
+<li>(A) 畫出負的 [OH⁻]，錯。</li>
+<li>(B) 當量前畫成直線，10 mL 讀值約 0.005 M，漏算體積增加。</li>
+<li>(C) 當量前下降幅度逐漸變小並貼近零線，且當量後在此尺度上約為零。</li>
+<li>(D) 25 mL 讀值約 0.0025 M，漏將過量酸除以混合後的 45 mL。</li>
+<li>(E) pH 由 12 起，20 mL 時為 7，25 mL 約 2.95。符合圖的走勢。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q15"></div>
+<article class="q q-pr" id="q124">
+<header class="qh"><span class="qn">單元練習 15</span><span class="qtag">PDF p.103</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列小題的滴定曲線為何？（請填(A)、(B)或(C)）需加什麼指示劑才恰當？（請填(甲)、(乙)或(丙)）</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF103_%E6%BB%B4%E5%AE%9A%E6%9B%B2%E7%B7%9A%E9%81%B8%E9%A0%85.png" alt="第 15 題滴定曲線 (A)～(C)" /></p>
+<p>指示劑：(甲) 甲基紅、(乙) 酚酞、(丙) 甲基紅與酚酞皆可。<br />
+(1) 0.01 M NaOH(aq) 10 mL 被 0.01 M HNO₃(aq) 滴定。（曲線）＿＿＿＿，（指示劑）＿＿＿＿。<br />
+(2) 0.01 M NH₃(aq) 10 mL 被 0.01 M HCl(aq) 滴定。（曲線）＿＿＿＿，（指示劑）＿＿＿＿。<br />
+(3) 0.01 M NaOH(aq) 10 mL 被 0.01 M CH₃COOH(aq) 滴定。（曲線）＿＿＿＿，（指示劑）＿＿＿＿。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) A、丙　(2) C、甲　(3) B、乙</div>
+<div class="exp"><b class="exp-h">解</b><p>三題都是一元酸鹼配對，10 mL × 0.01 M＝0.10 mmol，當量都在 10 mL，差別在起點、當量 pH 和過量酸的強弱。</p>
+<ul>
+<li>(A) 起點約 pH 12，當量近 pH 7，過量酸後可降得很低，對應 (1)。酚酞與甲基紅的變色區都接近陡降段，選丙。</li>
+<li>(B) 起點約 pH 12，當量偏鹼，過量醋酸後 pH 下降幅度比加強酸小，對應 (3)，選酚酞（乙）。甲基紅在酸性區變色，會比較晚。</li>
+<li>(C) 起點較低是弱鹼，生成 NH₄⁺ 使當量偏酸，對應 (2)，選甲基紅（甲）。酚酞的變色區偏鹼，會比較早。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-E-q16"></div>
+<article class="q q-pr" id="q125">
+<header class="qh"><span class="qn">單元練習 16</span><span class="qtag">PDF p.103</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>實驗課後王同學發現實驗桌上有六瓶試劑未予歸位，可能為硫酸、醋酸、鹽酸、氫氧化鉀、氫氧化鈣以及氨水。王同學取出其中兩瓶，進行簡易分析實驗以辨識二者成分。以下為其實驗記錄：</p>
+<p>實驗Ⅰ：從第一瓶溶液中取出 25.00 mL，以標準 NaOH 溶液滴定，滴定結果列於下表中。</p>
+<table>
+<thead>
+<tr>
+<th>體積（NaOH）/mL</th>
+<th>pH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.0</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>10.0</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>20.0</td>
+<td>3.0</td>
+</tr>
+<tr>
+<td>24.0</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>24.8</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>25.0</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>25.2</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>26.0</td>
+<td>10.0</td>
+</tr>
+<tr>
+<td>30.0</td>
+<td>10.7</td>
+</tr>
+</tbody>
+</table>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF103_%E5%AF%A6%E9%A9%97%E6%BB%B4%E5%AE%9A%E6%9B%B2%E7%B7%9A.png" alt="實驗Ⅱ及Ⅲ的滴定曲線，縱軸 pH，橫軸為加入 NaOH 的體積（mL）" /></p>
+<p>實驗Ⅱ：從第一瓶溶液中取 25.00 mL 後，加入 10.00 mL、0.01 M 的硫酸，再以同一標準 NaOH 溶液滴定，滴定結果繪於上圖中。<br />
+實驗Ⅲ：從第一瓶與第二瓶溶液中分別取出 25.00 mL 與 10.00 mL，相互混合之後，再以標準 NaOH 溶液滴定。滴定結果也繪於上圖中。<br />
+實驗Ⅳ：完成實驗Ⅲ後，再加入數滴 BaCl₂，溶液並無沉澱出現，但若改加草酸鈉，則溶液出現白色沉澱。</p>
+<p>(1) 計算標準 NaOH 溶液的濃度（單位：M）。<br />
+(2) 若在 12.50 mL 標準 NaOH 溶液中加入 12.50 mL、0.01 M 的鹽酸溶液，則最後溶液的 pH 值為何？<br />
+(3) 寫出第一瓶所含成分的正確中文名稱與化學式，並計算其濃度（單位：M）。<br />
+(4) 寫出第二瓶所含成分的正確中文名稱與化學式，並計算其濃度（單位：M）。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 0.010 M　(2) pH 7（25 ℃）　(3) 鹽酸 HCl，0.010 M　(4) 氫氧化鈣 Ca(OH)₂，0.0050 M</div>
+<div class="exp"><b class="exp-h">解</b><ol>
+<li>實驗Ⅰ、Ⅱ、Ⅲ的當量體積依序約 25、45、15 mL。Ⅱ多加 10.00×0.01×2＝0.200 mmol 酸當量，故 NaOH 濃度為 0.200/(45−25)＝0.010 M。</li>
+<li>兩杯各有 12.50×0.010＝0.125 mmol 酸或鹼，完全反應。按 25 ℃ 稀溶液模型，[H⁺]＝[OH⁻]＝10⁻⁷ M。</li>
+<li>Ⅰ當量 pH 約 7，支持強酸。Ⅳ加 BaCl₂ 無硫酸鋇沉澱，依題意排除硫酸，剩鹽酸。25×0.010＝0.250 mmol HCl，除以 25.00 mL 得約 0.010 M。</li>
+<li>第一瓶的酸和第二瓶混合後仍剩酸，第二瓶呈鹼性。草酸根生成白色 CaC₂O₄，支持 Ca(OH)₂。少用的鹼為 (25−15)×0.010＝0.100 mmol OH⁻，第二瓶取 10.00 mL，濃度 0.100/(2×10.00)＝0.0050 M。<br />
+驗算酸當量為 0.250、0.450、0.150 mmol，除以 0.010 M 得原當量體積。表內個別 pH 與理想試算有差，例如Ⅰ在 30 mL 時理想 pH 約 10.96，表列 10.7。濃度使用當量體積差估計。</li>
+</ol></div>
+</details>
+</article>
+</div><div class="pager"><a href="ueq2-4.html">← 2-4 鹽</a><a href="ueq2-6.html">2-6 緩衝液 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

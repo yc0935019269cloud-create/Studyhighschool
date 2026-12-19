@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心智圖｜新一冊化學第 1 章 化學平衡</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="mindmap.css">
+<style>
+:root { --c:#0f7c7a; --node:#e3f2f0; --node-b:#b5dcd8; }
+@media (prefers-color-scheme:dark) {
+  :root { --c:#4cc3bd; --node:#1c3533; --node-b:#2f5753; }
+}
+</style>
+</head>
+<body>
+<div class="mm-top">
+  <a class="back" href="index.html">← 心智圖</a>
+  <h1>新一冊化學｜第 1 章 化學平衡</h1>
+  <div class="tools">
+    <button type="button" data-act="open">全部展開</button>
+    <button type="button" data-act="close">全部收起</button>
+    <button type="button" data-act="fit">置中</button>
+    <button type="button" data-act="in" aria-label="放大">＋</button>
+    <button type="button" data-act="out" aria-label="縮小">－</button>
+  </div>
+</div>
+<div id="stage"><div id="world"><svg id="edges" width="1" height="1" aria-hidden="true"></svg></div></div>
+<div id="note"></div>
+<div class="hint">點圓鈕展開或收起，點節點看說明。拖曳可移動，滾輪可縮放。</div>
+<script src="mindmap.js"></script>
+<script>
+MindMap.render({
+  "t": "化學平衡｜往哪走、停在哪？",
+  "c": [
+    {
+      "t": "動態",
+      "c": [
+        {
+          "t": "雙向",
+          "href": "../chemistry/ueq1-1.html#s1",
+          "c": [
+            {
+              "t": "等速仍交換",
+              "n": "同溫下到達動態平衡時，正逆速率相等且反應仍持續。<br>反例：濃度穩定時，若用標記粒子追蹤，仍可看見物質在兩側來回轉換。",
+              "href": "../chemistry/ueq1-1.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "怎麼知道",
+          "href": "../chemistry/ueq1-1.html#s2",
+          "c": [
+            {
+              "t": "平台",
+              "n": "比較與反應進度有關的量，持續穩定才支持已達平衡。<br>反例：正逆速率圖只在一瞬間相交，單一時點不足以證明此後已維持平衡。",
+              "href": "../chemistry/ueq1-1.html#s2"
+            },
+            {
+              "t": "守恆假象",
+              "n": "先確認所測的總壓、顏色或濃度確實會隨反應進度變化。<br>反例：H₂＋I₂⇌2HI 在定溫定容時總壓全程不變，即使反應仍在移動。",
+              "href": "../chemistry/ueq1-1.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "起點",
+          "href": "../chemistry/ueq1-1.html#s3",
+          "c": [
+            {
+              "t": "同一條反應進度線",
+              "n": "同溫同容且初始組成可沿同一配平反應互相轉換時，兩組有相同的守恆總量，可從不同方向到同一平衡。<br>反例：H₂ 和 I₂ 各 1 mol 與 1 mol HI 具有不同原子總量，不能沿同一條進度線互換。",
+              "href": "../chemistry/ueq1-1.html#s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "定量",
+      "c": [
+        {
+          "t": "寫式",
+          "href": "../chemistry/ueq1-2.html#s1",
+          "c": [
+            {
+              "t": "物態",
+              "n": "K 的乘除項先看物態，純固體與純液體的活度固定，存在時不另列濃度項。<br>反例：反應式若寫 H₂O(g)，水是氣相成分，仍要列入。",
+              "href": "../chemistry/ueq1-2.html#s1"
+            },
+            {
+              "t": "分壓",
+              "n": "寫 Kₚ 時，代入各氣體自己的平衡分壓並分別取係數次方。<br>反例：混合氣體的總壓不能同時代進每一種氣體的分壓項。",
+              "href": "../chemistry/ueq1-2.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "改式",
+          "href": "../chemistry/ueq1-2.html#s2",
+          "c": [
+            {
+              "t": "倒數、次方、相乘",
+              "n": "反寫取 K 的倒數，係數乘 m 則 K 取 m 次方，相加的反應式則將 K 相乘。<br>反例：把係數加倍得到 K²，若 K＝4，應得 16 而非 8。",
+              "href": "../chemistry/ueq1-2.html#s2"
+            },
+            {
+              "t": "Q 比 K",
+              "n": "用目前的組成算 Q，同溫下 Q＜K 向右、Q＞K 向左。<br>反例：加一種反應物後可能同時稀釋全部物質，只憑反應物增加不足以判方向。",
+              "href": "../chemistry/ueq1-2.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "求組成",
+          "href": "../chemistry/ueq1-2.html#s3",
+          "c": [
+            {
+              "t": "ICE 表",
+              "n": "在定容條件下，以初濃度、係數乘反應進度和兩者加總把平衡濃度寫成同一變數。<br>反例：A＋3B⇌2C 若 A 減 x，B 應減 3x、C 增 2x，三項不能都只變 x。",
+              "href": "../chemistry/ueq1-2.html#s3"
+            },
+            {
+              "t": "篩根",
+              "n": "解出反應進度後，代回每一項濃度與 K，保留符合物理範圍的根。<br>反例：起始只有 0.10 M B，若 3x＝0.15 M，得到的負濃度表示此根不適用。",
+              "href": "../chemistry/ueq1-2.html#s3"
+            }
+          ]
+        },
+        {
+          "t": "固相",
+          "href": "../chemistry/ueq1-2.html#s4",
+          "c": [
+            {
+              "t": "夠不夠",
+              "n": "先算共存平衡需要移動多少，再比對固相存量。<br>反例：固體全耗光時，不能強制套入含該固相、假設仍共存的平衡值。",
+              "href": "../chemistry/ueq1-2.html#s4"
+            }
+          ]
+        },
+        {
+          "t": "解離",
+          "href": "../chemistry/ueq1-2.html#s5",
+          "c": [
+            {
+              "t": "α 與總壓",
+              "n": "起初只有 N₂O₄ 時，取 1 mol 為基準，解離後 NO₂ 為 2α mol，總量為 (1＋α) mol，故 NO₂ 莫耳分率為 2α/(1＋α)。<br>反例：另有 1 mol 鈍氣時，分母為 2＋α；須將其他氣體一併計入總量。",
+              "href": "../chemistry/ueq1-2.html#s5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "擾動",
+      "c": [
+        {
+          "t": "三時點",
+          "href": "../chemistry/ueq1-3.html#s1",
+          "c": [
+            {
+              "t": "加料",
+              "n": "先記操作前的平衡，再算加入瞬間的 Q，最後判重新平衡方向。<br>反例：定容添加 A 後雖可能消耗部分 A，終點的 A 濃度不能直接當成跟操作前相等。",
+              "href": "../chemistry/ueq1-3.html#s1"
+            },
+            {
+              "t": "稀釋",
+              "n": "加溶劑時先把溶液中各成分濃度按體積比縮小，再比較 Q 和 K。<br>反例：A(aq)⇌B(aq) 同時等比例稀釋，Q 維持相同，平衡不移動。",
+              "href": "../chemistry/ueq1-3.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "分壓",
+          "href": "../chemistry/ueq1-3.html#s2",
+          "c": [
+            {
+              "t": "壓縮",
+              "n": "定溫壓縮時各反應氣體分壓先同比放大，Q 的變化由兩側氣體係數總和決定。<br>反例：H₂＋I₂⇌2HI 壓縮後分壓都變，但 Q 的倍率互相抵銷。",
+              "href": "../chemistry/ueq1-3.html#s2"
+            },
+            {
+              "t": "鈍氣",
+              "n": "定溫定容加鈍氣時反應氣體的分壓維持原值，定溫定壓加入時則先重算體積。<br>反例：定壓加 He 使體積膨脹，反應氣體分壓會變小。",
+              "href": "../chemistry/ueq1-3.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "哪個改 K",
+          "href": "../chemistry/ueq1-3.html#s3",
+          "c": [
+            {
+              "t": "溫度",
+              "n": "升溫使吸熱反應的 K 增加，放熱反應的 K 減少。<br>反例：升溫讓反應更快，放熱反應的平衡產率仍可能下降。",
+              "href": "../chemistry/ueq1-3.html#s3"
+            },
+            {
+              "t": "催化",
+              "n": "催化改變到達平衡所需時間，同溫下 K 和平衡組成相同。<br>反例：兩組只有催化劑不同卻有不同平衡平台時，另有條件差異或尚未達平衡。",
+              "href": "../chemistry/ueq1-3.html#s3"
+            }
+          ]
+        },
+        {
+          "t": "製氨",
+          "href": "../chemistry/ueq1-3.html#s4",
+          "c": [
+            {
+              "t": "產率與時間",
+              "n": "合成氨的正向放熱且氣體莫耳數減少，低溫和高壓有利平衡產率，溫度也要兼顧速率。<br>反例：一味降低溫度，平衡產率雖提高，固定工作時間內卻可能產得較少。",
+              "href": "../chemistry/ueq1-3.html#s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "溶解",
+      "c": [
+        {
+          "t": "飽和",
+          "href": "../chemistry/ueq1-4.html#s1",
+          "c": [
+            {
+              "t": "S 換 Ksp",
+              "n": "把溶解度 S 按離子係數換算成飽和濃度，再代入離子積。<br>反例：純水中的 CaF₂ 給 [Ca²⁺]＝S、[F⁻]＝2S，Ksp＝4S³。",
+              "href": "../chemistry/ueq1-4.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "背景",
+          "href": "../chemistry/ueq1-4.html#s2",
+          "c": [
+            {
+              "t": "同離子",
+              "n": "有背景離子時，該離子的平衡濃度是原有量加溶解增加量。<br>反例：在 NaCl 溶液中溶解 AgCl，[Cl⁻] 通常遠大於 S，不能寫成 Ksp＝S²。",
+              "href": "../chemistry/ueq1-4.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "超標",
+          "href": "../chemistry/ueq1-4.html#s3",
+          "c": [
+            {
+              "t": "單一沉澱",
+              "n": "先算混合稀釋後的自由離子濃度，Qsp＞Ksp 才預測析出。<br>反例：兩股原液各很濃，混合後卻可能已被稀釋到 Qsp≤Ksp。",
+              "href": "../chemistry/ueq1-4.html#s3"
+            },
+            {
+              "t": "沉澱先後",
+              "n": "選擇性沉澱要比較各鹽開始析出所需的自由沉澱劑濃度。<br>反例：初始陰離子濃度不同或係數不同時，只按 Ksp 大小排序可能錯。",
+              "href": "../chemistry/ueq1-4.html#s3"
+            }
+          ]
+        },
+        {
+          "t": "再溶",
+          "href": "../chemistry/ueq1-4.html#s4",
+          "c": [
+            {
+              "t": "錯合",
+              "n": "配位劑降低自由金屬離子濃度，部分沉澱可再溶解。<br>反例：檢查是否飽和時若把錯離子中的銀也當成游離 Ag⁺，會高估 Qsp。",
+              "href": "../chemistry/ueq1-4.html#s4"
+            },
+            {
+              "t": "濾液",
+              "n": "分離題每改一次條件，先辨新沉澱和仍在濾液中的離子，再追蹤下一步。<br>反例：固體已被過濾移走，之後改變濾液條件時不能把那份固體再算入守恆。",
+              "href": "../chemistry/ueq1-4.html#s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "看顏色",
+      "c": [
+        {
+          "t": "氣流",
+          "href": "../chemistry/ueq1-lab1.html#s1",
+          "c": [
+            {
+              "t": "收集",
+              "n": "沿來源、收集管和出口判氣流；比空氣重的氣體適合從下部填入、由上部排氣。<br>反例：出口伸到底部，較重的氣體可能還沒填滿容器就先流走。",
+              "href": "../chemistry/ueq1-lab1.html#s1"
+            },
+            {
+              "t": "吸收",
+              "n": "順著出口判尾氣流入何處，NaOH 能把 NO₂ 轉為溶液中的含氮離子。<br>反例：只看到 NaOH 就認定蒸乾必得純 NaNO₃，略掉了也可能生成亞硝酸鹽。",
+              "href": "../chemistry/ueq1-lab1.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "棕色",
+          "href": "../chemistry/ueq1-lab1.html#s2",
+          "c": [
+            {
+              "t": "冷熱",
+              "n": "在課本的水浴範圍和同光程下，升溫偏向生成紅棕色 NO₂，降溫偏向近無色的 N₂O₄。<br>反例：固定體積降溫，雖然體積不變，棕色仍可因雙聚而變淡。",
+              "href": "../chemistry/ueq1-lab1.html#s2"
+            },
+            {
+              "t": "壓縮前後",
+              "n": "定溫同光程下，壓縮瞬間變深，雙聚回調後部分變淡，終色仍深過壓縮前。<br>反例：若把 NO₂ 莫耳數下降直接當成棕色比壓縮前淺，就漏算了變小的體積。",
+              "href": "../chemistry/ueq1-lab1.html#s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "量顏色",
+      "c": [
+        {
+          "t": "配液",
+          "href": "../chemistry/ueq1-lab2.html#s1",
+          "c": [
+            {
+              "t": "稀釋",
+              "n": "每一步分別用 C₁V₁＝C₂V₂，混合後再以總體積計算初濃度。<br>反例：把 0.080 M 鐵溶液與等體積的 SCN⁻ 溶液混合後，鐵的初濃度已是 0.040 M。",
+              "href": "../chemistry/ueq1-lab2.html#s1"
+            },
+            {
+              "t": "標準",
+              "n": "Fe³⁺ 大過量時，標準管的呈色物濃度可近似混合後的 SCN⁻ 初濃度。<br>反例：兩種離子初濃度相近時，直接假設 SCN⁻ 全反應會高估呈色濃度。",
+              "href": "../chemistry/ueq1-lab2.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "等色",
+          "href": "../chemistry/ueq1-lab2.html#s2",
+          "c": [
+            {
+              "t": "液高反比",
+              "n": "等色、同照明且俯視同種呈色物時，c₁h₁＝c₂h₂。<br>反例：改從試管側邊看，光程主要由管徑決定，不能套液高反比。",
+              "href": "../chemistry/ueq1-lab2.html#s2"
+            },
+            {
+              "t": "扣回 x",
+              "n": "比色求得 x 後，兩種反應物各由混合後初濃度扣除 x，就能算 K。<br>反例：若 x 比 SCN⁻ 初濃度還大，得到負值表示高度比或配液數值有誤。",
+              "href": "../chemistry/ueq1-lab2.html#s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "選工具",
+      "c": [
+        {
+          "t": "圖像",
+          "href": "../chemistry/ueq1-mix.html#s1",
+          "c": [
+            {
+              "t": "瞬跳或平台",
+              "n": "有操作的速率圖先標瞬跳與回調，組成圖則分辨到平台的時間和平台高度。<br>反例：只看到逆速率瞬跳，仍不能在未限定操作及速率模型時確定是哪個變因。",
+              "href": "../chemistry/ueq1-mix.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "數據",
+          "href": "../chemistry/ueq1-mix.html#s2",
+          "c": [
+            {
+              "t": "速率",
+              "n": "題目以 A 表示平均消耗速率時，直接算 −Δ[A]/Δt。<br>反例：2A 反應式中的 2 只有在換成整體反應速率時才拿來除。",
+              "href": "../chemistry/ueq1-mix.html#s2"
+            },
+            {
+              "t": "隔板",
+              "n": "同溫同壓下兩側 V 比等於 n 比，可用總莫耳數固定的一側建立另一側的反應量。<br>反例：隔板兩側同壓，不代表其反應前後的壓力也相等。",
+              "href": "../chemistry/ueq1-mix.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "製醇",
+          "href": "../chemistry/ueq1-mix.html#s3",
+          "c": [
+            {
+              "t": "加式",
+              "n": "把多個反應式反寫或倍乘後相加消元，ΔH 隨同一套代數運算。<br>反例：把反應Ⅰ反寫後相加，熱量項要寫 −ΔH₁。",
+              "href": "../chemistry/ueq1-mix.html#s3"
+            },
+            {
+              "t": "轉化",
+              "n": "用 Q 和 K 判移動，再用反應物起始量與消耗量算轉化率。<br>反例：只產生甲醇的反應原子利用率可達 100%，即使 CO 的平衡轉化率低於 100%。",
+              "href": "../chemistry/ueq1-mix.html#s3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

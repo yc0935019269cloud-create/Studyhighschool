@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素養導向與綜合試題｜新一冊化學｜第 1 章 化學平衡</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a class="on" href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a><ul class="subtoc"><li><a href="#s1">圖像與比例（第 1–3 題）</a></li><li><a href="#s2">數據與隔板（第 4–5 題）</a></li><li><a href="#s3">製醇與原子利用率（第 6 題）</a></li></ul></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 1 章 化學平衡</div>
+<h1><span class="uid">綜合</span>素養導向與綜合試題</h1>
+<p><a href="../mindmap/chem-eq1.html">化學平衡心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 6 題</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content">
+<h2 class="section " id="s1">圖像與比例（第 1–3 題）</h2>
+
+<aside class="box box-concept"><div class="box-h">觀念</div><p>讀速率圖先看操作瞬間有無跳變，再看回到平衡的走勢。讀平台圖時則分開比到達時間和最後組成。遇到氣體比例，先把同溫同壓的體積按題設換成莫耳數。</p></aside>
+<p><span id="src-G-q1"></span></p>
+<article class="q q-pr" id="q178">
+<header class="qh"><span class="qn">綜合試題 1</span><span class="qtag">逆速率與操作｜PDF p.58</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>化石燃料的燃燒、含硫金屬礦石的冶煉和硫酸的生產過程中產生的 SO<sub>2</sub> 是大氣中 SO<sub>2</sub> 的主要來源。將煤轉化為水煤氣是將煤轉化為潔淨燃料的方法之一，反應式如下：<br />
+C(s) + H<sub>2</sub>O(g) ⇌ CO(g) + H<sub>2</sub>(g)　ΔH＞0<br />
+若反應的逆反應速率與時間的關係如圖所示：</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF58_%E7%AC%AC1%E9%A1%8C.png" alt="第 1 題逆反應速率與時間關係圖" /></p>
+<p>逆速率先升至 t₁ 平台，t₂ 突升後降至 t₃ 的較高平台。t₄ 到 t₆ 留白，t₆ 後上升至 t₇ 平台，t₈ 又瞬間跳升並持平。</p>
+<p>(1) 由題圖可知反應在 t<sub>1</sub>、t<sub>3</sub>、t<sub>7</sub> 時都達到了平衡，而在 t<sub>2</sub>、t<sub>8</sub> 時都改變了一種條件，試判斷：<br />
+① t<sub>2</sub> 時改變的是什麼條件？<br />
+② t<sub>8</sub> 時改變的是什麼條件？<br />
+(2) 若 t<sub>4</sub> 時擴大容器體積，並在 t<sub>5</sub> 時達到平衡，t<sub>6</sub> 時增大反應物的濃度，請在圖中畫出 t<sub>4</sub>～t<sub>6</sub> 時逆反應速率與時間的關係圖。</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF58_%E7%AC%AC1%E9%A1%8C%E4%BD%9C%E7%AD%94%E5%9C%96.png" alt="第 1 題第 (2) 小題的印刷作答圖" /></p>
+<p>作答圖的橫軸為時間，縱軸為逆反應速率。請補 t₄ 到 t₆ 的空白段，與原圖 t₆ 後曲線接續。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) ① 定溫壓縮　② 加催化劑（常規解）　(2) 瞬降後回升、持平，t₆ 後連續上升</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 依課本的操作集合與速率模型，取 v<sub>逆</sub>∝[CO][H<sub>2</sub>]。t₂ 的速率先跳高，符合壓縮使生成物濃度立即上升。壓縮有利氣體莫耳數較少的一側，之後 CO、H<sub>2</sub> 被消耗，逆速率回落到新的平台。t₈ 的速率跳升後立即持平，符合在平衡時加催化劑，正逆速率同時提高，組成保持原平衡。單憑逆速率曲線不足以唯一反推操作，需另知操作集合，或搭配正速率與濃度資料。</p>
+<p>(2) t₄ 定溫擴容：CO、H<sub>2</sub> 同時被稀釋，逆速率先垂直下降。之後平衡向氣體莫耳數較多的一側移動，逆速率回升。t₅ 達新平衡後畫水平線到 t₆。定容加的是 H<sub>2</sub>O(g)，所以 t₆ 只有正速率立刻受影響，逆速率由平台末端連續上升，接到原圖 t₆～t₇ 的上升段。圖示只表方向，垂直變化幅度由操作量決定。</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 146" width="100%" style="max-width:460px" role="img" aria-label="逆速率示意圖。t4 瞬降再回升，t5 至 t6 持平，t6 後連續回升。"><path d="M28 12V116H353 M89 24V116 M181 24V116 M267 24V116" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M34 46H89V101 C116 101 119 77 181 77 H267 C294 77 290 51 335 51" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor" font-size="13"><text x="32" y="18">逆速率</text><text x="81" y="134">t₄</text><text x="173" y="134">t₅</text><text x="259" y="134">t₆</text><text x="321" y="134">時間</text></g></svg></p></div>
+</details>
+</article>
+<p><span id="src-G-q2"></span></p>
+<article class="q q-pr" id="q179">
+<header class="qh"><span class="qn">綜合試題 2</span><span class="qtag">燃燒與血紅蛋白｜PDF p.58</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>汽油不完全燃燒的化學反應式為 2C<sub>8</sub>H<sub>18</sub> + 23O<sub>2</sub> → 12CO<sub>2</sub> + 4CO + 18H<sub>2</sub>O，人體吸進 CO 後，CO、O<sub>2</sub> 與人體血紅蛋白（Hem）建立如下平衡：</p>
+<p>CO + Hem・O<sub>2</sub> ⇌ O<sub>2</sub> + Hem・CO 且 [O<sub>2</sub>][Hem・CO] / ([CO][Hem・O<sub>2</sub>]) = 210</p>
+<p>當 Hem・CO 濃度為 Hem・O<sub>2</sub> 濃度的 2% 時，人的智力將受到嚴重損傷。<br />
+某 40 萬人口的城市，能有效利用的標準狀況下的空氣體積為 2.24 × 10<sup>6</sup>m（O<sub>2</sub> 占總體積的 21%），每輛汽車滿負載行駛，每天約有 28.5 g 汽油不完全燃燒，此城市每 10 人中有一輛汽車，試回答：</p>
+<p>(1) 該城市能有效利用的空氣中含 O<sub>2</sub> ＿＿＿＿ mol。<br />
+(2) [CO]/[O<sub>2</sub>] ≤ ＿＿＿＿時，人的智力才能不受嚴重損傷。<br />
+(3) 若該城市上方的未被污染的空氣在某一天內沒有流動，則該天汽車的最大使用率應不得超過＿＿＿＿%。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 2.1×10<sup>7</sup> mol　(2) 9.52×10<sup>−5</sup>　(3) 約 10%（忽略氧耗）</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 原印「m」，依體積量綱按 m<sup>3</sup> 計算。2.24×10<sup>6</sup> m<sup>3</sup>＝2.24×10<sup>9</sup> L，標準狀況每莫耳 22.4 L，空氣共 1.00×10<sup>8</sup> mol。乘 0.21 得 2.1×10<sup>7</sup> mol O<sub>2</sub>。</p>
+<p>(2) 由題設 210＝([Hem·CO]/[Hem·O<sub>2</sub>])/([CO]/[O<sub>2</sub>])，得 [CO]/[O<sub>2</sub>]≤0.020/210≈9.52×10<sup>−5</sup>。回代 210×9.52×10<sup>−5</sup>≈0.020。</p>
+<p>(3) 每車每天消耗 28.5/114＝0.250 mol 辛烷，題式給每 1 mol 辛烷產 2 mol CO，因此每車 0.500 mol CO。全市 4.0×10<sup>4</sup> 輛車。以同一空間內的莫耳數比代濃度比、忽略氧耗，CO 上限為 2.1×10<sup>7</sup>×(0.020/210)＝2000 mol，即 4000 輛車，占 10%。代回 4000×0.500/(2.1×10<sup>7</sup>)＝0.020/210。</p>
+<p>若依題式扣掉每車 0.250×23/2＝2.875 mol O<sub>2</sub>，以 N 表示用車數，0.500N/(2.1×10<sup>7</sup>−2.875N)≤0.020/210，得 N≤3997.81，約 9.995%（若整數取 3997 輛）。上述數值只適用於題設的均勻混合模型。</p></div>
+</details>
+</article>
+<p><span id="src-G-q3"></span></p>
+<article class="q q-pr" id="q180">
+<header class="qh"><span class="qn">綜合試題 3</span><span class="qtag">多選｜平台與條件｜PDF p.58–59</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在容積固定的密閉容器中存在如下反應：<br />
+A(g) + 3B(g) ⇌ 2C(g)　ΔH＜0<br />
+某研究小組研究了其他條件不變時，改變某一條件對上述反應的影響並根據實驗數據作出下列關係圖：</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF59_%E7%AC%AC3%E9%A1%8C.png" alt="第 3 題三張關係圖" /></p>
+<p>圖Ⅰ的 C 濃度為乙較早持平且平台較高。圖Ⅱ的 B 轉化率為甲較早持平但平台較低。圖Ⅲ的總壓為甲較早下降到平台，甲、乙終點相同。</p>
+<p>下列判斷一定錯誤的是：<br />
+(A) 圖Ⅰ研究的是不同催化劑對反應的影響，且乙使用的催化劑效率較高<br />
+(B) 圖Ⅱ研究的是壓力對反應的影響，且甲的壓力較高<br />
+(C) 圖Ⅱ研究的是溫度對反應的影響，且甲的溫度較高<br />
+(D) 圖Ⅲ研究的是不同催化劑對反應的影響，且甲使用的催化劑效率較高</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A 一定錯。若 B 的加壓解作壓縮，B 也錯</div>
+<div class="exp"><b class="exp-h">解</b><p>先把「先達平台」和「平台高低」分開。圖Ⅰ是乙先達且 C 平台較高。圖Ⅱ是甲較快但 B 的轉化率較低。圖Ⅲ是甲總壓較快下降，兩者末端相同。</p>
+<ul>
+<li>(A) ✗ 同溫、同起料和同體積下，催化只改到達時間，圖Ⅰ的 C 平衡濃度應相同。</li>
+<li>(B) 有疑義。若「甲的壓力較高」是同起料壓縮得到，氣體係數由 4 減至 2，壓縮應提高 B 轉化率，與圖Ⅱ相反。這種壓縮也和固定容積有衝突。若指固定體積下調整投料，還須知道改的是哪一種氣體及起始組成，壓力高低本身不夠判斷。</li>
+<li>(C) 可成立。正向放熱，升溫通常更早達平台，但 K 下降，B 的平衡轉化率較低。</li>
+<li>(D) 可成立。甲較早到達同一終點，符合催化較有效。在定溫定容下 P<sub>總</sub>＝n<sub>總</sub>RT/V，反應向右時總莫耳數下降，故正可用總壓追蹤。由圖只能說「符合」，不能斷定唯一操作。</li>
+</ul></div>
+</details>
+</article>
+
+<h2 class="section " id="s2">數據與隔板（第 4–5 題）</h2>
+
+<aside class="box box-concept"><div class="box-h">觀念</div><p>先問數表記的是哪一種物質，再用該物種的濃度變化除以時間。同溫同壓的可動隔板兩側，V 比等於 n 比。只有同一側的莫耳數和溫度都固定時，才能用體積反比直接比較前後壓力。</p></aside>
+<p><span id="src-G-q4"></span></p>
+<article class="q q-pr" id="q181">
+<header class="qh"><span class="qn">綜合試題 4</span><span class="qtag">物種速率與平衡｜PDF p.59</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某化學反應 2A(g) ⇌ B(g) + D(g) 在四個不同條件下進行。B、D 起始時均為 0 mol，反應物 A 的濃度（M）隨反應時間（min）的變化情況如下表。</p>
+<table>
+<thead>
+<tr>
+<th>實驗序號</th>
+<th>溫度／℃</th>
+<th>反應時間／min：0</th>
+<th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>800</td>
+<td>1.0</td>
+<td>0.80</td>
+<td>0.67</td>
+<td>0.57</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>2</td>
+<td>800</td>
+<td>c<sub>2</sub></td>
+<td>0.60</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>3</td>
+<td>800</td>
+<td>c<sub>3</sub></td>
+<td>0.92</td>
+<td>0.75</td>
+<td>0.63</td>
+<td>0.60</td>
+<td>0.60</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>4</td>
+<td>820</td>
+<td>1.0</td>
+<td>0.40</td>
+<td>0.25</td>
+<td>0.20</td>
+<td>0.20</td>
+<td>0.20</td>
+<td>0.20</td>
+</tr>
+</tbody>
+</table>
+<p>根據表中資料完成下列填空：<br />
+(1) 實驗 1，反應在 10 min 至 20 min 內用 A 表示的平均反應速率為＿＿＿＿M/min<br />
+(2) 實驗 2，c<sub>2</sub>＝＿＿＿＿，反應經 20 min 就達到平衡，可推測實驗 2 中還隱含的條件是＿＿＿＿<br />
+(3) 設實驗 3 的反應速率為 v<sub>3</sub>，實驗1的反應速率為 v<sub>1</sub>，則 v<sub>3</sub>＿＿＿＿v<sub>1</sub>，且 c<sub>3</sub>＿＿＿＿1.0（填「＜」、「＞」或「＝」）<br />
+(4) 比較實驗 4 和實驗 1，可推測該反應是＿＿＿＿（填「吸熱」或「放熱」）反應，理由是＿＿＿＿</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 0.013 M/min　(2) 1.0 M，可能加催化劑　(3) 前 10 分鐘 v₃＞v₁，c₃＞1.0 M　(4) 吸熱</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 用 A 表示的消耗速率為 (0.80−0.67)/(20−10)＝0.013 M/min。乘回 10 min 恢復 0.13 M。若求依係數定義的整體反應速率才另外除以 2。</p>
+<p>(2) 800 ℃ 的實驗 1 從 1.0 降到 0.50 M，所以 B、D 各增加 (1.0−0.50)/2＝0.25 M。K<sub>c</sub>＝0.25²/0.50²＝0.25。實驗 2 的平台也是 0.50 M，由 0.25＝((c₂−0.50)/2)²/0.50²，且 B、D 濃度不能為負，得 c₂＝1.0 M。代回仍得 0.25。與實驗 1 的起點、終點相同，但更快達平台，可能加了催化劑。</p>
+<p>(3) 同理 0.25＝((c₃−0.60)/2)²/0.60²，得 c₃＝1.20 M。代回 0.30²/0.60²＝0.25。前 10 min，A 的消耗速率 v₃＝(1.20−0.92)/10＝0.028 M/min，v₁＝0.020 M/min，所以 v₃＞v₁。原題未指定時段。以 20～30 min 為例，v₃＝0.012、v₁＝0.010 M/min；30～40 min 卻是 0.003＜0.007 M/min，不能概括。</p>
+<p>(4) 820 ℃ 平台為 0.20 M，B、D 各為 0.40 M，驗算 2×0.40＋0.20＝1.0 M。K<sub>c</sub>＝0.40²/0.20²＝4，大於 800 ℃ 的 0.25。升溫使平衡更偏生成物，正向吸熱。</p></div>
+</details>
+</article>
+<p><span id="src-G-q5"></span></p>
+<article class="q q-pr" id="q182">
+<header class="qh"><span class="qn">綜合試題 5</span><span class="qtag">可動隔板｜PDF p.59</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>可逆反應① X(g) + 2Y(g) ⇌ 2Z(g)、② 2 M(g) ⇌ N(g) + P(g) 分別在密閉容器的兩個反應室中進行，反應室之間有無摩擦、可滑動的密封隔板。反應開始和達到平衡狀態時有關物理量的變化如圖所示：</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF59_%E7%AC%AC5%E9%A1%8C.png" alt="第 5 題隔板位置" /></p>
+<p>左室從 1 mol X、2 mol Y 起始，右室從 2 mol M 起始。容器總刻度為 5，隔板從刻度 3 出發，定溫達平衡Ⅰ時在 2.8，之後降溫達平衡Ⅱ時在 2.6。</p>
+<p>下列判斷正確的是：<br />
+(A) 反應①的正反應是吸熱反應<br />
+(B) 對於反應②，達到平衡Ⅰ時的壓力與反應開始時的壓力之比為 14：15<br />
+(C) 達到平衡Ⅰ時，X 的轉化率為 5/11<br />
+(D) 在平衡Ⅰ和平衡Ⅱ中，M 的體積分數相等</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>左室總莫耳數初始 3 mol，每消耗 1 mol X，左室氣體淨減 1 mol。右室 2M ⇌ N＋P，兩邊氣體係數相同，所以右室總量一直是 2 mol。</p>
+<ul>
+<li>(A) ✗ 平衡Ⅰ到Ⅱ，右室體積由 2.2 增至 2.4，溫度也降低，由 P＝nRT/V 得共同壓力下降。左室 n<sub>左</sub>=2V<sub>左</sub>/V<sub>右</sub>，從 2×2.8/2.2 降到 2×2.6/2.4，故左反應仍正移。降壓偏向較多氣體的左側，觀察到的正移須由降溫偏向放熱側解釋，所以正向放熱。</li>
+<li>(B) ✗ 右室全段總量固定，初始至平衡Ⅰ定溫，故 P<sub>Ⅰ</sub>/P<sub>初</sub>＝V<sub>右,初</sub>/V<sub>右,Ⅰ</sub>＝2/2.2＝10/11。</li>
+<li>(C) ○ 平衡Ⅰ同溫同壓，左右體積 2.8：2.2＝莫耳數比。所以 n<sub>左</sub>＝2×2.8/2.2＝28/11 mol，X 消耗 3−28/11＝5/11 mol，轉化率為 5/11。代回 X＝6/11、Y＝12/11、Z＝10/11 mol，合計 28/11 mol。</li>
+<li>(D) ✗ 無法斷定相等。右室 Δn<sub>氣</sub>＝0 只保證反應過程中總氣體莫耳數不變。降溫可能改變 K 和 M 的莫耳分率。</li>
+</ul></div>
+</details>
+</article>
+
+<h2 class="section " id="s3">製醇與原子利用率（第 6 題）</h2>
+
+<details class="formula"><summary><span class="f-eq">原子利用率＝目標產物的係數×式量／反應物的係數×式量總和</span><span class="f-tag">依配平式比較</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>先把反應式配平，再算進入目標產物的質量比例。實際轉化率低，仍可能有很高的理論原子利用率。反應熱可以隨方程式相加減，平衡方向則用 Q 和 K 判斷。</p></div></details>
+<p><span id="src-G-q6"></span></p>
+<article class="q q-pr" id="q183">
+<header class="qh"><span class="qn">綜合試題 6</span><span class="qtag">甲醇與反應熱｜PDF p.60</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>甲醇是一種可再生能源，具有廣泛的開發和應用前景。工業上一般採用下列兩種反應合成甲醇。<br />
+反應Ⅰ：CO(g) + 2H<sub>2</sub>(g) → CH<sub>3</sub>OH(g)　ΔH<sub>1</sub><br />
+反應Ⅱ：CO<sub>2</sub>(g) + 3H<sub>2</sub>(g) → CH<sub>3</sub>OH(g) + H<sub>2</sub>O(g)　ΔH<sub>2</sub><br />
+下表所列數據是反應Ⅰ在不同溫度下的平衡常數(K)：</p>
+<table>
+<thead>
+<tr>
+<th>溫度（℃）</th>
+<th>250</th>
+<th>300</th>
+<th>350</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K</td>
+<td>2.0</td>
+<td>0.27</td>
+<td>0.012</td>
+</tr>
+</tbody>
+</table>
+<p>(1) 在一定條件下，將 2 mol CO 和 6 mol H<sub>2</sub> 充入 2 L 的密閉容器中發生反應Ⅰ，5 min 後測得 [CO]＝0.4 M，計算可得此段時間的反應速率（用 H<sub>2</sub> 表示）為＿＿＿＿M・min<sup>−1</sup><br />
+(2) 由表中數據判斷 ΔH<sub>1</sub>＿＿＿＿ 0（填「＜」、「＞」或「＝」）；反應 CO<sub>2</sub>(g) + H<sub>2</sub>(g) ⇌ CO(g) + H<sub>2</sub>O(g)　ΔH<sub>3</sub>＝＿＿＿＿（用 ΔH<sub>1</sub> 和 ΔH<sub>2</sub> 表示）<br />
+(3) 若容器容積不變，則下列措施可提高反應Ⅰ中 CO 轉化率的是＿＿＿＿<br />
+a. 升高溫度<br />
+b. 將 CH<sub>3</sub>OH(g) 從物系中分離<br />
+c. 定壓下充入 He<br />
+d. 使用高效催化劑<br />
+(4) 寫出反應Ⅱ的濃度平衡常數表示式：K<sub>c</sub>＝＿＿＿＿；保持定溫定容，將反應Ⅱ的平衡系中各物質濃度均增大為原來 2 倍，則化學平衡＿＿＿＿（填「正向」、「逆向」或「不」）移動，反應Ⅱ的平衡常數＿＿＿＿（填「變大」、「變小」或「不變」）。<br />
+(5) 比較這兩種合成甲醇的方法，原子利用率較高的是＿＿＿＿（填「Ⅰ」或「Ⅱ」）。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 0.24 M/min　(2) ＜；ΔH₃＝ΔH₂−ΔH₁　(3) b　(4) [CH<sub>3</sub>OH][H<sub>2</sub>O]/([CO<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>)；正向；不變　(5) Ⅰ</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) [CO] 起始 2/2＝1.0 M，5 min 消耗 0.60 M。依反應Ⅰ，H<sub>2</sub> 消耗 2×0.60＝1.20 M，因此速率 1.20/5＝0.24 M/min。驗算 H<sub>2</sub> 剩 3.0−1.2＝1.8 M，生成 CH<sub>3</sub>OH 0.60 M，各物種變化符合 1：2：1。</p>
+<p>(2) 升溫時 K 由 2.0 降至 0.27 再降至 0.012，正向放熱，ΔH₁＜0。將反應Ⅱ加上反向的反應Ⅰ，消去 CH<sub>3</sub>OH，且 3H<sub>2</sub> 扣掉 2H<sub>2</sub> 後剩 1H<sub>2</sub>。得到目標式，熱量同樣為 ΔH₂＋(−ΔH₁)。</p>
+<p>(3) 以平衡轉化率比較。</p>
+<ul>
+<li>a ✗ 升溫使放熱反應Ⅰ的 K 降低，CO 平衡轉化率下降。</li>
+<li>b ○ 移除 CH<sub>3</sub>OH，使 Q＜K，反應續向右，更多 CO 被消耗。</li>
+<li>c ✗ 定壓加入 He 通常需容器膨脹，與題設固定容積衝突。若理解為定溫定容加 He，反應氣體分壓不變。若另假設定溫定壓而允許膨脹，則偏向氣體較多的左側，兩種解讀均不提高轉化率。</li>
+<li>d ✗ 催化劑縮短達平衡時間，平衡轉化率相同。</li>
+</ul>
+<p>(4) H<sub>2</sub>O 為氣體，所以保留在分子。各濃度乘 2，Q'＝2²K<sub>c</sub>/2⁴＝K<sub>c</sub>/4，系統向右。溫度固定，K<sub>c</sub> 不變。</p>
+<p>(5) 按配平式計算進入目標產物的反應物質量比例。Ⅰ為 32/(28＋2×2)＝100%，Ⅱ為 32/(44＋3×2)＝64%。Ⅱ的質量核對 50＝32＋18，多出的 18 對應水。依原子利用率選Ⅰ。</p></div>
+</details>
+</article>
+</div><div class="pager"><a href="ueq1-lab2.html">← 實驗 2 平衡常數的測定</a><a href="ueq2-1.html">2-1 水的解離平衡 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq1-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

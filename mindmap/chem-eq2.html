@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心智圖｜新一冊化學第 2 章 酸鹼反應</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="mindmap.css">
+<style>
+:root { --c:#8d3c5b; --node:#faeaf0; --node-b:#ebc3d2; }
+@media (prefers-color-scheme:dark) {
+  :root { --c:#ee9fbc; --node:#3b2632; --node-b:#6a3f52; }
+}
+</style>
+</head>
+<body>
+<div class="mm-top">
+  <a class="back" href="index.html">← 心智圖</a>
+  <h1>新一冊化學｜第 2 章 酸鹼反應</h1>
+  <div class="tools">
+    <button type="button" data-act="open">全部展開</button>
+    <button type="button" data-act="close">全部收起</button>
+    <button type="button" data-act="fit">置中</button>
+    <button type="button" data-act="in" aria-label="放大">＋</button>
+    <button type="button" data-act="out" aria-label="縮小">－</button>
+  </div>
+</div>
+<div id="stage"><div id="world"><svg id="edges" width="1" height="1" aria-hidden="true"></svg></div></div>
+<div id="note"></div>
+<div class="hint">點圓鈕展開或收起，點節點看說明。拖曳可移動，滾輪可縮放。</div>
+<script src="mindmap.js"></script>
+<script>
+MindMap.render({
+  "t": "酸鹼反應｜反應後還剩誰？",
+  "c": [
+    {
+      "t": "水的平衡",
+      "c": [
+        {
+          "t": "成對產生",
+          "href": "../chemistry/ueq2-1.html#s1",
+          "c": [
+            {
+              "t": "水的離子積",
+              "n": "同溫稀水溶液中，[H⁺][OH⁻] 由 K<sub>w</sub> 固定。<br>反例：加強酸後 [H⁺] 增加、[OH⁻] 降低，乘積仍相同。",
+              "href": "../chemistry/ueq2-1.html#s1"
+            },
+            {
+              "t": "極稀酸鹼",
+              "n": "加入的強酸濃度接近或小於 √K<sub>w</sub> 時，要合併電荷守恆與水的自解離。<br>反例：25 ℃ 時 10⁻⁸ M 的 HCl 仍略呈酸性，直接取 pH＝8 會反判酸鹼。",
+              "href": "../chemistry/ueq2-1.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "讀刻度",
+          "href": "../chemistry/ueq2-1.html#s2",
+          "c": [
+            {
+              "t": "十倍變化",
+              "n": "pH 每下降 1，[H⁺] 就變成原來的 10 倍。<br>反例：pH 3 到 5，[H⁺] 變成原來的 1/100。",
+              "href": "../chemistry/ueq2-1.html#s2"
+            },
+            {
+              "t": "pH 與 pOH",
+              "n": "先用 pH＋pOH＝pK<sub>w</sub>，再用 10 的負次方換濃度。<br>反例：25 ℃ 時 pH＝9 的溶液，[OH⁻] 是 10⁻⁵ M。",
+              "href": "../chemistry/ueq2-1.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "中性線",
+          "href": "../chemistry/ueq2-1.html#s3",
+          "c": [
+            {
+              "t": "中性與溫度",
+              "n": "[H⁺]＝[OH⁻] 時，pH＝pK<sub>w</sub>/2。<br>反例：若某溫度 pK<sub>w</sub>＝12，pH 6 是中性。",
+              "href": "../chemistry/ueq2-1.html#s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "質子轉移",
+      "c": [
+        {
+          "t": "找角色",
+          "href": "../chemistry/ueq2-2.html#s1",
+          "c": [
+            {
+              "t": "共軛對",
+              "n": "沿反應式追蹤 H⁺，酸交出質子後變成它的共軛鹼。<br>反例：NH₃＋H₂O⇌NH₄⁺＋OH⁻ 中，NH₃ 接受質子，是鹼。",
+              "href": "../chemistry/ueq2-2.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "比強弱",
+          "href": "../chemistry/ueq2-2.html#s2",
+          "c": [
+            {
+              "t": "平衡方向",
+              "n": "質子轉移的平衡偏向較弱的酸與較弱的鹼所在一側。<br>反例：醋酸比 HCN 強，因此 HCN 向醋酸根交出質子的反應偏反應物側。",
+              "href": "../chemistry/ueq2-2.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "看結構",
+          "href": "../chemistry/ueq2-2.html#s3",
+          "c": [
+            {
+              "t": "含氧酸的強弱",
+              "n": "同中心元素且結構相近的含氧酸，額外的氧通常提高酸性。<br>反例：中心元素不同時，只用總氧數排序會忽略中心原子的影響。",
+              "href": "../chemistry/ueq2-2.html#s3"
+            },
+            {
+              "t": "含氧酸命名",
+              "n": "同一中心元素的系列，可用含氧數辨識次、亞、正與過的常用名稱。<br>反例：HClO 是次氯酸，HClO₂ 才是亞氯酸。",
+              "href": "../chemistry/ueq2-2.html#s3"
+            }
+          ]
+        },
+        {
+          "t": "數元數",
+          "href": "../chemistry/ueq2-2.html#s4",
+          "c": [
+            {
+              "t": "能解離的氫",
+              "n": "按結構找能轉移的質子，磷的含氧酸通常要找 O–H。<br>反例：H₃PO₃ 的三個氫中，有一個在 P–H 鍵上，按一般酸鹼中和只算兩元酸。",
+              "href": "../chemistry/ueq2-2.html#s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "弱酸鹼",
+      "c": [
+        {
+          "t": "列平衡式",
+          "href": "../chemistry/ueq2-3.html#s1",
+          "c": [
+            {
+              "t": "近似檢查",
+              "n": "由 K<sub>a</sub>＝x²/(C−x) 試算，若 x/C 偏大就保留分母。<br>反例：C 與 K<sub>a</sub> 同量級時，把 C−x 直接當 C 可能給出很大的誤差。",
+              "href": "../chemistry/ueq2-3.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "看稀釋",
+          "href": "../chemistry/ueq2-3.html#s2",
+          "c": [
+            {
+              "t": "解離度與濃度",
+              "n": "同一弱酸適度稀釋時，若水自解離可忽略，解離比例 α 上升，解離所產生的 [H⁺] 下降。<br>反例：稀釋後 α 增加，不代表酸性更強或 pH 下降。",
+              "href": "../chemistry/ueq2-3.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "逐步解離",
+          "href": "../chemistry/ueq2-3.html#s3",
+          "c": [
+            {
+              "t": "合併守恆",
+              "n": "多元酸的各級解離共享同一個平衡 [H⁺]，把所有酸型納入總量。<br>反例：把兩級各自當成單獨一杯酸算完再相加，會漏掉第一級的 H⁺ 對後續解離的抑制。",
+              "href": "../chemistry/ueq2-3.html#s3"
+            }
+          ]
+        },
+        {
+          "t": "看背景離子",
+          "href": "../chemistry/ueq2-3.html#s4",
+          "c": [
+            {
+              "t": "同離子效應",
+              "n": "加共軛鹽後，平衡式中的酸根濃度要納入鹽原有的貢獻。<br>反例：以 x²/(C−x) 算已加入醋酸鈉的醋酸溶液，會低估平衡式的酸根濃度。",
+              "href": "../chemistry/ueq2-3.html#s4"
+            },
+            {
+              "t": "混合弱酸",
+              "n": "先用混後體積算兩酸形式濃度，兩個平衡共用 [H⁺]。<br>反例：把兩杯各自求出的初始 [H⁺] 直接相加，會忽略稀釋和重新平衡。",
+              "href": "../chemistry/ueq2-3.html#s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "鹽",
+      "c": [
+        {
+          "t": "依結構分類",
+          "href": "../chemistry/ueq2-4.html#s1",
+          "c": [
+            {
+              "t": "酸式鹽與氫",
+              "n": "看陰離子是否還有能解離的氫，再判斷酸式鹽。<br>反例：NaH₂PO₂ 的陰離子剩下的氫在 P–H 鍵上，不能只看化學式裡仍有 H 就判為酸式鹽。",
+              "href": "../chemistry/ueq2-4.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "拆成離子",
+          "href": "../chemistry/ueq2-4.html#s2",
+          "c": [
+            {
+              "t": "誰會水解",
+              "n": "先拆鹽，再看離子能否從水接受或給出 H⁺。<br>反例：NH₄Cl 含 Cl⁻，主要水解粒子仍是 NH₄⁺，溶液呈酸性。",
+              "href": "../chemistry/ueq2-4.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "辨兩性",
+          "href": "../chemistry/ueq2-4.html#s3",
+          "c": [
+            {
+              "t": "比較兩個 K",
+              "n": "兩性離子的酸性用下一級 K<sub>a</sub>，鹼性用 K<sub>w</sub> 除以上一級 K<sub>a</sub>。<br>反例：HCO₃⁻ 雖含可解離的氫，在一般 NaHCO₃ 水溶液中仍以鹼性表現為主。",
+              "href": "../chemistry/ueq2-4.html#s3"
+            }
+          ]
+        },
+        {
+          "t": "算水解",
+          "href": "../chemistry/ueq2-4.html#s4",
+          "c": [
+            {
+              "t": "由鹽回推酸",
+              "n": "從鹽溶液 pH 得水解量，再求 K<sub>b</sub>，最後用 K<sub>a</sub>K<sub>b</sub>＝K<sub>w</sub> 回推共軛酸。<br>反例：把醋酸鈉溶液的 [OH⁻] 代進醋酸的 K<sub>a</sub> 式，會混用兩套平衡。",
+              "href": "../chemistry/ueq2-4.html#s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "滴定",
+      "c": [
+        {
+          "t": "裝置與判定點",
+          "href": "../chemistry/ueq2-5.html#s1",
+          "c": [
+            {
+              "t": "三種點",
+              "n": "當量點憑反應計量，終點看指示劑，中性點看 pK<sub>w</sub>/2。<br>反例：弱酸用強鹼滴定的當量點常落在鹼性區。",
+              "href": "../chemistry/ueq2-5.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "數當量",
+          "href": "../chemistry/ueq2-5.html#s2",
+          "c": [
+            {
+              "t": "轉移幾個質子",
+              "n": "取該階段實際轉移的質子數 z，按 zCV 比兩側反應量。<br>反例：碳酸根只滴到 HCO₃⁻ 時，每 mol 只耗 1 mol H⁺。",
+              "href": "../chemistry/ueq2-5.html#s2"
+            },
+            {
+              "t": "中和熱",
+              "n": "比較稀強酸、強鹼的中和熱前，要換算成每 mol 生成水。<br>反例：把等濃度的 HCl 與 H₂SO₄ 各取同體積的總放熱直接比較，會忽略生成水量可能不同。",
+              "href": "../chemistry/ueq2-5.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "列收支",
+          "href": "../chemistry/ueq2-5.html#s3",
+          "c": [
+            {
+              "t": "逆滴定",
+              "n": "由加入的已知當量減去回滴量，求樣品已消耗的當量。<br>反例：若只抽取原液的五分之一做測量，抽樣瓶的結果要再乘 5 才是全量。",
+              "href": "../chemistry/ueq2-5.html#s3"
+            }
+          ]
+        },
+        {
+          "t": "強酸強鹼",
+          "href": "../chemistry/ueq2-5.html#s4",
+          "c": [
+            {
+              "t": "過量與總體積",
+              "n": "強酸強鹼中和後，若過量濃度遠大於 √Kw，可用過量莫耳數除以總體積估算 [H⁺] 或 [OH⁻]。<br>反例：兩者相近時，須聯立電荷守恆與 Kw。",
+              "href": "../chemistry/ueq2-5.html#s4"
+            }
+          ]
+        },
+        {
+          "t": "弱酸鹼的曲線",
+          "href": "../chemistry/ueq2-5.html#s5",
+          "c": [
+            {
+              "t": "指示劑選擇",
+              "n": "對照變色範圍與當量附近的陡變區，讓少量體積差就能完成變色。<br>反例：強酸滴弱鹼時若酚酞在陡降前已變色，終點會偏早。",
+              "href": "../chemistry/ueq2-5.html#s5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "緩衝",
+      "c": [
+        {
+          "t": "配方",
+          "href": "../chemistry/ueq2-6.html#s1",
+          "c": [
+            {
+              "t": "容量",
+              "n": "先做強酸鹼中和，再檢查共軛兩方是否足量。<br>反例：弱酸恰被 NaOH 用盡時，生成的鹽要改按單一鹽的水解處理。",
+              "href": "../chemistry/ueq2-6.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "寫比例",
+          "href": "../chemistry/ueq2-6.html#s2",
+          "c": [
+            {
+              "t": "加料後更新",
+              "n": "先扣除強酸或強鹼消耗的量，再確認共軛兩方都足量。用酸型的 pK<sub>a</sub>，代入 pH≈pK<sub>a</sub>＋log（鹼型莫耳數／酸型莫耳數）。<br>醋酸系用 CH₃COO⁻／CH₃COOH，氨系用 NH₃／NH₄⁺。",
+              "href": "../chemistry/ueq2-6.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "選共軛對",
+          "href": "../chemistry/ueq2-6.html#s3",
+          "c": [
+            {
+              "t": "pKa 靠近目標",
+              "n": "在總濃度相近時，選 pK<sub>a</sub> 最接近目標 pH 的一組，兩形態較能同時保有足量。<br>反例：配 pH 9 若用 pK<sub>a</sub> 約 4.74 的醋酸對，需要極偏向鹽的一側。",
+              "href": "../chemistry/ueq2-6.html#s3"
+            }
+          ]
+        },
+        {
+          "t": "四區換算法",
+          "href": "../chemistry/ueq2-6.html#s4",
+          "c": [
+            {
+              "t": "半當量等量",
+              "n": "弱酸滴定的半當量約有同量的 HA 和 A⁻，故 pH≈pK<sub>a</sub>。<br>反例：在起點主要只有弱酸，先用其解離平衡，不能直接套 pH≈pK<sub>a</sub>。",
+              "href": "../chemistry/ueq2-6.html#s4"
+            },
+            {
+              "t": "當量鹽水解",
+              "n": "恰好中和後以生成鹽的形式濃度與水解常數求 pH。<br>反例：弱酸滴到當量時就填 pH 7，會漏算共軛鹼水解。",
+              "href": "../chemistry/ueq2-6.html#s4"
+            }
+          ]
+        },
+        {
+          "t": "分兩段",
+          "href": "../chemistry/ueq2-6.html#s5",
+          "c": [
+            {
+              "t": "兩個緩衝區",
+              "n": "兩個當量體積確定後，各段中點各對應一組共軛對近等量。<br>反例：第一個當量是第二段的起點，第二段的半當量要取兩個當量體積的平均。",
+              "href": "../chemistry/ueq2-6.html#s5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "實驗",
+      "c": [
+        {
+          "t": "操作誤差",
+          "href": "../chemistry/ueq2-lab3.html#s1",
+          "c": [
+            {
+              "t": "誤差方向",
+              "n": "先問操作讓實際轉移量或滴定液濃度怎麼變，再推算濃度偏高或偏低。<br>反例：錐形瓶殘留蒸餾水不增加酸量，改用待測酸潤洗反會多帶酸進來。",
+              "href": "../chemistry/ueq2-lab3.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "KHP 標定",
+          "href": "../chemistry/ueq2-lab3.html#s2",
+          "c": [
+            {
+              "t": "先標定再測定",
+              "n": "以 KHP 的質量與一元中和關係標定 NaOH，再用已知 NaOH 反推待測酸。<br>反例：KHP 用 25 mL 水溶解，標定時的分母仍是滴定管耗用的 NaOH 體積。",
+              "href": "../chemistry/ueq2-lab3.html#s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "綜合",
+      "c": [
+        {
+          "t": "讀圖",
+          "href": "../chemistry/ueq2-mix.html#s1",
+          "c": [
+            {
+              "t": "濃度與守恆",
+              "n": "用物料式合計同一酸的各形態，再以電荷式替換其中一種離子。<br>反例：HF 圖上 [F⁻] 超過 [HF] 只表示跨過 pK<sub>a</sub> 附近，pH 4 仍呈酸性。",
+              "href": "../chemistry/ueq2-mix.html#s1"
+            },
+            {
+              "t": "導電曲線",
+              "n": "電流受可移動離子的濃度與遷移率影響，先列中和與沉澱的離子收支。<br>反例：電流減半，離子總莫耳數未必也減半。",
+              "href": "../chemistry/ueq2-mix.html#s1"
+            }
+          ]
+        },
+        {
+          "t": "情境比較",
+          "href": "../chemistry/ueq2-mix.html#s2",
+          "c": [
+            {
+              "t": "pH 差與比值",
+              "n": "pH 相差 Δ，兩溶液的 [H⁺] 倍數為 10<sup>Δ</sup>，較低 pH 的一方濃度較大。<br>反例：pH 降 1.5 時，[H⁺] 約增加 31.6 倍。",
+              "href": "../chemistry/ueq2-mix.html#s2"
+            },
+            {
+              "t": "初速與總量",
+              "n": "用反應條件判斷初速，用限量物和係數判斷反應終量。<br>反例：同量鋅完全耗盡時，較快開始放氫的一杯最後不一定產出較多氫。",
+              "href": "../chemistry/ueq2-mix.html#s2"
+            }
+          ]
+        },
+        {
+          "t": "換條件",
+          "href": "../chemistry/ueq2-mix.html#s3",
+          "c": [
+            {
+              "t": "溶劑自解離",
+              "n": "質子轉移的物種要從題目溶劑出發，依該溶劑的自解離式判讀。<br>反例：純 H₂SO₄ 自解離可形成 H₃SO₄⁺、HSO₄⁻，不能代用水的 K<sub>w</sub>。",
+              "href": "../chemistry/ueq2-mix.html#s3"
+            },
+            {
+              "t": "溫度與截距",
+              "n": "以 x、y 分別表示 pH、pOH 時，x＋y 等於該溫度的 pK<sub>w</sub>。<br>反例：圖的截距為 12 時，pOH＝1 對應 pH＝11。",
+              "href": "../chemistry/ueq2-mix.html#s3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+);
+</script>
+</body>
+</html>

@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹽｜新一冊化學｜第 2 章 酸鹼反應</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a class="on" href="ueq2-4.html"><span>2-4</span>鹽</a><ul class="subtoc"><li><a href="#s1">從結構分辨鹽的種類</a></li><li><a href="#s2">拆成離子，再看哪一側水解</a></li><li><a href="#s3">酸式鹽的兩種反應方向</a></li><li><a href="#s4">由水解常數求 pH 或由 pH 反推</a></li><li><a href="#s5">單元練習</a></li></ul></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 2 章 酸鹼反應</div>
+<h1><span class="uid">2-4</span>鹽</h1>
+<p><a href="../mindmap/chem-eq2.html">酸鹼反應心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 32 題</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content">
+<h2 class="section " id="s1">從結構分辨鹽的種類</h2>
+<p>把氯化鈉和小蘇打分別溶在水裡，用 pH 試紙會看到小蘇打偏鹼。小蘇打的名稱含「氫」，是因為結構還有可解離氫；分類要從結構和中和程度來看。</p>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th>判斷方式</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正鹽</td>
+<td>可中和的酸性氫或鹼的 OH 已完全取代</td>
+<td>NaCl、Na₃PO₄</td>
+</tr>
+<tr>
+<td>酸式鹽</td>
+<td>還有可解離的酸性氫</td>
+<td>NaHCO₃、KHS</td>
+</tr>
+<tr>
+<td>鹼式鹽</td>
+<td>鹼的 OH 只部分被酸根取代</td>
+<td>Bi(OH)₂NO₃（硝酸二氫氧鉍）</td>
+</tr>
+<tr>
+<td>複鹽</td>
+<td>依組成看，溶於水可給出原有的組成離子</td>
+<td>KAl(SO₄)₂・12H₂O，給 K⁺、Al³⁺、2SO₄²⁻，結晶水進入溶劑</td>
+</tr>
+<tr>
+<td>錯鹽</td>
+<td>溶液中保有錯離子</td>
+<td>[Cu(NH₃)₄]SO₄，給 [Cu(NH₃)₄]²⁺ 與 SO₄²⁻</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>母酸</th>
+<th style="text-align: right;">可解離的 O–H 數</th>
+<th style="text-align: right;">每 1 mol 酸完全中和所需 OH⁻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H₃PO₄</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3 mol</td>
+</tr>
+<tr>
+<td>H₃PO₃</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2 mol</td>
+</tr>
+<tr>
+<td>H₃PO₂</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1 mol</td>
+</tr>
+</tbody>
+</table>
+<aside class="box box-warn"><div class="box-h">注意</div><p>對這三個磷含氧酸，看 O–H 就能數出可被中和的氫。H₃PO₂ 中另有兩個 P–H；用 1 mol OH⁻ 中和 1 mol H₃PO₂，就已生成正鹽 NaH₂PO₂。酸式鹽是否偏酸要另看溶液平衡。</p></aside>
+<p><span id="src-D-ex1"></span></p>
+<article class="q q-ex" id="q65">
+<header class="qh"><span class="qn">例題 1</span><span class="qtag">鹽的命名與分類・PDF p.83</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>命名並註明下列何者是正鹽、酸式鹽、鹼式鹽、複鹽、錯鹽：<br />
+① NH₄NO₃　② KHS　③ MgNH₄PO₄　④ NaClO　⑤ Ca(OH)NO₃　⑥ NaH₂PO₂<br />
+⑦ NaH₂PO₄　⑧ NaH₂PO₃　⑨ Ag(NH₃)₂Cl</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>①正鹽　②酸式鹽　③複鹽　④正鹽　⑤鹼式鹽　⑥正鹽　⑦酸式鹽　⑧酸式鹽　⑨錯鹽</div>
+<div class="exp"><b class="exp-h">解</b><p>① NH₄NO₃ 是硝酸銨，酸根 NO₃⁻ 已無可解離氫。② KHS 是硫氫化鉀，HS⁻ 仍可失去一個質子。③ MgNH₄PO₄ 是磷酸銨鎂，依題目的複鹽分類可拆為 Mg²⁺、NH₄⁺、PO₄³⁻。<br />
+④ NaClO 是次氯酸鈉，ClO⁻ 無可解離氫。⑤ Ca(OH)NO₃ 是硝酸氫氧鈣，仍含 OH。⑥ NaH₂PO₂ 是異次磷酸鈉，兩個氫都直接接在 P 上。<br />
+⑦ NaH₂PO₄ 是磷酸二氫鈉，還有兩個可解離氫。⑧ NaH₂PO₃ 是異亞磷酸氫鈉，兩個氫分別接在 P 和 O，上述兩個氫中只有 O–H 可解離。⑨ Ag(NH₃)₂Cl 是氯化二氨銀，含錯離子 [Ag(NH₃)₂]⁺。</p></div>
+</details>
+</article>
+<p><span id="src-D-like1"></span></p>
+<article class="q q-sim" id="q66">
+<header class="qh"><span class="qn">類題 1</span><span class="qtag">多選・PDF p.83</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列有關鹽類的敘述何者正確？</p>
+<ul>
+<li>(A) Na₂HPO₄ 稱為磷酸氫二鈉，屬於酸式鹽</li>
+<li>(B) Bi(OH)₂NO₃ 和 Bi(OH)(NO₃)₂ 皆稱為硝酸氫氧鉍</li>
+<li>(C) CH₃COONH₄ 屬於正鹽</li>
+<li>(D) NaH₂PO₂ 稱為異次磷酸二氫鈉，屬於酸式鹽</li>
+<li>(E) KAl(SO₄)₂・12H₂O 屬於複鹽，而 Cu(NH₃)₄SO₄・H₂O 屬於錯鹽。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、C、E</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) HPO₄²⁻ 仍有可解離氫，名稱磷酸氫二鈉。(B) 前者有兩個 OH，應稱硝酸二氫氧鉍；後者是硝酸氫氧鉍。(C) CH₃COO⁻ 上的甲基氫在本章模型中不參與酸式鹽分類。(D) NaH₂PO₂ 的氫是 P–H，為正鹽異次磷酸鈉。(E) 明礬水中解離成組成離子，四氨銅鹽解離時可保留 [Cu(NH₃)₄]²⁺。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s2">拆成離子，再看哪一側水解</h2>
+<p>同濃度的 NaCl、NH₄Cl 和 CH₃COONa 溶液，用 pH 試紙可分辨近中性、酸性及鹼性。先寫出每 1 mol 鹽能提供哪些離子，再找哪個離子會交換質子。</p>
+<table>
+<thead>
+<tr>
+<th>溶質（各取 1 mol）</th>
+<th>溶解產生的粒子</th>
+<th>主反應</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NaCl</td>
+<td>1 mol Na⁺、1 mol Cl⁻</td>
+<td>水解可忽略</td>
+</tr>
+<tr>
+<td>NH₄Cl</td>
+<td>1 mol NH₄⁺、1 mol Cl⁻</td>
+<td>NH₄⁺＋H₂O ⇌ NH₃＋H₃O⁺</td>
+</tr>
+<tr>
+<td>CH₃COONa</td>
+<td>1 mol Na⁺、1 mol CH₃COO⁻</td>
+<td>CH₃COO⁻＋H₂O ⇌ CH₃COOH＋OH⁻</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>課本判別表（PDF p.84，兩性另見下一段）</th>
+<th>常視為旁觀</th>
+<th>偏酸</th>
+<th>偏鹼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陽離子</td>
+<td>Li⁺、Na⁺、K⁺、Rb⁺、Ca²⁺、Sr²⁺、Ba²⁺</td>
+<td>NH₄⁺、水合 Mg²⁺、Al³⁺</td>
+<td>／</td>
+</tr>
+<tr>
+<td>陰離子</td>
+<td>ClO₄⁻、I⁻、Br⁻、Cl⁻、NO₃⁻、ClO₃⁻；高中常近似處理 SO₄²⁻</td>
+<td>HSO₄⁻、HSO₃⁻、HC₂O₄⁻、H₂PO₄⁻、H₂PO₃⁻</td>
+<td>HS⁻、HCO₃⁻、HPO₄²⁻、CH₃COO⁻、PO₄³⁻</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">Kₐ(HA) × Kᵦ(A⁻)＝K<sub>w</sub></span><span class="f-tag">同溫的一對共軛酸鹼</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>把 HA ⇌ H⁺＋A⁻ 與 A⁻＋H₂O ⇌ HA＋OH⁻ 相加，消去 HA、A⁻，得到水的自解離。平衡式相加時常數相乘。對 NH₄⁺/NH₃ 也一樣，Kₐ(NH₄⁺)＝K<sub>w</sub>/Kᵦ(NH₃)。水合金屬離子如 [Al(H₂O)₆]³⁺ 可使配位水失去質子，產生 H₃O⁺。</p></div></details>
+<table>
+<thead>
+<tr>
+<th>1：1 正鹽（PDF p.86）</th>
+<th>比較離子常數</th>
+<th>預期 pH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NH₄F</td>
+<td>Kₐ(NH₄⁺)＞Kᵦ(F⁻)</td>
+<td>偏酸</td>
+</tr>
+<tr>
+<td>NH₄CH₃COO</td>
+<td>Kₐ(NH₄⁺)≈Kᵦ(CH₃COO⁻)</td>
+<td>近中性</td>
+</tr>
+<tr>
+<td>NH₄CN</td>
+<td>Kₐ(NH₄⁺)＜Kᵦ(CN⁻)</td>
+<td>偏鹼</td>
+</tr>
+</tbody>
+</table>
+<p>NH₄CH₃COO 接近中性時，仍有酸、鹼兩側水解。只要看到 NH₄⁺ 就判酸性，會把 NH₄CN 判錯。</p>
+<p><span id="src-D-ex2"></span></p>
+<article class="q q-ex" id="q67">
+<header class="qh"><span class="qn">例題 2</span><span class="qtag">離子的酸鹼性・PDF p.85</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>有關下列各組離子的酸鹼性，何者正確？</p>
+<ul>
+<li>(A) NO₃⁻、CO₃²⁻、SO₄²⁻ 均為中性陰離子</li>
+<li>(B) Na⁺、Ca²⁺、Al³⁺ 均為中性陽離子</li>
+<li>(C) F⁻、CH₃COO⁻、CN⁻ 均為鹼性陰離子</li>
+<li>(D) NH₄⁺、Mg²⁺、Ba²⁺ 均為酸性陽離子</li>
+<li>(E) HS⁻、HSO₄⁻、H₂PO₄⁻ 均為酸性陰離子。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) CO₃²⁻ 會接受 H⁺，因此呈鹼性。(B) 水合 Al³⁺ 可使配位水失去 H⁺。(C) F⁻、CH₃COO⁻、CN⁻ 都是弱酸的共軛鹼。(D) Ba²⁺ 在課本水解表視為旁觀離子。(E) HS⁻ 以接受質子的趨勢為主，溶液呈鹼性。</p></div>
+</details>
+</article>
+<p><span id="src-D-like2"></span></p>
+<article class="q q-sim" id="q68">
+<header class="qh"><span class="qn">類題 2</span><span class="qtag">多選・PDF p.85</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列離子在水中不起水解反應者，請選出？</p>
+<ul>
+<li>(A) Al³⁺</li>
+<li>(B) ClO₄⁻</li>
+<li>(C) Sr²⁺</li>
+<li>(D) Br⁻</li>
+<li>(E) K⁺。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、C、D、E</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 水合 Al³⁺ 會使配位水釋出 H⁺。(B) ClO₄⁻ 是強酸的共軛鹼，可忽略水解。(C) Sr²⁺ 依課本近似視作旁觀離子。(D) Br⁻ 是強酸 HBr 的共軛鹼，水解可忽略。(E) K⁺ 是旁觀離子。</p></div>
+</details>
+</article>
+<p><span id="src-D-ex3"></span></p>
+<article class="q q-ex" id="q69">
+<header class="qh"><span class="qn">例題 3</span><span class="qtag">正鹽的酸鹼性・PDF p.87</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在某化合物的 0.1 M 水溶液中滴入數滴酚酞後，溶液呈紅色，則此化合物可能為下列何者？</p>
+<ul>
+<li>(A) 硫酸鎂</li>
+<li>(B) 氯化銨</li>
+<li>(C) 硝酸鋇</li>
+<li>(D) 磷酸鈉。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) MgSO₄ 的水合 Mg²⁺ 具弱酸性，溶液不會因鹼性而變紅。(B) NH₄Cl 的 NH₄⁺ 供 H⁺，呈酸性。(C) Ba(NO₃)₂ 依課本近似呈中性。(D) PO₄³⁻＋H₂O ⇌ HPO₄²⁻＋OH⁻，0.1 M 溶液可使酚酞變紅。</p></div>
+</details>
+</article>
+<p><span id="src-D-like3"></span></p>
+<article class="q q-sim" id="q70">
+<header class="qh"><span class="qn">類題 3</span><span class="qtag">PDF p.87</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列各為 0.1 M 之水溶液：(a) HCl、(b) NaOH、(c) CH₃COONH₄、(d) CH₃COONa、(e) NH₄Cl，其 pH 從小排到大之順序為何？</p>
+<ul>
+<li>(A) aecdb</li>
+<li>(B) abcde</li>
+<li>(C) bcdae</li>
+<li>(D) beadc。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A，a＜e＜c＜d＜b</div>
+<div class="exp"><b class="exp-h">解</b><p>同為 0.1 M，a 強酸 pH 約 1，e 的銨根僅弱解離所以 pH 較高；c 兩側水解相當，接近 7；d 醋酸根水解使 pH 高於 7；b 強鹼 pH 約 13。<br />
+(A) 符合。(B) 把強鹼 b 排在酸性 e 前。(C) 把 b 排最小。(D) 把 b 排最小且 e 排在強酸 a 前。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s3">酸式鹽的兩種反應方向</h2>
+<p>用 pH 試紙比較磷酸二氫鈉及磷酸氫二鈉，會量到前者偏酸、後者偏鹼。若 1 mol H₂A 恰好與 1 mol OH⁻ 反應，得到 1 mol HA⁻。這 1 mol HA⁻ 進水後可以往兩側走：</p>
+<table>
+<thead>
+<tr>
+<th>HA⁻ 的方向</th>
+<th>反應</th>
+<th>常數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>給出 H⁺</td>
+<td>HA⁻ ⇌ H⁺＋A²⁻</td>
+<td>Kₐ₂</td>
+</tr>
+<tr>
+<td>從水接收 H⁺</td>
+<td>HA⁻＋H₂O ⇌ H₂A＋OH⁻</td>
+<td>K<sub>w</sub>/Kₐ₁</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">h≈√(Kₐ₁Kₐ₂)，pH≈(pKₐ₁＋pKₐ₂)/2</span><span class="f-tag">兩性離子的 pH 估算</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>若主要物種是 HA⁻，沒有其他酸鹼來源，且濃度足以忽略游離 H⁺、OH⁻ 對物料和電荷式的修正，可由守恆得 [H₂A]≈[A²⁻]。兩級 Kₐ 相乘後，有 Kₐ₁Kₐ₂＝h²[A²⁻]/[H₂A]≈h²。若只要判酸鹼，便比較 Kₐ₂ 與 K<sub>w</sub>/Kₐ₁。中和到 HPO₄²⁻ 時改比 Kₐ₃ 與 K<sub>w</sub>/Kₐ₂。</p></div></details>
+<table>
+<thead>
+<tr>
+<th>母酸（PDF p.87）</th>
+<th>鈉鹽</th>
+<th>分類</th>
+<th>水溶液</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H₃PO₄</td>
+<td>NaH₂PO₄，磷酸二氫鈉</td>
+<td>酸式鹽</td>
+<td>酸性</td>
+</tr>
+<tr>
+<td>H₃PO₄</td>
+<td>Na₂HPO₄，磷酸氫二鈉</td>
+<td>酸式鹽</td>
+<td>鹼性</td>
+</tr>
+<tr>
+<td>H₃PO₄</td>
+<td>Na₃PO₄，磷酸鈉</td>
+<td>正鹽</td>
+<td>鹼性</td>
+</tr>
+<tr>
+<td>H₃PO₃</td>
+<td>NaH₂PO₃，異亞磷酸氫鈉</td>
+<td>酸式鹽</td>
+<td>酸性</td>
+</tr>
+<tr>
+<td>H₃PO₃</td>
+<td>Na₂HPO₃，異亞磷酸鈉</td>
+<td>正鹽</td>
+<td>鹼性</td>
+</tr>
+<tr>
+<td>H₃PO₂</td>
+<td>NaH₂PO₂，異次磷酸鈉</td>
+<td>正鹽</td>
+<td>鹼性</td>
+</tr>
+</tbody>
+</table>
+<p>把「有氫」當成酸性的理由會同時錯判 Na₂HPO₄ 和 NaH₂PO₂。先數中和後的剩餘酸性氫，再用對應的常數比較。</p>
+<p><span id="src-D-ex4"></span></p>
+<article class="q q-ex" id="q71">
+<header class="qh"><span class="qn">例題 4</span><span class="qtag">酸式鹽的酸鹼性・多選・PDF p.87</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列何者為酸性的酸式鹽？</p>
+<ul>
+<li>(A) NaH₂PO₂</li>
+<li>(B) NaH₂PO₃</li>
+<li>(C) NaH₂PO₄</li>
+<li>(D) Na₂HPO₄</li>
+<li>(E) Na₂HPO₃。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、C</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) H₂PO₂⁻ 無可解離 O–H，屬正鹽。(B) H₂PO₃⁻ 還能解離一個 O–H，解離優於水解。本題在 25 ℃ 下各離子的（供酸 Kₐ，受酸 Kᵦ）約為 H₂PO₃⁻（2×10⁻⁷，2×10⁻¹³）、H₂PO₄⁻（6.3×10⁻⁸，1.4×10⁻¹²）、HPO₄²⁻（4.4×10⁻¹³，1.6×10⁻⁷）。先判定鹽類，再比較同一離子的兩個常數。(C) H₂PO₄⁻ 的 Kₐ₂ 大於 K𝑤/Kₐ₁，呈酸性。(D) HPO₄²⁻ 的 Kₐ₃ 小於 K𝑤/Kₐ₂，呈鹼性。(E) HPO₃²⁻ 只剩 P–H，屬正鹽。</p></div>
+</details>
+</article>
+<p><span id="src-D-like4"></span></p>
+<article class="q q-sim" id="q72">
+<header class="qh"><span class="qn">類題 4</span><span class="qtag">PDF p.88</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列物質：氯化鉀、草酸氫鈉、碳酸氫鈉、磷酸氫二鈉、異亞磷酸氫鈉、硫酸氫鉀，其水溶液呈鹼性者有幾種？</p>
+<ul>
+<li>(A) 1</li>
+<li>(B) 2</li>
+<li>(C) 3</li>
+<li>(D) 4</li>
+<li>(E) 5。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B，2 種</div>
+<div class="exp"><b class="exp-h">解</b><p>KCl 近中性；HC₂O₄⁻、H₂PO₃⁻、HSO₄⁻ 都以供 H⁺ 為主；HCO₃⁻、HPO₄²⁻ 則以接受 H⁺ 為主，會使水產生 OH⁻。(A) 少計一種；(B) 兩種符合；(C)、(D)、(E) 都多計。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s4">由水解常數求 pH 或由 pH 反推</h2>
+<p>用 pH 計測 0.1 M 醋酸鈉，讀值高於 7；比同濃度 NaOH 更接近 7，因為醋酸根只水解一部分。令鹽的分析濃度為 C。</p>
+<table>
+<thead>
+<tr>
+<th>主反應</th>
+<th>起始濃度（M）</th>
+<th>平衡濃度（M）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A⁻＋H₂O ⇌ HA＋OH⁻</td>
+<td>A⁻ 為 C</td>
+<td>A⁻ 為 C−x，HA 與 OH⁻ 各約 x</td>
+</tr>
+<tr>
+<td>BH⁺＋H₂O ⇌ B＋H₃O⁺</td>
+<td>BH⁺ 為 C</td>
+<td>BH⁺ 為 C−x，B 與 H₃O⁺ 各約 x</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">[OH⁻]≈√(K<sub>w</sub>C/Kₐ)，[H⁺]≈√(K<sub>w</sub>C/Kᵦ)</span><span class="f-tag">單一水解離子</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>前式的 Kₐ 是母酸 HA 的常數，後式的 Kᵦ 是母鹼 B 的常數。兩式都由 x²/(C−x)≈x²/C 得到，小於約 5% 才宜省略 x；接近中性時要查水，若由 pH 反求水解量，單一陰離子水解可用 [OH⁻]−[H⁺]。</p></div></details>
+<p>用 pH＝9 的弱酸鉀鹽反算時，25 ℃ 下應先取 pOH＝5，得到 [OH⁻]＝10⁻⁵ M。若拿 [H⁺]＝10⁻⁹ M 直接代 x，水解常數會差約八個數量級。</p>
+<p><span id="src-D-ex5"></span></p>
+<article class="q q-ex" id="q73">
+<header class="qh"><span class="qn">例題 5</span><span class="qtag">水解常數與水解計算・PDF p.89</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 NH₃ 之 K<sub>b</sub>＝1.0×10⁻⁵，則：<br />
+(1) NH₄Cl 之水解平衡常數（Kₐ 值）為何？<br />
+(2) 0.1 M 之 NH₄Cl 水溶液的 pH 值為何？</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 1.0×10⁻⁹　(2) pH≈5.00</div>
+<div class="exp"><b class="exp-h">解</b><p>25 ℃ 時，NH₄⁺ 的 Kₐ＝K𝑤/Kᵦ(NH₃)＝10⁻¹⁴/10⁻⁵＝10⁻⁹，乘回 10⁻⁵ 確認得 K𝑤。Cl⁻ 為旁觀離子，令 x≈h，解 x²/(0.100−x)＝10⁻⁹ 得 x≈1.00×10⁻⁵ M，僅約 0.010% 水解，代回得約 1.00×10⁻⁹。</p></div>
+</details>
+</article>
+<p><span id="src-D-like5"></span></p>
+<article class="q q-sim" id="q74">
+<header class="qh"><span class="qn">類題 5</span><span class="qtag">PDF p.89</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>有一單質子弱酸（HX）的鈉鹽 NaX，已知 0.2 M 的 NaX 溶液之 pH 值為 10。則：<br />
+(1) NaX 水解的反應式為何？<br />
+(2) HX 的解離常數 Kₐ 為若干？　【105. 指考改編】</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) X⁻＋H₂O ⇌ HX＋OH⁻　(2) Kₐ≈2.0×10⁻⁷</div>
+<div class="exp"><b class="exp-h">解</b><p>25 ℃ 下 pOH＝4，x≈10⁻⁴ M，約占鹽濃度 0.05%。Kᵦ＝x²/(0.200−x)≈5.00×10⁻⁸，故 Kₐ＝K𝑤/Kᵦ≈2.00×10⁻⁷；由 √(0.200×5.00×10⁻⁸)≈10⁻⁴ M 驗回 pH≈10。</p></div>
+</details>
+</article>
+
+<h2 class="section sec-practice" id="s5">單元練習</h2>
+<h3>鹽的分類與命名</h3>
+<p><span id="src-D-q1"></span></p>
+<article class="q q-pr" id="q75">
+<header class="qh"><span class="qn">練習 1</span><span class="qtag">PDF p.89</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列敘述，何者正確？</p>
+<ul>
+<li>(A) Na₂HPO₃ 是酸式鹽</li>
+<li>(B) Ag(NH₃)₂Cl 是複鹽</li>
+<li>(C) Bi(OH)₂(NO₃) 是鹼式鹽</li>
+<li>(D) KFe(SO₄)₂ 是錯鹽</li>
+<li>(E) MgNH₄PO₄ 是正鹽。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) Na₂HPO₃ 只剩 P–H，為正鹽。(B) [Ag(NH₃)₂]⁺ 是錯離子，屬錯鹽。(C) Bi(OH)₂(NO₃) 仍保留 OH，為鹼式鹽。(D) KFe(SO₄)₂ 依題意按組成離子視為複鹽。(E) 題目依複鹽分類稱磷酸銨鎂；若只問中和程度，PO₄³⁻ 的確是完全取代的酸根。此題以題目將分類分列的口徑選 C。</p></div>
+</details>
+</article>
+<p><span id="src-D-q2"></span></p>
+<article class="q q-pr" id="q76">
+<header class="qh"><span class="qn">練習 2</span><span class="qtag">多選・PDF p.89</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>關於下列物質的命名與分類哪些正確？</p>
+<ul>
+<li>(A) NaH₂PO₂：異次磷酸鈉，酸式鹽</li>
+<li>(B) NaClO₄：氯酸鈉，正鹽</li>
+<li>(C) NaH₂PO₄：磷酸氫鈉，酸式鹽</li>
+<li>(D) Al(OH)(NO₃)₂：硝酸氫氧鋁，鹼式鹽</li>
+<li>(E) KAl(SO₄)₂：硫酸鋁鉀，複鹽。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D、E</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 名稱對，NaH₂PO₂ 是正鹽。(B) NaClO₄ 是過氯酸鈉；NaClO₃ 才是氯酸鈉。(C) NaH₂PO₄ 為酸式鹽，名稱是磷酸二氫鈉。(D) 保留一個 OH，名稱與分類都對。(E) 有鉀、鋁和硫酸根，依課本為複鹽。</p></div>
+</details>
+</article>
+<p><span id="src-D-q3"></span></p>
+<article class="q q-pr" id="q77">
+<header class="qh"><span class="qn">練習 3</span><span class="qtag">PDF p.89</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列各組酸鹼之混合，那一組可產生酸式鹽？</p>
+<ul>
+<li>(A) 1 M H₂SO₄ 100 mL＋1 M NaOH 200 mL</li>
+<li>(B) 0.4 M H₂SO₃ 100 mL＋0.8 M NaOH 100 mL</li>
+<li>(C) 1 M H₂SO₃ 100 mL＋1 M NaOH 100 mL</li>
+<li>(D) 1 M H₂C₂O₄ 100 mL＋2 M NaOH 100 mL。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>各酸都是二元酸，先用 mmol 比較。(A) 100 mmol 酸配 200 mmol OH⁻，生成 Na₂SO₄。(B) 40 配 80，生成 Na₂SO₃。(C) 100 配 100，每 mol 酸只有一個質子被取代，生成 NaHSO₃。(D) 100 配 200，生成 Na₂C₂O₄。各組依結合掉的 H⁺ 驗算，分別耗 200、80、100、200 mmol OH⁻。</p></div>
+</details>
+</article>
+<h3>離子與鹽的酸鹼性</h3>
+<p><span id="src-D-q4"></span></p>
+<article class="q q-pr" id="q78">
+<header class="qh"><span class="qn">練習 4</span><span class="qtag">多選・PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>有關離子酸鹼性，下列敘述哪些正確？</p>
+<ul>
+<li>(A) Li⁺、Na⁺、K⁺、Rb⁺ 皆為鹼性離子</li>
+<li>(B) Be²⁺、Ca²⁺、Sr²⁺、Ba²⁺ 皆為酸性離子</li>
+<li>(C) Mg²⁺、Hg²⁺、Cu²⁺、Fe²⁺ 皆為酸性離子</li>
+<li>(D) Cl⁻、Br⁻、ClO₄⁻、NO₃⁻ 皆為中性離子</li>
+<li>(E) HC₂O₄⁻、C₂H₃O₂⁻、HSO₃⁻、NO₂⁻ 皆為酸性離子。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C、D</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 四種皆為可視作旁觀離子的鹼金屬陽離子。(B) Be²⁺ 有顯著水解，Ca²⁺、Sr²⁺、Ba²⁺ 在此模型中近似旁觀。(C) 這些水合金屬離子都可促使配位水釋出 H⁺。(D) 四者為強酸的共軛鹼，水解可忽略。(E) 醋酸根和亞硝酸根是鹼性，另外兩者在課本條件下偏酸。</p></div>
+</details>
+</article>
+<p><span id="src-D-q5"></span></p>
+<article class="q q-pr" id="q79">
+<header class="qh"><span class="qn">練習 5</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列哪一選項中的各個化合物，溶於水後皆呈鹼性？</p>
+<ul>
+<li>(A) NH₄Cl、Cu(NO₃)₂、C₂H₅OH</li>
+<li>(B) NH₄Cl、KCl、NaHCO₃</li>
+<li>(C) Cu(NO₃)₂、NaF、C₂H₅OH</li>
+<li>(D) NaF、K₂CO₃、NaHCO₃</li>
+<li>(E) KCl、Cu(NO₃)₂、K₂CO₃。　【100 指考】</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 氯化銨、硝酸銅偏酸，乙醇近中性。(B) 氯化銨偏酸、KCl 近中性，NaHCO₃ 偏鹼。(C) 硝酸銅偏酸、NaF 偏鹼、乙醇近中性。(D) F⁻、CO₃²⁻、HCO₃⁻ 都能使水溶液偏鹼。(E) KCl 近中性且硝酸銅偏酸，只有碳酸鉀偏鹼。</p></div>
+</details>
+</article>
+<p><span id="src-D-q6"></span></p>
+<article class="q q-pr" id="q80">
+<header class="qh"><span class="qn">練習 6</span><span class="qtag">多選・PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列有關水溶液酸鹼性的敘述，哪些正確？</p>
+<ul>
+<li>(A) CH₃COONa(aq) 呈鹼性，是因 Na⁺ 易水解</li>
+<li>(B) NH₄Cl(aq) 呈酸性，是因 NH₄⁺ 為酸性陽離子</li>
+<li>(C) CH₃COONH₄(aq) 因陰、陽離子不水解，故為中性的正鹽</li>
+<li>(D) NaH₂PO₄(aq) 呈酸性，是因 H₂PO₄⁻ 解離傾向大於水解傾向</li>
+<li>(E) NaHCO₃(aq) 呈鹼性，是因 HCO₃⁻ 解離傾向小於水解傾向。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B、D、E</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 醋酸根水解產生 OH⁻，Na⁺ 是旁觀離子。(B) NH₄⁺ 供出 H⁺。(C) 兩個離子都有水解，常數近似相等才接近中性。(D) H₂PO₄⁻ 供 H⁺ 勝過受 H⁺。(E) HCO₃⁻ 受 H⁺ 勝過供 H⁺。</p></div>
+</details>
+</article>
+<p><span id="src-D-q7"></span></p>
+<article class="q q-pr" id="q81">
+<header class="qh"><span class="qn">練習 7</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 0.1 M NaF(aq) 中，下列何種粒子濃度最大？</p>
+<ul>
+<li>(A) Na⁺</li>
+<li>(B) F⁻</li>
+<li>(C) HF</li>
+<li>(D) OH⁻。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) Na⁺ 為旁觀離子，仍是 0.100 M。(B) [F⁻]＝0.100−[HF] M（各濃度以 M 計），小於 [Na⁺]。(C) 只有少量 F⁻ 水解為 HF。(D) 電中性給 [OH⁻]＝[HF]＋[H⁺]，遠小於 0.100 M。以 Kᵦ 約 1.5×10⁻¹¹ 估計，[OH⁻] 約 1.2×10⁻⁶ M，和 0.100 M 相差約五個數量級。</p></div>
+</details>
+</article>
+<p><span id="src-D-q8"></span></p>
+<article class="q q-pr" id="q82">
+<header class="qh"><span class="qn">練習 8</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列敘述，何者正確？</p>
+<ul>
+<li>(A) CH₃COONa 不會水解，其水溶液呈鹼性</li>
+<li>(B) NH₄Cl 會水解，其水溶液呈鹼性</li>
+<li>(C) CH₃COONH₄ 會水解，其水溶液呈中性</li>
+<li>(D) NaCl 會水解，其水溶液呈中性。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 醋酸根會水解才偏鹼。(B) NH₄⁺ 水解使溶液偏酸。(C) NH₄⁺、CH₃COO⁻ 都水解，依課本常數兩側相當，溶液近中性。(D) NaCl 近中性，兩離子水解可忽略。</p></div>
+</details>
+</article>
+<p><span id="src-D-q9"></span></p>
+<article class="q q-pr" id="q83">
+<header class="qh"><span class="qn">練習 9</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>濃度均為 0.1 M 的下列五種物質的水溶液：<br />
+（甲）NH₃　（乙）NH₄Cl　（丙）CH₃COOH　（丁）CH₃COONa　（戊）CH₃COONH₄<br />
+試問其 pH 值由低至高的排列順序，下列哪一選項正確？　【98 指考】</p>
+<ul>
+<li>(A) 乙丙戊甲丁</li>
+<li>(B) 丙乙丁戊甲</li>
+<li>(C) 乙丙丁甲戊</li>
+<li>(D) 戊丙乙甲丁</li>
+<li>(E) 丙乙戊丁甲。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>E，丙＜乙＜戊＜丁＜甲</div>
+<div class="exp"><b class="exp-h">解</b><p>25 ℃ 取醋酸 Kₐ、氨 Kᵦ 同約 1.8×10⁻⁵，鹽的共軛常數約 5.6×10⁻¹⁰。用 √(KC) 得丙 pH≈2.87、乙≈5.13、戊≈7、丁≈8.87、甲≈11.13；前兩種反算 h、後兩種鹼反算 OH⁻，所得均小於 0.1 M 的 2%。<br />
+(A)、(C) 把乙和丙顛倒；(B) 把丁排在近中性的戊前；(D) 把戊排最酸；(E) 符合。</p></div>
+</details>
+</article>
+<p><span id="src-D-q10"></span></p>
+<article class="q q-pr" id="q84">
+<header class="qh"><span class="qn">練習 10</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25℃ 下列那一種液體的 pH 值最大？</p>
+<ul>
+<li>(A) 純水</li>
+<li>(B) 氯化鈉水溶液</li>
+<li>(C) 氯化銨水溶液</li>
+<li>(D) 醋酸鈉水溶液。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 純水 pH＝7。(B) NaCl 近中性，pH≈7。(C) NH₄⁺ 供 H⁺，pH＜7。(D) 醋酸根生成 OH⁻，pH＞7。</p></div>
+</details>
+</article>
+<p><span id="src-D-q11"></span></p>
+<article class="q q-pr" id="q85">
+<header class="qh"><span class="qn">練習 11</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>HCN 之 Kₐ＝5×10⁻¹⁰，NH₃ 之 K<sub>b</sub>＝2×10⁻⁵，則下列敘述何者正確？</p>
+<ul>
+<li>(A) 0.1 M NaCN 溶液為酸性</li>
+<li>(B) 0.1 M NH₄Cl 溶液為鹼性</li>
+<li>(C) 0.1 M NH₄CN 溶液為鹼性</li>
+<li>(D) 以上皆非。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>25 ℃ 下 Kᵦ(CN⁻)＝10⁻¹⁴/(5×10⁻¹⁰)＝2×10⁻⁵，Kₐ(NH₄⁺)＝10⁻¹⁴/(2×10⁻⁵)＝5×10⁻¹⁰。兩組共軛積都回到 10⁻¹⁴。<br />
+(A) NaCN 偏鹼。(B) NH₄Cl 偏酸。(C) CN⁻ 的水解能力遠大於 NH₄⁺ 的供酸能力，NH₄CN 偏鹼。(D) 已有 C 成立。</p></div>
+</details>
+</article>
+<p><span id="src-D-q12"></span></p>
+<article class="q q-pr" id="q86">
+<header class="qh"><span class="qn">練習 12</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列各水溶液濃度均為 1.0 M，以同體積混合後，何者之 pH 值小於 7？</p>
+<ul>
+<li>(A) HNO₃＋KOH</li>
+<li>(B) H₃PO₄＋NaOH</li>
+<li>(C) CH₃COOH＋NaOH</li>
+<li>(D) H₂S＋NaOH。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B</div>
+<div class="exp"><b class="exp-h">解</b><p>同濃度、同體積使各組的酸、鹼各有同樣的 mol；按每 mol 酸加 1 mol OH⁻ 計。(A) 生成 KNO₃，近中性。(B) 生成 NaH₂PO₄，H₂PO₄⁻ 以供 H⁺ 為主。(C) 生成 CH₃COONa，偏鹼。(D) 生成 NaHS，HS⁻ 以受 H⁺ 為主。</p></div>
+</details>
+</article>
+<p><span id="src-D-q13"></span></p>
+<article class="q q-pr" id="q87">
+<header class="qh"><span class="qn">練習 13</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>四種水溶液分別含 0.1 M 之 (a) Na(CH₃COO)，(b) NH₄Cl，(c) NH₄(CH₃COO)，(d) NH₄(HSO₄)，則溶液之 pH 值大小排列順序，何者正確？<br />
+（NH₄⁺ 的 Kₐ＝5.7×10⁻¹⁰，CH₃COO⁻ 的 K<sub>b</sub>＝5.7×10⁻¹⁰，HSO₄⁻ 的 Kₐ＝1.3×10⁻²）</p>
+<ul>
+<li>(A) c＞a＞b＞d</li>
+<li>(B) c＞a＞d＞b</li>
+<li>(C) a＞c＞d＞b</li>
+<li>(D) a＞c＞b＞d。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D，a＞c＞b＞d</div>
+<div class="exp"><b class="exp-h">解</b><p>a 的醋酸根水解使 pH 約 8.88；c 的酸、鹼水解常數相等故 pH 約 7；b 的銨根使 pH 約 5.12。d 的 HSO₄⁻ 酸性遠強於銨離子，單算 0.1 M HSO₄⁻ 的一級解離得 h≈0.030 M，代回 h²/(0.1−h) 約 1.3×10⁻²，pH 約 1.52。<br />
+(A)、(B) 都把 c 排在 a 前；(B)、(C) 也把 d 排在 b 前；(D) 符合。</p></div>
+</details>
+</article>
+<p><span id="src-D-q14"></span></p>
+<article class="q q-pr" id="q88">
+<header class="qh"><span class="qn">練習 14</span><span class="qtag">PDF p.90</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列有關 HClO₄、H₂SO₄、H₃PO₄ 與 NaOH 中和所形成鹽類的敘述，何者正確？</p>
+<ul>
+<li>(A) 構成鈉的正鹽時其水溶液都呈酸性</li>
+<li>(B) 酸性：H₂SO₄＞HClO₄＞H₃PO₄</li>
+<li>(C) 三者可形成的鈉鹽共有六種</li>
+<li>(D) 三者所形成的鈉鹽中，溶液呈酸性的有四種。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) NaClO₄ 近中性、Na₂SO₄ 依高中近似近中性（更細算可微鹼）、Na₃PO₄ 偏鹼。(B) 在水中兩者第一步均視為強酸；若比較本徵第一解離強度，通常是 HClO₄ 強於 H₂SO₄；H₃PO₄ 較弱。(C) 一元、二元、三元酸依中和程度各給 1、2、3 種，共六種。(D) 六種中 NaHSO₄、NaH₂PO₄ 偏酸，其餘四種近中性或偏鹼。</p></div>
+</details>
+</article>
+<p><span id="src-D-q15"></span></p>
+<article class="q q-pr" id="q89">
+<header class="qh"><span class="qn">練習 15</span><span class="qtag">多選・PDF p.91</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列哪些酸式鹽在水溶液中，其水解傾向大於解離傾向？</p>
+<ul>
+<li>(A) NaHS</li>
+<li>(B) KHCO₃</li>
+<li>(C) Na₂HPO₄</li>
+<li>(D) KH₂PO₄</li>
+<li>(E) NaHSO₄。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、B、C</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) HS⁻ 水解成 H₂S 的趨勢大於解離成 S²⁻。(B) HCO₃⁻ 水解成 H₂CO₃ 的趨勢大於解離成 CO₃²⁻。(C) HPO₄²⁻ 接受 H⁺ 的能力比再解離強。(D) H₂PO₄⁻ 較傾向解離成 HPO₄²⁻。(E) HSO₄⁻ 較傾向解離成 SO₄²⁻。</p></div>
+</details>
+</article>
+<p><span id="src-D-q16"></span></p>
+<article class="q q-pr" id="q90">
+<header class="qh"><span class="qn">練習 16</span><span class="qtag">PDF p.91</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知各弱酸之 Kₐ 值：HF 6.7×10⁻⁴，CH₃COOH 1.8×10⁻⁵，HCOOH 1.8×10⁻⁴，C₆H₅COOH 6×10⁻⁵；下列同濃度的水溶液，何者 pH 值最高？</p>
+<ul>
+<li>(A) NaF</li>
+<li>(B) CH₃COONa</li>
+<li>(C) C₆H₅COONa</li>
+<li>(D) HCOONa。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B</div>
+<div class="exp"><b class="exp-h">解</b><p>25 ℃ 用 Kᵦ＝K𝑤/Kₐ，(A) F⁻ 約 1.5×10⁻¹¹；(B) CH₃COO⁻ 約 5.6×10⁻¹⁰；(C) C₆H₅COO⁻ 約 1.7×10⁻¹⁰；(D) HCOO⁻ 約 5.6×10⁻¹¹。各自乘回所給 Kₐ 都回到約 10⁻¹⁴，同濃度下 B 的水解最強。</p></div>
+</details>
+</article>
+<p><span id="src-D-q17"></span></p>
+<article class="q q-pr" id="q91">
+<header class="qh"><span class="qn">練習 17</span><span class="qtag">PDF p.91</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>體積莫耳濃度相同的 NaX、NaY、NaZ 三種鈉鹽溶液的 pH 值依次是 8、9、10，則 HX、HY、HZ 的酸性由強到弱的順序為何？</p>
+<ul>
+<li>(A) HZ＞HY＞HX</li>
+<li>(B) HX＞HY＞HZ</li>
+<li>(C) HY＞HZ＞HX</li>
+<li>(D) HY＞HX＞HZ。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B，HX＞HY＞HZ</div>
+<div class="exp"><b class="exp-h">解</b><p>同溫且同濃度，從 pH 得 [OH⁻] 依序升高，X⁻、Y⁻、Z⁻ 的 Kᵦ 依序增大。用 Kₐ＝K𝑤/Kᵦ，母酸順序反轉。<br />
+(A) 整個反排；(B) 符合；(C) 把 HX 排最弱；(D) 把 HY 排在 HX 前。</p></div>
+</details>
+</article>
+<p><span id="src-D-q18"></span></p>
+<article class="q q-pr" id="q92">
+<header class="qh"><span class="qn">練習 18</span><span class="qtag">多選・PDF p.91</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>將 0.25 M H₃PO₄ 溶液 20 mL 和 0.5 M NaOH 20 mL 混合，所得溶液：</p>
+<ul>
+<li>(A) 呈鹼性</li>
+<li>(B) 呈酸性</li>
+<li>(C) 相當於 Na₃PO₄ 溶液</li>
+<li>(D) 相當於 Na₂HPO₄ 溶液</li>
+<li>(E) 相當於 NaH₂PO₄ 溶液。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A、D</div>
+<div class="exp"><b class="exp-h">解</b><p>20 mL×0.25 M＝5.0 mmol H₃PO₄，20 mL×0.50 M＝10 mmol OH⁻；10/5＝2.0，恰好中和兩級。生成 5.0 mmol HPO₄²⁻ 和 10 mmol Na⁺，回算正負電荷均 10 mmol。<br />
+(A) HPO₄²⁻ 的 K𝑤/Kₐ₂ 大於 Kₐ₃，偏鹼。(B) 偏酸不符。(C) 成 PO₄³⁻ 需 15 mmol OH⁻。(D) 符合。(E) 成 H₂PO₄⁻ 只需 5 mmol OH⁻。</p></div>
+</details>
+</article>
+<p><span id="src-D-q19"></span></p>
+<article class="q q-pr" id="q93">
+<header class="qh"><span class="qn">練習 19</span><span class="qtag">PDF p.91</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 HCOOH 與 CH₃COOH 的 Kₐ 分別為 1.8×10⁻⁴ 與 1.8×10⁻⁵。實驗桌上有 4 杯水溶液，分別為 (1) 0.1 M 的 CH₃COOH、(2) 0.1 M 的 CH₃COONa、(3) 0.1 M 的 HCOOH 與 (4) 0.1 M 的 HCOONa。若將等體積 (1) 與 (2) 混合得溶液甲，等體積 (1) 與 (3) 混合得溶液乙，等體積 (1) 與 (4) 混合得溶液丙，則溶液甲、乙與丙的 [CH₃COOH] 由小至大的順序為何？（110 指考）</p>
+<ul>
+<li>(A) 甲＜乙＜丙</li>
+<li>(B) 乙＜甲＜丙</li>
+<li>(C) 丙＜乙＜甲</li>
+<li>(D) 甲＜丙＜乙</li>
+<li>(E) 丙＜甲＜乙</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>C，丙＜乙＜甲</div>
+<div class="exp"><b class="exp-h">解</b><p>各杯中原有醋酸混後貢獻 0.050 M。甲另有 0.050 M 醋酸根，h≈Kₐ，未解離酸約 0.04998 M。乙混合後兩酸各 0.050 M，共用同一個 h。解 h≈Σ CᵢKᵢ/(h＋Kᵢ) 得 h≈3.07×10⁻³ M，未解離醋酸約 0.04971 M。<br />
+丙的 HCOO⁻ 接受醋酸的 H⁺。令轉移 x，K≈Kₐ(醋酸)/Kₐ(甲酸)＝0.10＝x²/(0.050−x)²，得 x≈0.0120 M，醋酸約 0.0380 M。代回上式得 0.100；此時計算的 h 約 5.7×10⁻⁵ M，比 x 小兩個數量級。甲、乙各把 h 代回 Kₐ 式，也得到約 1.8×10⁻⁵。<br />
+(A)、(B) 皆將丙排最大；(C) 符合；(D) 把甲排最小；(E) 顛倒甲乙。</p></div>
+</details>
+</article>
+<h3>定量與逆推</h3>
+<p><span id="src-D-q20"></span></p>
+<article class="q q-pr" id="q94">
+<header class="qh"><span class="qn">練習 20</span><span class="qtag">PDF p.91</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知某一元酸 HA 的 Kₐ＝1.0×10⁻⁸，下列有關 0.16 M NaA 水溶液的敘述，何者正確？</p>
+<ul>
+<li>(A) 此溶液的 pH 值為 8</li>
+<li>(B) [OH⁻]＝4.0×10⁻⁴M</li>
+<li>(C) 此溶液的 pH＜7</li>
+<li>(D) [A⁻]＝4.0×10⁻⁴M。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B，約 4.0×10⁻⁴ M</div>
+<div class="exp"><b class="exp-h">解</b><p>Kᵦ＝10⁻¹⁴/10⁻⁸＝10⁻⁶。解 x²/(0.160−x)＝10⁻⁶，得 x≈3.995×10⁻⁴ M，水解約 0.25%；代回得約 1.0×10⁻⁶。<br />
+(A) pOH≈3.40，pH≈10.60。(B) [OH⁻] 符合近似值。(C) 此液偏鹼。(D) [A⁻]≈0.1596 M。</p></div>
+</details>
+</article>
+<p><span id="src-D-q21"></span></p>
+<article class="q q-pr" id="q95">
+<header class="qh"><span class="qn">練習 21</span><span class="qtag">PDF p.91</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25℃ 時，測得 0.05 M NaNO₂ 水溶液之 pH＝8，依此求得 HNO₂ 解離常數 Kₐ 值為何？</p>
+<ul>
+<li>(A) 5×10⁻⁶</li>
+<li>(B) 5×10⁻⁴</li>
+<li>(C) 2×10⁻⁵</li>
+<li>(D) 2×10⁻¹¹。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B，約 5×10⁻⁴</div>
+<div class="exp"><b class="exp-h">解</b><p>pH 8 給 [OH⁻]＝10⁻⁶ M、h＝10⁻⁸ M。課本近似取水解量 x≈[OH⁻]，Kᵦ≈10⁻¹²/0.05＝2×10⁻¹¹，所以 Kₐ≈5×10⁻⁴。若取 x＝[OH⁻]−h＝9.9×10⁻⁷ M，得 Kₐ≈5.05×10⁻⁴，取位相同。代回 Kᵦ 得 [OH⁻] 約 10⁻⁶ M。<br />
+(A) 小兩個數量級；(B) 符合；(C) 偏小 25 倍；(D) 是 Kᵦ 的量級。</p></div>
+</details>
+</article>
+<p><span id="src-D-q22"></span></p>
+<article class="q q-pr" id="q96">
+<header class="qh"><span class="qn">練習 22</span><span class="qtag">PDF p.91</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某單質子酸（HX）的 0.1 M 鉀鹽 KX(aq) 之 pH＝9，則求單質子酸 HX(aq) 0.1 M 時 pH＝？</p>
+<ul>
+<li>(A) 1</li>
+<li>(B) 3</li>
+<li>(C) 5</li>
+<li>(D) 7。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>B，pH≈3.00</div>
+<div class="exp"><b class="exp-h">解</b><p>25 ℃ 時 pOH＝5，[OH⁻]＝10⁻⁵ M，水解約 0.010%。Kᵦ≈(10⁻⁵)²/0.100＝10⁻⁹，Kₐ≈10⁻⁵。回到 0.100 M HX，h≈√(0.100×10⁻⁵)＝10⁻³ M；解二次式為 9.95×10⁻⁴ M，代回 h²/(0.100−h)≈10⁻⁵。<br />
+(A)、(C)、(D) 對應 h 為 10⁻¹、10⁻⁵、10⁻⁷ M，和此平衡不符；(B) 符合。</p></div>
+</details>
+</article>
+</div><div class="pager"><a href="ueq2-3.html">← 2-3 弱酸、弱鹼的解離常數</a><a href="ueq2-5.html">2-5 酸鹼滴定與滴定曲線 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

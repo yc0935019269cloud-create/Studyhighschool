@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>酸鹼滴定｜新一冊化學｜第 2 章 酸鹼反應</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a class="on" href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a><ul class="subtoc"><li><a href="#s1">滴定管、潤洗與終點</a></li><li><a href="#s2">先標定 NaOH，再測定鹽酸</a></li><li><a href="#s3">單元練習</a></li></ul></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 2 章 酸鹼反應</div>
+<h1><span class="uid">實驗 3</span>酸鹼滴定</h1>
+<p><a href="../mindmap/chem-eq2.html">酸鹼反應心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 2 題</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content">
+<h2 class="section " id="s1">滴定管、潤洗與終點</h2>
+<p>滴定管的尖口若有氣泡，開栓後讀數先走了一段，但那段體積用在填滿尖端，實際進瓶的量較少。先排泡再讀初值。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF115_%E6%BB%B4%E5%AE%9A%E7%AE%A1%E7%A8%AE%E9%A1%9E.png" alt="酸液用與鹼液用滴定管" /></p>
+<p>玻璃磨口栓滴定管供酸液使用，強鹼久置可能腐蝕玻璃而使栓塞卡住。橡皮接頭滴定管供鹼液使用，課本提醒避免裝酸。按原書流程，用約 10 mL 標準液潤洗滴定管內壁，從尖端排出；裝液後放出部分溶液以排泡，再以視線等高讀凹液面最低點。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF115_%E6%BB%B4%E5%AE%9A%E6%93%8D%E4%BD%9C.png" alt="滴定管操作" /></p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>酸鹼收支或讀數怎麼變</th>
+<th>用標準 NaOH 測鹽酸，算得的酸濃度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>尖端有氣泡，滴定中被液體填滿</td>
+<td>讀出的用量大於進瓶體積</td>
+<td>偏高</td>
+</tr>
+<tr>
+<td>管壁殘水稀釋 NaOH</td>
+<td>每 mL 給的 OH⁻ 變少，需要較大體積</td>
+<td>按名目濃度算會偏高</td>
+</tr>
+<tr>
+<td>錐形瓶用待測液潤洗</td>
+<td>瓶內多了未計量的酸，耗鹼量增加</td>
+<td>偏高</td>
+</tr>
+<tr>
+<td>瓶內另加 10～20 mL 蒸餾水</td>
+<td>酸的莫耳數維持，搖勻較容易</td>
+<td>按當量計算不變</td>
+</tr>
+</tbody>
+</table>
+<p>取固定體積酸液入錐形瓶，加 2～3 滴酚酞，邊滴邊搖。淡粉紅持續約 10～30 秒即讀末值。若滴成鮮紅、耗鹼體積偏大，便會推算出偏高的酸濃度。</p>
+<h2 class="section " id="s2">先標定 NaOH，再測定鹽酸</h2>
+<p>NaOH 固體接觸空氣會吸收水氣與 CO₂。用秤出的總質量換算 NaOH 莫耳數容易偏差。以成分穩定的鄰苯二甲酸氫鉀（KHP）各取已知量，再用 NaOH 滴定，能從耗用體積算出鹼液的濃度。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF115_KHP%E7%B5%90%E6%A7%8B.png" alt="鄰苯二甲酸氫鉀結構" /></p>
+<p>結構圖中的 COOH 可供一個 H⁺，COOK 已是鹽的形式。1 mol KHP 消耗 1 mol NaOH。</p>
+<details class="formula"><summary><span class="f-eq">C<sub>NaOH</sub>＝(m<sub>KHP</sub>/204)/ΔV<sub>NaOH</sub></span><span class="f-tag">KHP 標定</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>m 用 g，204 的單位為 g/mol，ΔV 用 L。算出標準鹼濃度後，測一元強酸 HCl 用 C<sub>HCl</sub>V<sub>HCl</sub>＝C<sub>NaOH</sub>ΔV<sub>NaOH</sub>。第一次滴定的鹼體積只用於標定，第二次要讀該次的體積差。</p></div></details>
+<p><strong>原書示範（PDF p.116）</strong></p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF116_%E6%B0%AB%E6%B0%A7%E5%8C%96%E9%88%89%E6%A8%99%E5%AE%9A.png" alt="氫氧化鈉標定流程" /></p>
+<p>用 50 mL 蒸餾水溶解 0.62 g KHP，加酚酞。消耗 25.4 mL NaOH 時淡粉紅持續約 10 秒。KHP 約 3.04 mmol，NaOH 約 0.12 M。水量只影響溶液體積，標定仍用 KHP 的質量求莫耳數。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF116_%E6%9C%AA%E7%9F%A5%E9%B9%BD%E9%85%B8%E6%BF%83%E5%BA%A6%E6%B8%AC%E5%AE%9A.png" alt="未知鹽酸濃度測定流程" /></p>
+<p>另一錐形瓶取 25 mL HCl 加酚酞，用上一步的 NaOH 滴定。30 mL 到終點，投入約 3.6 mmol OH⁻，等於酸的莫耳數，故 C<sub>HCl</sub>＝0.12×30/25＝0.144 M（原書列值，按 0.12 M 的兩位有效數字可寫約 0.14 M）。</p>
+<h2 class="section sec-practice" id="s3">單元練習</h2>
+<div id="src-G-q1"></div>
+<article class="q q-pr" id="q156">
+<header class="qh"><span class="qn">單元練習 1</span><span class="qtag">操作誤差・PDF p.116</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下面是關於酸鹼中和滴定的問題：以標準 NaOH(aq) 滴定未知濃度的 HCl(aq)，其實驗操作步驟如下：（甲）以燒杯量取未知濃度的 HCl(aq) 25.0 mL；（乙）放入錐形瓶中，此瓶須事先用蒸餾水洗淨；（丙）並經該待測溶液潤洗過；（丁）加入幾滴酚酞作指示劑；（戊）另取一支玻璃栓開關的滴定管，用蒸餾水洗淨；（己）直接注入標準 NaOH(aq)，進行滴定；（庚）發現溶液由淡紅色變為無色；（辛）並持續約 30 秒不褪色即停止滴定，記下數據。其中幾項錯誤？</p>
+<ul>
+<li>(A) 3　(B) 4　(C) 5　(D) 6。</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>依器材分類 C（5 項）；若容許短時間用玻璃栓滴定管，B（4 項）</div>
+<div class="exp"><b class="exp-h">解</b><ul>
+<li>甲錯。25.0 mL 應用移液管精量。</li>
+<li>乙對。蒸餾水洗瓶後的少量殘水只增加體積，不增加 HCl。</li>
+<li>丙錯。待測液潤洗後黏在瓶壁的酸會多耗 NaOH。</li>
+<li>丁對。數滴酚酞可辨終點。</li>
+<li>戊依判準。按課本「玻璃栓供酸液、橡皮接頭供鹼液」的器材分類判錯。若照 p115 的「不可長久儲存」，短時間使用玻璃栓未必有問題。</li>
+<li>己錯。應先用標準 NaOH 潤洗滴定管並排泡。</li>
+<li>庚錯。用鹼滴酸時為無色轉淡粉紅。</li>
+<li>辛對。修正庚的顏色後，以淡粉紅約 30 秒不褪作為判據。<br />
+因此 (A) 3 項少算；(B) 適用短用判準；(C) 適用器材分類判準；(D) 6 項多算。</li>
+</ul></div>
+</details>
+</article>
+<div id="src-G-q2"></div>
+<article class="q q-pr" id="q157">
+<header class="qh"><span class="qn">單元練習 2</span><span class="qtag">標定與測定・PDF p.116–117</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>小明在實驗室中作酸鹼滴定的實驗，其步驟如下：</p>
+<p>【步驟一】標定 NaOH(aq)：<br />
+① 精稱 0.408 g KHP，倒入錐形瓶中，加入蒸餾水 25 mL 使 KHP 溶解，加入 2～3 滴酚酞當指示劑。<br />
+② 以裝有 NaOH(aq) 的滴定管與 KHP 進行滴定，直到滴定終點。</p>
+<p>【步驟二】滴定 HCl：<br />
+以滴定管取出未知濃度的 HCl(aq) 25.0 mL 裝入錐形瓶中，再以已標定的 NaOH 滴定。試回答下列問題：</p>
+<p>(1) 在此實驗中，被滴定液最適合裝在哪一種容器中？</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF117_%E5%99%A8%E6%9D%90%E9%81%B8%E9%A0%85.png" alt="（A）～（D）器材選項" /></p>
+<p>(2) 若實驗結果如下表：（式量：KHP＝204）</p>
+<p>① 標定 NaOH</p>
+<table>
+<thead>
+<tr>
+<th>KHP 之質量（g）</th>
+<th>NaOH(aq) 消耗總體積（mL）</th>
+<th>NaOH(aq) 濃度（M）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.408</td>
+<td>10</td>
+<td>x</td>
+</tr>
+</tbody>
+</table>
+<p>② 滴定 HCl</p>
+<table>
+<thead>
+<tr>
+<th>未知濃度 HCl(aq) 體積（mL）</th>
+<th>NaOH(aq) 消耗總體積（mL）</th>
+<th>HCl(aq) 濃度（M）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>12.5</td>
+<td>y</td>
+</tr>
+</tbody>
+</table>
+<p>請問 x＝？M；y＝？M。</p>
+<p>(3) 上述【步驟二】中，達滴定終點時之顏色變化為＿＿＿＿色 → ＿＿＿＿色。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) B　(2) x＝0.200 M，y＝0.100 M　(3) 無色 → 持續淡粉紅色（沿用酚酞）</div>
+<div class="exp"><b class="exp-h">解</b><ol>
+<li>(A) 圓身細頸容器不便直接在滴定管下搖勻；(B) 錐形瓶窄口、底部寬，可搖勻並減少濺出；(C) 燒杯廣口，搖晃較易濺出；(D) 量筒用於量體積。</li>
+<li>KHP 只有一個用來中和的酸性質子。0.408/204＝0.00200 mol，除以 0.010 L 得 x＝0.200 M。步驟二 NaOH 供 0.200×0.0125＝0.00250 mol OH⁻，除以 0.0250 L 得 y＝0.100 M。代回可各自折回 0.408 g KHP、2.50 mmol HCl。三位有效數字按教材計算值 10.0、25.0 mL 表示，原表印為整數，未明示量測精度。</li>
+<li>步驟二原文未重述指示劑。若沿用酚酞，原本酸性時無色，終點為持續淡粉紅。若未加指示劑，不能從題設判定顏色變化。</li>
+</ol></div>
+</details>
+</article>
+</div><div class="pager"><a href="ueq2-6.html">← 2-6 緩衝液</a><a href="ueq2-mix.html">綜合 素養導向與綜合試題 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>溶解平衡｜新一冊化學｜第 1 章 化學平衡</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a class="on" href="ueq1-4.html"><span>1-4</span>溶解平衡</a><ul class="subtoc"><li><a href="#s1">飽和與溶度積</a></li><li><a href="#s2">同離子效應</a></li><li><a href="#s3">沉澱與選擇性沉澱</a></li><li><a href="#s4">溶解規則、再溶解與離子分離</a></li><li><a href="#s5">單元練習</a></li></ul></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 1 章 化學平衡</div>
+<h1><span class="uid">1-4</span>溶解平衡</h1>
+<p><a href="../mindmap/chem-eq1.html">化學平衡心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 52 題</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content">
+<h2 class="section " id="s1">飽和與溶度積</h2>
+
+<aside class="box box-concept"><div class="box-h">觀念</div><p>把含有微溶鹽的懸浮液放一段時間，杯底仍有固體，上清液中的離子濃度也停止變化。此時固體仍在溶解，離子也還在回到固體，兩個速率相同。定溫時，這組平衡濃度滿足溶度積。</p></aside>
+
+<details class="formula"><summary><span class="f-eq">K<sub>sp</sub>＝[A<sup>n+</sup>]<sup>m</sup>[B<sup>m−</sup>]<sup>n</sup></span><span class="f-tag">從解離係數寫出溶度積</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>A<sub>m</sub>B<sub>n</sub>(s) ⇌ mA<sup>n+</sup>(aq)＋nB<sup>m−</sup>(aq)。純固體在平衡式中省略，每種水相離子的濃度取自己的係數次方。若是純水、離子全由該鹽提供且無顯著副反應，1 L 中溶解 S mol 鹽就會得到 mS 和 nS，故 K<sub>sp</sub>＝(mS)<sup>m</sup>(nS)<sup>n</sup>。</p></div></details>
+<table>
+<thead>
+<tr>
+<th>每 mol 固體解離所得的離子莫耳數</th>
+<th>純水中的 K<sub>sp</sub></th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1、1</td>
+<td>S<sup>2</sup></td>
+<td>AgCl</td>
+</tr>
+<tr>
+<td>2、1</td>
+<td>4S<sup>3</sup></td>
+<td>Ag<sub>2</sub>CrO<sub>4</sub></td>
+</tr>
+<tr>
+<td>1、3</td>
+<td>27S<sup>4</sup></td>
+<td>Al(OH)<sub>3</sub>（忽略副反應）</td>
+</tr>
+<tr>
+<td>3、2</td>
+<td>108S<sup>5</sup></td>
+<td>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>（忽略副反應）</td>
+</tr>
+</tbody>
+</table>
+<p>同型鹽可直接用 K<sub>sp</sub> 比純水中的莫耳溶解度。不同型先求 S，例如 K<sub>sp</sub>(BaCrO<sub>4</sub>)＝2.4×10<sup>−10</sup> 得 S＝1.55×10<sup>−5</sup> M，K<sub>sp</sub>(Ag<sub>2</sub>CrO<sub>4</sub>)＝9×10<sup>−12</sup> 得 S＝1.31×10<sup>−4</sup> M。K<sub>sp</sub> 較小的鉻酸銀反而有較大的 S。若以 g/L 給溶解度，先除以式量（g/mol）。</p>
+<p>先遮住例題答案，練習把「固體溶掉多少」和「每種離子增加多少」分開寫。</p>
+<article class="q q-ex" id="q118"><span id="src-D-ex1"></span>
+<header class="qh"><span class="qn">例題 1</span><span class="qtag">PDF 38 頁 · 由溶解度 S 求 Ksp</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在某溫度時，氟化鍶（SrF₂）的溶解度為 1.26×10⁻¹ 克／升，則氟化鍶在該溫度的溶度積為（氟化鍶式量為 126 克／莫耳）：</p>
+<p>(A) 4×10⁻⁹<br />
+(B) 4×10⁻¹²<br />
+(C) 8×10⁻⁹<br />
+(D) 2×10⁻⁶。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="exp"><b class="exp-h">解</b><p>S＝0.126/126＝1.0×10<sup>−3</sup> M。SrF<sub>2</sub> ⇌ Sr²⁺＋2F⁻，代回得 (0.001)(0.002)²＝4×10<sup>−9</sup>。 (A) 符合；(B) 少三個次方量級；(C) 多乘了 2；(D) 的量級也不符。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q119"><span id="src-D-like1"></span>
+<header class="qh"><span class="qn">類題 1</span><span class="qtag">PDF 38 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 Hg₂I₂ 的飽和溶液中 [I⁻]＝a 莫耳／公升，則其 K<sub>sp</sub>＝？</p>
+<p>(A) a³/4<br />
+(B) a³/2<br />
+(C) a⁴<br />
+(D) 4a³。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="exp"><b class="exp-h">解</b><p>Hg<sub>2</sub>I<sub>2</sub> ⇌ Hg<sub>2</sub><sup>2+</sup>＋2I⁻，故 [Hg<sub>2</sub><sup>2+</sup>]＝a/2。代回 (a/2)a²＝a³/2。(A) 少一半；(B) 正確；(C) 多一個濃度因子；(D) 未用已知的碘離子濃度正確換回亞汞濃度。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q120"><span id="src-D-ex2"></span>
+<header class="qh"><span class="qn">例題 2</span><span class="qtag">PDF 39 頁 · 由 Ksp 求溶解度 s</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>Hg₂Cl₂ 的溶度積常數（K<sub>sp</sub>）為 3.2×10⁻¹⁷。試計算：（Hg＝201）</p>
+<p>(1) Hg₂Cl₂ 的溶解度？<br />
+(2) 250 mL 的 Hg₂Cl₂ 飽和溶液中所含亞汞離子的量（以克為單位）。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 2.0×10<sup>−6</sup> M　(2) 2.01×10<sup>−4</sup> g</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) K<sub>sp</sub>＝S(2S)²＝4S³，S＝2.0×10<sup>−6</sup> M。回代 4(2.0×10<sup>−6</sup>)³＝3.2×10<sup>−17</sup>。<br />
+(2) Hg<sub>2</sub><sup>2+</sup> 有 0.250×2.0×10<sup>−6</sup>＝5.0×10<sup>−7</sup> mol。亞汞離子含兩個 Hg，質量為 5.0×10<sup>−7</sup>×402＝2.01×10<sup>−4</sup> g。用質量除以 402 g/mol 和 0.250 L，可還原 [Hg<sub>2</sub><sup>2+</sup>]＝S。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q121"><span id="src-D-like2"></span>
+<header class="qh"><span class="qn">類題 2</span><span class="qtag">PDF 39 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>欲溶解等莫耳數的下列鹽類，何者所需水量<u>最少</u>？</p>
+<p>(A) NiCO₃（K<sub>sp</sub>＝1×10⁻⁷）<br />
+(B) MgF₂（K<sub>sp</sub>＝7×10⁻⁹）<br />
+(C) Ag₃AsO₄（K<sub>sp</sub>＝1×10⁻²²）<br />
+(D) Pb₃(PO₄)₂（K<sub>sp</sub>＝8×10⁻⁴³）。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="exp"><b class="exp-h">解</b><p>等莫耳數時 V＝n/S，找 S 最大者。(A) NiCO<sub>3</sub>：S²＝10<sup>−7</sup>，S≈3.16×10<sup>−4</sup> M；(B) MgF<sub>2</sub>：4S³＝7×10<sup>−9</sup>，S≈1.21×10<sup>−3</sup> M，最大；(C) Ag<sub>3</sub>AsO<sub>4</sub>：27S⁴＝10<sup>−22</sup>，S≈1.39×10<sup>−6</sup> M；(D) Pb<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>：108S⁵＝8×10<sup>−43</sup>，S≈1.49×10<sup>−9</sup> M。四個 S 代回左式，各還原題給 K<sub>sp</sub>（末位有四捨五入）。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s2">同離子效應</h2>
+<p>把 AgCl 放進 NaCl 溶液，Cl⁻ 一開始就已存在。飽和時測得的 Cl⁻，是原來的背景濃度加上 AgCl 溶解所供給的部分；Ag⁺ 則只由 AgCl 提供。在 0.10 M NaCl 中，若 K<sub>sp</sub>＝10<sup>−10</sup>，精確式是 S(0.10＋S)＝10<sup>−10</sup>，得 S≈10<sup>−9</sup> M。回代後 S 遠小於 0.10 M，所以近似成立。在純水中則是 S²＝10<sup>−10</sup>，S＝10<sup>−5</sup> M。</p>
+<aside class="box box-warn"><div class="box-h">注意</div><p>有兩種固體共用同一離子時，全杯只有一個該離子的自由濃度。若純水中兩種 M(OH)<sub>2</sub> 都有固體剩下，令 h＝[OH⁻]，則兩種金屬離子分別為 K<sub>1</sub>/h²、K<sub>2</sub>/h²。忽略水自解離後，電荷平衡給 h＝2(K<sub>1</sub>/h²＋K<sub>2</sub>/h²)。若其中一種固體已耗盡，就改用它的總量守恆。</p></aside>
+<p>先遮住答案，把例題 3 的三個溶液各寫一條方程式，再決定哪些相加項可以忽略。</p>
+<article class="q q-ex" id="q122"><span id="src-D-ex3"></span>
+<header class="qh"><span class="qn">例題 3</span><span class="qtag">PDF 40 頁 · 同離子效應</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知氟化鈣（CaF₂）之 K<sub>sp</sub>＝3.2×10⁻¹¹，試求出：</p>
+<p>(1) 氟化鈣在水中的溶解度？<br />
+(2) 氟化鈣在 2 M 氯化鈣（CaCl₂）水溶液中的溶解度？<br />
+(3) 氟化鈣在 2 M 氟化鈉（NaF）水溶液中的溶解度？<br />
+(4) 比較 (2)、(3)，何者對氟化鈣溶解度的影響程度較大（即同離子效應較顯著）？</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 2.0×10<sup>−4</sup> M　(2) 2.0×10<sup>−6</sup> M　(3) 8.0×10<sup>−12</sup> M　(4) NaF</div>
+<div class="exp"><b class="exp-h">解</b><p>CaF<sub>2</sub> ⇌ Ca²⁺＋2F⁻。<br />
+(1) 純水 4S³＝3.2×10<sup>−11</sup>，代回 4(2×10<sup>−4</sup>)³ 即題值。<br />
+(2) CaCl<sub>2</sub> 中 (2＋S)(2S)²＝3.2×10<sup>−11</sup>，近似 8S²，得 S≈2.0×10<sup>−6</sup> M。代回精確式得 3.2000032×10<sup>−11</sup>。<br />
+(3) NaF 中 S(2＋2S)²＝3.2×10<sup>−11</sup>，近似 4S，得 S≈8.0×10<sup>−12</sup> M。代回精確式約 3.20×10<sup>−11</sup>。<br />
+(4) 兩杯背景離子均為 2 M，F⁻ 在溶度積式中取平方；本題 NaF 中的 S 最小。計算採題目的濃度模型。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q123"><span id="src-D-like3"></span>
+<header class="qh"><span class="qn">類題 3</span><span class="qtag">PDF 40 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在常溫下，Hg₂Cl₂ 溶於 0.10 M NaCl 中溶解度為 3.2×10⁻¹⁵ M，試求：</p>
+<p>(1) Hg₂Cl₂ 在常溫時的溶度積（K<sub>sp</sub>）為何？<br />
+(2) 在常溫下，將 Hg₂Cl₂ 置入純水中並達飽和，水溶液中 [Cl⁻] 為若干 M？</p>
+<p>(A) 2.6×10⁻⁶ M<br />
+(B) 4×10⁻⁵ M<br />
+(C) 3.2×10⁻⁶ M<br />
+(D) 4×10⁻⁶ M。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 3.2×10<sup>−17</sup>　(2) (D)</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) Hg<sub>2</sub>Cl<sub>2</sub> ⇌ Hg<sub>2</sub><sup>2+</sup>＋2Cl⁻。代入 S＝3.2×10<sup>−15</sup> M 得 S(0.10＋2S)²≈3.2×10<sup>−17</sup>，2S 相較於 0.10 M 可忽略。<br />
+(2) 純水中 [Cl⁻]＝2[Hg<sub>2</sub><sup>2+</sup>]。設 [Cl⁻]＝c，c³/2＝3.2×10<sup>−17</sup>，所以 c＝4.0×10<sup>−6</sup> M。(A)、(B)、(C) 分別代入得到約 8.8×10<sup>−18</sup>、3.2×10<sup>−14</sup>、1.6×10<sup>−17</sup>；(D) 代回得 3.2×10<sup>−17</sup>。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q124"><span id="src-D-ex4"></span>
+<header class="qh"><span class="qn">例題 4</span><span class="qtag">PDF 40 頁 · 同離子效應</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 t℃ 時，Mn(OH)₂ 之 K<sub>sp</sub>＝1.0×10⁻¹³，Mg(OH)₂ 之 K<sub>sp</sub>＝3.9×10⁻¹²，若溫度保持 t℃ 時，將 Mn(OH)₂ 及 Mg(OH)₂ 同時置入一杯純水中而形成飽和溶液中，則此飽和溶液中之 [OH⁻]＝？</p>
+<p>(A) 1.0×10⁻⁴ M<br />
+(B) 2.0×10⁻⁴ M<br />
+(C) 1.2×10⁻⁶ M<br />
+(D) 2.4×10⁻⁶ M。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="exp"><b class="exp-h">解</b><p>兩固相共用 h＝[OH⁻]。忽略水自解離，h＝2[Mn²⁺]＋2[Mg²⁺]＝2(1.0×10<sup>−13</sup>＋3.9×10<sup>−12</sup>)/h²。得 h³＝8.0×10<sup>−12</sup>。(A) 的立方為 10<sup>−12</sup>；(B) 的立方符合；(C)、(D) 的立方分別約 1.7×10<sup>−18</sup>、1.4×10<sup>−17</sup>。代回 h＝2.0×10<sup>−4</sup> M，兩金屬離子分別為 2.5×10<sup>−6</sup>、9.75×10<sup>−5</sup> M，電荷也平衡。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s3">沉澱與選擇性沉澱</h2>
+<p>混合兩杯澄清溶液後若出現混濁，可先用混合瞬間的離子濃度判斷。每種離子先把投料莫耳數相加，再除以總體積。把這些濃度填進溶度積式就得到 Q<sub>sp</sub>。</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF41_AgCl%E9%9B%A2%E5%AD%90%E7%A9%8D.png" alt="AgCl 離子積判定圖" /></p>
+<p>圖的橫軸是 [Cl⁻]、縱軸是 [Ag⁺]。曲線上兩者乘積等於 K<sub>sp</sub>，恰飽和；同一 [Cl⁻] 下，曲線上方 Q<sub>sp</sub>＞K<sub>sp</sub>，會有沉澱；曲線下方 Q<sub>sp</sub>＜K<sub>sp</sub>，溶液未飽和。</p>
+<aside class="box box-sum"><div class="box-h">整理</div><p>析出後，先用反應係數找限量離子，再用物料守恆與 K<sub>sp</sub> 求殘量。逐滴加入共用試劑時，比較各鹽剛達飽和所需的<strong>自由試劑離子濃度</strong>。第二種鹽剛達飽和時，若其待沉澱離子未參與其他反應，用該離子的原莫耳數除以當時總體積。加液體積可忽略時，可直接用原濃度。第一種鹽仍有固體時，用它的 K<sub>sp</sub> 回算平衡殘量。</p></aside>
+<p>先遮答算例題 5 的混合體積，再用例題 7 練習從第二種剛析出的條件回推第一種。</p>
+<article class="q q-ex" id="q125"><span id="src-D-ex5"></span>
+<header class="qh"><span class="qn">例題 5</span><span class="qtag">PDF 41 頁 · 沉澱反應與離子積</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在某溫度，PbI₂ 之 K<sub>sp</sub> 為 2.5×10⁻⁹。在此溫度，取 1.0×10⁻³ M 之 NaI 溶液，與同體積的未知濃度之 Pb(NO₃)₂ 溶液充分混合，若欲使之生成 PbI₂ 沉澱，則此 Pb(NO₃)₂ 溶液之最低濃度應為多少？</p>
+<p>(A) 2.5×10⁻³ M<br />
+(B) 2.0×10⁻² M<br />
+(C) 5.0×10⁻² M<br />
+(D) 8.0×10⁻² M<br />
+(E) 1.0×10⁻¹ M。〔93 指考〕</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B) 為臨界濃度；實際析出需高於臨界</div>
+<div class="exp"><b class="exp-h">解</b><p>設鉛鹽原液為 C M。等體積混合後 [Pb²⁺]＝C/2、[I⁻]＝5.0×10<sup>−4</sup> M，故 Q＝1.25×10<sup>−7</sup>C。令 Q＝2.5×10<sup>−9</sup> 得 C＝2.0×10<sup>−2</sup> M。(A) Q＝3.125×10<sup>−10</sup>，未飽和；(B) Q＝K<sub>sp</sub>，為題目所求臨界；(C)、(D)、(E) 的 Q 各為 6.25×10<sup>−9</sup>、1.0×10<sup>−8</sup>、1.25×10<sup>−8</sup>，皆會析出且高於臨界。若只從選項找確實析出的最小值，則為 (C)。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q126"><span id="src-D-like4"></span>
+<header class="qh"><span class="qn">類題 4</span><span class="qtag">PDF 42 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>將 50 mL 含有 0.001 莫耳銀離子的溶液和 50 mL 的 0.1 M HCl 溶液混合後，留存於溶液中的銀離子應有多少莫耳？（氯化銀的溶度積為 1×10⁻¹⁰）</p>
+<p>(A) 2.5×10⁻⁹<br />
+(B) 2.5×10⁻¹⁰<br />
+(C) 1×10⁻³<br />
+(D) 1×10⁻¹⁰。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="exp"><b class="exp-h">解</b><p>混合瞬間 Q＝0.010×0.050＝5×10<sup>−4</sup>，形成 AgCl。Cl⁻ 起初 0.005 mol，Ag⁺ 起初 0.001 mol；Cl⁻ 比 Ag⁺ 多 0.004 mol，折合 0.040 M。設平衡 [Ag⁺]＝x，x(0.040＋x)＝10<sup>−10</sup>，故 x≈2.5×10<sup>−9</sup> M，代回成立。乘 0.100 L 得 2.5×10<sup>−10</sup> mol。(A) 是濃度數值；(B) 正確；(C) 是投料量；(D) 是 K<sub>sp</sub> 數值。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q127"><span id="src-D-ex6"></span>
+<header class="qh"><span class="qn">例題 6</span><span class="qtag">PDF 42 頁 · 單一沉澱反應</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 BaC₂O₄ 之 K<sub>sp</sub>＝2×10⁻⁸：</p>
+<p>(1) 200 mL 0.2 M 之 Na₂C₂O₄ 與 300 mL 0.1 M 之 BaCl₂ 混合，有無沉澱產生？<br />
+(2) 承(1)，達平衡時，溶液中① [Ba²⁺]＝？、② [C₂O₄²⁻]＝？<br />
+(3) 達平衡時，生成 BaC₂O₄ 若干莫耳？</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 有　(2) ① 約 1.0×10<sup>−6</sup> M　② 約 0.020 M　(3) 約 0.030 mol</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 草酸根 0.040 mol，鋇離子 0.030 mol。混後 0.500 L，Q＝0.080×0.060＝4.8×10<sup>−3</sup>＞2×10<sup>−8</sup>。<br />
+(2) 以 1∶1 扣除後，草酸根比鋇離子多 0.010 mol。設平衡 [Ba²⁺]＝x，[C<sub>2</sub>O<sub>4</sub><sup>2−</sup>]＝0.020＋x。x(0.020＋x)＝2×10<sup>−8</sup>，近似 x＝10<sup>−6</sup> M。代回約 2.0001×10<sup>−8</sup>。<br />
+(3) 沉澱量 0.030−0.500x≈0.0299995 mol。以鋇驗算，固體量和 0.500x 相加為原有 0.030 mol。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q128"><span id="src-D-ex7"></span>
+<header class="qh"><span class="qn">例題 7</span><span class="qtag">PDF 43 頁 · 選擇性沉澱</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某一溶液，每升含 0.1 莫耳 Cl⁻ 及 0.01 莫耳 CrO₄²⁻，在此溶液中逐漸加入濃 AgNO₃(aq)（體積變化不計），AgCl 之 K<sub>sp</sub>＝1.5×10⁻¹⁰，Ag₂CrO₄ 之 K<sub>sp</sub>＝2.25×10⁻¹²，試回答下列問題：</p>
+<p>(1) 何者先沉澱？<br />
+(2) 當第二種沉澱開始形成時，Cl⁻ 濃度為何？<br />
+(3) 承(2)，此時留存於溶液中之 Cl⁻ 對於原有 Cl⁻ 之百分率為何？<br />
+(4) 逐漸加入 AgNO₃ 直至溶液中 [Ag⁺]＝10⁻⁴ M 時，溶液中 [Cl⁻]：[CrO₄²⁻]＝？</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) AgCl　(2) 1.0×10<sup>−5</sup> M　(3) 0.010%　(4) 1∶150</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) AgCl 的臨界 [Ag⁺]＝1.5×10<sup>−10</sup>/0.10＝1.5×10<sup>−9</sup> M；Ag<sub>2</sub>CrO<sub>4</sub> 的臨界值為 √(2.25×10<sup>−12</sup>/0.010)＝1.5×10<sup>−5</sup> M。代回各自的初始陰離子濃度即得各鹽 K<sub>sp</sub>，AgCl 先析出。<br />
+(2) 第二鹽剛出現時 [Cl⁻]＝1.5×10<sup>−10</sup>/(1.5×10<sup>−5</sup>)＝1.0×10<sup>−5</sup> M。<br />
+(3) 體積不變，剩餘率＝(10<sup>−5</sup>/0.10)×100%＝0.010%。<br />
+(4) 兩種固體都存在，[Cl⁻]＝1.5×10<sup>−6</sup> M，[CrO<sub>4</sub><sup>2−</sup>]＝2.25×10<sup>−4</sup> M。分別乘 10<sup>−4</sup>、(10<sup>−4</sup>)²，還原兩 K<sub>sp</sub>。比值為 1∶150。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q129"><span id="src-D-like5"></span>
+<header class="qh"><span class="qn">類題 5</span><span class="qtag">PDF 43 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>CuCl 與 AgCl 的溶度積分別為 1.2×10⁻⁶ 與 1.8×10⁻¹⁰。某一溶液含 0.10 M 的 Cu⁺ 與 0.10 M 的 Ag⁺，若欲利用沉澱法使 Cu⁺ 與 Ag⁺ 離子分離，則平衡時 Cl⁻ 離子的理想濃度應為：</p>
+<p>(A) [Cl⁻]＜1.8×10⁻¹⁰<br />
+(B) 1.2×10⁻⁶＞[Cl⁻]＞1.8×10⁻¹⁰<br />
+(C) 1.2×10⁻⁵＞[Cl⁻]＞1.8×10⁻⁹<br />
+(D) [Cl⁻]＞1.2×10⁻⁵。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="exp"><b class="exp-h">解</b><p>剛開始時 [Ag⁺]、[Cu⁺] 都是 0.10 M，所以 AgCl、CuCl 的臨界 [Cl⁻] 各為 1.8×10<sup>−9</sup>、1.2×10<sup>−5</sup> M。以 0.10 M 乘各臨界值，還原各 K<sub>sp</sub>。(A) 未達 AgCl 臨界；(B) 把 K<sub>sp</sub> 值當成濃度界限；(C) 位於兩臨界之間；(D) 超過 CuCl 臨界，兩鹽皆可析出。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s4">溶解規則、再溶解與離子分離</h2>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF44_%E6%BA%B6%E8%A7%A3%E5%BA%A6%E7%95%8C%E9%99%90.png" alt="電解質溶解度界限圖" /></p>
+<p>圖用 mol/L（M）分類。10<sup>−4</sup> M 以下是難溶區，10<sup>−4</sup> 至 10<sup>−1</sup> M 之間是微溶區，10<sup>−1</sup> M 以上是可溶區。界限取自原圖。</p>
+<table>
+<thead>
+<tr>
+<th>離子類型</th>
+<th>本節用來初篩的規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 族、NH<sub>4</sub><sup>+</sup>、NO<sub>3</sub><sup>−</sup>、CH<sub>3</sub>COO<sup>−</sup> 鹽</td>
+<td>通常可溶</td>
+</tr>
+<tr>
+<td>Cl⁻、Br⁻、I⁻ 鹽</td>
+<td>通常可溶，留意 Cu⁺、Hg<sub>2</sub><sup>2+</sup>、Ag⁺、Pb²⁺、Tl⁺</td>
+</tr>
+<tr>
+<td>SO<sub>4</sub><sup>2−</sup> 鹽</td>
+<td>留意 Sr²⁺、Ba²⁺、Pb²⁺；CaSO<sub>4</sub> 微溶</td>
+</tr>
+<tr>
+<td>CrO<sub>4</sub><sup>2−</sup> 鹽</td>
+<td>留意 Ag⁺、Sr²⁺、Ba²⁺、Pb²⁺</td>
+</tr>
+<tr>
+<td>氫氧化物</td>
+<td>多數難溶；第 1 族、Sr²⁺、Ba²⁺ 是例外，Ca(OH)<sub>2</sub> 微溶；氨水以 NH<sub>3</sub> 與水的平衡供應 OH⁻</td>
+</tr>
+<tr>
+<td>硫化物</td>
+<td>多數難溶，第 1、2 族及銨鹽按本節規則列為可溶</td>
+</tr>
+<tr>
+<td>碳酸鹽、磷酸鹽、亞硫酸鹽、草酸鹽</td>
+<td>多數難溶，第 1 族與銨鹽通常可溶</td>
+</tr>
+</tbody>
+</table>
+<p>溶解表適合篩掉明顯會析出的組合；溶液的實際離子濃度、酸鹼反應、氧化還原及錯合也會影響結果。酸消耗 OH⁻，可使許多金屬氫氧化物溶解。碳酸鹽遇酸可釋出 CO<sub>2</sub>，過量 CO<sub>2</sub> 又可將 CaCO<sub>3</sub> 轉成可溶的碳酸氫鹽。</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF45_%E5%85%A9%E6%80%A7%E6%B0%AB%E6%B0%A7%E5%8C%96%E7%89%A9.png" alt="兩性氫氧化物的沉澱與溶解" /></p>
+<p>圖中從金屬離子加鹼，先到氫氧化物沉澱，再加過量強鹼可形成可溶的羥基錯離子。以 Al³⁺ 為例，Al(OH)<sub>3</sub>(s)＋OH⁻ ⇌ Al(OH)<sub>4</sub><sup>−</sup>；適量酸先使沉澱重現，再加酸則得到 Al³⁺。Zn(OH)<sub>2</sub> 也有兩性。</p>
+<details class="formula"><summary><span class="f-eq">K＝K<sub>sp</sub>/K<sub>d</sub></span><span class="f-tag">AgCl 溶於氨水</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>先寫 AgCl ⇌ Ag⁺＋Cl⁻，再把 Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup> 的解離式反向。兩式相加消去 Ag⁺，相乘的是 K<sub>sp</sub> 與 1/K<sub>d</sub>。NH<sub>3</sub> 把自由 Ag⁺ 變成錯離子，促使更多 AgCl 溶解。鹵化銀在氨水中的表現也與氨濃度有關。</p></div></details>
+<p>分離題每加一次試劑就列出「沉澱帶走什麼」與「濾液還有什麼」。先遮答走一遍例題 11，尤其留意過量鹼使兩性氫氧化物進入濾液。</p>
+<article class="q q-ex" id="q130"><span id="src-D-ex8"></span>
+<header class="qh"><span class="qn">例題 8</span><span class="qtag">PDF 44 頁 · AgCl 溶於氨水之計算</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 AgCl 之 K<sub>sp</sub>＝1.69×10⁻¹⁰，而 Ag(NH₃)₂⁺(aq) ⇌ Ag⁺(aq)＋2NH₃(aq) 之解離平衡常數 K<sub>d</sub>＝6.76×10⁻⁸，今在 1.0 M 氨水溶液中加入足量 AgCl 達平衡時，試求：</p>
+<p>(1) 寫出 AgCl 溶解於氨水之全反應式？及平衡常數？<br />
+(2) 求出 AgCl 在 1.0 M 氨水中之溶解度為若干 M？</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) AgCl(s)＋2NH<sub>3</sub>(aq) ⇌ Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>(aq)＋Cl⁻(aq)，K＝2.5×10<sup>−3</sup>　(2) 約 0.0455 M</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 加上錯離子解離的逆式，得 K＝1.69×10<sup>−10</sup>/(6.76×10<sup>−8</sup>)＝2.5×10<sup>−3</sup>。<br />
+(2) 設溶掉 S M，忽略微量自由 Ag⁺及氨的酸鹼平衡，則 [Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>]≈S、[Cl⁻]＝S、[NH<sub>3</sub>]≈1.0−2S。故 S²/(1−2S)²＝2.5×10<sup>−3</sup>。由 0＜S＜0.50，取 S/(1−2S)＝0.050，解得 S≈0.04545 M。代回 (0.04545/0.9091)²≈0.00250；自由 [Ag⁺]≈1.69×10<sup>−10</sup>/0.04545≈3.7×10<sup>−9</sup> M，遠小於 S。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q131"><span id="src-D-ex9"></span>
+<header class="qh"><span class="qn">例題 9</span><span class="qtag">PDF 45 頁 · 溶解度之規律性</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列何組水溶液中，其每一離子皆可以 0.1 M 濃度存在？（開始時各離子濃度均為 0.1 M）</p>
+<p>(A) Zn²⁺，Ag⁺，SO₄²⁻，Cl⁻，S²⁻<br />
+(B) Fe³⁺，Ca²⁺，Cl⁻，CO₃²⁻，CrO₄²⁻<br />
+(C) Ba²⁺，Pb²⁺，OH⁻，CH₃COO⁻，PO₄³⁻<br />
+(D) K⁺，Cu²⁺，SO₄²⁻，I⁻，NO₃⁻。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>依本節溶解表選 (D)；納入氧化還原時無符合選項</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) Ag⁺ 遇 Cl⁻ 生成 AgCl，Zn²⁺ 遇 S²⁻ 也可生 ZnS。(B) Ca²⁺ 遇 CO<sub>3</sub><sup>2−</sup> 生 CaCO<sub>3</sub>。(C) Pb²⁺ 遇 OH⁻ 生成 Pb(OH)<sub>2</sub>，亦可與磷酸根生成沉澱。(D) 若只配對原列離子並套溶解表，看不出沉澱；實際上 2Cu²⁺＋4I⁻ → 2CuI(s)＋I<sub>2</sub>，所以 Cu²⁺、I⁻ 也無法都維持原濃度。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q132"><span id="src-D-like6"></span>
+<header class="qh"><span class="qn">類題 6</span><span class="qtag">PDF 45 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>依據溶解度的規律性，請判斷下列各化合物，何者難溶於水中？</p>
+<p>(A) CaCO₃<br />
+(B) Cu(OH)₂<br />
+(C) Na₂S<br />
+(D) PbSO₄<br />
+(E) Fe(NO₃)₃。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)、(B)、(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) CaCO<sub>3</sub> 為難溶碳酸鹽。(B) Cu(OH)<sub>2</sub> 為難溶氫氧化物。(C) Na<sub>2</sub>S 是鈉鹽，可溶。(D) PbSO<sub>4</sub> 為難溶硫酸鹽。(E) Fe(NO<sub>3</sub>)<sub>3</sub> 是硝酸鹽，可溶。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q133"><span id="src-D-ex10"></span>
+<header class="qh"><span class="qn">例題 10</span><span class="qtag">PDF 46 頁 · 溶解度之規律性 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列何種水溶液與 BaCl₂ 可生成沉澱？</p>
+<p>(A) Na₂SO₄<br />
+(B) KNO₃<br />
+(C) AgNO₃<br />
+(D) CH₃COONa<br />
+(E) H₂SO₄。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)、(C)、(E)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) SO<sub>4</sub><sup>2−</sup>＋Ba²⁺ → BaSO<sub>4</sub>(s)。(B) K⁺、NO<sub>3</sub><sup>−</sup> 形成的鹽可溶。(C) Ag⁺＋Cl⁻ → AgCl(s)。(D) 此處醋酸鹽、鈉鹽都可溶。(E) H<sub>2</sub>SO<sub>4</sub> 提供硫酸根；Ba²⁺ 沉澱消耗硫酸根可促進 HSO<sub>4</sub><sup>−</sup> 繼續解離。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q134"><span id="src-D-like7"></span>
+<header class="qh"><span class="qn">類題 7</span><span class="qtag">PDF 46 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>將稀鹽酸及硫化氫分別加入下列四種混合離子溶液（濃度皆為 0.1 M）中，皆不〔待確認：行末疑為「生」，字形被裁切〕沉澱者應為：</p>
+<p>(A) Hg₂²⁺，Cu²⁺<br />
+(B) Ba²⁺，Ca²⁺<br />
+(C) Ag⁺，Sn⁴⁺<br />
+(D) Pb²⁺，Zn²⁺。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>按「皆不生沉澱」解讀選 (B)</div>
+<div class="exp"><b class="exp-h">解</b><p>裁切字仍待確認。(A) Hg<sub>2</sub><sup>2+</sup> 可生 Hg<sub>2</sub>Cl<sub>2</sub>、Cu²⁺ 可生 CuS。(B) Ba²⁺ 和 Ca²⁺ 的氯化物可溶，依本節規則加 H<sub>2</sub>S 也不析出其硫化物。(C) Ag⁺ 可生 AgCl，Sn⁴⁺ 可生 SnS<sub>2</sub>。(D) Pb²⁺ 可生 PbCl<sub>2</sub>，亦可生 PbS；有任一沉澱即可排除。</p></div>
+</details>
+</article>
+
+<article class="q q-ex" id="q135"><span id="src-D-ex11"></span>
+<header class="qh"><span class="qn">例題 11</span><span class="qtag">PDF 46 頁 · 離子之分離</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某一溶液含有 Na⁺、Ag⁺、Cu²⁺、Ba²⁺、Al³⁺ 五種離子，進行下列檢驗，試寫出沉澱物化學式。</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF46_%E4%BE%8B%E9%A1%8C11%E9%9B%A2%E5%AD%90%E4%B9%8B%E5%88%86%E9%9B%A2.png" alt="離子之分離流程" /></p>
+<p>溶液 —HCl→ 沉澱 A、濾液。<br />
+濾液 —過量 NaOH→ 沉澱 B、濾液。<br />
+濾液 —HNO₃→ 沉澱 C、濾液。<br />
+濾液 —H₂SO₄→ 沉澱 D、濾液。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A＝AgCl　B＝Cu(OH)<sub>2</sub>　C＝Al(OH)<sub>3</sub>　D＝BaSO<sub>4</sub></div>
+<div class="exp"><b class="exp-h">解</b><p>HCl 先移除 Ag⁺。加過量 NaOH，Cu²⁺ 以 Cu(OH)<sub>2</sub> 離開，Al 以 Al(OH)<sub>4</sub><sup>−</sup> 留在濾液，Ba²⁺、Na⁺ 也留在濾液。HNO<sub>3</sub> 加至適合的酸鹼範圍，Al(OH)<sub>4</sub><sup>−</sup>＋H⁺ → Al(OH)<sub>3</sub>(s)＋H<sub>2</sub>O；酸太多會讓沉澱再溶解。濾掉 Al(OH)<sub>3</sub> 後，H<sub>2</sub>SO<sub>4</sub> 使 Ba²⁺ 成為 BaSO<sub>4</sub>，Na⁺ 留在最後的濾液。</p></div>
+</details>
+</article>
+
+<article class="q q-sim" id="q136"><span id="src-D-like8"></span>
+<header class="qh"><span class="qn">類題 8</span><span class="qtag">PDF 46 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>含有 Ba²⁺、K⁺、Cu²⁺、Mg²⁺、Ag⁺ 離子的水溶液，依下列步驟操作：</p>
+<p>① 加入稀鹽酸溶液可產生沉澱 A。<br />
+② 過濾後，在濾液中通入硫化氫可產生沉澱 B。<br />
+③ 過濾後，加熱濾液逐出硫化氫，加入過量的氨水，產生沉澱物 C。<br />
+④ 過濾後，在濾液中加入碳酸鈉溶液產生沉澱物 D。</p>
+<p>試寫出沉澱物 A、B、C、D 的化學式。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>A＝AgCl　B＝CuS　C＝Mg(OH)<sub>2</sub>　D＝BaCO<sub>3</sub></div>
+<div class="exp"><b class="exp-h">解</b><p>HCl 使 Ag⁺ 成 AgCl，濾液剩 Ba²⁺、K⁺、Cu²⁺、Mg²⁺。酸性下通 H<sub>2</sub>S，CuS 足夠難溶而析出。逐出剩餘 H<sub>2</sub>S 後，氨水提供 OH⁻，使 Mg²⁺ 形成 Mg(OH)<sub>2</sub>，Ba²⁺ 和 K⁺ 留在濾液。最後加入 CO<sub>3</sub><sup>2−</sup> 析出 BaCO<sub>3</sub>，K⁺ 留在溶液中。</p></div>
+</details>
+</article>
+
+<h2 class="section sec-practice" id="s5">單元練習</h2>
+<h3>溶度積與溶解度</h3>
+<article class="q q-pr" id="q137"><span id="src-D-q1"></span>
+<header class="qh"><span class="qn">練習 1</span><span class="qtag">PDF 47 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>用 100 mL 的蒸餾水沖洗 3.30 克的鉻酸銀，問可能損失的最大百分率為何？（Ag₂CrO₄ 的式量＝332，K<sub>sp</sub>＝4.0×10⁻¹²）<br />
+(A) 0.10%<br />
+(B) 0.33%<br />
+(C) 1.0%<br />
+(D) 3.3%。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="exp"><b class="exp-h">解</b><p>4S³＝4.0×10<sup>−12</sup>，得 S＝1.0×10<sup>−4</sup> M，代回成立。0.100 L 最多帶走 1.0×10<sup>−5</sup> mol＝0.00332 g，除以 3.30 g 得 0.101%。(A) 符合；(B)、(C)、(D) 均高估可溶量。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q138"><span id="src-D-q2"></span>
+<header class="qh"><span class="qn">練習 2</span><span class="qtag">PDF 47 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列各鹽類在水中溶解度均為 s 莫耳/升，則下列何種鹽之 K<sub>sp</sub>＝s³？<br />
+(A) Hg₂Cl₂<br />
+(B) AgBr<br />
+(C) Al(OH)₃<br />
+(D) MgNH₄PO₄。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) Hg<sub>2</sub>Cl<sub>2</sub> 為 S(2S)²＝4S³。(B) AgBr 為 S²。(C) Al(OH)<sub>3</sub> 為 S(3S)³＝27S⁴。(D) MgNH<sub>4</sub>PO<sub>4</sub> 三種離子在題設模型中各為 S，乘積為 S³。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q139"><span id="src-D-q3"></span>
+<header class="qh"><span class="qn">練習 3</span><span class="qtag">PDF 47 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若自固體溶於純水中以達平衡，則下列溶度積之表示法何者「錯誤」？<br />
+(A) CH₃COOAg 之 K<sub>sp</sub>＝[Ag⁺]²<br />
+(B) Mg(OH)₂ 之 K<sub>sp</sub>＝½[OH⁻]³<br />
+(C) MgNH₄PO₄ 之 K<sub>sp</sub>＝[Mg²⁺]³<br />
+(D) Hg₂Cl₂ 之 K<sub>sp</sub>＝[Cl⁻]⁴。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D) 錯誤</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) [CH<sub>3</sub>COO⁻]＝[Ag⁺]。(B) [Mg²⁺]＝[OH⁻]/2，代回得 [OH⁻]³/2。(C) 依題目只考解離比例，三種離子濃度相等。(D) [Hg<sub>2</sub><sup>2+</sup>]＝[Cl⁻]/2，故應為 [Cl⁻]³/2。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q140"><span id="src-D-q4"></span>
+<header class="qh"><span class="qn">練習 4</span><span class="qtag">PDF 47 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>AX、BX₂、CX₃ 三種鹽類之溶度積分別為 1.0×10⁻¹⁰、1.0×10⁻¹⁵、6.0×10⁻²¹，其飽和溶中所含 X⁻ 離子濃度分別為 a、b、c，下列大小比較何者正確？<br />
+(A) a＞b＞c<br />
+(B) b＞c＞a<br />
+(C) c＞b＞a<br />
+(D) a＞c＞b。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="exp"><b class="exp-h">解</b><p>以各鹽的 [X⁻] 表示，a²＝1.0×10<sup>−10</sup>，b³/2＝1.0×10<sup>−15</sup>，c⁴/3＝6.0×10<sup>−21</sup>。得 a＝1.00×10<sup>−5</sup>、b≈1.26×10<sup>−5</sup>、c≈1.16×10<sup>−5</sup> M。代回三式可得題給 K<sub>sp</sub>（末位有四捨五入）。(A)、(D) 都把 a 當最大；(C) 把 c 排在 b 前；(B) 正確。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q141"><span id="src-D-q5"></span>
+<header class="qh"><span class="qn">練習 5</span><span class="qtag">PDF 47 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若下列三種化合物具有相同 K<sub>sp</sub>，四種化合物的解離式如下：<br />
+AB(s) → A⁺(aq)＋B⁻(aq)<br />
+A₂B(s) → 2A⁺(aq)＋B²⁻(aq)<br />
+AB₃(s) → A³⁺(aq)＋3B⁻(aq)<br />
+欲將相同莫耳數的這四種化合物完全溶解，何者需要最多的水？</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>按列出的三式，常見微小 K<sub>sp</sub> 時為 AB；完整條件見詳解</div>
+<div class="exp"><b class="exp-h">解</b><p>原文有「三種」及「四種」，實列三式，第四式待確認。令共同的 K<sub>sp</sub> 為 K，三式依序給 S＝√K、∛(K/4)、⁴√(K/27)，代回 S²、4S³、27S⁴ 都得 K。同莫耳數要用最多水者，就是 S 最小者。以 M 的濃度數值比較，AB 與 AB<sub>3</sub> 在 K＝1/27 時同為最小（兩者皆為 1/√27 M，A<sub>2</sub>B 約 0.210 M）。K＜1/27 時 AB 最小：√K 小於另外兩式（與 A<sub>2</sub>B 相等的點在 K＝1/16）。K＞1/27 時 AB<sub>3</sub> 最小：它與 A<sub>2</sub>B 的交點在 K＝256/19683，低於 1/27。題目未給 K 的範圍。</p></div>
+</details>
+</article>
+<h3>溶度積與同離子效應</h3>
+<article class="q q-pr" id="q142"><span id="src-D-q6"></span>
+<header class="qh"><span class="qn">練習 6</span><span class="qtag">PDF 47 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 SrF₂(s) 在 0.1 M KF 中溶解度為 4×10⁻¹⁰ M，求 SrF₂(s) 在純水中的溶解度約為多少 M？<br />
+(A) 10⁻⁴<br />
+(B) 2×10⁻⁴<br />
+(C) 4×10⁻⁴<br />
+(D) 8×10⁻⁶。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="exp"><b class="exp-h">解</b><p>在 KF 中 K<sub>sp</sub>＝(4×10<sup>−10</sup>)(0.10＋8×10<sup>−10</sup>)²≈4×10<sup>−12</sup>。純水 4S³＝4×10<sup>−12</sup>，得 S＝10<sup>−4</sup> M，代回符合。(B)、(C) 分別給 8 倍、64 倍的 K<sub>sp</sub>；(D) 的 S 小於正確值，代回低於 K<sub>sp</sub>。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q143"><span id="src-D-q7"></span>
+<header class="qh"><span class="qn">練習 7</span><span class="qtag">PDF 47 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 AgCl 之 K<sub>sp</sub> 為 3.2×10⁻¹⁰，則在 2 升的 0.01 M 的 KCl(aq) 中，可溶解 AgCl 若干莫耳？<br />
+(A) 6.4×10⁻⁸<br />
+(B) 3.2×10⁻¹⁰<br />
+(C) 6.4×10⁻¹⁰<br />
+(D) 3.2×10⁻⁸。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="exp"><b class="exp-h">解</b><p>S(0.010＋S)＝3.2×10<sup>−10</sup>，S≈3.2×10<sup>−8</sup> M，代回約 3.20001×10<sup>−10</sup>。乘以 2 L 得 6.4×10<sup>−8</sup> mol。(A) 正確；(B) 是 K<sub>sp</sub> 數值；(C) 用 K<sub>sp</sub> 乘體積，漏除背景濃度；(D) 是 S 的數值。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q144"><span id="src-D-q8"></span>
+<header class="qh"><span class="qn">練習 8</span><span class="qtag">PDF 47 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>室溫時，鉻酸銀（Ag₂CrO₄）之 K<sub>sp</sub>＝1.2×10⁻¹²，將 Ag₂CrO₄ 固體加入下列溶液中（甲）0.1 M AgNO₃、（乙）純水、（丙）0.1 M K₂CrO₄，則溶解度大小的比較，哪些正確？<br />
+(A) 甲＞乙<br />
+(B) 乙＞丙<br />
+(C) 甲＞丙<br />
+(D) 丙＞乙<br />
+(E) 丙＞甲。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)、(E)</div>
+<div class="exp"><b class="exp-h">解</b><p>甲：(0.10＋2S)²S＝1.2×10<sup>−12</sup>，S≈1.2×10<sup>−10</sup> M；乙：4S³＝1.2×10<sup>−12</sup>，S≈6.69×10<sup>−5</sup> M；丙：4S²(0.10＋S)＝1.2×10<sup>−12</sup>，S≈1.73×10<sup>−6</sup> M。各值代回約得 1.2×10<sup>−12</sup>。次序乙＞丙＞甲，(A) 甲小於乙、(B) 正確、(C) 甲小於丙、(D) 丙小於乙、(E) 正確。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q145"><span id="src-D-q9"></span>
+<header class="qh"><span class="qn">練習 9</span><span class="qtag">PDF 47 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 25°C 時，設 Mg(OH)₂ 之 K<sub>sp</sub> 值為 K₁，Ca(OH)₂ 之 K<sub>sp</sub> 值為 K₂，今同時將上述兩種氫氧化物溶於水而達成飽和時，溶液中 [OH⁻]？<br />
+(A) √((K₁＋K₂)/2)<br />
+(B) ∛((K₁＋K₂)/4)<br />
+(C) ∛((K₁＋K₂)/2)<br />
+(D) ∛(2(K₁＋K₂))。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>設 h＝[OH⁻]，兩固體都在時 [Mg²⁺]＝K<sub>1</sub>/h²、[Ca²⁺]＝K<sub>2</sub>/h²。忽略水自解離，h＝2(K<sub>1</sub>＋K<sub>2</sub>)/h²，故 h³＝2(K<sub>1</sub>＋K<sub>2</sub>)。(A) 誤用平方根；(B)、(C) 立方後係數應是 2；(D) 代回恰滿足電荷平衡。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q146"><span id="src-D-q10"></span>
+<header class="qh"><span class="qn">練習 10</span><span class="qtag">PDF 47 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 25°C 時，草酸鋇微溶於水，其反應式及其溶度積常數 K<sub>sp</sub> 如下：<br />
+BaC₂O₄(s) ⇌ Ba²⁺(aq)＋C₂O₄²⁻(aq)　K<sub>sp</sub>＝1.0×10⁻⁶<br />
+試問在飽和草酸鋇溶液中，加入下列哪些物質，可能增加草酸鋇在該溶液中的溶解度？<br />
+（CaC₂O₄ 的 K<sub>sp</sub>＝1.0×10⁻⁹）<br />
+(A) H₂O<br />
+(B) Ba²⁺<br />
+(C) C₂O₄²⁻<br />
+(D) H⁺<br />
+(E) Ca²⁺。〔101 指考〕</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)、(E)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 加水可讓飽和液暫時變稀，若仍有固體會多溶一些莫耳，再飽和時純水中的莫耳溶解度仍相同。(B) Ba²⁺、(C) C<sub>2</sub>O<sub>4</sub><sup>2−</sup> 都是同離子，抑制溶解。(D) H⁺ 將草酸根質子化，降低自由草酸根。(E) Ca²⁺ 達到沉澱條件可用 CaC<sub>2</sub>O<sub>4</sub>(s) 移去草酸根，使更多 BaC<sub>2</sub>O<sub>4</sub> 溶解。在原飽和液 [C<sub>2</sub>O<sub>4</sub><sup>2−</sup>]≈10<sup>−3</sup> M 時，[Ca²⁺] 高於約 10<sup>−6</sup> M 就可析出 CaC<sub>2</sub>O<sub>4</sub>。</p></div>
+</details>
+</article>
+<h3>單一沉澱</h3>
+<article class="q q-pr" id="q147"><span id="src-D-q11"></span>
+<header class="qh"><span class="qn">練習 11</span><span class="qtag">PDF 48 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>室溫下，下列各化合物之溶度積分別為：</p>
+<table>
+<thead>
+<tr>
+<th>化合物</th>
+<th>Hg₂Br₂</th>
+<th>Hg₂I₂</th>
+<th>Hg₂C₂O₄</th>
+<th>Hg₂SO₄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K<sub>sp</sub></td>
+<td>5.8×10⁻²³</td>
+<td>4.5×10⁻²⁹</td>
+<td>2.0×10⁻¹³</td>
+<td>6.8×10⁻⁷</td>
+</tr>
+</tbody>
+</table>
+<p>以同體積的 0.1 M 之下列陰離子來回收廢水中的之亞汞離子，何者最有效？<br />
+(A) Br⁻<br />
+(B) I⁻<br />
+(C) C₂O₄²⁻<br />
+(D) SO₄²⁻。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B)</div>
+<div class="exp"><b class="exp-h">解</b><p>同體積、同濃度投料，且沉澱劑有餘量時，以平衡剩下的亞汞濃度比較。以相同自由陰離子濃度 0.050 M 示範代回：(A) [Hg<sub>2</sub><sup>2+</sup>]＝5.8×10<sup>−23</sup>/0.050²＝2.32×10<sup>−20</sup> M；(B) 4.5×10<sup>−29</sup>/0.050²＝1.8×10<sup>−26</sup> M，最小；(C) 2.0×10<sup>−13</sup>/0.050＝4.0×10<sup>−12</sup> M；(D) 6.8×10<sup>−7</sup>/0.050＝1.36×10<sup>−5</sup> M。實際殘量須用剩餘自由陰離子計算。若廢水濃度高到試劑不足，1∶1 的沉澱可有較大的化學計量回收上限，本題未給廢水濃度。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q148"><span id="src-D-q12"></span>
+<header class="qh"><span class="qn">練習 12</span><span class="qtag">PDF 48 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 0.25 M 的 Pb(NO₃)₂(aq) 200 mL 和 0.5 M 的 KI(aq) 300 mL 混合後 [Pb²⁺]＝7×10⁻⁷ M，則 PbI₂ 的 K<sub>sp</sub> 為何？<br />
+(A) 1.37×10⁻¹⁸<br />
+(B) 4.9×10⁻¹³<br />
+(C) 2.1×10⁻⁷<br />
+(D) 7×10⁻⁹<br />
+(E) 7×10⁻⁷。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>鉛投料 0.050 mol，碘投料 0.150 mol，混合後為 0.500 L。鉛剩 3.5×10<sup>−7</sup> mol，消耗的 I⁻ 為 2(0.050−3.5×10<sup>−7</sup>) mol，故 [I⁻]＝0.1000014 M。代回 K<sub>sp</sub>＝(7×10<sup>−7</sup>)(0.1000014)²≈7×10<sup>−9</sup>。(A)、(B) 過小，(C) 過大，(E) 只抄了平衡鉛濃度，(D) 符合。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q149"><span id="src-D-q13"></span>
+<header class="qh"><span class="qn">練習 13</span><span class="qtag">PDF 48 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列何種條件改變時，會影響氯化鉛在水中的溶解度？<br />
+(A) 溫度<br />
+(B) 添加之溶劑種類<br />
+(C) 溶液中加入的氯化銨量<br />
+(D) 溶液的 pH 值<br />
+(E) 容器大小。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>依單純溶度積模型選 (A)、(B)、(C)；另見 pH 條件</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 改溫度可改變 K<sub>sp</sub>。(B) 溶劑組成會改變溶解度。(C) NH<sub>4</sub>Cl 提供同離子 Cl⁻。(D) 在本節只考 PbCl<sub>2</sub> 解離、忽略鉛離子副反應時，H⁺ 不會明顯消耗 Cl⁻；若 pH 高到 Pb(OH)<sub>2</sub> 析出或有羥基錯合，pH 也會改變鉛物種，需另列平衡。(E) 容器大小本身不改變定溫飽和濃度。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q150"><span id="src-D-q14"></span>
+<header class="qh"><span class="qn">練習 14</span><span class="qtag">PDF 48 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>PbCl₂ 之 K<sub>sp</sub>＝1.62×10⁻⁵，若將 Cl⁻ 逐漸加入 0.20 M Pb²⁺ 之溶液中（體積變化不計），求：<br />
+(1) 當溶液中 [Cl⁻]＝5×10⁻³ M 時，是否產生沉澱？<br />
+(2) 當溶液中 [Cl⁻] 為若干時，開始形成沉澱？<br />
+(3) 當溶液中 [Cl⁻]＝2.0×10⁻² M 時，殘留的 Pb²⁺ 百分率若干？</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 不會　(2) 9.0×10<sup>−3</sup> M　(3) 約 20.3%</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 混合體積不變，Q＝0.20(0.005)²＝5.0×10<sup>−6</sup>＜K<sub>sp</sub>。(2) 臨界 [Cl⁻]＝√(1.62×10<sup>−5</sup>/0.20)＝0.0090 M，乘回 0.20(0.0090)² 即 K<sub>sp</sub>。(3) 平衡 [Pb²⁺]＝1.62×10<sup>−5</sup>/0.020²＝0.0405 M，代回符合。0.0405/0.20＝0.2025。</p></div>
+</details>
+</article>
+<h3>選擇性沉澱</h3>
+<article class="q q-pr" id="q151"><span id="src-D-q15"></span>
+<header class="qh"><span class="qn">練習 15</span><span class="qtag">PDF 48 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 CaSO₄ 之 K<sub>sp</sub>＝2.0×10⁻⁵，SrSO₄ 之 K<sub>sp</sub>＝7.5×10⁻⁷，今在一溶有相同濃〔待確認：行末疑為「度」，字形被裁切〕（0.02 M）的 Ca²⁺ 及 Sr²⁺ 的溶液中分別加入等體積而濃度不同的下列各 Na₂SO₄ 水〔待確認：行末疑為「溶」，字形被裁切〕液，何者可使溶液中 Sr²⁺ 發生沉澱，而 Ca²⁺ 不發生沉澱？<br />
+(A) 3×10⁻³ M<br />
+(B) 2×10⁻⁵ M<br />
+(C) 1×10⁻¹ M<br />
+(D) 5×10⁻³ M<br />
+(E) 4×10⁻⁴ M。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>混合瞬間的判據：(A)、(E)；平衡後只剩 SrSO<sub>4</sub> 固體：(A)、(D)、(E)</div>
+<div class="exp"><b class="exp-h">解</b><p>裁切字仍待確認。以下按硫酸鈉原液與樣品等體積解讀。混後兩陽離子起初各 0.010 M，若硫酸鈉原液濃度 C，則初始硫酸根為 C/2。</p>
+<ul>
+<li>混合瞬間：SrSO<sub>4</sub> 要 Q＞7.5×10<sup>−7</sup>，CaSO<sub>4</sub> 要 Q≤2.0×10<sup>−5</sup>。代入 0.010×C/2，得 1.5×10<sup>−4</sup>＜C≤4.0×10<sup>−3</sup> M。(A)、(E) 合格；(B) 太低；(C)、(D) 兩鹽初始 Q 都超過 K<sub>sp</sub>。</li>
+<li>平衡後：(A)、(E) 沉澱 SrSO<sub>4</sub> 會再降低自由硫酸根，鈣鹽仍未飽和。(B) 兩種都不沉。(C) 總硫酸根 0.050 M，兩陽離子合計最多耗去 0.020 M；即使如此自由硫酸根仍至少約 0.030 M，若沒有鈣鹽沉澱，[Ca²⁺]＝0.010 M 將使 Q 明顯超標。(D) 總硫酸根 0.0025 M，Sr²⁺ 至少剩 0.0075 M；由 Sr 鹽的 K<sub>sp</sub>，[SO<sub>4</sub><sup>2−</sup>]≤10<sup>−4</sup> M，使鈣鹽 Q≤10<sup>−6</sup>＜K<sub>sp</sub>。題幹未指定判斷時點。</li>
+</ul></div>
+</details>
+</article>
+<h3>第 16–17 題共用題幹（PDF 48 頁）</h3>
+<p>已知 AgCl 的 K<sub>sp</sub>＝1.8×10⁻¹⁰、Ag₂CrO₄ 的 K<sub>sp</sub>＝2.5×10⁻¹²、Ag₂S 的 K<sub>sp</sub>＝7×10⁻⁵⁰，今在含有 [Cl⁻]、[CrO₄²⁻]、[S²⁻] 均各 0.1 M 的 1 升混合溶液中慢慢滴加濃 AgNO₃(aq)，直到先後產生三種不同顏色的沉澱，假設加入 AgNO₃(aq) 的體積很小可忽略，試回答下列第 16～17 題：</p>
+<article class="q q-pr" id="q152"><span id="src-D-q16"></span>
+<header class="qh"><span class="qn">練習 16</span><span class="qtag">PDF 48 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>產生三種沉澱由先到後依序為何？<br />
+(A) AgCl、Ag₂CrO₄、Ag₂S<br />
+(B) Ag₂CrO₄、AgCl、Ag₂S<br />
+(C) Ag₂S、AgCl、Ag₂CrO₄<br />
+(D) Ag₂S、Ag₂CrO₄、AgCl<br />
+(E) AgCl、Ag₂S、Ag₂CrO₄。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)</div>
+<div class="exp"><b class="exp-h">解</b><p>按初始 0.10 M 分別求臨界 [Ag⁺]：Ag<sub>2</sub>S 為 √(7×10<sup>−50</sup>/0.10)≈8.37×10<sup>−25</sup> M；AgCl 為 1.8×10<sup>−9</sup> M；Ag<sub>2</sub>CrO<sub>4</sub> 為 5.0×10<sup>−6</sup> M。代回各離子積得題給 K<sub>sp</sub>。各陰離子在自己的鹽剛析出前仍可用起始濃度。 (A)、(B)、(E) 的首項錯；(D) 顛倒後兩項；(C) 正確。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q153"><span id="src-D-q17"></span>
+<header class="qh"><span class="qn">練習 17</span><span class="qtag">PDF 48 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>承上題，當第二種沉澱物剛出現時，[S²⁻] 約若干 M？<br />
+(A) 2.2×10⁻³²<br />
+(B) 2.8×10⁻³⁹<br />
+(C) 0.1<br />
+(D) 4.9×10⁻⁴⁰<br />
+(E) 1.6×10⁻²⁸。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A)</div>
+<div class="exp"><b class="exp-h">解</b><p>第二種是 AgCl，剛出現時 [Cl⁻]≈0.10 M，所以 [Ag⁺]＝1.8×10<sup>−9</sup> M。第一種 Ag<sub>2</sub>S 仍在，故 [S²⁻]＝7×10<sup>−50</sup>/(1.8×10<sup>−9</sup>)²≈2.16×10<sup>−32</sup> M。(A) 代回得約 7.1×10<sup>−50</sup>；(B)、(D) 過小；(C) 是原濃度；(E) 過大。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q154"><span id="src-D-q18"></span>
+<header class="qh"><span class="qn">練習 18</span><span class="qtag">PDF 49 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>學生小軒將 500 毫升 0.100 M 的氯化鉀以及 500 毫升 0.100 M 的碘化鈉兩種溶液，依序加入 0.100 M 的硝酸銀溶液 1000 毫升中，看見溶液出現白色沉澱與黃色沉澱。假設實驗前後，溶液的 pH 值均維持為 7.0，且碘化銀與氯化銀的溶度積分別為 K<sub>sp(AgI)</sub> 與 K<sub>sp(AgCl)</sub>，其中 K<sub>sp(AgI)</sub>＜K<sub>sp(AgCl)</sub>。若達溶解度平衡時，下列關係式，哪些正確？<br />
+(A) [Na⁺]＝[I⁻]<br />
+(B) [I⁻]＝[Cl⁻]<br />
+(C) [NO₃⁻]＝[Na⁺]＋[K⁺]<br />
+(D) [Ag⁺]＝√(K<sub>sp(AgI)</sub>＋K<sub>sp(AgCl)</sub>)<br />
+(E) [Ag⁺]＝√(K<sub>sp(AgI)</sub>×K<sub>sp(AgCl)</sub>)。〔112 分科〕</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)、(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>總體積 2.000 L，Na⁺、K⁺ 各來自 0.0500 mol，NO<sub>3</sub><sup>−</sup> 來自 0.100 mol。(A) 碘離子會被沉澱消耗，Na⁺ 留在液中。(B) 共用 [Ag⁺] 時，K<sub>sp</sub> 較小的 AgI 給較低 [I⁻]。(C) [NO<sub>3</sub><sup>−</sup>]＝0.0500 M＝[Na⁺]＋[K⁺]。由電荷平衡，並依題意忽略水的淨電荷，得 [Ag⁺]＝[Cl⁻]＋[I⁻]。乘以 [Ag⁺]，得 [Ag⁺]²＝K<sub>sp(AgCl)</sub>＋K<sub>sp(AgI)</sub>，所以 (D) 正確，(E) 的相乘式不符。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q155"><span id="src-D-q19"></span>
+<header class="qh"><span class="qn">練習 19</span><span class="qtag">PDF 49 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25°C 時，AgCl 之 K<sub>sp</sub>＝1.0×10⁻¹⁰、AgSCN 之 K<sub>sp</sub>＝1.0×10⁻¹²。在此溫度下，將硝酸銀溶液加於 0.01 M Cl⁻(aq) 與 0.01 M SCN⁻(aq) 混合溶液（體積變化不計），則下列敘述何者正確？<br />
+(A) 沉澱先後順序為 AgCl→AgSCN<br />
+(B) 當 [Ag⁺]＝1.0×10⁻⁹ M 時，只生成 AgCl 沉澱<br />
+(C) 當第二種沉澱物開始形成時，則 [SCN⁻]＝1.0×10⁻⁴ M<br />
+(D) 承(C)，此時留存於溶液之中 [SCN⁻] 為原有 [SCN⁻] 之百分率為 1%<br />
+(E) AgCl 與 AgSCN 同時沉澱時，溶液中之 [Cl⁻]：[SCN⁻]＝1：10²。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)、(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>AgCl、AgSCN 各以 0.010 M 起算，臨界 [Ag⁺] 是 10<sup>−8</sup>、10<sup>−10</sup> M。(A) 先出現 AgSCN。(B) 10<sup>−9</sup> 介於兩界限，只析出 AgSCN。(C) AgCl 剛出現時 [SCN⁻]＝10<sup>−12</sup>/10<sup>−8</sup>＝10<sup>−4</sup> M，回乘為 AgSCN 的 K<sub>sp</sub>。(D) 10<sup>−4</sup>/0.010＝0.010＝1%。(E) 兩固相並存時以 K<sub>sp</sub> 相除，得 [Cl⁻]∶[SCN⁻]＝100∶1。</p></div>
+</details>
+</article>
+<h3>溶解規則與離子分離</h3>
+<article class="q q-pr" id="q156"><span id="src-D-q20"></span>
+<header class="qh"><span class="qn">練習 20</span><span class="qtag">PDF 49 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列何組水溶液中，其每一種離子皆可以 0.1 M 濃度存在？<br />
+(A) Na⁺、Pb²⁺、NO₃⁻、Cl⁻<br />
+(B) K⁺、Ca²⁺、Cl⁻、CO₃²⁻<br />
+(C) NH₄⁺、Al³⁺、SO₃²⁻、CH₃COO⁻<br />
+(D) NH₄⁺、Mg²⁺、OH⁻、S²⁻<br />
+(E) K⁺、Cl⁻、Hg₂²⁺、NO₃⁻。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>照原題無符合選項；若 SO₃²⁻ 原意為 SO₄²⁻，可推測命題意圖為 (C)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) Pb²⁺ 可與 Cl⁻ 生 PbCl<sub>2</sub>。(B) Ca²⁺、CO<sub>3</sub><sup>2−</sup> 生 CaCO<sub>3</sub>。(C) 依本節表，Al³⁺ 搭配 SO<sub>3</sub><sup>2−</sup> 不屬可溶的第 1 族或銨鹽例外；實際酸鹼與水解也使兩者難以保持各 0.1 M。(D) Mg²⁺ 與 OH⁻ 生成 Mg(OH)<sub>2</sub>。(E) Hg<sub>2</sub><sup>2+</sup> 與 Cl⁻ 生 Hg<sub>2</sub>Cl<sub>2</sub>。若考場必須單選，只有在假設 (C) 的 SO₃²⁻ 是 SO₄²⁻ 的誤印時，(C) 才是本節溶解表下的推定答案。原文仍保留亞硫酸根，本題不作唯一判分。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q157"><span id="src-D-q21"></span>
+<header class="qh"><span class="qn">練習 21</span><span class="qtag">PDF 49 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下表為配製甲、乙、丙、丁、戊等五種水溶液，過程中依序加入適量的各種成分。試問五種水溶液在配製過程中，何者<u>不會</u>發生沉澱或明顯的顏色變化？</p>
+<table>
+<thead>
+<tr>
+<th>溶液代號</th>
+<th>依序加入的成分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>Na⁺、K⁺、Cl₂、Br⁻</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>H⁺、Mg²⁺、I⁻、HSO₄⁻</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>Fe²⁺、NO₃⁻、S²⁻、H⁺</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>Ag⁺、K⁺、H⁺、Br⁻</td>
+</tr>
+<tr>
+<td>戊</td>
+<td>Na⁺、Ca²⁺、CO₃²⁻、H⁺</td>
+</tr>
+</tbody>
+</table>
+<p>(A) 甲<br />
+(B) 乙<br />
+(C) 丙<br />
+(D) 丁<br />
+(E) 戊。〔103 指考〕</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(B) 乙</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 甲：Cl<sub>2</sub> 將 Br⁻ 氧化為有色 Br<sub>2</sub>。(B) 乙：依一般稀水溶液與題目所稱適量的條件，無明顯沉澱或變色。(C) 丙：Fe²⁺ 遇 S²⁻ 先形成黑色 FeS。(D) 丁：Ag⁺、Br⁻ 生淡黃色 AgBr。(E) 戊：Ca²⁺、CO<sub>3</sub><sup>2−</sup> 先形成白色 CaCO<sub>3</sub>；即使之後加酸溶解，配製中已出現沉澱。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q158"><span id="src-D-q22"></span>
+<header class="qh"><span class="qn">練習 22</span><span class="qtag">PDF 49 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>含有 Ag⁺，Cu²⁺，Fe³⁺ 離子的溶液（濃度皆為 0.1 M），通常可以下列何試劑分離 Fe³⁺ 離子？<br />
+(A) 鹽酸<br />
+(B) 硫酸<br />
+(C) 氫氧化鈉<br />
+(D) 氨水。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 鹽酸優先沉澱 AgCl，Fe³⁺ 仍在液中。(B) 硫酸未使 Fe³⁺ 單獨析出。(C) NaOH 可使 Cu(OH)<sub>2</sub>、Fe(OH)<sub>3</sub> 以及 Ag<sub>2</sub>O 析出。(D) 過量氨水讓 Ag⁺、Cu²⁺ 以氨錯離子留在液中，Fe³⁺ 以 Fe(OH)<sub>3</sub> 析出。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q159"><span id="src-D-q23"></span>
+<header class="qh"><span class="qn">練習 23</span><span class="qtag">PDF 49 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列各實驗中，如所加入（或通入）之試劑為過量時，何者最後<u>沒有</u>沉澱？<br />
+(A) 加濃氨水於 0.1 M 硝酸鋁水溶液<br />
+(B) 加 NaOH 水溶液於 0.1 M CuSO₄ 水溶液<br />
+(C) 加 AgI(s) 於 0.1 M 氨水<br />
+(D) 通 CO₂ 於 0.1 M 氧化鈣水溶液。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) 氨水提供 OH⁻，生成 Al(OH)<sub>3</sub>；本題條件下過量氨水不能有效使其以羥基錯離子再溶解。(B) Cu(OH)<sub>2</sub> 在題設一般過量 NaOH 條件下仍為沉澱。(C) 依本節條件，AgI 難溶於 0.1 M 氨水，仍見固體。(D) Ca(OH)<sub>2</sub> 可先與 CO<sub>2</sub> 生 CaCO<sub>3</sub>，過量 CO<sub>2</sub> 使 CaCO<sub>3</sub>(s)＋CO<sub>2</sub>＋H<sub>2</sub>O → Ca²⁺＋2HCO<sub>3</sub><sup>−</sup>，最後澄清。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q160"><span id="src-D-q24"></span>
+<header class="qh"><span class="qn">練習 24</span><span class="qtag">PDF 49 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>溶液加入 Cl⁻(aq) 時生成沉澱，加入 SO₄²⁻ 不沉澱，則溶液可能含有何種離子？<br />
+(A) Pb²⁺(aq)<br />
+(B) Ag⁺(aq)<br />
+(C) Mg²⁺(aq)<br />
+(D) Cu⁺(aq)<br />
+(E) Hg₂²⁺(aq)。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>按本節溶解表選 (B)、(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) Pb²⁺ 能生 PbCl<sub>2</sub>，也能生 PbSO<sub>4</sub>。(B) Ag⁺ 能生 AgCl，原表把 Ag⁺ 列在硫酸鹽可溶側。(C) MgCl<sub>2</sub> 可溶。(D) Cu⁺ 為難溶氯化物的例外，硫酸鹽欄未將 Cu⁺ 列為難溶例外。(E) Hg<sub>2</sub><sup>2+</sup> 可生兩種難溶鹽 Hg<sub>2</sub>Cl<sub>2</sub>、Hg<sub>2</sub>SO<sub>4</sub>（本節練習 11 另有給 Hg<sub>2</sub>SO<sub>4</sub> 的 K<sub>sp</sub>）。此為定性篩選，實際是否析出仍視自由離子濃度而定。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q161"><span id="src-D-q25"></span>
+<header class="qh"><span class="qn">練習 25</span><span class="qtag">PDF 50 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某水溶液含有甲、乙、丙三種金屬離子。若進行右圖所示的實驗操作，即可分離這些離子。試問該水溶液中的甲、乙、丙各為何種離子？（從下面的選項中擇一正確的組合）〔92 指考〕</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF50_%E7%AC%AC25%E9%A1%8C%E5%88%86%E9%9B%A2%E6%B5%81%E7%A8%8B.png" alt="第 25 題分離流程圖" /></p>
+<p>含有甲乙丙三種金屬離子的水溶液 —加入稀鹽酸→ 含甲的白色沉澱、濾液 1。<br />
+濾液 1 —加入過量的氨水→ 含乙的紅褐色沉澱、濾液 2。<br />
+濾液 2 —通入硫化氫氣體→ 含丙的白色沉澱、濾液 3。</p>
+<table>
+<thead>
+<tr>
+<th>選項</th>
+<th>甲離子</th>
+<th>乙離子</th>
+<th>丙離子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A)</td>
+<td>Ag⁺</td>
+<td>Fe²⁺</td>
+<td>Zn²⁺</td>
+</tr>
+<tr>
+<td>(B)</td>
+<td>Ag⁺</td>
+<td>Fe²⁺</td>
+<td>Cu²⁺</td>
+</tr>
+<tr>
+<td>(C)</td>
+<td>Pb²⁺</td>
+<td>Fe³⁺</td>
+<td>Cu²⁺</td>
+</tr>
+<tr>
+<td>(D)</td>
+<td>Pb²⁺</td>
+<td>Fe³⁺</td>
+<td>Zn²⁺</td>
+</tr>
+<tr>
+<td>(E)</td>
+<td>Pb²⁺</td>
+<td>Fe²⁺</td>
+<td>Zn²⁺</td>
+</tr>
+</tbody>
+</table></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>稀鹽酸使 Ag⁺ 或 Pb²⁺ 生白色氯化物，第一步無法區分這兩者。過量氨水留下的紅褐色沉澱為 Fe(OH)<sub>3</sub>；Zn²⁺ 可先以氨錯離子留在濾液，再被硫化物沉澱為白色 ZnS。(A) 乙為 Fe²⁺，先形成的氫氧化物顏色不符；(B) 乙不符，丙的 CuS 亦是黑色；(C) 丙的 CuS 是黑色；(D) 三步符合；(E) 乙的 Fe²⁺ 不符。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q162"><span id="src-D-q26"></span>
+<header class="qh"><span class="qn">練習 26</span><span class="qtag">PDF 50 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列說明(1)～(4)，請選出(A)～(D)之適合金屬離子：<br />
+(1) 氨水加入時沉澱生成，過量氨水則沉澱溶解<br />
+(2) 弱鹼性時通入硫化氫，則可生硫化物沉澱<br />
+(3) 加入鹽酸時，無沉澱生成<br />
+(4) 初加入氫氧化鈉生成沉澱，過量氫氧化鈉則沉澱消失<br />
+(A) Ag⁺<br />
+(B) Al³⁺<br />
+(C) Pb²⁺<br />
+(D) Zn²⁺。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>常見的配對：(1) A　(2) D　(3) B　(4) C，題意不足以唯一判定</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) Ag⁺ 遇氨先生成 Ag<sub>2</sub>O、過量氨形成可溶錯離子，符合 (1)；加鹽酸會生 AgCl；在弱鹼性且有足量硫化物時也能生成 Ag<sub>2</sub>S，符合 (2)。(B) Al³⁺ 遇鹽酸無沉澱，符合 (3)；Al(OH)<sub>3</sub> 亦可溶於過量強鹼，符合 (4)。(C) Pb²⁺ 加鹽酸會沉澱，Pb(OH)<sub>2</sub> 可溶於過量 NaOH，符合 (4)；適當條件也可生成 PbS。(D) Zn²⁺ 在弱鹼性可與 H<sub>2</sub>S 形成 ZnS，符合 (2)；亦符合 (1)、(3)、(4)。四條性質有重疊。即使每個選項各用一次，也可把 (1)、(2) 對調為 (1) D、(2) A。若要唯一判分，需再指定特徵或條件。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q163"><span id="src-D-q27"></span>
+<header class="qh"><span class="qn">練習 27</span><span class="qtag">PDF 50 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>實驗桌上有三瓶試藥，只知其為氯化鈉、氯化銀及氯化亞汞，但因標籤脫落，難以辨識。陳同學從三瓶中各取出少許，分別置入甲、乙、丙三支試管，再以蒸餾水及濃氨水進行檢驗，所得結果如下表所示：</p>
+<p>（AgCl K<sub>sp</sub>＝1.8×10⁻¹⁰，Hg₂Cl₂ K<sub>sp</sub>＝1.4×10⁻¹⁸，Ag⁺＋2NH₃→Ag(NH₃)₂⁺ K＝1.7×10⁷）</p>
+<table>
+<thead>
+<tr>
+<th>試劑</th>
+<th>試管甲</th>
+<th>試管乙</th>
+<th>試管丙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>蒸餾水</td>
+<td>溶解</td>
+<td>不溶</td>
+<td>不溶</td>
+</tr>
+<tr>
+<td>濃氨水</td>
+<td>溶解</td>
+<td>溶解</td>
+<td>灰色沉澱</td>
+</tr>
+</tbody>
+</table>
+<p>根據其檢驗結果，試問甲、乙、丙三試管所含的物質依序各為何？<br />
+(A) 氯化鈉、氯化亞汞、氯化銀<br />
+(B) 氯化銀、氯化鈉、氯化亞汞<br />
+(C) 氯化亞汞、氯化鈉、氯化銀<br />
+(D) 氯化鈉、氯化銀、氯化亞汞<br />
+(E) 氯化銀、氯化亞汞、氯化鈉。〔102 指考〕</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>甲溶於水，為 NaCl。乙不溶於水而溶於濃氨水，AgCl 的總反應 K＝(1.8×10<sup>−10</sup>)(1.7×10<sup>7</sup>)＝3.06×10<sup>−3</sup>，大量氨可促進錯合溶解。丙是 Hg<sub>2</sub>Cl<sub>2</sub>，和氨水反應產生金屬汞與 HgNH<sub>2</sub>Cl，混合物呈灰色。(A) 顛倒乙丙；(B)、(C)、(E) 的甲均非 NaCl；(D) 正確。</p></div>
+</details>
+</article>
+<h3>第 28–29 題共用題幹（PDF 50–51 頁）</h3>
+<p>濃度均為 0.1 M 的五種水溶液：AgNO₃、NaBr、HCl、Na₂S、Na₂CO₃，有如下圖所示的相互反應關係，亦即將圖中每條連線兩端的溶液等量混合，都會有明顯可辨認的化學反應。試推演每一種溶液在圖中的位置後，回答題 10～11（原文題號，以下沿用 PDF 51 頁的第 28、29 題）：</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF50_%E7%AC%AC28%E8%87%B329%E9%A1%8C%E5%8F%8D%E6%87%89%E9%97%9C%E4%BF%82.png" alt="第 28–29 題組反應關係圖，連線為戊－丁、戊－乙、丁－丙、丁－乙、丙－乙、乙－甲" /></p>
+<p>圖中乙連甲、丙、丁、戊，丁另外也連丙、戊。</p>
+<article class="q q-pr" id="q164"><span id="src-D-q28"></span>
+<header class="qh"><span class="qn">練習 28</span><span class="qtag">PDF 51 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列哪一化學式是溶液丁的溶質？（104 指考）<br />
+(A) AgNO₃<br />
+(B) NaBr<br />
+(C) HCl<br />
+(D) Na₂S<br />
+(E) Na₂CO₃。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C) HCl</div>
+<div class="exp"><b class="exp-h">解</b><p>題組圖中甲只有一條線，對應只與 AgNO<sub>3</sub> 明顯生 AgBr 的 NaBr，所以乙是 AgNO<sub>3</sub>。丁與丙、戊、乙均有連線，HCl 可使 Na<sub>2</sub>S 和 Na<sub>2</sub>CO<sub>3</sub> 分別釋出 H<sub>2</sub>S 和 CO<sub>2</sub>，也可與乙生成 AgCl。故 (C) 符合；(A) 已是乙；(B) 已是甲；(D)、(E) 彼此無明顯反應，各只連丁和乙。丙與戊可互換。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q165"><span id="src-D-q29"></span>
+<header class="qh"><span class="qn">練習 29</span><span class="qtag">PDF 51 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列哪一化學式是溶液乙的溶質？（104 指考）<br />
+(A) AgNO₃<br />
+(B) NaBr<br />
+(C) HCl<br />
+(D) Na₂S<br />
+(E) Na₂CO₃。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(A) AgNO<sub>3</sub></div>
+<div class="exp"><b class="exp-h">解</b><p>乙連四瓶。(A) AgNO<sub>3</sub> 各與 NaBr、HCl、Na<sub>2</sub>S、Na<sub>2</sub>CO<sub>3</sub> 生成 AgBr、AgCl、Ag<sub>2</sub>S、Ag<sub>2</sub>CO<sub>3</sub>，四條線都成立。(B) NaBr 僅連乙；(C) HCl 連三瓶；(D)、(E) 各只連乙與 HCl。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q166"><span id="src-D-q30"></span>
+<header class="qh"><span class="qn">練習 30</span><span class="qtag">PDF 51 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>有一溶液含有 S²⁻、OH⁻、CO₃²⁻（皆為 0.1M），欲使用硝酸鋇、硝酸銅、硝酸鎂（皆為 0.1M）試劑，依下列流程分離，試寫出甲～己之化學式。</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF51_%E7%AC%AC30%E9%A1%8C.png" alt="第 30 題分離流程" /></p>
+<p>圖示流程：原液 —試劑甲→ 沉澱乙與濾液；濾液 —試劑丙→ 沉澱丁與濾液；再加試劑戊得到末格己（圖上末格印為「試劑己」）。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>甲 Ba(NO<sub>3</sub>)<sub>2</sub>、乙 BaCO<sub>3</sub>、丙 Mg(NO<sub>3</sub>)<sub>2</sub>、丁 Mg(OH)<sub>2</sub>、戊 Cu(NO<sub>3</sub>)<sub>2</sub>、己 CuS</div>
+<div class="exp"><b class="exp-h">解</b><p>依本節簡化溶解表，先以 Ba²⁺ 沉澱 CO<sub>3</sub><sup>2−</sup>。過濾後加 Mg²⁺，將 OH⁻ 以 Mg(OH)<sub>2</sub> 沉澱；定性表未將第 2 族硫化物列為沉澱。再過濾，以 Cu²⁺ 沉澱留下的硫化物。核對三步的淨離子式：Ba²⁺＋CO<sub>3</sub><sup>2−</sup> → BaCO<sub>3</sub>(s)；Mg²⁺＋2OH⁻ → Mg(OH)<sub>2</sub>(s)；Cu²⁺＋S²⁻ → CuS(s)。原圖末格印為「試劑己」，按流程應讀作第三次的沉澱。實際水溶液還須考慮硫化物水解。<br />
+若能控制加入量，過濾 BaCO<sub>3</sub> 後也可先限量加入 Cu²⁺，利用 CuS 極難溶的特性優先除硫化物，再過濾並用 Mg²⁺ 除 OH⁻。這種做法要掌握加入量與沉澱條件，因 Cu²⁺ 過量時也可能生成 Cu(OH)<sub>2</sub>。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q167"><span id="src-D-q31"></span>
+<header class="qh"><span class="qn">練習 31</span><span class="qtag">PDF 51 頁</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某溶液中含有離子 Ag⁺、Cu⁺、Fe²⁺ 和 Ca²⁺ 各 0.1M，今在此混合液中加入 2M 之 NaBr(aq)，產生沉澱 A，將 A 過濾後，在濾液中加入 2M Na₂S(aq)，得到一種黑色沉澱 B，將 B 過濾後，濾液中再加入 2M 的 Na₂CO₃(aq)，產生沉澱 C，請回答下列問題：</p>
+<p><img class="figimg" loading="lazy" src="img/eq1/PDF51_%E7%AC%AC31%E9%A1%8C.png" alt="第 31 題沉澱流程" /></p>
+<p>(1) 寫出沉澱 A 的化學式。<br />
+(2) 寫出沉澱 B 的化學式。<br />
+(3) 寫出沉澱 C 的化學式。</p>
+<p>圖示流程：加入 NaBr 得 A；濾液加 Na<sub>2</sub>S 得 B；再過濾，濾液加 Na<sub>2</sub>CO<sub>3</sub> 得 C。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) AgBr、CuBr　(2) FeS　(3) CaCO<sub>3</sub></div>
+<div class="exp"><b class="exp-h">解</b><p>(1) Br⁻ 與 Ag⁺、Cu⁺ 生成難溶溴化物，Fe²⁺、Ca²⁺ 留在濾液。(2) 加 Na<sub>2</sub>S 生成黑色 FeS，Ca²⁺ 依本節規則仍留在濾液。(3) 加 Na<sub>2</sub>CO<sub>3</sub>，Ca²⁺ 生成 CaCO<sub>3</sub>。</p></div>
+</details>
+</article>
+<h3>第 32–33 題共用題幹（PDF 51 頁）</h3>
+<p>有一已磨成粉末的混合物試樣，是由下列六種物質中的數種等量組成：<br />
+(A) NaCl　(B) KCl　(C) CaCl₂　(D) CuSO₄（無水）　(E) Na₂SO₄　(F) Na₂CO₃</p>
+<p>為了要確定該粉末試樣的成分，王同學先查了資料後，自己研擬了一個檢驗粉末試樣的流程圖，並請李老師指導。李老師認為整個實驗都相當安全，基於鼓勵學生多做「探究學習」，同意王同學在化學實驗室中進行實驗，並要求王同學確實記錄實驗過程，並檢討每一實驗的必要性。以下是報告的一部份：</p>
+<p>實驗一：用燒杯取粉末試樣約 2 克，加蒸餾水約 100 毫升，攪拌後形成無色的透明溶液 X。<br />
+實驗二：在溶液 X 中加了鹽酸，則見在溶液中陸續產生氣泡，至溶液不再冒氣泡，溶液仍為無色透明（貼上標籤 Y）。<br />
+實驗三：在無色透明的溶液 Y 中，滴加 BaCl₂ 溶液，即見白色沉澱。<br />
+實驗四：繼續滴加 BaCl₂ 溶液，至白色沉澱不再產生後，過濾分離出白色沉澱，得到透明的無色濾液 Z。<br />
+實驗五：在濾液 Z 中，滴入 AgNO₃ 溶液，則見白色沉澱，加入稀硝酸，沉澱不溶解。</p>
+<article class="q q-pr" id="q168"><span id="src-D-q32"></span>
+<header class="qh"><span class="qn">練習 32</span><span class="qtag">PDF 51 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>根據上述報告，原粉末中一定沒有哪兩種物質？（從(A)～(F)中選兩項）（93 學測）</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(C)、(D)</div>
+<div class="exp"><b class="exp-h">解</b><p>(A) NaCl、(B) KCl 都可形成無色澄清溶液，可能有也可能沒有。實驗五的 Cl⁻ 已由鹽酸、BaCl<sub>2</sub> 帶入。(C) 碳酸鹽已由加酸發泡確認；若另含題設等量的 CaCl<sub>2</sub>，一開始會有 CaCO<sub>3</sub> 白色沉澱，與透明 X 矛盾。(D) 含無水 CuSO<sub>4</sub> 時，Cu²⁺ 會使澄清液呈藍色，遇碳酸根也可能沉澱，與無色透明 X 不符。(E) Na<sub>2</sub>SO<sub>4</sub>、(F) Na<sub>2</sub>CO<sub>3</sub> 均由後續現象支持。</p></div>
+</details>
+</article>
+
+<article class="q q-pr" id="q169"><span id="src-D-q33"></span>
+<header class="qh"><span class="qn">練習 33</span><span class="qtag">PDF 51 頁 · 多選</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>原粉末中，一定含有哪兩種物質？（從(A)～(F)中選兩項）（93 學測）</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(E)、(F)</div>
+<div class="exp"><b class="exp-h">解</b><p>(F) 酸化出現 CO<sub>2</sub>，原列六種物質中只有 Na<sub>2</sub>CO<sub>3</sub> 可解釋。(E) 酸化除去碳酸根後用 BaCl<sub>2</sub> 得白色 BaSO<sub>4</sub>，代表原樣含硫酸根；CuSO<sub>4</sub> 已排除，故來源為 Na<sub>2</sub>SO<sub>4</sub>。(A)、(B) 不能由實驗五確認，因先前試劑已帶入 Cl⁻。(C)、(D) 與 X 的觀察不符。</p></div>
+</details>
+</article>
+</div><div class="pager"><a href="ueq1-3.html">← 1-3 影響化學平衡的因素</a><a href="ueq1-lab1.html">實驗 1 化學平衡移動 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq1-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

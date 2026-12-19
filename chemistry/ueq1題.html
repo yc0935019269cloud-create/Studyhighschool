@@ -1,0 +1,1560 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用題目學會化學平衡｜新一冊化學｜第 1 章 化學平衡</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a class="on" href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a><ul class="subtoc"><li><a href="#s1">工具 1｜動態平衡</a></li><li><a href="#s2">工具 2｜平衡的判定</a></li><li><a href="#s3">工具 3｜濃度圖的判讀</a></li><li><a href="#s4">工具 4｜由平衡回推起點</a></li><li><a href="#s5">工具 5｜平衡常數的寫法</a></li><li><a href="#s6">工具 6｜濃度與分壓換算</a></li><li><a href="#s7">工具 7｜反向與倍乘</a></li><li><a href="#s8">工具 8｜合併反應式</a></li><li><a href="#s9">工具 9｜反應商與方向</a></li><li><a href="#s10">工具 10｜平衡常數與反應程度</a></li><li><a href="#s11">工具 11｜由變化量求平衡組成</a></li><li><a href="#s12">工具 12｜由平衡常數求未知量</a></li><li><a href="#s13">工具 13｜再次達到平衡</a></li><li><a href="#s14">工具 14｜極端 K 值的近似</a></li><li><a href="#s15">工具 15｜固體與氣體共存</a></li><li><a href="#s16">工具 16｜解離度與總莫耳數</a></li><li><a href="#s17">工具 17｜直接加減</a></li><li><a href="#s18">工具 18｜瞬變與回調</a></li><li><a href="#s19">工具 19｜只數氣體係數</a></li><li><a href="#s20">工具 20｜等係數與濃度</a></li><li><a href="#s21">工具 21｜加鈍氣的固定量</a></li><li><a href="#s22">工具 22｜溫度與 K</a></li><li><a href="#s23">工具 23｜速度與平衡終點</a></li><li><a href="#s24">工具 24｜擾動圖的第一個跳變</a></li><li><a href="#s25">工具 25｜製氨的速率與產量</a></li><li><a href="#s26">工具 26｜固定一個變因讀曲線</a></li><li><a href="#s27">工具 27｜從溶解度寫溶度積</a></li><li><a href="#s28">工具 28｜由 Ksp 反求 S</a></li><li><a href="#s29">工具 29｜保留同離子背景</a></li><li><a href="#s30">工具 30｜兩個固相共用一個 OH⁻ 濃度</a></li><li><a href="#s31">工具 31｜混合後的離子積</a></li><li><a href="#s32">工具 32｜析出後的過量離子</a></li><li><a href="#s33">工具 33｜選擇性沉澱的臨界濃度</a></li><li><a href="#s34">工具 34｜把錯離子解離式反向</a></li><li><a href="#s35">工具 35｜用溶解規則篩選離子</a></li><li><a href="#s36">工具 36｜逐步追蹤濾液和沉澱</a></li><li><a href="#s37">工具 37｜沿著進氣管和出氣管讀裝置</a></li><li><a href="#s38">工具 38｜從定壓體積判斷氣體粒子數</a></li><li><a href="#s39">工具 39｜同色時，液高與濃度成反比</a></li><li><a href="#s40">工具 40｜用比色結果扣回平衡濃度</a></li><li><a href="#s41">工具 41｜用平台區分快慢與平衡限度</a></li><li><a href="#s42">工具 42｜用隔板體積重建反應進度</a></li></ul></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 1 章 化學平衡</div>
+<h1><span class="uid">題學</span>用題目學會化學平衡</h1>
+<p><a href="../mindmap/chem-eq1.html">化學平衡心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 84 張卡</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content"><div class="road"><b>練習順序</b><ol><li>讀示範，圈條件並寫下判據。</li><li>獨立作答「換你試」，再展開詳解核對代入與驗算。</li><li>把卡住的題目按 ☆，用「顯示不會」回頭練習。</li></ol></div><h2 class="section" id="s1">工具 1｜動態平衡</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>追蹤同一物種每秒生成與消耗的量。</p></aside>
+
+<article class="q q-pr" id="p1">
+<header class="qh"><span class="qn">示範 1</span><span class="qtag">來源 A例1</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>工業製氨的化學反應式可如下所示：</p>
+<p>N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</p>
+<p>有一個此反應的系統達到平衡狀態時，下列那一項敘述是正確的？</p>
+<ul><li>(A) 氮與氫不再反應成為氨</li><li>(B) 反應式左側的分子總數等於右側的分子總數</li><li>(C) 氮、氫、氨的莫耳數比為 1：3：2</li><li>(D) 氮與氫反應成為氨的速率等於氨分解為氮與氫的速率。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先圈出「已達平衡」，再追蹤同一種物質 NH₃。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 氨的量</div><p>平衡時 NH₃ 的濃度固定，每秒生成的量要由同一秒消耗的量抵銷。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>生成氨與分解氨的速率相等。A 錯，生成氨仍持續。B 錯。每反應 1 mol N₂ 和 3 mol H₂ 會生成 2 mol NH₃，這是變化量。平衡時 N₂ 和 H₂ 的合計分子數是否恰等於 NH₃ 的分子數，還要看起始量與平衡位置。C 錯，1：3：2 是變化量比，無法由此得到各氣體的存量比。</p></div>
+
+<p><a href="ueq1-1.html#src-A-ex1">回講義・A例1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t1">
+<header class="qh"><span class="qn">換你試 1</span><span class="qtag">來源 A類1</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>可逆反應 N₂(g) + 3H₂(g) ⇌ 2NH₃(g) 條件一定，達到平衡時，下列說法中正確的是：</p>
+<ul><li>(A) N₂、H₂、NH₃ 的濃度相等</li><li>(B) N₂、H₂、NH₃ 的濃度保持不變</li><li>(C) N₂ 和 H₂ 不再化合成 NH₃</li><li>(D) N₂、H₂、NH₃ 的莫耳數比為 1：3：2。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">把每個選項在比的量圈出來，分清濃度、速率和莫耳數。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 逐種看濃度</div><p>每種物質的生成速率與消耗速率相抵，所以濃度各自固定。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B</div><p>A 的三個濃度可以不同。C 的正反應仍持續。D 的 1：3：2 是反應前後的莫耳變化量比。</p></div>
+
+<p><a href="ueq1-1.html#src-A-like1">回講義・A類1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-1.html#src-A-q1">A練1</a>、<a href="ueq1-1.html#src-A-q2">A練2</a>、<a href="ueq1-1.html#src-A-q5">A練5</a>、<a href="ueq1-1.html#src-A-q4">A練4</a></p>
+
+<h2 class="section" id="s2">工具 2｜平衡的判定</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>對每個觀察量先問：只要反應繼續，它就一定會變嗎？</p></aside>
+
+<article class="q q-pr" id="p2">
+<header class="qh"><span class="qn">示範 2</span><span class="qtag">改編自 A例2</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>定溫、定容的密閉容器中，以下哪些量停止變化能判定甲、乙兩反應都已達平衡？（多選。觀察顏色時光程固定。）</p><p>甲：N₂O₄(g) ⇌ 2NO₂(g)　乙：H₂(g)＋I₂(g) ⇌ 2HI(g)</p><p>(A) 顏色深淺　(B) 各氣體分壓　(C) 總壓　(D) 總質量　(E) 各物濃度　(F) 密度　(G) 總莫耳數</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">圈定溫、定容。每個觀察量都要分別檢查甲和乙。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 從反應進度找訊號</div><p>甲每反應 1 mol N₂O₄，總氣體增加 1 mol；乙氣體總量全程固定。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A、B、E</div><p>A 對，固定光程下，甲的 NO₂ 和乙的 I₂ 各自提供可追蹤的顏色。B 對，各氣體分壓 Pᵢ＝[i]RT，定溫時隨濃度變化。C 錯，乙的總壓全程固定。D 錯，密閉系統總質量守恆。E 對，各物濃度固定表示淨進度固定。F 錯，定容時總質量固定使密度一直固定。G 錯，乙的總莫耳數全程固定。</p></div>
+
+<p><a href="ueq1-1.html#src-A-ex2">回講義・A例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t2">
+<header class="qh"><span class="qn">換你試 2</span><span class="qtag">改編自 A類2</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>以封閉反應系及固定光程觀察顏色，可複選。</p><p>N₂O₄(g) ⇌ 2NO₂(g) 反應系中，下列何項可表示平衡狀態已達成？</p>
+<ul><li>(A) N₂O₄、NO₂ 存在莫耳數比為 1：2 時</li><li>(B) 定溫、定壓下，體積不變時</li><li>(C) 定溫、定容下，壓力不變時</li><li>(D) 定溫、定容下，物系的顏色不變時</li><li>(E) 物系之總質量不變時。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">分清哪些量會隨反應進度改變，並看清每個選項的固定條件。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 看總氣量</div><p>每消耗 1 mol N₂O₄ 會生成 2 mol NO₂，所以整體多 1 mol 氣體。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B、C、D</div><p>A 錯，1：2 是變化量比。B 對，定溫定壓時 V∝n。C 對，定溫定容時 P∝n。D 對，固定光程下，紅棕色深淺反映 NO₂ 濃度。E 錯，總質量在密閉系統內一直守恆。</p></div>
+
+<p><a href="ueq1-1.html#src-A-like2">回講義・A類2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-1.html#src-A-q6">A練6</a>、<a href="ueq1-1.html#src-A-q7">A練7</a>、<a href="ueq1-1.html#src-A-q8">A練8</a>、<a href="ueq1-1.html#src-A-q9">A練9</a></p>
+
+<h2 class="section" id="s3">工具 3｜濃度圖的判讀</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先看曲線有沒有繼續變，再比較濃度改變了多少。</p></aside>
+
+<article class="q q-pr" id="p3">
+<header class="qh"><span class="qn">示範 3</span><span class="qtag">自編</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>定溫、定容的密閉容器內，A ⇌ B 的濃度隨時間變化如圖。t₁ 是交點，t₂ 是兩條曲線開始維持水平的時刻。何時開始達到化學平衡？</p><figure class="viz fig-sm">
+<svg class="vsvg" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 濃度下降，B 濃度上升，兩曲線在 t₁ 相交，隨後於 t₂ 開始分別維持水平">
+<path d="M42 18V143H331" fill="none" stroke="currentColor"></path>
+<path d="M136 72V143 M234 61V143" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="4 4"></path>
+<path d="M42 32 C86 42 120 60 136 72 S196 101 234 101 H311" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+<path d="M42 116 C85 110 117 83 136 72 S202 48 234 48 H311" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 4"></path>
+<g font-size="13" fill="currentColor"><text x="13" y="16">濃度</text><text x="308" y="162">時間</text><text x="131" y="162">t₁</text><text x="229" y="162">t₂</text><text x="316" y="106">A</text><text x="316" y="53">B</text></g>
+</svg>
+</figure></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">比較 t₁、t₂ 之後每條曲線還有沒有斜率。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 比較兩個時點</div><p>t₁ 時兩種濃度剛好相同，過了交點仍繼續改變。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 t₂</div><p>從 t₂ 起兩條曲線都變平，濃度各自固定。兩個平台高度可以不同。</p></div>
+
+<p><a href="ueq1-1.html#s2">回講義</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t3">
+<header class="qh"><span class="qn">換你試 3</span><span class="qtag">改編自 A練3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>採固定體積。圖下方有各選項的文字描述。</p><p>在一密閉容器內，等莫耳數的 X₂ 和 Y₂ 進行下列反應：〔92 學測〕</p>
+<p>X₂(g)＋3Y₂(g) ⇌ 2XY₃(g)</p>
+<p>達成平衡。下列哪一圖最能代表在此過程中，X₂ 和 XY₃ 的濃度隨時間變化的情形？</p>
+<figure class="viz"><img class="figimg" src="img/eq1/PDF-05-單元練習第3題選項.png" alt="四組 X₂ 與 XY₃ 濃度對時間的曲線選項" loading="lazy"><figcaption>比較平台的高低，以及各曲線從起點到平台的濃度變化量。</figcaption></figure>
+<ul><li>(A) X₂ 的平台較高，XY₃ 上升幅度約為 X₂ 下降幅度的兩倍。</li><li>(B) XY₃ 快速上升，平台高於 X₂。</li><li>(C) X₂ 降到接近零，XY₃ 的平台高於 X₂。</li><li>(D) X₂ 的平台較高，兩條線的變化幅度相近。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">先用 Y₂ 的初量限制反應最多能走多遠，再比對圖上的上升與下降量。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 用係數表示濃度</div><p>設兩者初濃度都是 c、X₂ 消耗 x M，則 Y₂ 剩 c−3x，X₂ 剩 c−x，XY₃ 生成 2x。平衡時 Y₂ 仍存在，所以 x＜c/3，得到 c−x＞2x。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>A 的 X₂ 平台較高，XY₃ 上升量也約是 X₂ 下降量的兩倍。B 的平台高低相反。C 的平台高低相反，且 X₂ 幾乎耗盡，違反 c−x＞2c/3。D 的平台順序正確，兩條線的變化量卻近似相等。</p></div>
+
+<p><a href="ueq1-1.html#src-A-q3">回講義・A練3</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s4">工具 4｜由平衡回推起點</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>以其中一種物質定出反應進度，逐一核對其他物種。</p></aside>
+
+<article class="q q-pr" id="p4">
+<header class="qh"><span class="qn">示範 4</span><span class="qtag">改編自 A例3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>A＋2B ⇌ 3C。在同溫、同體積下，哪些起始組成可達到和（A）相同的平衡濃度？（多選，包含基準。）</p><p>以下各組數值依 A、B、C 排列，單位為 mol。</p><p>(A) (1, 4, 3)　(B) (1.4, 4.8, 1)　(C) (0, 2, 4)　(D) (0.2, 2.4, 5.4)　(E) (1.8, 5.6, 0.6)</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">以（A）為基準，從 A 物質的變化量算走了幾組，再核對另外兩種。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 寫出整組變化</div><p>每正向走 x mol，起始組成 (1, 4, 3) 變成 (1−x, 4−2x, 3＋3x) mol。x 為負表示逆向。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A、D、E</div><p>A 對應 x＝0。B 的 x＝−0.4，C 物質應為 1.8 mol，題給 1 mol。C 的 x＝1，C 物質應為 6 mol，題給 4 mol。D 的 x＝0.8，代回為 (0.2, 2.4, 5.4) mol。E 的 x＝−0.8，代回為 (1.8, 5.6, 0.6) mol。</p></div>
+
+<p><a href="ueq1-1.html#src-A-ex3">回講義・A例3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t4">
+<header class="qh"><span class="qn">換你試 4</span><span class="qtag">改編自 A類3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>以定容條件比較起始濃度與平衡濃度。</p><p>於 2NH₃(g) ⇌ N₂(g)＋3H₂(g) 的平衡系中，若平衡達成時，平衡濃度恰為 [N₂]＝[H₂]＝[NH₃]＝1 M，則下列何項是其原來初濃度的可能值？</p>
+<table><thead><tr><th scope="col">初濃度（M）</th><th scope="col">[NH₃]</th><th scope="col">[N₂]</th><th scope="col">[H₂]</th></tr></thead><tbody><tr><td>(A)</td><td>1.2</td><td>0.9</td><td>0.7</td></tr><tr><td>(B)</td><td>1.0</td><td>0</td><td>0</td></tr><tr><td>(C)</td><td>2.0</td><td>0</td><td>3.0</td></tr><tr><td>(D)</td><td>0</td><td>1.0</td><td>3.0</td></tr></tbody></table></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">圈出平衡濃度，從 N₂ 的變化回推另外兩種物質。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 從終點倒推</div><p>設由初態到平衡每升淨生成 x mol N₂，濃度以 M 計，初態應為 (1＋2x, 1−x, 1−3x)。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>A 的 x＝0.1，代回得 (1.2, 0.9, 0.7) M。B、C 的 x＝1，會要求初始 [H₂]＝−2 M，兩項皆不可能。D 的 x＝0，初濃度應全為 1 M。</p></div>
+
+<p><a href="ueq1-1.html#src-A-like3">回講義・A類3</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-1.html#src-A-q10">A練10</a>、<a href="ueq1-1.html#src-A-q11">A練11</a>、<a href="ueq1-1.html#src-A-q12">A練12</a>、<a href="ueq1-1.html#src-A-q13">A練13</a>、<a href="ueq1-1.html#src-A-q14">A練14</a></p>
+
+<h2 class="section" id="s5">工具 5｜平衡常數的寫法</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>認清物態後，再把保留物種的係數寫成次方。</p></aside>
+
+<article class="q q-pr" id="p5">
+<header class="qh"><span class="qn">示範 5</span><span class="qtag">改編自 B例2（3）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>Cu²⁺(aq)＋Zn(s) ⇌ Cu(s)＋Zn²⁺(aq)。寫出這個反應的 K<sub>c</sub> 表示式。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先圈出各物態，再看留下的物種放在分子或分母。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 篩掉純固相</div><p>Zn(s)、Cu(s) 是純固體。水溶液中的 Cu²⁺ 和 Zn²⁺ 都列入。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案</div><p>產物在分子，反應物在分母，兩個係數皆為 1，得 K<sub>c</sub>＝[Zn²⁺]/[Cu²⁺]。</p></div>
+
+<p><a href="ueq1-2.html#src-B-ex2">回講義・B例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t5">
+<header class="qh"><span class="qn">換你試 5</span><span class="qtag">來源 B類2</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應：Cu(s)＋2Ag⁺(aq) ⇌ Cu²⁺(aq)＋2Ag(s) 的平衡常數 K<sub>c</sub> 表示法？</p>
+<ul><li>(A) ([Cu²⁺]×[2Ag])/([Cu]×[Ag⁺]²)</li><li>(B) ([Cu²⁺]×[Ag]²)/([Cu]×[Ag⁺]²)</li><li>(C) [Cu²⁺]/[Ag⁺]²</li><li>(D) [Ag]/Cu。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">把固體和水溶液離子分開，再處理 Ag⁺ 的係數。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 套入留下的物種</div><p>保留 Cu²⁺、Ag⁺。Ag⁺ 在左側且係數 2，濃度的平方放在分母。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 C</div><p>A、B 都列入 Cu(s) 和 Ag(s)，A 還把 Ag 的係數寫進括號內。C 為 [Cu²⁺]/[Ag⁺]²。D 列入固體，且漏掉兩種離子。</p></div>
+
+<p><a href="ueq1-2.html#src-B-like2">回講義・B類2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-q1">B練1</a></p>
+
+<h2 class="section" id="s6">工具 6｜濃度與分壓換算</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>定溫時，以 Pᵢ＝[i]RT 連接同一氣體的分壓與濃度。</p></aside>
+
+<article class="q q-pr" id="p6">
+<header class="qh"><span class="qn">示範 6</span><span class="qtag">改編自 B例1</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應 2C(s)＋O₂(g) ⇌ 2CO(g) 在 327 °C 時，K<sub>c</sub>/K<sub>p</sub> 的數值約為多少？取 R＝0.0820 L·atm/(mol·K)。</p><p>(A) 0.02　(B) 0.04　(C) 50　(D) 25</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">圈出 (g) 和 (s)，數氣體係數，再把溫度換成 K。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 從分壓推換算式</div><p>Pᵢ＝[i]RT，每個分壓換成濃度時帶入 RT。Δn<sub>氣</sub>＝2−1＝1，純固態 C 不計。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>K<sub>p</sub>＝K<sub>c</sub>(RT)，故 K<sub>c</sub>/K<sub>p</sub>＝1/(0.0820×600)≈0.0203 M·atm⁻¹，乘回 RT 得 1。B 約為正確值的兩倍，C 約為倒數，D 大於 1 且代回不符。</p></div>
+<p>原題另給 3.0 M CO 與平衡總壓 1.8 atm。若解讀為同一密閉定容容器，且原先只有 CO，即使完全分解仍至少有 1.5 M 氣體，600 K 下總壓約 74 atm 以上。這一問依所寫反應式與溫度換算。</p>
+<p><a href="ueq1-2.html#src-B-ex1">回講義・B例1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t6">
+<header class="qh"><span class="qn">換你試 6</span><span class="qtag">來源 B類1</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 25℃ 下，下列各平衡反應式，何者 K<sub>c</sub>＝Kₚ？</p>
+<ul><li>(A) 2H₂(g)＋O₂(g) ⇌ 2H₂O(g)</li><li>(B) C(s)＋H₂O(g) ⇌ CO(g)＋H₂(g)</li><li>(C) H₂(g)＋Cl₂(g) ⇌ 2HCl(g)</li><li>(D) CaCO₃(s) ⇌ CaO(s)＋CO₂(g)。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">先算每式右側減左側的氣體係數和。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 找換算倍率</div><p>在 25 °C，RT 的數值約 24.4，需找 (RT)^Δn＝1 的反應。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 C</div><p>A 為 2−3＝−1。B 為 2−1＝1，固態 C 不計。C 為 2−2＝0，倍率為 1。D 為 1−0＝1，兩個純固體不計。</p></div>
+
+<p><a href="ueq1-2.html#src-B-like1">回講義・B類1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-q2">B練2</a>、<a href="ueq1-2.html#src-B-q3">B練3</a>、<a href="ueq1-2.html#src-B-q4">B練4</a></p>
+
+<h2 class="section" id="s7">工具 7｜反向與倍乘</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>改寫前後各寫一次濃度商，比較分子、分母和次方。</p></aside>
+
+<article class="q q-pr" id="p7">
+<header class="qh"><span class="qn">示範 7</span><span class="qtag">自編</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>定溫時，A(g) ⇌ B(g) 的平衡常數為 K。改寫成 2B(g) ⇌ 2A(g) 後，平衡常數是多少？</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先比箭頭兩側的位置，再比所有係數的倍數。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 分兩次改式</div><p>B ⇌ A 為原式逆向，平衡濃度比由 [B]/[A] 交換成 [A]/[B]。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 1/K²</div><p>係數再乘 2，因此 [A]²/[B]²＝(1/K)²。開平方再取倒數會回到 K。</p></div>
+
+<p><a href="ueq1-2.html#s2">回講義</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t7">
+<header class="qh"><span class="qn">換你試 7</span><span class="qtag">來源 B練7</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若反應：N₂(g) + O₂(g) ⇌ 2NO(g) 於 1000K 時的 K<sub>c</sub> 等於 5.0 × 10⁻⁹，試問在相同情況下，4NO(g) ⇌ 2N₂(g) + 2O₂(g) 的 K<sub>c</sub> 值應為多少？</p>
+<ul><li>(A) 5 × 10⁻⁹</li><li>(B) 4 × 10¹⁰</li><li>(C) 2.5 × 10⁻¹⁷</li><li>(D) 4 × 10¹⁶。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">把新式和原式逐項對照，先看方向再看倍數。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 分開算</div><p>反向的 K<sub>c</sub>＝1/(5.0×10⁻⁹)＝2.0×10⁸，再將全部係數乘 2。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>平方得 4.0×10¹⁶，開平方再取倒數回到 5.0×10⁻⁹。A 沿用原值，B 的平方量級有誤，C 只有平方，漏取倒數。</p></div>
+
+<p><a href="ueq1-2.html#src-B-q7">回講義・B練7</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-q11">B練11</a></p>
+
+<h2 class="section" id="s8">工具 8｜合併反應式</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先對齊中間物的量，確定相加後能消去。</p></aside>
+
+<article class="q q-pr" id="p8">
+<header class="qh"><span class="qn">示範 8</span><span class="qtag">來源 B例3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>若 Ag₂CO₃(s) ⇌ 2Ag⁺(aq)＋CO₃²⁻(aq)　K＝a</p>
+<p>Ag(NH₃)₂⁺(aq) ⇌ Ag⁺(aq)＋2NH₃(aq)　K＝b</p>
+<p>則 Ag₂CO₃(s)＋4NH₃(aq) ⇌ 2Ag(NH₃)₂⁺(aq)＋CO₃²⁻(aq)　K＝？</p>
+<ul><li>(A) a×b²</li><li>(B) a/b</li><li>(C) a/b²</li><li>(D) b²/a。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先在兩條已知式中找出目標式沒有的離子。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 對齊要抵銷的量</div><p>Ag⁺ 在第一式生成 2 份，所以第二式要反向且乘 2，才能在左側消耗 2 份。調整後第二式的 K＝1/b²。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 C</div><p>兩式加總抵銷 2Ag⁺，濃度商相乘，K＝a/b²。A 漏反向造成的倒數，B 漏平方，D 對應目標式的逆向。</p></div>
+
+<p><a href="ueq1-2.html#src-B-ex3">回講義・B例3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t8">
+<header class="qh"><span class="qn">換你試 8</span><span class="qtag">改編自 B類3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列二氣相反應之平衡常數，在 25℃，分別為 K₁ 及 K₂：</p>
+<p>NO(g)＋1/2O₂(g) ⇌ NO₂(g)⋯⋯K₁</p>
+<p>2NO₂(g) ⇌ 2NO(g)＋O₂(g)⋯⋯K₂</p>
+<p>則 K₁ 和 K₂ 之關係，可表為下列那一項？</p>
+<ul><li>(A) K₂＝1/K₁²</li><li>(B) K₂＝K₁²</li><li>(C) K₂＝2K₁</li><li>(D) K₂＝½K₁</li><li>(E) K₂＝1/K₁。</li></ul><p>試著把第二式和若干份第一式相加，讓各物種完全抵銷。</p></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">把原式和目標式加在同一張紙上，想想怎樣讓物種彼此抵銷。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 抵銷兩份原式</div><p>目標式加上兩份原式，左右都成為 2NO₂＋2NO＋O₂，各物種完全抵銷。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>兩邊相同的反應商是 1，因此 K₂K₁²＝1，K₂＝1/K₁²。B 漏倒數，C、D 將 K 作線性倍乘，E 漏平方。</p></div>
+
+<p><a href="ueq1-2.html#src-B-like3">回講義・B類3</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-q5">B練5</a>、<a href="ueq1-2.html#src-B-q6">B練6</a></p>
+
+<h2 class="section" id="s9">工具 9｜反應商與方向</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>把還沒反應時的濃度代入反應商，和同溫的 K<sub>c</sub> 比較。</p></aside>
+
+<article class="q q-pr" id="p9">
+<header class="qh"><span class="qn">示範 9</span><span class="qtag">來源 B例4</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 400℃ 時，反應 N₂(g)＋3H₂(g) ⇌ 2NH₃(g) 之 K<sub>c</sub>＝0.5，若放 1 莫耳的 N₂(g)，3 莫耳的 H₂(g) 和 2 莫耳的 NH₃(g) 於 2 升的燒瓶中，密封加熱至 400℃，則其結果如何？</p>
+<ul><li>(A) 從左向右反應</li><li>(B) 從右向左反應</li><li>(C) 已達平衡狀態，維持原來莫耳數</li><li>(D) 最後無法達平衡狀態。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">列出剛混合時的濃度，再寫反應商。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 代入同一時點</div><p>[N₂]＝0.50 M、[H₂]＝1.50 M、[NH₃]＝1.00 M，Q<sub>c</sub>＝1.00²/(0.50×1.50³)≈0.593 M⁻²。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B</div><p>Q<sub>c</sub>＞0.50 M⁻²，淨反應向左，消耗 NH₃ 讓 Q<sub>c</sub> 下降。A 要 Q<sub>c</sub>＜K<sub>c</sub>，C 要 Q<sub>c</sub>＝K<sub>c</sub>，D 無題設依據。</p></div>
+
+<p><a href="ueq1-2.html#src-B-ex4">回講義・B例4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t9">
+<header class="qh"><span class="qn">換你試 9</span><span class="qtag">來源 B類4</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>設 A(g)＋B(g) ⇌ 3C(g)，於室溫時之 K<sub>c</sub>＝2.0，則在室溫 5 升之容器中各置入下列之物質，則何者趨向於逆反應？</p>
+<ul><li>(A) A、B、C 各 1 莫耳</li><li>(B) A、B、C 分別為 2、1、3 莫耳</li><li>(C) A、B、C 分別為 3、1、2 莫耳</li><li>(D) A、B、C 分別為 1、3、2 莫耳。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">先把莫耳數換成濃度，再找 Q<sub>c</sub> 超過 K<sub>c</sub> 的那一組。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 代入簡式</div><p>Q<sub>c</sub>＝[C]³/([A][B])，在 5 L 容器代 n/V，得 Q<sub>c</sub> 的數值為 n_C³/(5n_An_B)，各 n 以 mol 代入。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B</div><p>A 的 Q<sub>c</sub>＝0.20 M，向右。B 為 27/(5×2×1)＝2.70 M，向左。C 為 8/15≈0.53 M，向右。D 也是 8/15 M，向右。</p></div>
+
+<p><a href="ueq1-2.html#src-B-like4">回講義・B類4</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-q8">B練8</a>、<a href="ueq1-2.html#src-B-q9">B練9</a></p>
+
+<h2 class="section" id="s10">工具 10｜平衡常數與反應程度</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先圈反應式的方向，再看題給常數透露的平衡傾向。</p></aside>
+
+<article class="q q-pr" id="p10">
+<header class="qh"><span class="qn">示範 10</span><span class="qtag">來源 B例5</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>同溫下取三份相同的 Cu²⁺ 溶液，原先都不含 Mg²⁺、Zn²⁺、Fe²⁺。分別加入等莫耳且過量的三種金屬，只考慮題列反應。達平衡後，哪杯剩下的 [Cu²⁺] 最低？</p>
+<p>Mg(s) + Cu²⁺(aq) ⇌ Cu(s) + Mg²⁺(aq)　K<sub>c</sub> = 6 × 10⁹⁰</p>
+<p>Zn(s) + Cu²⁺(aq) ⇌ Cu(s) + Zn²⁺(aq)　K<sub>c</sub> = 2 × 10⁸⁷</p>
+<p>Fe(s) + Cu²⁺(aq) ⇌ Cu(s) + Fe²⁺(aq)　K<sub>c</sub> = 3 × 10²⁶</p>
+<ul><li>(A) Mg</li><li>(B) Zn</li><li>(C) Fe</li><li>(D) 無法判斷。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">圈出題目要比較的是平衡時剩多少 Cu²⁺。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 讓三式站在同一基準</div><p>三式都用 1 mol 金屬消耗 1 mol Cu²⁺，K<sub>c</sub>＝[金屬離子]/[Cu²⁺]。同起始條件且固體足量時，K<sub>c</sub> 愈大，平衡 Cu²⁺ 愈低。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>Mg 的 6×10⁹⁰ 最大；B 的 Zn 次之；C 的 Fe 最小；D 忽略了可用的平衡資料。若投料不足，全數反應時的去除量受金屬莫耳數限制。</p></div>
+
+<p><a href="ueq1-2.html#src-B-ex5">回講義・B例5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t10">
+<header class="qh"><span class="qn">換你試 10</span><span class="qtag">來源 B練10</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>依各選項所寫的方向與係數，濃度均以 mol/L 代入，哪一式列出的 K<sub>c</sub> 數值最大？能否據此斷定其反應物轉化率最高？</p>
+<ul><li>(A) Ag⁺(aq) + Cl⁻(aq) ⇌ AgCl(s)，K<sub>c</sub> = 1.0 × 10¹²</li><li>(B) HF(aq) ⇌ H⁺(aq) + F⁻(aq)，K<sub>c</sub> = 6.7 × 10⁻⁴</li><li>(C) Fe²⁺(aq) + Cu(s) ⇌ Fe(s) + Cu²⁺(aq)，K<sub>c</sub> = 1.3 × 10⁻²⁷</li><li>(D) Cu²⁺(aq) + 4NH₃(aq) ⇌ [Cu(NH₃)₄]²⁺(aq)，K<sub>c</sub> = 2.0 × 10¹⁴。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">先比較原式所列的 K<sub>c</sub> 數值。若把同一反應的係數全加倍，想想 K<sub>c</sub> 和平衡組成會各自如何變化。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 先比量級</div><p>四個數值分別為 1.0×10¹²、6.7×10⁻⁴、1.3×10⁻²⁷ 和 2.0×10¹⁴，按題列反應式直接比較。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>D 的 2.0×10¹⁴ 最大。各反應的係數不同，且未給起始濃度，無法據此排出轉化率。即使是同一反應，把係數全加倍也會讓 K 變成 K²，實際平衡組成仍相同。</p></div>
+
+<p><a href="ueq1-2.html#src-B-q10">回講義・B練10</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-like5">B類5</a></p>
+
+<h2 class="section" id="s11">工具 11｜由變化量求平衡組成</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>初始量加上變化量才是平衡量。需要濃度時，再除以體積。</p></aside>
+
+<article class="q q-pr" id="p11">
+<header class="qh"><span class="qn">示範 11</span><span class="qtag">來源 B例6</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知 1 莫耳 A₂(g) 及 1 莫耳 B₂(g) 在體積為 10 升之容器中混合，若溫度不變反應達到平衡時，生成 1/3 莫耳之 A₂B(g)，則 2A₂ + B₂ ⇌ 2A₂B 反應式之平衡常數 K 為何？</p>
+<ul><li>(A) 0.3</li><li>(B) 3</li><li>(C) 30</li><li>(D) 1/9 M⁻¹。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">從生成 1/3 mol 的 A₂B 倒推消耗量，最後才換成濃度。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 用係數補齊平衡列</div><p>A₂、B₂ 分別消耗 1/3、1/6 mol，三物種平衡量為 (2/3, 5/6, 1/3) mol。除以 10 L 得 (1/15, 1/12, 1/30) M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B</div><p>K<sub>c</sub>＝(1/30)²/[(1/15)²(1/12)]＝3 M⁻¹。A、C 各差一個十倍因子。D 的 1/9 只平方了產物莫耳數，缺分母與體積。</p></div>
+
+<p><a href="ueq1-2.html#src-B-ex6">回講義・B例6</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t11">
+<header class="qh"><span class="qn">換你試 11</span><span class="qtag">來源 B類6</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在某一溫度下，將 1 莫耳氨放到 1 升密閉容器內，達平衡時有 40% 的氨分解，則此分解反應：2NH₃(g) ⇌ N₂(g) + 3H₂(g) 在該溫度的平衡常數 K<sub>c</sub> 為下列何者？</p>
+<ul><li>(A) 0.043</li><li>(B) 0.12</li><li>(C) 0.80</li><li>(D) 17。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">40% 要乘在哪一種物質的初量？從該物種的係數回推。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 補出平衡組成</div><p>在 1 L 中 NH₃ 消耗 0.40 mol，N₂ 生成 0.20 mol，H₂ 生成 0.60 mol。依序得平衡濃度 (0.60, 0.20, 0.60) M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B</div><p>K<sub>c</sub>＝0.20×0.60³/0.60²＝0.12 M²。A 約為分子 0.043，尚未除以 [NH₃]²。C、D 都比代入結果大，且代回組成的反應商仍只有 0.12 M²。</p></div>
+
+<p><a href="ueq1-2.html#src-B-like6">回講義・B類6</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-like7">B類7</a>、<a href="ueq1-2.html#src-B-q12">B練12</a>、<a href="ueq1-2.html#src-B-q13">B練13</a>、<a href="ueq1-2.html#src-B-q14">B練14</a>、<a href="ueq1-2.html#src-B-q15">B練15</a></p>
+
+<h2 class="section" id="s12">工具 12｜由平衡常數求未知量</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先限制未知量的範圍，再用 K 解方程式並回代。</p></aside>
+
+<article class="q q-pr" id="p12">
+<header class="qh"><span class="qn">示範 12</span><span class="qtag">改編自 B例7</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>CO(g)＋H₂O(g) ⇌ CO₂(g)＋H₂(g)，K<sub>c</sub>＝1。在 2 L 容器中，CO、H₂O、CO₂、H₂ 的初始量依序為 1、4、2、3 mol，已算出 Q<sub>c</sub>＝1.5。求平衡 [CO₂]。</p><p>(A) 5 M　(B) 4 M　(C) 0.6 M　(D) 0.9 M</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">初始 Q<sub>c</sub>＝1.5。判斷變化方向後，用 x mol 表示同一組變化。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列式並限制 x</div><p>向左時 CO、H₂O、CO₂、H₂ 依序為 (1＋x, 4＋x, 2−x, 3−x) mol，因此 0≤x＜2。各濃度除以 2 L 的因子會約掉。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>解 (2−x)(3−x)＝(1＋x)(4＋x) 得 x＝0.20 mol，在範圍內。回代 1.8×2.8/(1.2×4.2)＝1，得 [CO₂]＝0.90 M。A、B 高於初值 1 M，方向不符。C 對應 x＝0.80，回代商約 0.31。</p></div>
+
+<p><a href="ueq1-2.html#src-B-ex7">回講義・B例7</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t12">
+<header class="qh"><span class="qn">換你試 12</span><span class="qtag">來源 B練19</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>將 1.92 克 HI 氣體注入 1.0 公升的真空容器內，在 732K 下進行下列反應：</p>
+<p>2HI(g) ⇌ H₂(g) + I₂(g)　Kₚ = 0.16</p>
+<p>當反應達平衡時，容器內總壓為 0.90 大氣壓，則此時 HI(g) 的分壓為多少大氣壓？（HI 分子量 = 128）</p>
+<ul><li>(A) 0.20</li><li>(B) 0.25</li><li>(C) 0.40</li><li>(D) 0.50</li><li>(E) 0.80。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">先找 H₂ 和 I₂ 的分壓關係，再用總壓表示 HI。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 平方根要看物理範圍</div><p>H₂ 和 I₂ 分壓同為 x atm，HI 為 (0.90−2x) atm，故 0≤x＜0.45。由 K<sub>p</sub> 得 x/(0.90−2x)＝±0.40，分壓比取正值。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>x＝0.20，HI 分壓 0.50 atm，回代 (0.20/0.50)²＝0.16。A 是 H₂ 或 I₂ 分壓。以 B、C、E 當 HI 分壓，代入 [(0.90−P<sub>HI</sub>)/(2P_HI)]² 依序為 1.69、約 0.39、約 0.0039，皆不等於 0.16。</p></div>
+
+<p><a href="ueq1-2.html#src-B-q19">回講義・B練19</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-like8">B類8</a>、<a href="ueq1-2.html#src-B-like9">B類9</a>、<a href="ueq1-2.html#src-B-q20">B練20</a></p>
+
+<h2 class="section" id="s13">工具 13｜再次達到平衡</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>把加料前、剛加完、再平衡三個時點分開。</p></aside>
+
+<article class="q q-pr" id="p13">
+<header class="qh"><span class="qn">示範 13</span><span class="qtag">改編自 B練18</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知第一次平衡時 X、Y、Z 依序為 1、1、2 mol，兩次反應維持同一溫度。</p><p>反應式 X(g) + Y(g) ⇌ 2Z(g)，1L 容器中置入 2mol X 與 2mol Y 反應，達平衡後，可得 2mol Z；在上述的平衡系中再加入各 1mol 的 X、Y 及 Z，則再次達平衡時 Z 的莫耳數為何？</p>
+<ul><li>(A) 5.0</li><li>(B) 4.5</li><li>(C) 4.0</li><li>(D) 3.5</li><li>(E) 3.2。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先在題目上標出「再次反應前」是哪一刻。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 以加料後為新起點</div><p>原平衡 (1, 1, 2) mol 給 K<sub>c</sub>＝4。加入後成 (2, 2, 3) mol，Q<sub>c</sub>＝9/4＜4。新平衡為 (2−x, 2−x, 3＋2x) mol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>濃度比取正根，(3＋2x)/(2−x)＝2，解 x＝0.25 mol，Z＝3.5 mol，回代 3.5²/1.75²＝4。A、B、C 的 Z 過多，X、Y 會更少，使 Q<sub>c</sub>＞4。E 的 Z 太少，使 Q<sub>c</sub>＜4。</p></div>
+
+<p><a href="ueq1-2.html#src-B-q18">回講義・B練18</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t13">
+<header class="qh"><span class="qn">換你試 13</span><span class="qtag">來源 B練16</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某溫度時，在 2.0 升密閉容器內，反應 SO₂(g) + NO₂(g) ⇌ SO₃(g) + NO(g) 達平衡時，各物的濃度依序為 0.10M、0.20M、0.40M、0.60M，需再添加多少莫耳 NO(g)，才能使新平衡時的 [NO₂] = 0.30M？</p>
+<ul><li>(A) 0.84</li><li>(B) 1.90</li><li>(C) 2.45</li><li>(D) 3.80。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">把加料瞬間的變化和加料後的反應分開記錄。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 重設起點</div><p>原 K<sub>c</sub>＝12。設 NO 瞬間增加 a M，新起點為 (0.10, 0.20, 0.40, 0.60＋a) M。為使 NO₂ 升至 0.30 M，逆向變化 0.10 M，新平衡為 (0.20, 0.30, 0.30, 0.50＋a) M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>12＝0.30(0.50＋a)/(0.20×0.30)，得 a＝1.90 M，要加 3.80 mol。回代 [NO]＝2.40 M 得 12。A、C 加得太少；B 只取濃度增量的數值，未乘 2.0 L。</p></div>
+
+<p><a href="ueq1-2.html#src-B-q16">回講義・B練16</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-q17">B練17</a></p>
+
+<h2 class="section" id="s14">工具 14｜極端 K 值的近似</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先估量，再把近似值代回原式檢查。</p></aside>
+
+<article class="q q-pr" id="p14">
+<header class="qh"><span class="qn">示範 14</span><span class="qtag">改編自 B例8</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>Ag⁺(aq)＋2NH₃(aq) ⇌ Ag(NH₃)₂⁺(aq)，K<sub>c</sub>＝2.5×10⁸ M⁻²。將 0.2 M AgNO₃ 與 0.8 M NH₃ 等體積混合，混合瞬間濃度分別為 0.10 M、0.40 M。求平衡時 [Ag⁺]。</p><p>(A) 10⁻⁸ M　(B) 2×10⁻⁸ M　(C) 10⁻⁶ M　(D) 10⁻⁴ M</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">用混合後濃度找限量物，再估計平衡會留多少 Ag⁺。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 先反應到底再退一點</div><p>起點 Ag⁺ 為 0.10 M、NH₃ 為 0.40 M，Ag⁺ 先耗完。設平衡 Ag⁺ 為 x M，錯合物為 (0.10−x) M、NH₃ 為 (0.20＋2x) M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>2.5×10⁸＝(0.10−x)/[x(0.20＋2x)²]。先忽略小修正得 x≈0.10/(2.5×10⁸×0.20²)＝1.0×10⁻⁸ M。NH₃ 的修正約占 10⁻⁷，回代原式仍約 2.5×10⁸ M⁻²。B、C、D 的 x 過大，回代都使 K<sub>c</sub> 偏小。</p></div>
+<p>原題提示：「K &lt; 10⁻⁴ 表極小，表示反應量甚少，可忽略。」「K &gt; 10⁴ 表極大，表示反應很完全，此時必需先假設完全反應，再逆向依 K 值極小求平衡才有解。」</p><p>這兩個門檻只供試估。能否忽略變化量，還要檢查起始濃度、係數和回代誤差。可以從假想完全反應處倒推，也可以由初濃度直接列平衡方程式。兩種起點須能沿同一反應式互換，並維持同溫、同體積，才能用同一平衡終點。</p>
+<p><a href="ueq1-2.html#src-B-ex8">回講義・B例8</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t14">
+<header class="qh"><span class="qn">換你試 14</span><span class="qtag">來源 B練21</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在溫度為 2000K 時，反應 3O₂(g) ⇌ 2O₃(g) 之平衡常數 K<sub>c</sub> = 4.0 × 10⁻¹³。若於此溫度時容器內置入 2M 的 O₃(g)，則達平衡時容器中之 O₃(g) 濃度為若干 M？</p>
+<ul><li>(A) 1.0 × 10⁻⁶</li><li>(B) 2.0 × 10⁻⁶</li><li>(C) 3.3 × 10⁻⁶</li><li>(D) 4.0 × 10⁻⁶</li><li>(E) 3.3 × 10⁻⁵。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">先試想 O₃ 幾乎全分解，估出 O₂ 的濃度，再檢查假設。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 由剩餘量列式</div><p>若 O₃ 剩 x M，則 O₂ 為 (3.0−1.5x) M。由 K<sub>c</sub>＝x²/(3.0−1.5x)³，先用 3.0 估分母。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 C</div><p>x≈√(4.0×10⁻¹³×3.0³)＝3.286×10⁻⁶ M。1.5x/3.0 約 1.64×10⁻⁶，回代原式約 4.0×10⁻¹³ M⁻¹。A、B 的 x 偏小，代回 K<sub>c</sub> 偏小；D、E 的 x 偏大，代回 K<sub>c</sub> 偏大。</p></div>
+
+<p><a href="ueq1-2.html#src-B-q21">回講義・B練21</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-like10">B類10</a>、<a href="ueq1-2.html#src-B-q24">B練24</a></p>
+
+<h2 class="section" id="s15">工具 15｜固體與氣體共存</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先算目標分壓需要多少氣體，再查固相庫存。</p></aside>
+
+<article class="q q-pr" id="p15">
+<header class="qh"><span class="qn">示範 15</span><span class="qtag">改編自 B例9（2）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>CaCO₃(s) ⇌ CaO(s)＋CO₂(g)，1000 K 時 K<sub>p</sub>＝0.25 atm。在 8.2 L 真空容器加入 2.8 g CaO 和 4.4 g CO₂，升至 1000 K。求最後的氣體壓力。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先把目標 CO₂ 分壓換成莫耳數，再查 CaO 能消耗多少 CO₂。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 比需要與庫存</div><p>若兩固相共存，CO₂ 應剩 0.25×8.2/(0.0820×1000)＝0.025 mol。起初 4.4/44＝0.100 mol CO₂，須消耗 0.075 mol；但 2.8/56＝0.050 mol CaO 只夠消耗 0.050 mol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 0.50 atm</div><p>CaO 用盡後，CO₂ 剩 0.050 mol，生成 CaCO₃ 0.050 mol，符合 1：1。P＝0.050×0.0820×1000/8.2＝0.50 atm，代回 PV/RT 得 0.050 mol。</p></div>
+
+<p><a href="ueq1-2.html#src-B-ex9">回講義・B例9</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t15">
+<header class="qh"><span class="qn">換你試 15</span><span class="qtag">來源 B練26</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>反應 CaCO₃(s) ⇌ CaO(s)＋CO₂(g) 的平衡常數 Kₚ＝1.16 大氣壓（800℃）。試計算將 20.0 克碳酸鈣置於 10.0 升的真空容器中，加熱至 800℃，而達到平衡時，未變化碳酸鈣的百分率？</p></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">先求達到指定分壓要分解多少，再比較初始碳酸鈣量。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 用氣體反查固體</div><p>T＝1073 K，達到目標壓力需 1.16×10.0/(0.0820×1073)≈0.1318 mol CO₂，故需分解等量 CaCO₃。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 約 34.1%</div><p>原有 20.0/100＝0.200 mol，剩 0.0682 mol，且已有 CaO，雙固相共存。0.0682/0.200≈34.1%，用生成的 CO₂ 代回 P＝nRT/V 約為 1.16 atm。</p></div>
+
+<p><a href="ueq1-2.html#src-B-q26">回講義・B練26</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-like11">B類11</a>、<a href="ueq1-2.html#src-B-q25">B練25</a>、<a href="ueq1-2.html#src-B-q27">B練27</a>、<a href="ueq1-2.html#src-B-q22">B練22</a>、<a href="ueq1-2.html#src-B-q23">B練23</a></p>
+
+<h2 class="section" id="s16">工具 16｜解離度與總莫耳數</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>取純反應物 1 mol 為基準，用係數追蹤總量變化。</p></aside>
+
+<article class="q q-pr" id="p16">
+<header class="qh"><span class="qn">示範 16</span><span class="qtag">改編自 B例10（2）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>容器內原本只有 N₂O₄(g)，建立 N₂O₄(g) ⇌ 2NO₂(g) 平衡。由密度與總壓已算出混合氣體的平均莫耳質量為 69.1 g/mol。N₂O₄ 的莫耳質量為 92 g/mol，求其分解百分率。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">把解離前取成 1 mol，想想解離前後哪些量守恆。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 寫出總量</div><p>設解離度為 α，剩下 N₂O₄ 為 (1−α) mol，生成 NO₂ 為 2α mol。總質量維持 92 g，總莫耳數變為 (1＋α) mol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 約 33%</div><p>69.1＝92/(1＋α)，得 α≈0.3314，即約 33%。用 92/(1＋0.3314) 回算為 69.1 g/mol。</p></div>
+
+<p><a href="ueq1-2.html#src-B-ex10">回講義・B例10</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t16">
+<header class="qh"><span class="qn">換你試 16</span><span class="qtag">來源 B類12</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>平衡系 PCl₅(g) ⇌ PCl₃(g) + Cl₂(g)，定溫下在真空容器中置入定量 PCl₅，PCl₅ 部分分解，平衡總壓為 2atm 時，PCl₅(g) 之分解百分率為 20%，則求此反應之平衡常數 Kₚ 為若干？</p>
+<ul><li>(A) 0.083</li><li>(B) 0.04</li><li>(C) 0.33</li><li>(D) 0.066。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body">取初始 1 mol PCl₅，比較生成物的量和全體氣體的量。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 總量換分壓</div><p>平衡時 PCl₅、PCl₃、Cl₂ 各為 0.80、0.20、0.20 mol，共 1.20 mol。各自除以 1.20 再乘 2 atm，分壓為 4/3、1/3、1/3 atm，總和 2 atm。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>K<sub>p</sub>＝(1/3)²/(4/3)＝1/12 atm≈0.083 atm。B、D 低於代入所得。C 約是單一生成物分壓，還需要乘另一生成物分壓再除以 PCl₅ 分壓。</p></div>
+
+<p><a href="ueq1-2.html#src-B-like12">回講義・B類12</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-2.html#src-B-q28">B練28</a>、<a href="ueq1-2.html#src-B-q29">B練29</a>、<a href="ueq1-2.html#src-B-q30">B練30</a></p>
+
+<h2 class="section" id="s17">工具 17｜直接加減</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>操作當下，先找哪種濃度直接改變，再用 Q 和 K 比較。</p></aside>
+
+<article class="q q-pr" id="p17">
+<header class="qh"><span class="qn">示範 17</span><span class="qtag">改編自 C類1</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>定溫下，Fe³⁺(aq)＋SCN⁻(aq) ⇌ FeSCN²⁺(aq) 原已平衡。哪些措施會使平衡向右？可複選。加固體時忽略體積變化。</p><ul><li>(A) 加入 Fe(NO₃)₃(s)</li><li>(B) 加入等體積的水</li><li>(C) 加入 KSCN(s)</li><li>(D) 加入 NaOH(s)</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>圈出每種操作直接影響的離子。</li><li>寫 Q＝[FeSCN²⁺]/([Fe³⁺][SCN⁻])，比較操作瞬間的 Q 和原來的 K。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A：Fe³⁺ 增加，分母變大，Q＜K，右移。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 接著判斷</div><p>B：各濃度減半，分子變 1/2，分母變 1/4，Q＝2K，左移。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 接著判斷</div><p>C：SCN⁻ 增加，分母變大，Q＜K，右移。</p></div>
+<div class="step"><div class="step-h"><b>步驟 4</b> 核對結果</div><p>D：OH⁻ 使 Fe³⁺ 形成 Fe(OH)₃ 沉澱，分母變小，Q＞K，左移。</p></div>
+<p><b>答案</b> A、C</p>
+<p><a href="ueq1-3.html#src-C-like1">回講義・C類1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t17">
+<header class="qh"><span class="qn">換你試 17</span><span class="qtag">改編自 C練2</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下圖是同一反應在三次獨立操作後的濃度變化。虛線處各加入什麼？</p><figure class="viz"><img class="figimg" src="img/eq1/PDF31_2.png" alt="甲乙丙的濃度對時間圖。紅線 Fe³⁺、綠線 FeSCN²⁺、藍線 SCN⁻。" loading="lazy"><figcaption>請對照三圖虛線兩側的線段高度。</figcaption></figure><ul><li>(A) 甲 KSCN、乙 Fe(NO₃)₃、丙 NaOH</li><li>(B) 甲 NaOH、乙 KSCN、丙 Fe(NO₃)₃</li><li>(C) 甲 水、乙 Fe(NO₃)₃、丙 NaOH</li><li>(D) 甲 NaOH、乙 Fe(NO₃)₃、丙 水</li><li>(E) 甲 水、乙 KSCN、丙 NaOH</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>甲三條線一起跳低，是加水。乙只有 Fe³⁺ 跳高，是加硝酸鐵。丙只有 Fe³⁺ 跳低，是 NaOH 使鐵離子沉澱。虛線之後的斜線表示反應逐步回調。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 的甲應是水。B 把三種操作都放錯。C 三項吻合。D 對調了甲和丙。E 的乙應是硝酸鐵，KSCN 會使藍線先跳高。</p></div>
+<p><b>答案</b> C</p>
+<p><a href="ueq1-3.html#src-C-q2">回講義・C練2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-q1">C練1</a>、<a href="ueq1-3.html#src-C-ex1">C例1</a>、<a href="ueq1-3.html#src-C-q3">C練3</a></p>
+
+<h2 class="section" id="s18">工具 18｜瞬變與回調</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先記原值，再寫瞬間值，最後追蹤回調。</p></aside>
+
+<article class="q q-pr" id="p18">
+<header class="qh"><span class="qn">示範 18</span><span class="qtag">改編自 C例2</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>各反應起初已平衡，操作時保持定溫，相關純固體在新舊平衡都存在。哪一項畫底線物質的濃度在新平衡比原平衡高？</p><ul><li>(A) NH₄Cl(s) ⇌ NH₃(g)＋<u>HCl(g)</u>，定容加 NH₄Cl(s)</li><li>(B) PCl₅(g) ⇌ PCl₃(g)＋<u>Cl₂(g)</u>，定容加 Cl₂</li><li>(C) CaCO₃(s) ⇌ CaO(s)＋<u>CO₂(g)</u>，定容加少量 CO₂</li><li>(D) CH₃COOH(aq) ⇌ <u>CH₃COO⁻(aq)</u>＋H⁺(aq)，加水</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>分開想「操作瞬間」和「再平衡」。</li><li>試把畫底線的物質放回原濃度，檢查此時 Q 是否真的等於 K。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A：增加固體不會改變兩種氣體濃度，Q 仍等於 K。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 接著判斷</div><p>B：Cl₂ 先增加，左移再消耗一部分。假如 Cl₂ 已降回原值，PCl₃ 比原來少、PCl₅ 比原來多，Q＝[PCl₃][Cl₂]/[PCl₅] 已小於 K。故回調會在 Cl₂ 降到原值之前停止。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 接著判斷</div><p>C：兩固相都在時 K＝[CO₂]，加的 CO₂ 會被消耗到原濃度。</p></div>
+<div class="step"><div class="step-h"><b>步驟 4</b> 核對結果</div><p>D：設醋酸的分析濃度為 c、醋酸根濃度為 x。忽略水自解離時，c＝x＋x²/K。稀釋使 c 變小，x 也變小；解離比例可以同時提高。</p></div>
+<p><b>答案</b> B</p>
+<p><a href="ueq1-3.html#src-C-ex2">回講義・C例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t18">
+<header class="qh"><span class="qn">換你試 18</span><span class="qtag">改編自 C類2</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>2N₂O(g) ⇌ 2N₂(g)＋O₂(g) 原已平衡。定溫定容充入 O₂，達到新平衡後，哪一項相對於原平衡正確？</p><ul><li>(A) [N₂O] 減小</li><li>(B) [N₂] 減小</li><li>(C) [O₂] 減小</li><li>(D) K 減小</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>O₂ 先跳升，Q＝[N₂]²[O₂]/[N₂O]²＞K，因此左移。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 錯，左移生成 N₂O。B 對，左移消耗 N₂。C 錯，O₂ 雖從瞬間值回落，但若回到原值，此時 [N₂] 已較低、[N₂O] 已較高，代回便有 Q＜K。D 錯，溫度固定，K 不變。</p></div>
+<p><b>答案</b> B</p>
+<p><a href="ueq1-3.html#src-C-like2">回講義・C類2</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s19">工具 19｜只數氣體係數</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>從反應式各數一次氣體係數，純固體略去。</p></aside>
+
+<article class="q q-pr" id="p19">
+<header class="qh"><span class="qn">示範 19</span><span class="qtag">改編自 C類3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列平衡系在定溫下將容器體積減半，哪些會右移？可複選。</p><ul><li>(A) 2H₂S(g) ⇌ 2H₂(g)＋S₂(g)</li><li>(B) CO(g)＋Cl₂(g) ⇌ COCl₂(g)</li><li>(C) CaO(s)＋3C(s) ⇌ CaC₂(s)＋CO(g)</li><li>(D) SO₂(g)＋NO₂(g) ⇌ SO₃(g)＋NO(g)</li><li>(E) CO₂(g)＋NaOH(s) ⇌ NaHCO₃(s)</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>圈出每一側的 (g)，把它們的係數分別相加。</li><li>體積減半令各氣體分壓乘 2，用左右的係數差來判斷 Q 怎麼變。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>操作後 Q/K＝2<sup>右側氣體係數和−左側氣體係數和</sup>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 接著判斷</div><p>A：2→3，Q/K＝2，左移。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 接著判斷</div><p>B：2→1，Q/K＝1/2，右移。</p></div>
+<div class="step"><div class="step-h"><b>步驟 4</b> 接著判斷</div><p>C：0→1，Q/K＝2，左移。</p></div>
+<div class="step"><div class="step-h"><b>步驟 5</b> 接著判斷</div><p>D：2→2，Q/K＝1，不移動。</p></div>
+<div class="step"><div class="step-h"><b>步驟 6</b> 核對結果</div><p>E：1→0，Q/K＝1/2，右移。</p></div>
+<p><b>答案</b> B、E</p>
+<p><a href="ueq1-3.html#src-C-like3">回講義・C類3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t19">
+<header class="qh"><span class="qn">換你試 19</span><span class="qtag">改編自 C練4</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列反應原已平衡。定溫增加容器體積，哪個平衡向右移？</p><ul><li>(A) 2NO₂(g) ⇌ N₂O₄(g)</li><li>(B) 2SO₂(g)＋O₂(g) ⇌ 2SO₃(g)</li><li>(C) NO₂(g)＋CO(g) ⇌ NO(g)＋CO₂(g)</li><li>(D) CaCO₃(s) ⇌ CaO(s)＋CO₂(g)</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>膨脹使每種氣體分壓按相同比例下降，平衡向氣體係數和較大的一側回調。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A：2→1，左移。B：3→2，左移。C：2→2，Q 不變。D：0→1，右移，左側 CaCO₃ 是固體。</p></div>
+<p><b>答案</b> D</p>
+<p><a href="ueq1-3.html#src-C-q4">回講義・C練4</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-ex4">C例4</a>、<a href="ueq1-3.html#src-C-q5">C練5</a>、<a href="ueq1-3.html#src-C-q6">C練6</a>、<a href="ueq1-3.html#src-C-q7">C練7</a>、<a href="ueq1-3.html#src-C-q8">C練8</a></p>
+
+<h2 class="section" id="s20">工具 20｜等係數與濃度</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>用莫耳數除以體積求濃度。壓縮或膨脹時，先檢查 Q 是否改變。</p></aside>
+
+<article class="q q-pr" id="p20">
+<header class="qh"><span class="qn">示範 20</span><span class="qtag">改編自 C類4</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>H₂(g)＋I₂(g) ⇌ 2HI(g) 達平衡後定溫壓縮。採壓縮使兩向反應加快的課本模型，何者正確？</p><ul><li>(A) 氣體總莫耳數不變</li><li>(B) 氣體總壓力不變</li><li>(C) H₂ 分壓不變</li><li>(D) I₂ 平衡濃度不變</li><li>(E) HI 生成速率不變</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>比較左右氣體係數和。</li><li>如果各成分的莫耳數維持原值，代進 n/V 與 nRT/V 時，哪個量已改變？</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>壓縮令每個濃度乘同一倍數，[HI]²/([H₂][I₂]) 的倍數抵消，Q＝K。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 對，平衡不移，各氣體莫耳數維持原值。B 錯，總壓力隨體積縮小而增。C 錯，H₂ 分壓上升。D 錯，I₂ 濃度上升。E 錯，按所給模型 HI 生成、分解都加快，兩向速率仍相等。</p></div>
+<p><b>答案</b> A</p>
+<p><a href="ueq1-3.html#src-C-like4">回講義・C類4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t20">
+<header class="qh"><span class="qn">換你試 20</span><span class="qtag">自編</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>A(g)＋B(g) ⇌ 2C(g) 原已平衡，[C]＝0.30 M。定溫把容器擴成原來的 3 倍，新平衡的 [C] 是多少？</p></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<p>體積放大 3 倍，各濃度立即乘 1/3。回代 Q，新舊比為 (1/3)²/[(1/3)(1/3)]＝1，所以不用再回調。[C]＝0.30/3＝0.10 M。若算成 0.30 M，就把平衡不移誤當成濃度不變。</p>
+<p><b>答案</b> 0.10 M</p>
+<p><a href="ueq1-3.html#s2">回講義・C 壓力與平衡</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-q9">C練9</a>、<a href="ueq1-3.html#src-C-q12">C練12</a></p>
+
+<h2 class="section" id="s21">工具 21｜加鈍氣的固定量</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>總壓是各氣體分壓的和。用 Pᵢ＝nᵢRT/V 追蹤個別氣體。</p></aside>
+
+<article class="q q-pr" id="p21">
+<header class="qh"><span class="qn">示範 21</span><span class="qtag">改編自 C例3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>2NOBr(g) ⇌ 2NO(g)＋Br₂(g) 原已平衡。定溫下加入不能參與反應的 He，容器體積固定時平衡往哪裡移？若改為總壓固定、活塞可動呢？第二種情況沿用同一反應來比較。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>圈出每種容器固定的量。</li><li>用 Pᵢ＝nᵢRT/V 檢查反應氣體的分壓，再看 Q 的分子、分母各有幾個分壓因子。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>定容時，各反應氣體的 nᵢ、V、T 都一樣，分壓不變，Q＝K。總壓會因 He 的分壓而增加。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>定壓時，加入 He 使容器膨脹，各反應氣體分壓都乘同一個 f＜1。Q 的分子有三個分壓因子、分母有兩個，故 Q/K＝f³/f²＝f＜1，向右。</p></div>
+<p><b>答案</b> 定容不移；定壓右移</p>
+<p><a href="ueq1-3.html#src-C-ex3">回講義・C例3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t21">
+<header class="qh"><span class="qn">換你試 21</span><span class="qtag">自編</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>N₂O₄(g) ⇌ 2NO₂(g) 原已平衡。定溫、固定總壓下通入 Ar，活塞可以移動。新平衡相對於施加擾動的瞬間，平衡向哪邊回調？</p></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<p>總壓固定而總莫耳數增加，體積會變大。NO₂ 和 N₂O₄ 分壓同乘 f＜1，代回 Q＝P(NO₂)²/P(N₂O₄) 可得 Q＝fK＜K，故右移。如果拿總壓不變推分壓也不變，就漏掉了 Ar 占有的分壓。</p>
+<p><b>答案</b> 向右</p>
+<p><a href="ueq1-3.html#s2">回講義・C 壓力與平衡</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-q27">C練27</a></p>
+
+<h2 class="section" id="s22">工具 22｜溫度與 K</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>以新溫度的 K 作為平衡 基準。比較 K 隨溫度上升的變化。</p></aside>
+
+<article class="q q-pr" id="p22">
+<header class="qh"><span class="qn">示範 22</span><span class="qtag">改編自 C例5</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>N₂(g)＋3H₂(g) ⇌ 2NH₃(g)＋91.5 kJ 原已平衡。定容升溫後，正向反應的平衡常數 K 增加或減少？</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>圈出熱量寫在哪一側。</li><li>定容升溫瞬間各物種濃度還沒改變，先想系統會往哪一側回調，再比較新的 Q 與舊 K。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<p>正向放熱，升溫有利吸熱的逆向。定容下左移會減少 [NH₃] 並增加 [N₂]、[H₂]，因此濃度商 [NH₃]²/([N₂][H₂]³) 降低。新平衡的濃度商就是新溫度的 K。</p>
+<p><b>答案</b> K 減少</p>
+<p><a href="ueq1-3.html#src-C-ex5">回講義・C例5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t22">
+<header class="qh"><span class="qn">換你試 22</span><span class="qtag">改編自 C類5</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>A＋B ⇌ C＋D 的平衡常數如下。哪一項正確？</p><table><thead><tr><th scope="col">溫度（℃）</th><th scope="col">20</th><th scope="col">50</th><th scope="col">80</th></tr></thead><tbody><tr><th scope="row">K</th><td>0.50</td><td>2.5</td><td>8.9</td></tr></tbody></table><ul><li>(A) 正向吸熱、逆向放熱</li><li>(B) 正向放熱、逆向吸熱</li><li>(C) 正逆向皆吸熱</li><li>(D) 正逆向皆放熱</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<p>升溫讓 K 變大，平衡相對偏向產物，可判斷正向吸熱。A 對，反方向的熱效應剛好相反。B 把兩向的熱效應顛倒。C 和 D 都錯，反應倒寫，ΔH 需要變號。</p>
+<p><b>答案</b> A</p>
+<p><a href="ueq1-3.html#src-C-like5">回講義・C類5</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-q10">C練10</a>、<a href="ueq1-3.html#src-C-q11">C練11</a>、<a href="ueq1-3.html#src-C-q14">C練14</a>、<a href="ueq1-3.html#src-C-q17">C練17</a>、<a href="ueq1-3.html#src-C-q20">C練20</a></p>
+
+<h2 class="section" id="s23">工具 23｜速度與平衡終點</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>把達到平衡的時間與最後的平衡組成各看一次。</p></aside>
+
+<article class="q q-pr" id="p23">
+<header class="qh"><span class="qn">示範 23</span><span class="qtag">改編自 C例6</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>N₂(g)＋3H₂(g) ⇌ 2NH₃(g)。同溫同起料，加鐵作催化劑時，以下哪些敘述正確？可複選。</p><ul><li>(A) 降低正向活化障礙，使 NH₃ 生成較快</li><li>(B) 提高逆向活化障礙，使 NH₃ 分解較慢</li><li>(C) 平衡位置與 K 維持不變</li><li>(D) 達平衡更快且平衡時 NH₃ 更多</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>把「多快達到平衡」與「最後含多少氨」分開。</li><li>從同一條催化途徑的兩端分別想一次。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<p>A 對，鐵提供活化障礙較低的途徑。B 錯，逆向也加速。C 對，固定溫度及組成限制時，K 和最後達到的平衡組成不變。D 錯，達平衡的時間縮短，但同起料下平衡時氨的量相同。</p>
+<p><b>答案</b> A、C</p>
+<p><a href="ueq1-3.html#src-C-ex6">回講義・C例6</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t23">
+<header class="qh"><span class="qn">換你試 23</span><span class="qtag">改編自 C練13</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>H₂(g)＋I₂(g) ⇌ 2HI(g)，ΔH＜0。原已平衡，圖中 t₂ 時做一種操作，哪些操作可能符合？可複選。體積操作等溫，單獨加 H₂ 時定容，速率採課本常用的正級數模型。</p><figure class="viz"><img class="figimg" src="img/eq1/PDF33_13.png" alt="橫軸時間，縱軸速率。正逆線在 t₂ 前相等，t₂ 後仍相等，但平台較高。" loading="lazy"><figcaption>比較跳變前後兩條線是否分開。</figcaption></figure><ul><li>(A) 升溫</li><li>(B) 加入催化劑</li><li>(C) 擴大容器體積</li><li>(D) 加入 H₂</li><li>(E) 壓縮容器體積</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<p>A 錯，升溫使放熱反應的逆向暫占優勢。B 對，催化使兩向等幅加快，平衡不移。C 錯，依所給模型，膨脹會使兩向變慢。D 錯，定容加 H₂ 後 Q＜K，正向先占優勢。E 對，兩側氣體係數和相同，壓縮仍有 Q＝K；依題設模型兩向都變快。</p>
+<p><b>答案</b> B、E</p>
+<p><a href="ueq1-3.html#src-C-q13">回講義・C練13</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-q15">C練15</a>、<a href="ueq1-3.html#src-C-q21">C練21</a></p>
+
+<h2 class="section" id="s24">工具 24｜擾動圖的第一個跳變</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先讀操作瞬間的垂直跳變，再讀其後回調。</p></aside>
+
+<article class="q q-pr" id="p24">
+<header class="qh"><span class="qn">示範 24</span><span class="qtag">改編自 C例8</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>依原題給定的正向吸熱平衡 N₂(g)＋2O₂(g)＋67 kJ ⇌ 2NO₂(g)，哪幾種單獨操作可能出現圖中的速率變化？可複選。加熱和加料時定容，壓縮時定溫，採課本常用的正活化能與正級數模型。</p><figure class="viz"><img class="figimg" src="img/eq1/PDF29_例題8.png" alt="正向實線和逆向虛線同時跳升，實線先比虛線高，之後兩線重合。" loading="lazy"><figcaption>縱軸為速率，橫軸為時間。</figcaption></figure><ul><li>(A) 升高溫度</li><li>(B) 壓縮容器</li><li>(C) 加入催化劑</li><li>(D) 加入純氧</li><li>(E) 加入 NO₂(g)</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先圈圖中第一個跳點，找出有變動的曲線。</li><li>比較跳變後誰較快，判斷平衡先朝哪一側回調。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>圖的特徵是兩向都變快、正向先占優勢。A 對，定容升溫使兩向都變快，吸熱的正向暫占優勢。B 對，壓縮使反應氣體分壓都增大，且 Q/K＝f²/f³＝1/f＜1，所以正向暫占優勢。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>C 錯，兩向一起加快後仍相等。D 錯，定容加氧時只有正向先跳高。E 錯，定容加 NO₂ 時逆向先跳高。</p></div>
+<p><b>答案</b> A、B</p>
+<p><a href="ueq1-3.html#src-C-ex8">回講義・C例8</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t24">
+<header class="qh"><span class="qn">換你試 24</span><span class="qtag">改編自 C類7</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>aA(g)＋bB(g) ⇌ dD(g)＋eE(g) 原已平衡。原題的圖（一）是加熱，圖（二）是定溫壓縮。只看圖（二），比較 a＋b 與 d＋e。</p><figure class="viz"><img class="figimg" src="img/eq1/PDF29_類題7.png" alt="圖一為突然加熱，圖二為突然加壓。兩圖皆標出正向和逆向速率。" loading="lazy"><figcaption>只看右側的圖（二）。</figcaption></figure></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<p>加壓後第一個跳點，正速率在逆速率上方，系統淨向右反應。定溫壓縮使平衡向氣體係數和較小的一側移動，右側係數和較小。若係數相等會維持 Q＝K；若左側較小則會是逆向先占優勢。</p>
+<p><b>答案</b> a＋b＞d＋e</p>
+<p><a href="ueq1-3.html#src-C-like7">回講義・C類7</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-q18">C練18</a>、<a href="ueq1-3.html#src-C-q24">C練24</a>、<a href="ueq1-3.html#src-C-q25">C練25</a>、<a href="ueq1-3.html#src-C-q26">C練26</a></p>
+
+<h2 class="section" id="s25">工具 25｜製氨的速率與產量</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>平衡圖的縱軸若是氨的比例，就沿曲線比較平衡組成。</p></aside>
+
+<article class="q q-pr" id="p25">
+<header class="qh"><span class="qn">示範 25</span><span class="qtag">改編自 C例9</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>哈柏法 N₂(g)＋3H₂(g) ⇌ 2NH₃(g) 的平衡組成如圖。各次以相同量、相同比例的氮氣和氫氣起料並達到平衡，哪個敘述錯誤？</p><figure class="viz"><img class="figimg" src="img/eq1/PDF30_例題9.png" alt="氨莫耳百分率對總壓力的曲線，分別標示 200℃、400℃、600℃。" loading="lazy"><figcaption>縱軸為平衡時 NH₃ 的莫耳百分率，橫軸為總壓力（atm）。</figcaption></figure><ul><li>(A) 正向放熱</li><li>(B) 溫度越低，氨的生成速率越快</li><li>(C) 同溫下提高壓力可增加平衡時氨的生成量</li><li>(D) 升溫使正向的平衡常數變小</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先看縱軸量的是什麼。</li><li>固定壓力比較不同溫度的曲線，再分辨各選項談的是速率還是平衡。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A 對，固定總壓時，低溫曲線氨比例較高，正向放熱。B 錯，圖提供的是平衡組成。降溫通常會讓反應變慢，即使平衡時有較多氨。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 接著判斷</div><p>C 對，同溫壓縮促使氣體係數由 4 走向 2，同起料下平衡時會生成更多氨。D 對，放熱反應升溫有利逆向，正向的 K 減小。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 核對結果</div><p>實際操作須兼顧到達平衡所需時間與設備成本，因此會採適當的溫度與壓力並加催化劑。</p></div>
+<p><b>答案</b> B 錯誤</p>
+<p><a href="ueq1-3.html#src-C-ex9">回講義・C例9</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t25">
+<header class="qh"><span class="qn">換你試 25</span><span class="qtag">改編自 C類8</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>N₂(g)＋3H₂(g) ⇌ 2NH₃(g)＋92 kJ。用同一起料，在不同溫度、壓力下達平衡，圖中哪個選項能表示氨的體積百分率？</p><figure class="viz"><img class="figimg" src="img/eq1/PDF31_8.png" alt="A、B、C、D 四個候選曲線組，橫軸溫度，縱軸氨體積百分率，曲線旁標壓力。" loading="lazy"><figcaption>先沿同一條曲線讀溫度趨勢，再比較同一溫度下的三個壓力。</figcaption></figure></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>正向放熱，沿同一條定壓曲線升溫，氨的平衡比例要下降。等溫下壓力越大，越有利氣體係數 4→2 的正向，高壓曲線應在上方。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 和 D 的曲線都隨溫度上升，與放熱反應相反。B 兩個條件都符合。C 的曲線向右下降，但高低壓順序反了。</p></div>
+<p><b>答案</b> B</p>
+<p><a href="ueq1-3.html#src-C-like8">回講義・C類8</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-ex7">C例7</a>、<a href="ueq1-3.html#src-C-like6">C類6</a>、<a href="ueq1-3.html#src-C-q16">C練16</a></p>
+
+<h2 class="section" id="s26">工具 26｜固定一個變因讀曲線</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>一次只改變一個變因。沿同一曲線或在同一橫座標比較。</p></aside>
+
+<article class="q q-pr" id="p26">
+<header class="qh"><span class="qn">示範 26</span><span class="qtag">改編自 C例10</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>氣相反應 aX＋bY ⇌ cZ＋dW 在相同起料下達平衡，右方生成 Z。各次起初都只放入相同量的 X、Y，不含 Z、W。只看圖（甲），壓力增加時 Z 的體積百分率下降，判斷 a＋b 與 c＋d 的大小。</p><figure class="viz"><img class="figimg" src="img/eq1/PDF30_例題10.png" alt="圖甲橫軸壓力，兩線標 100℃、200℃。圖乙橫軸溫度，兩線標 1 atm、2 atm。兩圖縱軸均為 Z 體積百分率。" loading="lazy"><figcaption>本卡只讀圖（甲）；原題兩圖為獨立情境。</figcaption></figure></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>沿同一條溫度曲線移動，這時只改變哪個量？</li><li>壓縮後 Z 比例下降，按題意對照哪一側為氣體較少的一側。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<p>同溫壓縮，圖中 Z 的比例降低，按同起料的題意，平衡向左。定溫壓縮有利氣體較少的一側，所以左側係數和較小。若兩側係數和一樣，壓力變化不會使平衡移動。</p>
+<p><b>答案</b> a＋b＜c＋d</p>
+<p><a href="ueq1-3.html#src-C-ex10">回講義・C例10</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t26">
+<header class="qh"><span class="qn">換你試 26</span><span class="qtag">改編自 C練19</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>同起料的氣體反應 aA(g)＋bB(g) ⇌ cC(g)＋dD(g)＋Q kJ，D 的平衡體積百分率如圖。各次起初都只放入相同量的 A、B，不含 C、D。Q 寫在生成物一側，哪一組條件正確？</p><figure class="viz"><img class="figimg" src="img/eq1/PDF35_19.png" alt="D 的百分率對壓力曲線，三條線分別為 300℃、500℃、700℃。" loading="lazy"><figcaption>橫軸為壓力（atm），縱軸為 D 體積百分率。</figcaption></figure><ul><li>(A) a＋b＜c＋d，Q＜0</li><li>(B) a＋b＜c＋d，Q＞0</li><li>(C) a＋b＞c＋d，Q＞0</li><li>(D) a＋b＞c＋d，Q＜0</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>固定溫度沿一線向右，壓力增加時 D 比例升高，右側為氣體較少的一側，故 a＋b＞c＋d。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 接著判斷</div><p>固定壓力上下對照，300℃ 的 D 比例最高，降溫有利正向，所以正向放熱。熱寫在產物側，故 Q＞0，等同 ΔH＜0。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 核對結果</div><p>A 兩項皆錯。B 僅熱效應正確。C 兩項均正確。D 僅係數關係正確。</p></div>
+<p><b>答案</b> C</p>
+<p><a href="ueq1-3.html#src-C-q19">回講義・C練19</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-3.html#src-C-q22">C練22</a>、<a href="ueq1-3.html#src-C-q23">C練23</a></p>
+
+<h2 class="section" id="s27">工具 27｜從溶解度寫溶度積</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先寫解離式，再把一份固體能產生的每種離子數換成濃度。</p></aside>
+
+<article class="q q-pr" id="p27">
+<header class="qh"><span class="qn">示範 27</span><span class="qtag">改編自 D例1</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某溫度下 SrF₂ 在純水中的質量溶解度為 1.26×10⁻¹ g/L，莫耳質量為 126 g/mol。該溫度的 K<sub>sp</sub> 是多少？</p><ul><li>(A) 4×10⁻⁹</li><li>(B) 4×10⁻¹²</li><li>(C) 8×10⁻⁹</li><li>(D) 2×10⁻⁶</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>圈出已給的單位，先換成 mol/L。</li><li>寫出解離式，再用每溶解 1 mol SrF₂ 產生的離子數填入 K<sub>sp</sub>。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>S＝0.126/126＝1.0×10⁻³ mol/L，回乘 126 g/mol 可得 0.126 g/L。SrF₂(s) ⇌ Sr²⁺(aq)＋2F⁻(aq)，因此 [Sr²⁺]＝S、[F⁻]＝2S。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>把兩個濃度代回 K<sub>sp</sub>＝[Sr²⁺][F⁻]²，得到 (1.0×10⁻³)(2.0×10⁻³)²＝4×10⁻⁹。A 符合。B 小了 1000 倍。C 多乘一個 2。D 相當於直接把兩個濃度相乘，漏了 F⁻ 的平方。</p></div>
+<p><b>答案</b> A，4×10⁻⁹</p>
+<p><a href="ueq1-4.html#src-D-ex1">回講義・D例1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t27">
+<header class="qh"><span class="qn">換你試 27</span><span class="qtag">改編自 D類1</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>Hg₂I₂ 的純水飽和溶液中，[I⁻]＝a mol/L。K<sub>sp</sub> 為何？</p><ul><li>(A) a³/4</li><li>(B) a³/2</li><li>(C) a⁴</li><li>(D) 4a³</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>Hg₂I₂(s) ⇌ Hg₂²⁺(aq)＋2I⁻(aq)，因此 [Hg₂²⁺]＝a/2。代回 K<sub>sp</sub>＝[Hg₂²⁺][I⁻]²＝(a/2)×a²＝a³/2。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 多除一次 2。B 符合。C 多一個濃度因子。D 把已給的 [I⁻] 當成鹽的莫耳溶解度，令 [I⁻] 變成了 2a。</p></div>
+<p><b>答案</b> B，a³/2</p>
+<p><a href="ueq1-4.html#src-D-like1">回講義・D類1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-q2">D練2</a>、<a href="ueq1-4.html#src-D-q3">D練3</a></p>
+
+<h2 class="section" id="s28">工具 28｜由 Ksp 反求 S</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先把 K<sub>sp</sub> 寫成含 S 的式子。同莫耳數時以 n/S 比較所需體積。</p></aside>
+
+<article class="q q-pr" id="p28">
+<header class="qh"><span class="qn">示範 28</span><span class="qtag">改編自 D例2</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>Hg₂Cl₂ 的 K<sub>sp</sub>＝3.2×10⁻¹⁷。同溫時，它在純水中的莫耳溶解度 S 為多少？</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>列出每溶解 S mol/L 會得到的兩種離子濃度。</li><li>把濃度代入 K<sub>sp</sub>，檢查 S 的次方後再求根。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>Hg₂Cl₂(s) ⇌ Hg₂²⁺(aq)＋2Cl⁻(aq)，兩個離子濃度分別為 S 與 2S。K<sub>sp</sub>＝S(2S)²＝4S³。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>S＝∛(3.2×10⁻¹⁷/4)＝2.0×10⁻⁶ mol/L。代回 4(2.0×10⁻⁶)³＝3.2×10⁻¹⁷。求根時應取立方根，因為一個亞汞濃度因子乘上兩個氯離子濃度因子。</p></div>
+<p><b>答案</b> 2.0×10⁻⁶ mol/L</p>
+<p><a href="ueq1-4.html#src-D-ex2">回講義・D例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t28">
+<header class="qh"><span class="qn">換你試 28</span><span class="qtag">改編自 D類2</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在同溫純水中溶解等莫耳數的鹽，哪個所需的水量最少？按題意，以飽和溶液體積估計用水量。</p><ul><li>(A) NiCO₃，K<sub>sp</sub>＝1×10⁻⁷</li><li>(B) MgF₂，K<sub>sp</sub>＝7×10⁻⁹</li><li>(C) Ag₃AsO₄，K<sub>sp</sub>＝1×10⁻²²</li><li>(D) Pb₃(PO₄)₂，K<sub>sp</sub>＝8×10⁻⁴³</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>溶解固定莫耳數 n 所需的最小體積 V＝n/S，S 大的鹽需要較少水。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 接著判斷</div><p>A：K<sub>sp</sub>＝S²，S≈3.16×10⁻⁴ M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 接著判斷</div><p>B：K<sub>sp</sub>＝4S³，S≈1.21×10⁻³ M，四選項中最大。</p></div>
+<div class="step"><div class="step-h"><b>步驟 4</b> 接著判斷</div><p>C：K<sub>sp</sub>＝27S⁴，S≈1.39×10⁻⁶ M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 5</b> 接著判斷</div><p>D：K<sub>sp</sub>＝108S⁵，S≈1.49×10⁻⁹ M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 6</b> 核對結果</div><p>依序把 S 代回四個式子約得 9.99×10⁻⁸、7.09×10⁻⁹、1.01×10⁻²²、7.93×10⁻⁴³，與題值的差來自四捨五入。各式次方不同，須先求 S 才能比較。</p></div>
+<p><b>答案</b> B，MgF₂</p>
+<p><a href="ueq1-4.html#src-D-like2">回講義・D類2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-q1">D練1</a>、<a href="ueq1-4.html#src-D-q4">D練4</a>、<a href="ueq1-4.html#src-D-q5">D練5</a></p>
+
+<h2 class="section" id="s29">工具 29｜保留同離子背景</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先寫加入固體前的背景量，再加上新溶出的部分。</p></aside>
+
+<article class="q q-pr" id="p29">
+<header class="qh"><span class="qn">示範 29</span><span class="qtag">改編自 D例3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>CaF₂ 的 K<sub>sp</sub>＝3.2×10⁻¹¹。在 2.0 M CaCl₂ 水溶液中，CaF₂ 的莫耳溶解度約多少？採課本濃度模型。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>哪種離子本來就有？另一種離子全從哪裡來？</li><li>先保留「背景濃度＋新溶出的濃度」，算完再檢查能否忽略小項。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>若 CaF₂ 溶解 S mol/L，[Ca²⁺]＝2.0＋S，[F⁻]＝2S。代入 (2.0＋S)(2S)²＝3.2×10⁻¹¹。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>先試 S 遠小於 2.0，則 8.0S²≈3.2×10⁻¹¹，得 S≈2.0×10⁻⁶ mol/L。回代精確式約為 3.2000032×10⁻¹¹，且 S 只占 2.0 M 的百萬分之一，近似合理。</p></div>
+<p><b>答案</b> 約 2.0×10⁻⁶ mol/L</p>
+<p><a href="ueq1-4.html#src-D-ex3">回講義・D例3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t29">
+<header class="qh"><span class="qn">換你試 29</span><span class="qtag">改編自 D類3</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>常溫下，Hg₂Cl₂ 在 0.10 M 的 NaCl 溶液中莫耳溶解度為 3.2×10⁻¹⁵ M。求同溫下 Hg₂Cl₂ 的 K<sub>sp</sub>。</p></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>Hg₂Cl₂(s) ⇌ Hg₂²⁺(aq)＋2Cl⁻(aq)。[Hg₂²⁺]＝3.2×10⁻¹⁵ M，[Cl⁻]＝0.10 M＋6.4×10⁻¹⁵ M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>以精確濃度代回，K<sub>sp</sub>＝(3.2×10⁻¹⁵)(0.10＋6.4×10⁻¹⁵)²≈3.2×10⁻¹⁷。新增的 Cl⁻ 遠少於原有背景值，近似可用 0.10 M。若只拿新增的 Cl⁻ 代入，會大幅低估 K<sub>sp</sub>。</p></div>
+<p><b>答案</b> 約 3.2×10⁻¹⁷</p>
+<p><a href="ueq1-4.html#src-D-like3">回講義・D類3</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-q6">D練6</a>、<a href="ueq1-4.html#src-D-q7">D練7</a>、<a href="ueq1-4.html#src-D-q8">D練8</a>、<a href="ueq1-4.html#src-D-q10">D練10</a></p>
+
+<h2 class="section" id="s30">工具 30｜兩個固相共用一個 OH⁻ 濃度</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>同一杯溶液只有一個 [OH⁻]。用兩個 K<sub>sp</sub> 和電荷平衡連起來。</p></aside>
+
+<article class="q q-pr" id="p30">
+<header class="qh"><span class="qn">示範 30</span><span class="qtag">改編自 D例4</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某溫度下 Mn(OH)₂ 的 K<sub>sp</sub>＝1.0×10⁻¹³、Mg(OH)₂ 的 K<sub>sp</sub>＝3.9×10⁻¹²。兩固體同放入一杯純水，平衡後兩固相都還存在。忽略水的自解離，求 [OH⁻]。</p><ul><li>(A) 1.0×10⁻⁴ M</li><li>(B) 2.0×10⁻⁴ M</li><li>(C) 1.2×10⁻⁶ M</li><li>(D) 2.4×10⁻⁶ M</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>圈出兩種溶度積式裡共用的離子，把它的濃度設成 h。</li><li>各用 h 表示一種金屬離子濃度，再把兩種固體提供的 OH⁻ 合起來。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>兩個 K<sub>sp</sub> 都使用同一個 h＝[OH⁻]，所以 [Mn²⁺]＝1.0×10⁻¹³/h²，[Mg²⁺]＝3.9×10⁻¹²/h²。每溶出 1 mol 金屬離子便提供 2 mol OH⁻，故 h＝2([Mn²⁺]＋[Mg²⁺])，整理得 h³＝8.0×10⁻¹²。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 接著判斷</div><p>A、B、C、D 的立方依序為 1.0×10⁻¹²、8.0×10⁻¹²、1.73×10⁻¹⁸、1.38×10⁻¹⁷，只有 B 符合。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 核對結果</div><p>代回 h 得 [Mn²⁺]＝2.5×10⁻⁶ M、[Mg²⁺]＝9.75×10⁻⁵ M，兩者各乘 h² 均回到題給 K<sub>sp</sub>，而 2([Mn²⁺]＋[Mg²⁺])＝2.0×10⁻⁴ M。</p></div>
+<p><b>答案</b> B，2.0×10⁻⁴ M</p>
+<p><a href="ueq1-4.html#src-D-ex4">回講義・D例4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t30">
+<header class="qh"><span class="qn">換你試 30</span><span class="qtag">改編自 D練9</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25℃ 時，Mg(OH)₂、Ca(OH)₂ 的 K<sub>sp</sub> 分別為 K₁、K₂。兩固體在同一杯純水中達飽和且皆有剩餘，忽略水自解離，求 [OH⁻]。</p><ul><li>(A) √((K₁＋K₂)/2)</li><li>(B) ∛((K₁＋K₂)/4)</li><li>(C) ∛((K₁＋K₂)/2)</li><li>(D) ∛(2(K₁＋K₂))</li></ul></div>
+
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>設 h＝[OH⁻]。把共用的 h 代回兩個 K<sub>sp</sub>，得 [Mg²⁺]＝K₁/h²，[Ca²⁺]＝K₂/h²。合計 OH⁻ 的來源，h＝2(K₁＋K₂)/h²，所以 h³＝2(K₁＋K₂)。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 取了平方根，B 和 C 把係數 2 放進分母。D 代回 h³ 恰等於 2(K₁＋K₂)，因此同時符合溶度積式與電荷平衡。</p></div>
+<p><b>答案</b> D，∛(2(K₁＋K₂))</p>
+<p><a href="ueq1-4.html#src-D-q9">回講義・D練9</a></p>
+</div></details>
+</article>
+
+
+<h2 class="section" id="s31">工具 31｜混合後的離子積</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先把各離子的莫耳數除以混合後總體積，再用未反應的濃度算 Q<sub>sp</sub>。</p></aside>
+
+<article class="q q-pr" id="p31">
+<header class="qh"><span class="qn">示範 31</span><span class="qtag">改編自 D例5（PDF 41）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>同體積的 1.0×10<sup>−3</sup> M NaI 與 C M 的 Pb(NO<sub>3</sub>)<sub>2</sub> 混合。PbI<sub>2</sub> 的 K<sub>sp</sub>＝2.5×10<sup>−9</sup>。鉛鹽<b>原液</b>的臨界濃度 C 為何？</p>
+<ul><li>(A) 2.5×10<sup>−3</sup> M</li><li>(B) 2.0×10<sup>−2</sup> M</li><li>(C) 5.0×10<sup>−2</sup> M</li><li>(D) 8.0×10<sup>−2</sup> M</li><li>(E) 1.0×10<sup>−1</sup> M</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先圈出「同體積」，想想混合後每種原液的濃度如何變化。臨界時再比較離子積與溶度積。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>圈出體積條件</div><p>等體積混合使兩種原液的離子濃度都減半，故 [Pb<sup>2+</sup>]＝C/2，[I<sup>−</sup>]＝5.0×10<sup>−4</sup> M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>列臨界等式</div><p>Q<sub>sp</sub>＝(C/2)(5.0×10<sup>−4</sup>)<sup>2</sup>＝1.25×10<sup>−7</sup>C。令 Q<sub>sp</sub>＝K<sub>sp</sub>，得到 <b>(B) 2.0×10<sup>−2</sup> M</b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b>代回各選項</div><p>A 的 Q<sub>sp</sub>≈3.1×10<sup>−10</sup>，低於 K<sub>sp</sub>。B 恰好等於 K<sub>sp</sub>。C、D、E 依序為 6.25×10<sup>−9</sup>、1.0×10<sup>−8</sup>、1.25×10<sup>−8</sup>，均超過臨界。原題若限定從選項選出確實析出的最小濃度，則為 C。</p></div>
+<p><a href="ueq1-4.html#src-D-ex5">回講義 D例5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t31">
+<header class="qh"><span class="qn">換你試 31</span><span class="qtag">改編自 D類4（PDF 42）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>50 mL 含 0.001 mol Ag<sup>+</sup> 的溶液與 50 mL 的 0.10 M HCl 混合。AgCl 的 K<sub>sp</sub>＝1.0×10<sup>−10</sup>。已知析出後 Cl<sup>−</sup> 比 Ag<sup>+</sup> 多 0.004 mol，求平衡時溶液中的 Ag<sup>+</sup> 莫耳數。</p>
+<ul><li>(A) 2.5×10<sup>−9</sup> mol</li><li>(B) 2.5×10<sup>−10</sup> mol</li><li>(C) 1.0×10<sup>−3</sup> mol</li><li>(D) 1.0×10<sup>−10</sup> mol</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">先把題給的莫耳數差換成濃度差，再留意最後問的是 mol。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>用總體積換濃度</div><p>混後總體積 0.100 L。剛混合時 Q<sub>sp</sub>＝(0.001/0.100)(0.005/0.100)＝5.0×10<sup>−4</sup>，大於 K<sub>sp</sub>。濃度差為 0.004/0.100＝0.040 M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>從濃度換回莫耳數</div><p>設 [Ag<sup>+</sup>]＝x，則 x(0.040＋x)＝1.0×10<sup>−10</sup>，解得 x≈2.5×10<sup>−9</sup> M。回代 x×0.040≈1.0×10<sup>−10</sup>。乘 0.100 L 得 <b>(B) 2.5×10<sup>−10</sup> mol</b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b>逐項檢查</div><p>A 是濃度的數值，B 已乘總體積，C 是起始加的量，D 抄到 K<sub>sp</sub> 的數值。</p></div>
+<p><a href="ueq1-4.html#src-D-like4">回講義 D類4</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-q13">D練13</a></p>
+
+<h2 class="section" id="s32">工具 32｜析出後的過量離子</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>依沉澱式的係數扣除已進入固體的莫耳數。過量離子的剩餘量會決定溶度積式中的濃度。</p></aside>
+
+<article class="q q-pr" id="p32">
+<header class="qh"><span class="qn">示範 32</span><span class="qtag">改編自 D例6（PDF 42）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>將 200 mL、0.20 M 的 Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub> 與 300 mL、0.10 M 的 BaCl<sub>2</sub> 混合，已知會析出 BaC<sub>2</sub>O<sub>4</sub>，其 K<sub>sp</sub>＝2.0×10<sup>−8</sup>。求平衡時的自由 [Ba<sup>2+</sup>]（摘第 2 題①）。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先用溶液體積求投料量，再用 BaC₂O₄ 的組成比較哪一種離子過量。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>用係數找過量</div><p>草酸根有 0.040 mol，鋇有 0.030 mol。固體按 1∶1 消耗，所以草酸根比鋇多 0.010 mol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>用差值列式</div><p>總體積 0.500 L，若 [Ba<sup>2+</sup>]＝x，則 [C<sub>2</sub>O<sub>4</sub><sup>2−</sup>]＝0.020＋x。x(0.020＋x)＝2.0×10<sup>−8</sup>，忽略相對很小的 x，得 <b>x≈1.0×10<sup>−6</sup> M</b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b>代回溶度積</div><p>(1.0×10<sup>−6</sup>)(0.020001)＝2.0001×10<sup>−8</sup>。x 比 0.020 M 小得多，近似合理。</p></div>
+<p><a href="ueq1-4.html#src-D-ex6">回講義 D例6</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t32">
+<header class="qh"><span class="qn">換你試 32</span><span class="qtag">改編自 D練12（PDF 48）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>混合 200 mL、0.25 M 的 Pb(NO<sub>3</sub>)<sub>2</sub> 與 300 mL、0.50 M 的 KI。析出 PbI<sub>2</sub> 後，[Pb<sup>2+</sup>]＝7.0×10<sup>−7</sup> M。求 K<sub>sp</sub>。</p>
+<ul><li>(A) 1.37×10<sup>−18</sup></li><li>(B) 4.9×10<sup>−13</sup></li><li>(C) 2.1×10<sup>−7</sup></li><li>(D) 7×10<sup>−9</sup></li><li>(E) 7×10<sup>−7</sup></li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">從剩餘的鉛回推析出的鉛，再看固體中的鉛、碘比例。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>重建碘離子餘量</div><p>原有 0.050 mol 鉛與 0.150 mol 碘離子。鉛剩 0.500×7.0×10<sup>−7</sup>＝3.5×10<sup>−7</sup> mol，每析出 1 mol 鉛要扣 2 mol I<sup>−</sup>。所以 [I<sup>−</sup>]＝[0.150−2(0.050−3.5×10<sup>−7</sup>)]/0.500＝0.1000014 M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>代回並逐項比較</div><p>K<sub>sp</sub>＝(7.0×10<sup>−7</sup>)(0.1000014)<sup>2</sup>≈<b>7×10<sup>−9</sup>，選 D</b>。A、B 均比代回值小，C 比代回值大，E 只抄了平衡鉛離子的濃度。</p></div>
+<p><a href="ueq1-4.html#src-D-q12">回講義 D練12</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-q11">D練11</a>、<a href="ueq1-4.html#src-D-q14">D練14</a></p>
+
+<h2 class="section" id="s33">工具 33｜選擇性沉澱的臨界濃度</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>把每一種鹽的 Q<sub>sp</sub> 設成該鹽的 K<sub>sp</sub>，解出剛好飽和所需的自由離子濃度。 若加液體積不可忽略，先用該時刻的總體積換算仍未析出離子的濃度。</p></aside>
+
+<article class="q q-pr" id="p33">
+<header class="qh"><span class="qn">示範 33</span><span class="qtag">改編自 D例7（PDF 43）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>溶液起初含 0.10 M Cl<sup>−</sup>、0.010 M CrO<sub>4</sub><sup>2−</sup>。逐漸增加 Ag<sup>+</sup>，體積變化不計。AgCl 的 K<sub>sp</sub>＝1.5×10<sup>−10</sup>，Ag<sub>2</sub>CrO<sub>4</sub> 的 K<sub>sp</sub>＝2.25×10<sup>−12</sup>。哪一種先沉澱（摘原題第 1 小題）？</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">找出兩種固體各自需要的自由銀濃度，先看清楚次方。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>讀出銀的次方</div><p>AgCl 的離子積是 [Ag<sup>+</sup>][Cl<sup>−</sup>]。Ag<sub>2</sub>CrO<sub>4</sub> 的離子積要把 [Ag<sup>+</sup>] 平方。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>算出門檻</div><p>AgCl 需 1.5×10<sup>−10</sup>/0.10＝1.5×10<sup>−9</sup> M。Ag<sub>2</sub>CrO<sub>4</sub> 需 √(2.25×10<sup>−12</sup>/0.010)＝1.5×10<sup>−5</sup> M。代回各自的離子積即得原 K<sub>sp</sub>。銀濃度先碰到較低門檻，所以 <b>AgCl 先沉澱</b>。</p></div>
+<p><a href="ueq1-4.html#src-D-ex7">回講義 D例7</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t33">
+<header class="qh"><span class="qn">換你試 33</span><span class="qtag">改編自 D類5（PDF 43）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>某溶液起初有 0.10 M Cu<sup>+</sup> 與 0.10 M Ag<sup>+</sup>。CuCl 與 AgCl 的 K<sub>sp</sub> 分別為 1.2×10<sup>−6</sup> 與 1.8×10<sup>−10</sup>。逐漸提高自由 [Cl<sup>−</sup>]，體積變化不計。依兩種鹽的析出臨界值，哪一個區間能使 AgCl 析出且 CuCl 未飽和？以下濃度均以 M 表示。</p>
+<ul><li>(A) [Cl<sup>−</sup>]＜1.8×10<sup>−10</sup></li><li>(B) 1.8×10<sup>−10</sup>＜[Cl<sup>−</sup>]＜1.2×10<sup>−6</sup></li><li>(C) 1.8×10<sup>−9</sup>＜[Cl<sup>−</sup>]＜1.2×10<sup>−5</sup></li><li>(D) [Cl<sup>−</sup>]＞1.2×10<sup>−5</sup></li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">分別求兩種氯化物剛飽和時的自由氯離子濃度。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>算兩個臨界</div><p>K<sub>sp</sub>/0.10 分別給 AgCl 的 1.8×10<sup>−9</sup> M、CuCl 的 1.2×10<sup>−5</sup> M。乘回 0.10 M 各得原 K<sub>sp</sub>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>辨別區間</div><p>A 低於銀鹽門檻，B 的下界太低且把 K<sub>sp</sub> 當界限，<b>C 正好在兩門檻之間</b>，D 超過銅鹽門檻，兩種都能析出。</p></div>
+<p><a href="ueq1-4.html#src-D-like5">回講義 D類5</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-q15">D練15</a>、<a href="ueq1-4.html#src-D-q16">D練16</a>、<a href="ueq1-4.html#src-D-q17">D練17</a>、<a href="ueq1-4.html#src-D-q18">D練18</a>、<a href="ueq1-4.html#src-D-q19">D練19</a></p>
+
+<h2 class="section" id="s34">工具 34｜把錯離子解離式反向</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先把目標式和已知式並排。反應反向時 K 取倒數，反應相加時 K 相乘。</p></aside>
+
+<article class="q q-pr" id="p34">
+<header class="qh"><span class="qn">示範 34</span><span class="qtag">改編自 D例8（PDF 44）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>AgCl(s) ⇌ Ag<sup>+</sup>(aq)＋Cl<sup>−</sup>(aq)，K<sub>sp</sub>＝1.69×10<sup>−10</sup>。Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>(aq) ⇌ Ag<sup>+</sup>(aq)＋2NH<sub>3</sub>(aq)，K<sub>d</sub>＝6.76×10<sup>−8</sup>。求 AgCl 在氨水中轉成錯離子的總反應式與 K（摘原題第 1 小題）。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">圈出兩式共有的 Ag⁺。要消掉它，兩式應把它寫在哪一側？</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>配對中間物</div><p>AgCl 溶解會生出 Ag<sup>+</sup>。要讓這些銀形成錯離子，把第二式倒過來，K 變為 1/K<sub>d</sub>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>消去銀離子</div><p>兩式相加得到 <b>AgCl(s)＋2NH<sub>3</sub>(aq) ⇌ Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>(aq)＋Cl<sup>−</sup>(aq)</b>。K＝K<sub>sp</sub>/K<sub>d</sub>＝<b>2.5×10<sup>−3</sup></b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b>反查方向</div><p>總 K 再乘 K<sub>d</sub>＝(2.5×10<sup>−3</sup>)(6.76×10<sup>−8</sup>)＝1.69×10<sup>−10</sup>，回到溶解式。</p></div>
+<p><a href="ueq1-4.html#src-D-ex8">回講義 D例8</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t34">
+<header class="qh"><span class="qn">換你試 34</span><span class="qtag">自編・錯合（參照 D例8）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>假設一種 1∶1 鹽 MA 的溶解式為 MA(s) ⇌ M<sup>+</sup>(aq)＋A<sup>−</sup>(aq)，K<sub>sp</sub>＝6.0×10<sup>−10</sup>。中性配位基 L 形成的錯離子有解離式 ML<sub>2</sub><sup>+</sup>(aq) ⇌ M<sup>+</sup>(aq)＋2L(aq)，K<sub>d</sub>＝2.0×10<sup>−7</sup>。求總式 MA(s)＋2L(aq) ⇌ ML<sub>2</sub><sup>+</sup>(aq)＋A<sup>−</sup>(aq) 的 K。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">先對照 ML₂⁺ 的位置，決定解離式要朝哪個方向寫。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>對照目標式</div><p>ML<sub>2</sub><sup>+</sup> 在目標式右邊，所以反向寫解離式，讓 M<sup>+</sup> 在相加時消掉。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>算總 K</div><p>K＝(6.0×10<sup>−10</sup>)/(2.0×10<sup>−7</sup>)＝<b>3.0×10<sup>−3</sup></b>。乘回 K<sub>d</sub> 得原 K<sub>sp</sub>。直接相乘會把錯離子寫在總式的錯邊。</p></div>
+<p><a href="ueq1-4.html#src-D-ex8">回講義 D例8</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-q23">D練23</a></p>
+
+<h2 class="section" id="s35">工具 35｜用溶解規則篩選離子</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先找陽離子、陰離子各自適用的溶解規則，再檢查這一對是否屬於例外。</p></aside>
+
+<article class="q q-pr" id="p35">
+<header class="qh"><span class="qn">示範 35</span><span class="qtag">改編自 D例9（PDF 45）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>每組所列離子起始均為 0.10 M。<b>先依講義溶解表，僅檢查所列離子直接配對造成的沉澱</b>。哪一組所有離子都通過這項篩選？</p>
+<ul><li>(A) Zn<sup>2+</sup>、Ag<sup>+</sup>、SO<sub>4</sub><sup>2−</sup>、Cl<sup>−</sup>、S<sup>2−</sup></li><li>(B) Fe<sup>3+</sup>、Ca<sup>2+</sup>、Cl<sup>−</sup>、CO<sub>3</sub><sup>2−</sup>、CrO<sub>4</sub><sup>2−</sup></li>
+<li>(C) Ba<sup>2+</sup>、Pb<sup>2+</sup>、OH<sup>−</sup>、CH<sub>3</sub>COO<sup>−</sup>、PO<sub>4</sub><sup>3−</sup></li><li>(D) K<sup>+</sup>、Cu<sup>2+</sup>、SO<sub>4</sub><sup>2−</sup>、I<sup>−</sup>、NO<sub>3</sub><sup>−</sup></li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">每組先挑一對陽、陰離子試配，找到一個沉澱就足以淘汰該組。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>每組找一個反例</div><p>A 可生 AgCl，B 可生 CaCO<sub>3</sub>，C 可生 Pb(OH)<sub>2</sub>。這三組都會因沉澱而降低溶液中對應的離子濃度。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>核對模型範圍</div><p>D 的鉀鹽、硝酸鹽可溶，CuSO<sub>4</sub> 可溶，按題設直接配對篩選，<b>選 D</b>。若納入氧化還原，2Cu<sup>2+</sup>＋4I<sup>−</sup> → 2CuI(s)＋I<sub>2</sub>，D 也無法讓各離子維持 0.10 M，此時沒有符合選項。</p></div>
+<p><a href="ueq1-4.html#src-D-ex9">回講義 D例9</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t35">
+<header class="qh"><span class="qn">換你試 35</span><span class="qtag">改編自 D類6（PDF 45）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>依講義溶解度規則，哪些化合物難溶於水？（多選）</p>
+<ul><li>(A) CaCO<sub>3</sub></li><li>(B) Cu(OH)<sub>2</sub></li><li>(C) Na<sub>2</sub>S</li><li>(D) PbSO<sub>4</sub></li><li>(E) Fe(NO<sub>3</sub>)<sub>3</sub></li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">先查鈉鹽和硝酸鹽，再檢查其餘三種有沒有落在例外。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先找可溶規則</div><p>C 是鈉鹽，E 是硝酸鹽，都可溶。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>再檢查難溶或例外</div><p>A 是難溶碳酸鹽，B 是難溶氫氧化物，D 是硫酸鹽中的難溶例外，所以選 <b>A、B、D</b>。</p></div>
+<p><a href="ueq1-4.html#src-D-like6">回講義 D類6</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-ex10">D例10</a>、<a href="ueq1-4.html#src-D-like7">D類7</a>、<a href="ueq1-4.html#src-D-q20">D練20</a>、<a href="ueq1-4.html#src-D-q21">D練21</a>、<a href="ueq1-4.html#src-D-q22">D練22</a>、<a href="ueq1-4.html#src-D-q24">D練24</a>、<a href="ueq1-4.html#src-D-q26">D練26</a>、<a href="ueq1-4.html#src-D-q27">D練27</a></p>
+
+<h2 class="section" id="s36">工具 36｜逐步追蹤濾液和沉澱</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>每次過濾後，先把沉澱中的成分從濾液名單劃掉。後續加入的物質只和當下的濾液比較。</p></aside>
+
+<article class="q q-pr" id="p36">
+<header class="qh"><span class="qn">示範 36</span><span class="qtag">改編自 D例11（PDF 46）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>起始溶液含 Na<sup>+</sup>、Ag<sup>+</sup>、Cu<sup>2+</sup>、Ba<sup>2+</sup>、Al<sup>3+</sup>。依序在前一步的濾液中加入 HCl（得 A）、過量 NaOH（得 B）、適量 HNO<sub>3</sub>（得 C）。求 C 的化學式。</p>
+<figure class="viz"><img class="figimg" src="img/eq1/PDF46_例題11離子之分離.png" loading="lazy" alt="每次過濾後，圖中的濾液接到下一步。原圖另列最後加入硫酸的一步。"><figcaption>每次過濾後，圖中的濾液接到下一步。原圖另列最後加入硫酸的一步。</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">沿箭頭畫兩份清單，一份記沉澱，一份記繼續走到下個容器的成分。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>辨認進入第三步的成分</div><p>第一步 Ag<sup>+</sup> 成 AgCl 被濾離。第二步 Cu<sup>2+</sup> 成 Cu(OH)<sub>2</sub> 被濾離，鋁在過量 OH<sup>−</sup> 下以 Al(OH)<sub>4</sub><sup>−</sup> 留在濾液，Ba<sup>2+</sup>、Na<sup>+</sup> 也留在濾液。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>只對濾液判斷</div><p>酸量適當時，Al(OH)<sub>4</sub><sup>−</sup>＋H<sup>+</sup> → <b>Al(OH)<sub>3</sub>(s)</b>＋H<sub>2</sub>O。兩側電荷都為零，原子數也相同。酸加太多會讓 Al(OH)<sub>3</sub> 再溶解。</p></div>
+<p><a href="ueq1-4.html#src-D-ex11">回講義 D例11</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t36">
+<header class="qh"><span class="qn">換你試 36</span><span class="qtag">改編自 D類8（PDF 46）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>起始溶液含 Ba<sup>2+</sup>、K<sup>+</sup>、Cu<sup>2+</sup>、Mg<sup>2+</sup>、Ag<sup>+</sup>。流程圖中 A 是 AgCl，B 是 CuS，C 是 Mg(OH)<sub>2</sub>，三者在各步驟形成後均已濾離。向第三步的濾液加入 Na<sub>2</sub>CO<sub>3</sub>，求沉澱 D 的化學式。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">先把 A、B、C 中已被濾離的陽離子從原清單劃掉。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>更新濾液名單</div><p>Ag、Cu、Mg 已隨前面的固體移除，最後主要剩 Ba<sup>2+</sup> 與 K<sup>+</sup>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>配對碳酸根</div><p>Ba<sup>2+</sup>＋CO<sub>3</sub><sup>2−</sup> → <b>BaCO<sub>3</sub>(s)</b>，電荷互相抵銷。K<sub>2</sub>CO<sub>3</sub> 可溶，鉀仍留在濾液。</p></div>
+<p><a href="ueq1-4.html#src-D-like8">回講義 D類8</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-4.html#src-D-q25">D練25</a>、<a href="ueq1-4.html#src-D-q28">D練28</a>、<a href="ueq1-4.html#src-D-q29">D練29</a>、<a href="ueq1-4.html#src-D-q30">D練30</a>、<a href="ueq1-4.html#src-D-q31">D練31</a>、<a href="ueq1-4.html#src-D-q32">D練32</a>、<a href="ueq1-4.html#src-D-q33">D練33</a></p>
+
+<h2 class="section" id="s37">工具 37｜沿著進氣管和出氣管讀裝置</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先從氣源沿管路走，再標出兩個管口在瓶內的高度。這一組只讀裝置圖。</p></aside>
+
+<article class="q q-pr" id="p37">
+<header class="qh"><span class="qn">示範 37</span><span class="qtag">改編自 E練2（PDF 54）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>圖中氣源在左、收集試管在中間、出口在右。已知待收集的氣體比空氣重，哪個圖示最容易使收集試管內原有的空氣排出？</p>
+<figure class="viz"><img class="figimg" src="img/eq1/PDF54_第2題選項.png" loading="lazy" alt="A 短進短出，B 短進長出，C 長進短出，D 長進長出。短管通到上部，長管通到下部。"><figcaption>A 短進短出，B 短進長出，C 長進短出，D 長進長出。短管通到上部，長管通到下部。</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先找到每個圖的左側來源和右側出口，再看兩管伸入中間試管的深度。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先找兩個管口</div><p>沿左側氣源標出進氣管，再追右側出口。重氣體會先占試管下部，原有空氣往上移。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐項檢查</div><p>A 兩端在上部，容易在瓶口附近流過。B 從上進、從下出，重氣體下沉後容易先流出。<b>C 從下進、從上出</b>，原有空氣能從上部出口離開。D 兩端在下部，上部空氣缺少直接出口。</p></div>
+<p><a href="ueq1-lab1.html#src-E-q2">回講義 E練2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t37">
+<header class="qh"><span class="qn">換你試 37</span><span class="qtag">自編・氣流（參照 E練2）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>同樣的收集瓶和同樣比空氣重的示意氣體，現在把原本的長管入口、短管出口對調。氣體從瓶內哪一端進入、又從哪一端離開？</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">沿著對調後的入口追到瓶內管口，再沿出口往回走。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>辨認更換後的接法</div><p>對調後，氣源接短管、出口接長管。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>追到瓶內管口</div><p>短管口靠上，長管口靠下，故圖示氣流是 <b>上部進、下部出</b>。左右要沿外部接線來讀，長短才決定瓶內的高度。</p></div>
+<p><a href="ueq1-lab1.html#src-E-q2">回講義 E練2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-lab1.html#src-E-q5">E練5</a></p>
+
+<h2 class="section" id="s38">工具 38｜從定壓體積判斷氣體粒子數</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>溫度與壓力相同時，氣體體積和總莫耳數成正比。顏色可用來追蹤呈色物，體積要把所有氣體都算進去。</p></aside>
+
+<article class="q q-pr" id="p38">
+<header class="qh"><span class="qn">示範 38</span><span class="qtag">改編自 E練3（PDF 54）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>針筒 A 和對照用的 C 裝有相同的 NO<sub>2</sub>（棕色）／N<sub>2</sub>O<sub>4</sub>（近無色）混合氣，B 裝空氣。三筒起初同溫同壓、等體積。已知 2NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g) 正向放熱。C 留在室溫作顏色對照。A 起初已在室溫達化學平衡。兩筒密閉、活塞可自由移動，全程維持原壓力。待 A 在熱水浴中達到新平衡，且兩筒同溫後才比較體積。此時 A 的體積比 B 大、小或相等？（只比較原題 B 的體積。）</p>
+<figure class="viz"><img class="figimg" src="img/eq1/PDF54_第3題.png" loading="lazy" alt="A、C 原裝相同混合氣，B 原裝等體積空氣。"><figcaption>A、C 原裝相同混合氣，B 原裝等體積空氣。</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">圈出最後同溫、同壓。哪一個量變化會讓兩支針筒的體積分開？</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>圈出共同條件</div><p>起初兩筒總莫耳數相同。加熱後 B 的空氣沒有參與化學反應，總莫耳數保持固定。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>把平衡移動換成體積</div><p>升溫有利於吸熱的解離方向。A 每解離 1 mol N<sub>2</sub>O<sub>4</sub>，會生成 2 mol NO<sub>2</sub>，總量淨增 1 mol。最後同溫同壓，所以 <b>V<sub>A</sub>＞V<sub>B</sub></b>。</p></div>
+<p><a href="ueq1-lab1.html#src-E-q3">回講義 E練3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t38">
+<header class="qh"><span class="qn">換你試 38</span><span class="qtag">改編自 E練1（PDF 54）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>在常溫下，針筒 A 裝 NO<sub>2</sub>（棕色）與 N<sub>2</sub>O<sub>4</sub>（近無色）的平衡混合氣，B 裝同溫同壓、等體積的 CO<sub>2</sub>。已知 NO<sub>2</sub> 雙聚成 N<sub>2</sub>O<sub>4</sub> 放熱。A 起初已在室溫達化學平衡。兩筒密閉、活塞可自由移動，全程維持原壓力。待 A 在熱水浴中達到新平衡，且兩筒同溫後才比較體積。此時兩筒的體積是否相等（摘原題 C）？</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">比較 A、B 的起始總莫耳數，再追蹤兩筒升溫後各自的粒子數。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先數總分子</div><p>常溫時 PV/RT 相同，A 的總量包含兩種分子。CO<sub>2</sub> 在本題中總莫耳數保持固定。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>再比熱水中的兩筒</div><p>升溫使 A 向解離方向移動，粒子數增加。同溫同壓時 <b>V<sub>A</sub>＞V<sub>B</sub>，原題 C 的相等敘述不成立</b>。</p></div>
+<p><a href="ueq1-lab1.html#src-E-q1">回講義 E練1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-lab1.html#src-E-q4">E練4</a></p>
+
+<h2 class="section" id="s39">工具 39｜同色時，液高與濃度成反比</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>用同一呈色物、相同照明，從試管正上方比色。等色時 c<sub>標</sub>h<sub>標</sub>＝c<sub>待</sub>h<sub>待</sub>。</p></aside>
+
+<article class="q q-pr" id="p39">
+<header class="qh"><span class="qn">示範 39</span><span class="qtag">改編自 F練2（PDF 57）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>從上方看兩管的 FeSCN<sup>2+</sup> 顏色。1 號是 0.0010 M 標準液，2 號較稀。調至同色後，量到液高分別為 7.2 cm 和 9.0 cm。求 2 號的 [FeSCN<sup>2+</sup>]（摘原題第 7 小題）。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先把較濃的管與兩個液高中較短的一個配對，再列等色式。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先配對高度</div><p>同色時，較濃的標準液只需較短光程，所以 h<sub>1</sub>＝7.2 cm，h<sub>2</sub>＝9.0 cm。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>沿同色式解濃度</div><p>c<sub>2</sub>＝0.0010×7.2/9.0＝<b>8.0×10<sup>−4</sup> M</b>。乘回 9.0 cm 得 0.0072 M·cm，和標準管的乘積一致。</p></div>
+<p><a href="ueq1-lab2.html#src-F-q2">回講義 F練2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t39">
+<header class="qh"><span class="qn">換你試 39</span><span class="qtag">改編自 F練3（PDF 57）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>1 號標準管由 5.0 mL 的 0.0020 M KSCN 與 5.0 mL 過量 Fe<sup>3+</sup> 溶液混合而成。可把 SCN<sup>−</sup> 視為完全轉成 FeSCN<sup>2+</sup>，忽略一滴硝酸造成的體積變化。俯視比色調至同色，4 號與 1 號的液高比為 4∶1。求 4 號的呈色離子濃度（摘原題第 3 小題）。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">先用混合後總體積算標準管濃度，再決定液高比應該乘或除。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先算標準管濃度</div><p>錯合比例為 1∶1，混合後標準管的呈色濃度約為 0.0020×5.0/10.0＝0.0010 M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>用高度比反推</div><p>c<sub>4</sub>h<sub>4</sub>＝c<sub>1</sub>h<sub>1</sub>，所以 c<sub>4</sub>＝0.0010/4＝<b>2.5×10<sup>−4</sup> M</b>。乘回 4 倍光程可得到相同乘積。若把高度比直接乘到濃度上，較高的管就會被誤判成更濃，兩管也無法同色。</p></div>
+<p><a href="ueq1-lab2.html#src-F-q3">回講義 F練3</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s40">工具 40｜用比色結果扣回平衡濃度</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>Fe<sup>3+</sup>＋SCN<sup>−</sup> ⇌ FeSCN<sup>2+</sup>。每增加 x M 產物，兩種反應物各少 x M。K<sub>c</sub> 使用平衡濃度。</p></aside>
+
+<article class="q q-pr" id="p40">
+<header class="qh"><span class="qn">示範 40</span><span class="qtag">改編自 F練1（PDF 56）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>待測管混合後初濃度為 [Fe<sup>3+</sup>]<sub>0</sub>＝0.040 M、[SCN<sup>−</sup>]<sub>0</sub>＝0.0010 M，起初無 FeSCN<sup>2+</sup>。俯視比色得到待測管平衡 [FeSCN<sup>2+</sup>]＝8.0×10<sup>−4</sup> M。求 K<sub>c</sub>（摘原題第 4 小題）。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">看反應係數，想想生成題給的那麼多錯離子時，各消耗多少反應物。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>讀反應式係數</div><p>兩種反應物各扣 x＝0.00080 M。平衡剩 0.0392 M Fe<sup>3+</sup>、0.00020 M SCN<sup>−</sup>，均為正值。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>代入平衡式</div><p>K<sub>c</sub>＝0.00080/(0.0392×0.00020)≈<b>102 M<sup>−1</sup></b>。乘回分母約得 0.00080 M，各反應物的平衡濃度加回 x 也回到初濃度。</p></div>
+<p><a href="ueq1-lab2.html#src-F-q1">回講義 F練1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t40">
+<header class="qh"><span class="qn">換你試 40</span><span class="qtag">自編・比色求 K（參照 F練1）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>改在另一溫度進行同一反應，使用該溫度下的標準液。混合後初濃度沿用示範的數值，請用本次讀值獨立求 K<sub>c</sub>。混合後初濃度仍為 Fe<sup>3+</sup> 0.040 M、SCN<sup>−</sup> 0.0010 M，起初無錯離子。標準液的 [FeSCN<sup>2+</sup>] 為 0.0010 M。俯視同色時，標準管高 4.0 cm，待測管高 8.0 cm。由這組讀值求 K<sub>c</sub>。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">把等色資料換成生成量，再從兩個初濃度各扣掉這個量。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先把等色換成 x</div><p>x＝0.0010×4.0/8.0＝5.0×10<sup>−4</sup> M。x×8.0＝0.0040 M·cm，與標準管相同。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>再用係數求剩餘</div><p>[Fe<sup>3+</sup>]＝0.0395 M，[SCN<sup>−</sup>]＝0.00050 M。兩者各加回 x 均等於自己的初濃度。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b>代回 K<sub>c</sub></div><p>K<sub>c</sub>＝0.00050/(0.0395×0.00050)≈<b>25 M<sup>−1</sup></b>。分子與第二項分母濃度相等，化簡成 1/(0.0395 M)，未取有效位數時約為 25.32 M<sup>−1</sup>。</p></div>
+<p><a href="ueq1-lab2.html#src-F-q1">回講義 F練1</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s41">工具 41｜用平台區分快慢與平衡限度</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>平台高度反映平衡濃度，何時開始持平反映達平衡所需的時間。比較催化時先核對溫度與起始組成。</p></aside>
+
+<article class="q q-pr" id="p41">
+<header class="qh"><span class="qn">示範 41</span><span class="qtag">改編自 G綜合4（PDF 59）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>2A(g) ⇌ B(g)＋D(g)。兩次實驗皆為 800 ℃，B、D 起初皆為 0。請從表中求 c<sub>2</sub>，並寫出實驗 2 較快達平衡的一項可能原因（摘原題第 2 小題）。</p>
+<table><caption>A 的濃度隨時間變化（M）</caption><thead><tr><th scope="col">實驗＼時間（min）</th><th scope="col">0</th><th scope="col">10</th><th scope="col">20</th><th scope="col">30</th><th scope="col">40</th><th scope="col">50</th><th scope="col">60</th></tr></thead><tbody><tr><th scope="row">1</th><td>1.0</td><td>0.80</td><td>0.67</td><td>0.57</td><td>0.50</td><td>0.50</td><td>0.50</td></tr><tr><th scope="row">2</th><td>c<sub>2</sub></td><td>0.60</td><td>0.50</td><td>0.50</td><td>0.50</td><td>0.50</td><td>0.50</td></tr></tbody></table>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先用實驗 1 的起點和平台求 K，再看看實驗 2 的溫度與平台。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先從已知起點找平衡常數</div><p>實驗 1 的 A 減少 0.50 M，B、D 各增 0.25 M。K<sub>c</sub>＝(0.25)<sup>2</sup>/(0.50)<sup>2</sup>＝0.25。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>用相同溫度回推起點</div><p>實驗 2 的 K<sub>c</sub> 也是 0.25，平台 [A] 也是 0.50 M，故同樣有 [B]＝[D]＝0.25 M。加回 A 的消耗量得 <b>c<sub>2</sub>＝1.0 M</b>。由 1.0 M 再消耗 2×0.25 M，確實回到平台。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b>最後比較所需時間</div><p>起點與平台相同，實驗 2 在表中 20 min 已持平，早於實驗 1 的 40 min，<b>可能加了催化劑</b>。資料足以支持這項推測，但無法唯一確定操作。</p></div>
+<p><a href="ueq1-mix.html#src-G-q4">回講義 G綜合4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t41">
+<header class="qh"><span class="qn">換你試 41</span><span class="qtag">自編・平台表（參照 G綜合4）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>兩次實驗為同一可逆反應，且溫度、起始組成與體積相同。乙相對於甲只做一項處理，資料如下。該處理可能是加入催化劑嗎？說明哪兩項表格資訊支持你的判斷。</p>
+<table><caption>反應物濃度（M）</caption><thead><tr><th scope="col">實驗＼時間（min）</th><th scope="col">0</th><th scope="col">5</th><th scope="col">10</th><th scope="col">20</th><th scope="col">30</th></tr></thead><tbody><tr><th scope="row">甲</th><td>1.0</td><td>0.85</td><td>0.70</td><td>0.50</td><td>0.50</td></tr><tr><th scope="row">乙</th><td>1.0</td><td>0.65</td><td>0.50</td><td>0.50</td><td>0.50</td></tr></tbody></table>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">分別圈出兩列的平台高度和最早出現平台的時間。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>比平台高度</div><p>兩組都從 1.0 M 到 0.50 M，反應物的平衡消耗量都為 0.50 M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>比達同一平台的時間</div><p>乙在 10 min 已到 0.50 M，甲到 20 min 才讀到 0.50 M，因此<b>可能是乙加了催化劑</b>。這符合催化劑縮短達平衡時間、平衡組成維持相同的情況。</p></div>
+<p><a href="ueq1-mix.html#src-G-q4">回講義 G綜合4</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-mix.html#src-G-q1">G綜合1</a>、<a href="ueq1-mix.html#src-G-q3">G綜合3</a></p>
+
+<h2 class="section" id="s42">工具 42｜用隔板體積重建反應進度</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>可動隔板兩側同溫同壓時，莫耳數比等於體積比。求得總莫耳數後，再用化學式係數找反應物消耗量。</p></aside>
+
+<article class="q q-pr" id="p42">
+<header class="qh"><span class="qn">示範 42</span><span class="qtag">改編自 G綜合5（PDF 59）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>左室起初有 1 mol X、2 mol Y，反應為 X(g)＋2Y(g) ⇌ 2Z(g)。右室總量始終為 2 mol。平衡Ⅰ時兩室同溫同壓，左右體積為 2.8∶2.2。求 X 的轉化率（只算原題 C）。</p>
+<figure class="viz"><img class="figimg" src="img/eq1/PDF59_第5題.png" loading="lazy" alt="總刻度 5。隔板起初在 3，平衡Ⅰ在 2.8，平衡Ⅱ在 2.6。本題只讀平衡Ⅰ。"><figcaption>總刻度 5。隔板起初在 3，平衡Ⅰ在 2.8，平衡Ⅱ在 2.6。本題只讀平衡Ⅰ。</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body">先用體積比找左室平衡總量，再對照反應式左右的氣體係數。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>把體積比換成莫耳數</div><p>同溫同壓時，n<sub>左</sub>/2＝2.8/2.2，故 n<sub>左</sub>＝28/11 mol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>從總量減少找 X 消耗</div><p>每消耗 1 mol X 會連同 2 mol Y 變成 2 mol Z，總量淨減 1 mol。故 X 消耗 3−28/11＝5/11 mol。除以最初 1 mol，轉化率 <b>5/11（約 45.5%）</b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b>用各物種驗算</div><p>X、Y、Z 依序剩 6/11、12/11、10/11 mol，加總 28/11 mol，和體積比換出的結果一致。</p></div>
+<p><a href="ueq1-mix.html#src-G-q5">回講義 G綜合5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t42">
+<header class="qh"><span class="qn">換你試 42</span><span class="qtag">自編・隔板（參照 G綜合5）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>同樣的隔板容器總刻度 5，左室起初有 1 mol X、2 mol Y，反應為 X(g)＋2Y(g) ⇌ 2Z(g)，右室總莫耳數仍固定為 2 mol。若平衡Ⅰ的隔板改在刻度 2.7（從左端算起），且兩室同溫同壓，求 X 的轉化率。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body">從總刻度減掉左室刻度，找出右室體積占比。</div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先求右室體積</div><p>左側體積占 2.7 刻度，右側占 5−2.7＝2.3 刻度。故左室總量為 2×2.7/2.3＝54/23 mol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>換成轉化率</div><p>左室淨少 3−54/23＝15/23 mol，每少 1 mol 總量就表示消耗 1 mol X。除以 1 mol，轉化率 <b>15/23（約 65.2%）</b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b>驗算</div><p>X、Y、Z 的平衡量依序是 8/23、16/23、30/23 mol，合計 54/23 mol。與右側 2 mol 的比為 27∶23，還原 2.7∶2.3。</p></div>
+<p><a href="ueq1-mix.html#src-G-q5">回講義 G綜合5</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq1-mix.html#src-G-q2">G綜合2</a>、<a href="ueq1-mix.html#src-G-q6">G綜合6</a></p>
+
+</div><div class="pager"><a href="ueq1-mix.html">← 綜合 素養導向與綜合試題</a><span></span></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq1-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

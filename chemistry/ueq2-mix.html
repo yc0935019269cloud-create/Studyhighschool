@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素養導向與綜合試題｜新一冊化學｜第 2 章 酸鹼反應</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a class="on" href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a><ul class="subtoc"><li><a href="#s1">分率與導電圖</a></li><li><a href="#s2">pH、共軛強弱與反應速率</a></li><li><a href="#s3">溶劑自解離與沉澱收支</a></li></ul></li><li><a href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 2 章 酸鹼反應</div>
+<h1><span class="uid">綜合</span>素養導向與綜合試題</h1>
+<p><a href="../mindmap/chem-eq2.html">酸鹼反應心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 7 題</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content">
+<h2 class="section " id="s1">分率與導電圖</h2>
+<p>加 KOH 時，圖上的 HF 下降、F⁻ 上升，兩條線為什麼互補？以 1.00 L、總含氟 2.0 mmol 為例，若某個 pH 讀到 HF 與 F⁻ 等量，各為 1.0 mmol。加鹼只會改變兩者分配；在題設忽略體積變化的條件下，總氟濃度仍固定。</p>
+<table>
+<thead>
+<tr>
+<th>圖像</th>
+<th>要盤點的量</th>
+<th>解題依據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HF／F⁻ 分率</td>
+<td>含氟物種總量和溶液離子電荷</td>
+<td>[HF]＋[F⁻]＝x M，且正負電荷相等</td>
+</tr>
+<tr>
+<td>酸加入 Ba(OH)₂ 的電流圖</td>
+<td>OH⁻ 被中和，Ba²⁺ 進入沉澱</td>
+<td>看電流低點對應的酸體積，再核對反應係數</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">[F⁻]＝[K⁺]＋[H⁺]−[OH⁻]</span><span class="f-tag">電中性</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>此式用於題設只有 K⁺、H⁺、F⁻、OH⁻ 為帶電物種時。即使還沒有加 KOH，HF 解離仍產生 F⁻，所以只寫 [F⁻]＝[K⁺] 會漏算。導電圖中的電流還取決於各離子的遷移率，最低點不一定是零電流。</p></div></details>
+<p><span id="src-H-q1"></span></p>
+<article class="q q-pr" id="q158">
+<header class="qh"><span class="qn">綜合 1</span><span class="qtag">PDF p.118</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25℃ 時，濃度為 xM 的氫氟酸水溶液中，加入 KOH 固體調節溶液的 pH（忽略加入固體引起的溶液體積變化），得到 [HF]、[F⁻] 與溶液 pH 的變化關係如圖所示。下列說法正確的是：</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF118_%E7%AC%AC1%E9%A1%8C.png" alt="第 1 題濃度與 pH 關係" /></p>
+<ul>
+<li>(A) 當 [F⁻]＞[HF] 時，溶液呈鹼性</li>
+<li>(B) 當 pH＝2 時，[F⁻]＜[K⁺]</li>
+<li>(C) 25℃ 時，氫氟酸的解離平衡常數為 4×10⁻⁶</li>
+<li>(D) 當 pH＝5 時，[HF]＋[K⁺]＋[H⁺]－[OH⁻]＝xM</li>
+</ul></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>D</div>
+<div class="exp"><b class="exp-h">解</b><p>圖上兩條線交於 [HF]＝[F⁻]，pH 約 3.4～3.5。此時 Kₐ≈[H⁺]，量級為 10⁻⁴。(A) 剛過交點時 [F⁻]＞[HF]，但例如 pH 4 仍呈酸性。(B) pH 2 時 [H⁺]＞[OH⁻]，由電中性知 [F⁻]＞[K⁺]。(C) 4×10⁻⁶ 對應 pKₐ≈5.4，與交點不符。(D) 由物料守恆 [HF]＋[F⁻]＝x M 及電中性 [F⁻]＝[K⁺]＋[H⁺]−[OH⁻]，代入後正是該式，在 pH 5 也適用。</p></div>
+</details>
+</article>
+<p><span id="src-H-q2"></span></p>
+<article class="q q-pr" id="q159">
+<header class="qh"><span class="qn">綜合 2</span><span class="qtag">PDF p.118</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>有一實驗如圖(1)所示，將 30 mL 0.1 M Ba(OH)₂ 溶液置於燒杯中，然後邊慢慢加入 0.1 M 某第三週期元素形成的含氧酸溶液共 25 mL，加入酸溶液的體積 V 與電流 I 的 I-V 圖，如圖(2)所示：</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF118_%E7%AC%AC2%E9%A1%8C.png" alt="第 2 題實驗裝置與電流對體積圖" /></p>
+<p>(1) 此含氧酸的化學式為＿＿＿＿。</p>
+<p>(2) 處於 C 點時，溶液中導電的陽離子主要是＿＿＿＿</p>
+<p>(3) 處於 F 點時，溶液中導電的陰離子主要是＿＿＿＿</p>
+<p>(4) 燒杯中剛加入酸時，觀察到的現象是＿＿＿＿</p>
+<p>(5) 從 A → E 電流 I 變小的主要原因是＿＿＿＿</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) H₃PO₄　(2) Ba²⁺　(3) H₂PO₄⁻（題設簡化）　(4) 出現白色沉澱　(5) 中和和沉澱使可移動離子減少</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 起初 30×0.10＝3.0 mmol Ba(OH)₂，有 6.0 mmol OH⁻。圖上 E 為 20 mL，加入 2.0 mmol 酸，按圖的完全中和模型每莫耳酸供 3 mol H⁺，第三週期相符的是 H₃PO₄。生成的 2.0 mmol PO₄³⁻ 可恰與 3.0 mmol Ba²⁺ 沉澱。<br />
+(2) C 在 10 mL，按同一模型只消耗了初始一半的 OH⁻ 和 Ba²⁺，剩餘可導電的主要陽離子是 Ba²⁺。<br />
+(3) F 在 25 mL，過量 0.50 mmol 酸。若把過量磷酸以第一步解離處理，主要陰離子寫 H₂PO₄⁻；若再考慮沉澱遇酸再溶及多級平衡，題目沒給足以唯一判分的數據。<br />
+(4) 依模型生成白色磷酸鋇：3Ba²⁺＋2PO₄³⁻ → Ba₃(PO₄)₂(s)。<br />
+(5) 酸鹼中和移除 H⁺、OH⁻，沉澱移除 Ba²⁺ 與磷酸根，電流下降。斜率不能直接換算成離子莫耳數，離子遷移率也影響電流。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s2">pH、共軛強弱與反應速率</h2>
+<p>兩杯酸遇鋅，一杯的液面先升得快。要判斷最後哪杯產氣多，先數可反應的莫耳數。若兩杯各含 2 mmol 一元酸，也各有 1 mmol Zn 完全反應，均生成 1 mmol H₂。醋酸雖只部分解離，H⁺ 被消耗後仍會繼續解離。</p>
+<table>
+<thead>
+<tr>
+<th>觀察量</th>
+<th>對照的條件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一開始的液面變化</td>
+<td>初始 [H⁺]、鋅的表面條件相近</td>
+</tr>
+<tr>
+<td>最終液面</td>
+<td>產氣量、溫度、氣密性與幾何條件</td>
+</tr>
+<tr>
+<td>兩個 pH 的差</td>
+<td>先轉成 [H⁺] 的倍數</td>
+</tr>
+<tr>
+<td>質子轉移方向</td>
+<td>逐步比較酸、共軛鹼的強弱</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">[H⁺]<sub>後</sub>/[H⁺]<sub>前</sub>＝10<sup>pH<sub>前</sub>−pH<sub>後</sub></sup></span><span class="f-tag">先確認分子是較酸還是較鹼的一杯</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>固定溫度，以濃度近似活性時可用此式。pH 由 6 降到 5，[H⁺] 增為十倍。酸鹼對的強弱依對應的那一步質子轉移判斷，產氣速度較快也不能直接推出終量較多。</p></div></details>
+<p>相關觀念可回看 <a href="ueq2-6.html#s3">緩衝液的選配與應用</a>、<a href="ueq2-4.html#s2">鹽的水解</a>及<a href="ueq2-3.html#s2">弱酸、弱鹼的解離常數</a>。</p>
+<p><span id="src-H-q3"></span></p>
+<article class="q q-pr" id="q160">
+<header class="qh"><span class="qn">綜合 3</span><span class="qtag">PDF p.118–119</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>閱讀下列材料，分析酸鹼平衡在人體內的作用並回答問題。</p>
+<p>人體內的化學變化情況複雜，且相互影響，許多反應往往是可逆的，反應物或產物的量的變化都會引起平衡移動，直到達到新平衡，其中酸鹼平衡是最常見的平衡之一。</p>
+<p>人體血液的 pH 幾乎恆定在 7.35～7.45 之間，否則人體便不能正常工作。維持人體內 pH 恆定的酸鹼平衡體系有很多，其中 HCO₃⁻－H₂CO₃ 體系含量最多，作用最強：</p>
+<p>H₂O＋CO₂ ⇄ H₂CO₃ ⇄ H⁺＋HCO₃⁻</p>
+<p>當較多的酸進入人體血液時，HCO₃⁻ 與 H⁺ 反應生成 H₂CO₃；反之，當較多的鹼進入人體血液時，OH⁻ 與 H₂CO₃ 反應生成 HCO₃⁻。</p>
+<p>人體在通常情況下血漿中 NaHCO₃ 的濃度為 2.7×10⁻²M，H₂CO₃ 的濃度為 1.35×10⁻³M，pH 約為 7.4。</p>
+<p>(1) 人的血液總是維持在 pH 為 7.35～7.45 的範圍內，這是由於：</p>
+<ul>
+<li>(A) 人體內大量水分（占體重的 70%）</li>
+<li>(B) 血液中 NaCl 保持一定濃度</li>
+<li>(C) 排出的 CO₂ 氣體溶解在血液中</li>
+<li>(D) 血液中 HCO₃⁻ 和 H₂CO₃ 只允許在一定的比例範圍內</li>
+</ul>
+<p>(2) 健康人血液的 pH 約為 7.4，患某種疾病的人血液的 pH 可暫降到 5.9，此時血液中氫離子濃度約為正常狀態的多少倍？</p>
+<p>(3) 【多重選擇題】人體血液的 pH 維持在 7.35～7.45，適量的 CO₂ 可維持這個 pH 變化範圍。又知人體呼出的氣體中 CO₂ 的體積分數約為 5%，則下列說法正確的：</p>
+<ul>
+<li>(A) 太快、太深的呼吸可以導致鹼中毒（pH 過高）</li>
+<li>(B) 太快、太深的呼吸可以導致酸中毒（pH 過低）</li>
+<li>(C) 太慢、太淺的呼吸可以導致酸中毒（pH 過低）</li>
+<li>(D) 太慢、太淺的呼吸可以導致鹼中毒（pH 過高）</li>
+</ul>
+<p>(4) 蚊蟲、螞蟻等昆蟲叮咬人時，常向人體血液內注入一種稱之為蟻酸（主要成分為 HCOOH）的有機酸。當人受到蚊叮蟻咬時，皮膚上常起小疱，這是因為人體血液中酸鹼平衡被破壞所致，若不治療，過一段時間也會自行痊癒，這是由於血液中又恢復了原先的酸鹼平衡，試用平衡的原理解釋。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) D　(2) 約 31.6 倍　(3) A、C（依題設模型）　(4) 以模型中的少量加酸作答</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 依題設 Kₐ＝[H⁺][HCO₃⁻]/[H₂CO₃]，pH 由共軛對比例控制。(A) 大量水本身不解釋此比例。(B) NaCl 不提供題設共軛對。(C) 只有 CO₂ 溶入的敘述，沒有說明維持比例。(D) 比例留在窄範圍，pH 也留在窄範圍。<br />
+(2) 按題目的假設數字，[H⁺] 比＝10⁻⁵·⁹/10⁻⁷·⁴＝10¹·⁵≈31.6。取 log 後為 1.5，和兩個 pH 的差相符。<br />
+(3) 依 CO₂ 平衡模型，呼吸加快、加深若使 CO₂ 減少，平衡消耗 H⁺，pH 升，所以 A 對、B 錯。若呼吸變慢、變淺而使 CO₂ 累積，模型預測 H⁺ 增、pH 降，所以 C 對、D 錯。<br />
+(4) 原問保留供對照。題設平衡不能推出局部叮咬反應與全身血液 pH 的因果。改問「向題設模型緩衝液加入少量酸，何種粒子消耗 H⁺？」由 HCO₃⁻＋H⁺ → H₂CO₃，HCO₃⁻ 可消耗加入的 H⁺，減小 pH 降幅。</p></div>
+</details>
+</article>
+<p><span id="src-H-q4"></span></p>
+<article class="q q-pr" id="q161">
+<header class="qh"><span class="qn">綜合 4</span><span class="qtag">PDF p.119</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知在常溫下測得濃度均為 0.1 M 的下列 6 種溶液的 pH 值：</p>
+<table>
+<thead>
+<tr>
+<th>溶質</th>
+<th>CH₃COONa</th>
+<th>NaHCO₃</th>
+<th>Na₂CO₃</th>
+<th>NaClO</th>
+<th>NaCN</th>
+<th>C₆H₅ONa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pH</td>
+<td>8.8</td>
+<td>9.7</td>
+<td>11.6</td>
+<td>10.3</td>
+<td>11.1</td>
+<td>11.3</td>
+</tr>
+</tbody>
+</table>
+<p>(1) 複分解存在這樣一個規律：一種較強酸與另一種較弱酸的鹽可以自發地反應，生成較弱酸和較強酸的鹽，如：2CH₃COOH＋Na₂CO₃ → 2CH₃COONa＋CO₂↑＋H₂O，若換個角度看，它同時揭示出另一條規律，即鹼性較強的物質發生類似反應可以生成鹼性較弱的物質。依照該規律，請判斷下列反應不能成立的是＿＿＿＿（填編號）。</p>
+<ul>
+<li>(A) CO₂＋H₂O＋2NaClO → Na₂CO₃＋2HClO</li>
+<li>(B) CO₂＋H₂O＋NaClO → NaHCO₃＋HClO</li>
+<li>(C) CO₂＋H₂O＋C₆H₅ONa → NaHCO₃＋C₆H₅OH</li>
+<li>(D) CO₂＋H₂O＋2C₆H₅ONa → Na₂CO₃＋2C₆H₅OH</li>
+<li>(E) Na₂CO₃＋C₆H₅OH → NaHCO₃＋C₆H₅ONa</li>
+<li>(F) CH₃COOH＋NaCN → CH₃COONa＋HCN</li>
+</ul>
+<p>(2) 根據前述資訊判斷，濃度均為 0.05 M 的下列六種物質的溶液中：<br />
+① C₆H₅OH　② CH₃COOH　③ HCN　④ HClO　⑤ H₂SO₄　⑥ HClO₄<br />
+pH 最小的是＿＿＿＿（填編號），其 pH 為＿＿＿＿（填數值）；pH 最大的是＿＿＿＿（填編號）。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) A、D　(2) 最小⑤，依兩級全解離近似為 pH 1；最大①</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 依題表作定性排序，鹼性 CO₃²⁻＞C₆H₅O⁻＞CN⁻＞ClO⁻＞HCO₃⁻＞CH₃COO⁻。HCO₃⁻ 是兩性物種，此處依題表判讀。第一步生成 HCO₃⁻ 時，ClO⁻ 或 C₆H₅O⁻ 可接受質子而生成較弱鹼 HCO₃⁻，故 B、C 可成立。A、D 要再把 HCO₃⁻ 推到 CO₃²⁻，生成題表排序更強的鹼，依題設規則不能當成可自發走完的反應。E 用 CO₃²⁻ 接質子生成題表中較弱的 C₆H₅O⁻，F 用 CN⁻ 接質子生成較弱的 CH₃COO⁻，均符合規則。<br />
+(2) ⑤ 在兩級全解離模型下給 [H⁺]＝2×0.05＝0.10 M，pH＝1；⑥ 一元強酸給 0.05 M、pH≈1.30。若分開算硫酸第二級，先有 0.05 M H⁺，另設增加 x M，以 Kₐ₂＝(0.05＋x)x/(0.05−x) 求 x，題目未給 Kₐ₂，不能由題設求更精確的 pH。其餘為弱酸，依共軛鹼排序，苯氧根在四者中最強，對應的①苯酚最弱，同濃度 pH 最大。</p></div>
+</details>
+</article>
+<p><span id="src-H-q5"></span></p>
+<article class="q q-pr" id="q162">
+<header class="qh"><span class="qn">綜合 5</span><span class="qtag">PDF p.119</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某化學興趣小組裝好了如圖所示的實驗裝置，一支膠頭滴管盛有鹽酸，另一支膠頭滴管盛有同體積、同濃度的醋酸。實驗時同時完全捏扁 a、b 膠頭滴管的膠頭，觀察實驗現象。</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF119_%E8%A3%9D%E7%BD%AE%E6%AF%94%E8%BC%83.png" alt="第 5 題裝置 A 與裝置 B" /></p>
+<p>圖中文字：長玻璃導管、a、b、鋅粒 1 g、紅墨水、裝置 A、裝置 B。</p>
+<p>(1) 裝置 A、B 中用紅墨水而不用水的目的是＿＿＿＿</p>
+<p>(2) 實驗開始前兩溶液中 [H⁺] 的大小：鹽酸＿＿＿＿（填「＞」、「＜」或「＝」）醋酸，證明＿＿＿＿為弱電解質。</p>
+<p>(3) 實驗剛開始時，發現裝置 A 中的長玻璃導管液面上升得比裝置 B 中的要快，則膠頭滴管 a 中盛的是＿＿＿＿</p>
+<p>(4) 兩裝置反應剛結束時（無固體剩餘），裝置 A 中的長導管液面比裝置 B 中的高，靜置後兩裝置中的長導管液面均有所下降，最終液面高度＿＿＿＿（填「相等」「A 中的高」或「B 中的高」）。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 方便觀察液面　(2) ＞，醋酸　(3) 鹽酸　(4) 相等（依題設理想條件）</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 紅墨水提供顏色對比，便於追蹤液面高度。(2) 同濃度時鹽酸近似完全解離，醋酸只部分解離，故鹽酸初始 [H⁺] 較大，醋酸是弱電解質。<br />
+(3) 兩裝置與鋅粒條件相同，A 初期上升較快表示產氣較快，推得 a 是鹽酸。<br />
+(4) Zn＋2H⁺ → Zn²⁺＋H₂。兩裝置各有 1 g Zn 且無固體剩餘，各產約 1/65.4≈0.0153 mol H₂。剛結束液面可能還受兩組溫度及瞬時壓力影響，液柱下降可用冷卻解釋。若氣密、裝置相同，忽略溶解與其他干擾，靜置到同溫後同量 H₂ 給相同最終高度。</p></div>
+</details>
+</article>
+
+<h2 class="section " id="s3">溶劑自解離與沉澱收支</h2>
+<p>若座標圖顯示 pH 6 的水落在 x＝y 的位置，這時水可以是中性的。先從截距讀出該溫度的離子積，再判斷酸鹼。可溶性強鹼和酸式鹽混合時，也要分別盤點 H⁺／OH⁻ 當量及成沉澱的離子。</p>
+<table>
+<thead>
+<tr>
+<th>溶劑或混合反應</th>
+<th>轉移或移除的粒子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水自解離</td>
+<td>一個水分子給質子，另一個接受，形成 OH⁻ 與 H₃O⁺</td>
+</tr>
+<tr>
+<td>硫酸自解離</td>
+<td>一個 H₂SO₄ 給質子，另一個接受，形成 HSO₄⁻ 與 H₃SO₄⁺</td>
+</tr>
+<tr>
+<td>Ba²⁺ 與 SO₄²⁻ 共存</td>
+<td>原則上每沉澱 1 mol BaSO₄ 各耗 1 mol Ba²⁺ 與 SO₄²⁻</td>
+</tr>
+</tbody>
+</table>
+<details class="formula"><summary><span class="f-eq">x＋y＝pK<sub>w</sub>；中性時 x＝y＝pK<sub>w</sub>/2</span><span class="f-tag">先讀座標截距</span><span class="f-hint">為什麼？</span></summary>
+<div class="f-body"><p>由 K<sub>w</sub>＝10⁻ˣ×10⁻ʸ＝10⁻⁽ˣ⁺ʸ⁾ 得式。水的 14 僅適用於 25 ℃ 左右的水溶液，其他溫度看題給資料。純酸液態時有自己的自解離平衡，不能把水的離子積套進去。</p></div></details>
+<p>可回看 <a href="ueq2-1.html#s1">水的解離平衡</a> 的離子積定義。</p>
+<p><span id="src-H-q6"></span></p>
+<article class="q q-pr" id="q163">
+<header class="qh"><span class="qn">綜合 6</span><span class="qtag">PDF p.120</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>實驗表明，液態時純硫酸的解離能力強於純硝酸，純硫酸的導電性也顯著強于純水。又知液態純酸都像水那樣進行自身解離（H₂O＋H₂O → H₃O⁺＋OH⁻）而建立平衡，且在一定溫度下都有各自的離子積常數。據此回答：</p>
+<p>(1) 純硫酸在液態時自身解離的反應式是＿＿＿＿＿＿＿＿。</p>
+<p>(2) 25℃ 時，液態純硫酸的離子積常數 K＿＿＿＿（填「＞」、「＜」或「＝」）1×10⁻¹⁴</p>
+<p>(3) 在純硫酸與純硝酸的液態混合酸中，存在的陰離子主要是＿＿＿＿，這是因為混合酸中不僅存在硫酸和硝酸各自解離的兩個解離平衡，而且硫酸的解離能力強於硝酸，在此條件下，除了硫酸和硝酸各自解離的兩個解離平衡，混合酸中必然發生＿＿＿＿＿＿＿＿（寫離子反應式）反應，故硫酸與硝酸的無水混合酸中存在的化學平衡為＿＿＿＿＿＿＿＿。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 2H₂SO₄ ⇌ H₃SO₄⁺＋HSO₄⁻　(2) ＞（依原題簡化）　(3) HSO₄⁻（依題設質子轉移模型）</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 一個 H₂SO₄ 供出質子成 HSO₄⁻，另一個接受成 H₃SO₄⁺。H、S、O 的原子數與總電荷都守恆。<br />
+(2) 原題將導電性較強解讀成形成較多離子，預期離子積大於水的 10⁻¹⁴。嚴格來說，電導還受離子遷移率影響，只憑定性導電比較無法定量判定不同溶劑的自解離常數。<br />
+(3) 交互質子轉移寫 H₂SO₄＋HNO₃ ⇌ HSO₄⁻＋H₂NO₃⁺。按題設，同時列 (1)、2HNO₃ ⇌ H₂NO₃⁺＋NO₃⁻，以及上述交互轉移，共三個平衡。以硫酸提供質子的模型推 HSO₄⁻ 為主要陰離子。題目沒給配比和相應常數，這只供本題模型定性判斷。</p></div>
+</details>
+</article>
+<p><span id="src-H-q7"></span></p>
+<article class="q q-pr" id="q164">
+<header class="qh"><span class="qn">綜合 7</span><span class="qtag">PDF p.120</span><button class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某溫度（T）下的溶液中，[H⁺]＝10<sup>−x</sup>M，[OH⁻]＝10<sup>−y</sup>M，x 與 y 的關係如圖所示，請回答下列問題：</p>
+<p><img class="figimg" loading="lazy" src="img/eq2/PDF120_%E4%B8%89%E8%A7%92%E5%BA%A7%E6%A8%99%E9%A1%8C%E5%9C%96.png" alt="第 7 題 x 與 y 的關係" /></p>
+<p>(1) 此溫度下，水的離子積 K<sub>w</sub> 為＿＿＿＿，則該溫度 T＿＿＿＿25 ℃（填「＞」「＜」或「＝」）。</p>
+<p>(2) 在此溫度下，向 Ba(OH)₂ 溶液中逐滴加入 pH＝a 的鹽酸，測得混合溶液的部分 pH 如表所示：</p>
+<table>
+<thead>
+<tr>
+<th>實驗序號</th>
+<th>Ba(OH)₂ 溶液的體積（mL）</th>
+<th>鹽酸的體積（mL）</th>
+<th>溶液的 pH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>22</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr>
+<td>②</td>
+<td>22</td>
+<td>18</td>
+<td>7</td>
+</tr>
+<tr>
+<td>③</td>
+<td>22</td>
+<td>22</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>假設溶液混合前後的體積變化忽略不計，則 a＝＿＿＿＿，實驗②中由水解離產生的 [OH⁻]＝＿＿＿＿M</p>
+<p>(3) 在此溫度下，將 0.1 M 的 NaHSO₄ 溶液與 0.1 M 的 Ba(OH)₂ 溶液按下表中甲、乙、丙、丁四種不同方式混合：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>甲</th>
+<th>乙</th>
+<th>丙</th>
+<th>丁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1 M Ba(OH)₂ 溶液體積（mL）</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>0.1 M NaHSO₄ 溶液體積（mL）</td>
+<td>5</td>
+<td>10</td>
+<td>15</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>① 按丁方式混合後，所得溶液顯＿＿＿＿（「酸」、「鹼」或「中」）性。</p>
+<p>② 寫出按乙方式混合反應的淨離子反應式：＿＿＿＿＿＿＿＿。</p>
+<p>③ 按甲方式混合後所得溶液的 pH 為＿＿＿＿。</p></div>
+<details class="sol"><summary><span class="sum-show">看答案與詳解</span><span class="sum-hide">收起</span></summary>
+<div class="ans"><b>答</b>(1) 1.0×10⁻¹²，＞　(2) a≈4，1.0×10⁻⁷ M　(3) ①中性　② Ba²⁺＋SO₄²⁻＋H⁺＋OH⁻ → BaSO₄(s)＋H₂O　③ pH＝11</div>
+<div class="exp"><b class="exp-h">解</b><p>(1) 圖的兩個截距都是 12，所以 x＋y＝12，K<sub>w</sub>＝10⁻¹²。水的自解離在室溫附近隨溫度上升而增加，依題設比較得 T＞25 ℃。<br />
+(2) ①的 pH＝8，故 pOH＝4，[OH⁻]≈10⁻⁴ M。③恰為 pH＝6 的中性點，酸鹼各 22 mL，故原鹽酸 [H⁺]≈10⁻⁴ M，a≈4。②的 pH＝7，所以 [H⁺]＝10⁻⁷ M，這正是強鹼過量時水自解離所貢獻的 [OH⁻]，總 [OH⁻] 則是 10⁻⁵ M。驗算：22−18＝4 mL 的鹼當量差，除以 40 mL 後過量濃度約 10⁻⁵ M，與表列精度相容。<br />
+(3) 10 mL Ba(OH)₂ 提供 1.0 mmol Ba²⁺、2.0 mmol OH⁻。依完全中和與沉澱近似，① 丁的 2.0 mmol 酸恰耗全部 OH⁻，Ba²⁺ 也被硫酸根沉澱，剩可溶性硫酸鈉，課本近似中性（此溫度中性 pH 為 6）。② 乙的 1.0 mmol 酸與 1.0 mmol 硫酸根分別耗 1.0 mmol OH⁻ 與 1.0 mmol Ba²⁺，按題設拆離子可寫上式，若保留酸式根則寫 Ba²⁺＋HSO₄⁻＋OH⁻ → BaSO₄(s)＋H₂O。③ 甲加 0.50 mmol 酸，餘 1.50 mmol OH⁻，總體積 15 mL，故 [OH⁻]＝0.10 M，pOH＝1，pH＝12−1＝11。回乘 0.10 M×15 mL＝1.50 mmol。</p></div>
+</details>
+</article>
+</div><div class="pager"><a href="ueq2-lab3.html">← 實驗 3 酸鹼滴定</a><a href="ueq2題.html">題學 用題目學會酸鹼反應 →</a></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>

@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用題目學會酸鹼反應｜新一冊化學｜第 2 章 酸鹼反應</title>
+<style>:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#23272e; --muted:#6b7280; --line:#e4dfd4;
+  --accent:#0f7c7a; --accent-soft:#e3f2f0; --ex:#2f6fd1; --ex-soft:#e9f0fc;
+  --sim:#8a5cc7; --pr:#b3621b; --pr-soft:#fbefe3; --ok:#177245; --ok-soft:#e5f4ea;
+  --warn:#b42318; --warn-soft:#fdecea; --sum:#7c5a00; --sum-soft:#fff6d8;
+  --side:#fbfaf6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16181c; --paper:#1f2227; --ink:#e7e5e0; --muted:#9aa1ab; --line:#33373e;
+  --accent:#4cc3bd; --accent-soft:#1c3533; --ex:#7aa7ff; --ex-soft:#1d2940;
+  --sim:#b894ec; --pr:#f0a55e; --pr-soft:#3a2a1a; --ok:#6bd39b; --ok-soft:#183124;
+  --warn:#ff8a80; --warn-soft:#3b1d1b; --sum:#ffd666; --sum-soft:#352d12; --side:#1a1d21;
+  --shadow:none;
+}
+ .qimg,.figimg{filter:brightness(.92)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.85 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+a{color:var(--accent)}
+sub,sup{font-size:.72em;line-height:0}
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;background:var(--side);
+  border-right:1px solid var(--line);padding:18px 14px 40px;font-size:14.5px;line-height:1.5}
+.brand{display:block;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin:0 6px 14px}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.nch{margin:16px 6px 6px;font-weight:700;color:var(--accent);font-size:13.5px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side li a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
+.side li a:hover{background:var(--accent-soft)}
+.side li a.on{background:var(--accent);color:#fff}.side li a.on span{color:#fff;opacity:.85}
+.subtoc{margin:4px 0 6px 20px!important;border-left:2px solid var(--line)}
+.subtoc a{font-size:13.5px;padding:3px 10px!important;color:var(--muted)!important}
+.menu{display:none}
+.main{margin-left:280px;max-width:980px;padding:28px 40px 80px}
+/* unit header */
+.uh{margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:4px 0 12px}
+.uid{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 12px;margin-right:12px;font-size:.8em;vertical-align:.12em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tools .cnt{color:var(--muted);font-size:14px;margin-right:auto}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* content */
+.content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 36px 36px;box-shadow:var(--shadow)}
+.content h2.section{margin:40px -36px 18px;padding:12px 36px;background:var(--accent-soft);color:var(--accent);
+  font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.content h2.section.sec-practice{background:var(--pr-soft);color:var(--pr)}
+.content h2.section:first-child{margin-top:-10px;border-top:0;border-radius:16px 16px 0 0}
+.content h3{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--accent)}
+.content h4{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.content h5{font-size:17px;margin:16px 0 4px}
+.content p{margin:8px 0}
+.content ul,.content ol{padding-left:1.6em;margin:6px 0}
+.content li{margin:3px 0}
+.content strong{color:var(--warn);font-weight:700}
+.content table{border-collapse:collapse;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto;max-width:100%}
+.content th,.content td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.content th{background:var(--accent-soft)}
+.content code{font-family:inherit;background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+.box{border-radius:12px;padding:10px 18px;margin:14px 0;border:1px solid var(--line)}
+.box-h{font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:2px}
+.box-concept{background:var(--accent-soft)}.box-concept .box-h{color:var(--accent)}
+.box-warn{background:var(--warn-soft)}.box-warn .box-h{color:var(--warn)}
+.box-sum{background:var(--sum-soft)}.box-sum .box-h{color:var(--sum)}
+.box-ref{background:var(--ok-soft)}.box-ref .box-h{color:var(--ok)}
+.fig{margin:14px 0;text-align:center}
+.figimg{max-width:100%;max-height:460px;width:auto;height:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+/* question card */
+.q{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;background:var(--paper)}
+.qh{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ex-soft);border-bottom:1px solid var(--line)}
+.q-pr .qh{background:var(--pr-soft)}
+.q-sim .qh{background:color-mix(in srgb,var(--sim) 12%,var(--paper))}
+.qn{font-weight:800;color:var(--ex)}.q-pr .qn{color:var(--pr)}.q-sim .qn{color:var(--sim)}
+.qtag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.mark{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--muted)}
+.q.marked .mark{color:#e0a100}
+.q.marked{border-color:#e0a100}
+.qimgs{padding:10px 12px 4px;background:#fff}
+.qimg{display:block;width:100%;height:auto;cursor:zoom-in}
+.qimg+.qimg{margin-top:6px}
+.sol{border-top:1px dashed var(--line)}
+.sol summary{cursor:pointer;padding:9px 16px;color:var(--accent);font-weight:700;font-size:15px;list-style:none;user-select:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ ";}
+.sol[open] summary::before{content:"▾ ";}
+.sol .sum-hide{display:none}.sol[open] .sum-show{display:none}.sol[open] .sum-hide{display:inline}
+.ans{margin:0 16px 8px;padding:8px 14px;background:var(--ok-soft);border-radius:10px;font-weight:700;color:var(--ok)}
+.ans b,.exp-h{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 7px;margin-right:10px;font-size:14px}
+.exp{margin:0 16px 14px;padding:4px 14px 8px;border-left:3px solid var(--line)}
+.exp-h{background:var(--muted)}
+.exp p:first-of-type{display:inline}
+body.only-marked .q:not(.marked){display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager a{flex:1;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.pager a:last-child{text-align:right}
+/* index */
+.hero h1{font-size:34px}.hero h1 small{font-size:18px;color:var(--muted);font-weight:500}
+.hero .tip{color:var(--muted);font-size:14.5px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.chcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.chcard h2{margin:0 0 8px;font-size:15px;color:var(--accent)}.chcard h2 span{font-size:21px;color:var(--ink)}
+.chcard ul{list-style:none;padding:0;margin:0}
+.chcard li a{display:flex;gap:8px;padding:7px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chcard li a b{color:var(--accent);min-width:2.6em}.chcard li a em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .menu{display:block;position:fixed;right:12px;bottom:14px;z-index:41;background:var(--accent);color:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 16px}
+  .main{margin-left:0;padding:16px 16px 70px}
+  .content{padding:6px 16px 20px;border-radius:12px}
+  .content h2.section{margin:30px -16px 14px;padding:10px 16px}
+  h1{font-size:24px}
+  .qimgs{padding:6px}
+  .ans,.exp{margin-left:10px;margin-right:10px}
+}
+@media print{
+  .side,.menu,.tools button,.pager,.mark{display:none!important}
+  .main{margin:0;max-width:none;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+  .q{break-inside:avoid}
+  body{background:#fff}
+}
+.content blockquote{margin:10px 0;padding:8px 18px;background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:17.5px}
+.content blockquote p{margin:4px 0}
+
+/* clickable formula */
+.formula{margin:12px 0;border:1.5px solid var(--accent);border-radius:12px;background:var(--paper);overflow:hidden}
+.formula summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--accent-soft)}
+.formula summary::-webkit-details-marker{display:none}
+.formula summary:hover{filter:brightness(.97)}
+.f-eq{font-size:19px;font-weight:700;letter-spacing:.02em}
+.f-tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--paper)}
+.f-hint{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.f-hint::before{content:"💡 點我看 "}
+.formula[open] .f-hint::before{content:"收起 "}
+.formula[open] .f-hint{color:var(--muted)}
+.f-body{padding:6px 18px 12px;border-top:1px dashed var(--line);font-size:16.5px}
+.f-body h5{margin:12px 0 2px;color:var(--accent);font-size:15px;letter-spacing:.05em}
+.f-body blockquote{font-size:16.5px}
+
+/* 文字題幹 */
+.qtext{padding:12px 18px 6px;font-size:17px;line-height:1.9;background:var(--paper)}
+.qtext p{margin:.35em 0}
+.qtext table{margin:8px 0}
+
+/* 考前速記／小結 */
+.pre{margin:0;border-bottom:1px dashed var(--line);background:var(--sum-soft)}
+.pre summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;user-select:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::before{content:"▸";color:var(--sum)}
+.pre[open] summary::before{content:"▾"}
+.pre-h{font-weight:800;color:var(--sum);letter-spacing:.08em;font-size:15px}
+.pre-sub{font-size:13px;color:var(--muted)}
+.pre-body{padding:0 18px 10px;font-size:16.5px;line-height:1.8}
+.pre-body p{margin:.3em 0}
+.pre-body ul,.pre-body ol{margin:.2em 0}
+.pre-body table{font-size:15px;margin:6px 0}
+.qsum{margin:12px 0 4px;padding:8px 14px;border-radius:10px;background:var(--sum-soft);border:1px solid var(--line)}
+.qsum-h{display:inline-block;background:var(--sum);color:var(--paper);border-radius:6px;padding:0 8px;margin-bottom:2px;font-size:14px;letter-spacing:.1em}
+.qsum p{margin:.25em 0}
+body.hide-pre .pre{display:none}
+
+.content, .f-eq, .qtext {overflow-wrap:anywhere}
+.content img {max-width:100%;height:auto}
+.content pre {max-width:100%;overflow-x:auto}
+.content pre code {font-family:ui-monospace,monospace;background:none;padding:0}
+.viz {margin:8px 0}
+.viz img {display:block;margin:auto;cursor:zoom-in}
+.step {border-left:3px solid var(--accent);padding:2px 0 4px 14px;margin:12px 0}
+.road {margin:8px 0;padding:8px 14px;border:1px dashed var(--accent);border-radius:10px}
+</style></head>
+<body><button class="menu" id="menu" aria-label="目錄">☰ 目錄</button>
+<nav class="side" id="side"><a class="brand" href="index.html">選修化學 II<small>講義電子化</small></a><div class="nch">第1章　原子結構與週期表</div><ul><li><a href="u1-1.html"><span>1-1</span>氫原子光譜與波耳氫原子模型</a></li><li><a href="u1-2.html"><span>1-2</span>原子軌域</a></li><li><a href="u1-3.html"><span>1-3</span>電子組態與週期表</a></li><li><a href="u1-4.html"><span>1-4</span>原子性質的週期性</a></li><li><a href="u1-綜.html"><span>1-綜</span>第一章 素養導向與綜合試題</a></li></ul><div class="nch">第2章　化學鍵</div><ul><li><a href="u2-1.html"><span>2-1</span>化學鍵的種類</a></li><li><a href="u2-2.html"><span>2-2</span>雙中心分子路易斯結構與價鍵理論</a></li><li><a href="u2-3.html"><span>2-3</span>混成軌域與價殼層電子對斥力學說</a></li><li><a href="u2-4.html"><span>2-4</span>鍵極性與分子極性</a></li><li><a href="u2-5.html"><span>2-5</span>分子間的作用力</a></li><li><a href="u2-綜.html"><span>2-綜</span>第二章 素養導向與綜合試題</a></li></ul><div class="nch">第3章　反應速率</div><ul><li><a href="u3-1.html"><span>3-1</span>化學反應速率</a></li><li><a href="u3-2.html"><span>3-2</span>碰撞學說與反應機構</a></li><li><a href="u3-3.html"><span>3-3</span>影響反應速率的因素（I）本質、濃度、接觸面積、溫度</a></li><li><a href="u3-4.html"><span>3-4</span>影響反應速率的因素（II）催化劑</a></li><li><a href="u實驗1.html"><span>實驗1</span>秒錶反應</a></li><li><a href="u3-綜.html"><span>3-綜</span>第三章 素養導向與綜合試題</a></li><li><a href="u3題.html"><span>3題</span>用題目學會反應速率</a></li></ul><div class="nch">第一次段考復習　物質構造＋反應速率</div><ul><li><a href="u復0.html"><span>復0</span>考前總整理：完整考點・迷思・熱區</a></li><li><a href="u基1.html"><span>基1</span>段考總複習 1-1～2-1：一招一題（課後講義）</a></li><li><a href="u復1.html"><span>復1</span>原子結構與週期性難題</a></li><li><a href="u復2.html"><span>復2</span>化學鍵・分子形狀・分子間力難題</a></li><li><a href="u復3.html"><span>復3</span>反應速率難題</a></li><li><a href="u復4.html"><span>復4</span>考前猜題模擬卷：物質構造＋反應速率</a></li></ul><!-- eq1-side START --><div class="nch">新一冊化學｜第 1 章 化學平衡</div><ul><li><a href="ueq1-1.html"><span>1-1</span>可逆反應與化學平衡</a></li><li><a href="ueq1-2.html"><span>1-2</span>平衡常數</a></li><li><a href="ueq1-3.html"><span>1-3</span>影響化學平衡的因素</a></li><li><a href="ueq1-4.html"><span>1-4</span>溶解平衡</a></li><li><a href="ueq1-lab1.html"><span>實驗 1</span>化學平衡移動</a></li><li><a href="ueq1-lab2.html"><span>實驗 2</span>平衡常數的測定</a></li><li><a href="ueq1-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a href="ueq1題.html"><span>題學</span>用題目學會化學平衡</a></li></ul><!-- eq1-side END --><!-- eq2-side START --><div class="nch">新一冊化學｜第 2 章 酸鹼反應</div><ul><li><a href="ueq2-1.html"><span>2-1</span>水的解離平衡</a></li><li><a href="ueq2-2.html"><span>2-2</span>布－洛酸鹼學說</a></li><li><a href="ueq2-3.html"><span>2-3</span>弱酸、弱鹼的解離常數</a></li><li><a href="ueq2-4.html"><span>2-4</span>鹽</a></li><li><a href="ueq2-5.html"><span>2-5</span>酸鹼滴定與滴定曲線</a></li><li><a href="ueq2-6.html"><span>2-6</span>緩衝液</a></li><li><a href="ueq2-lab3.html"><span>實驗 3</span>酸鹼滴定</a></li><li><a href="ueq2-mix.html"><span>綜合</span>素養導向與綜合試題</a></li><li><a class="on" href="ueq2題.html"><span>題學</span>用題目學會酸鹼反應</a><ul class="subtoc"><li><a href="#s1">工具 1｜離子積｜同溫時乘積固定</a></li><li><a href="#s2">工具 2｜對數｜濃度與 pH 互換</a></li><li><a href="#s3">工具 3｜溫度｜先定位中性線</a></li><li><a href="#s4">工具 4｜極稀強酸鹼｜計入水產生的離子</a></li><li><a href="#s5">工具 5｜角色｜沿著質子找給與收</a></li><li><a href="#s6">工具 6｜共軛｜只增減一個 H⁺</a></li><li><a href="#s7">工具 7｜反向排序｜酸愈強，共軛鹼愈弱</a></li><li><a href="#s8">工具 8｜平衡方向｜找較弱的酸鹼</a></li><li><a href="#s9">工具 9｜命名｜同中心含氧酸看氧數</a></li><li><a href="#s10">工具 10｜結構｜先固定比較條件</a></li><li><a href="#s11">工具 11｜一元弱酸｜用初濃度和解離量列平衡</a></li><li><a href="#s12">工具 12｜弱鹼｜先追蹤 OH⁻</a></li><li><a href="#s13">工具 13｜稀釋｜區分比例與每升的量</a></li><li><a href="#s14">工具 14｜強弱酸比較｜先看固定的是哪個量</a></li><li><a href="#s15">工具 15｜多質子｜逐步求各物種</a></li><li><a href="#s16">工具 16｜同離子｜先加背景量</a></li><li><a href="#s17">工具 17｜混合弱酸｜共用同一個 [H⁺]</a></li><li><a href="#s18">工具 18｜鹽的分類｜找剩下的官能基</a></li><li><a href="#s19">工具 19｜水解｜先辨認會反應的離子</a></li><li><a href="#s20">工具 20｜正鹽｜比較兩側水解</a></li><li><a href="#s21">工具 21｜酸式鹽｜比較兩性離子的反應方向</a></li><li><a href="#s22">工具 22｜水解量｜由共軛常數求 pH</a></li><li><a href="#s23">工具 23｜逆算｜由鹽找母酸</a></li><li><a href="#s24">工具 24｜滴定操作｜辨認滴定管裡的液體</a></li><li><a href="#s25">工具 25｜當量｜分清解離強弱和反應總量</a></li><li><a href="#s26">工具 26｜滴定換算｜由取樣回推原樣品</a></li><li><a href="#s27">工具 27｜逆滴定｜先加再扣</a></li><li><a href="#s28">工具 28｜強酸強鹼滴定｜過量除以總體積</a></li><li><a href="#s29">工具 29｜讀曲線的起點與當量點</a></li><li><a href="#s30">工具 30｜用當量體積差消去原有的酸量</a></li><li><a href="#s31">工具 31｜配方先做中和，查看剩餘的共軛對</a></li><li><a href="#s32">工具 32｜用耗盡判斷緩衝容量</a></li><li><a href="#s33">工具 33｜先確定酸與鹽的比值方向</a></li><li><a href="#s34">工具 34｜加料後重算莫耳比</a></li><li><a href="#s35">工具 35｜選 pKₐ 靠近目標的共軛對</a></li><li><a href="#s36">工具 36｜半當量點用等量簡化平衡式</a></li><li><a href="#s37">工具 37｜當量點用生成的鹽算水解</a></li><li><a href="#s38">工具 38｜兩個當量點分出兩段緩衝區</a></li><li><a href="#s39">工具 39｜潤洗時追蹤額外帶入的量</a></li><li><a href="#s40">工具 40｜用已知質量標定滴定液濃度</a></li><li><a href="#s41">工具 41｜先用電荷平衡消去酸根</a></li><li><a href="#s42">工具 42｜多元反應先數中和當量</a></li></ul></li></ul><!-- eq2-side END --></nav><main class="main"><header class="uh"><div class="crumb">新一冊化學｜第 2 章 酸鹼反應</div>
+<h1><span class="uid">題學</span>用題目學會酸鹼反應</h1>
+<p><a href="../mindmap/chem-eq2.html">酸鹼反應心智圖</a></p>
+<div class="tools"><span class="cnt">本頁 84 張卡</span>
+<button id="openAll">全部展開答案</button><button id="closeAll">全部收起</button>
+<button id="onlyMarked">顯示不會</button></div></header>
+<div class="content"><div class="road"><b>練習順序</b><ol><li>讀示範，圈條件並寫下判據。</li><li>獨立作答「換你試」，再展開詳解核對代入與驗算。</li><li>把卡住的題目按 ☆，用「顯示不會」回頭練習。</li></ol></div><h2 class="section" id="s1">工具 1｜離子積｜同溫時乘積固定</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>同溫比較兩杯水溶液時，用 K<sub>w</sub>＝[H⁺][OH⁻]。25 °C 的稀溶液可取 K<sub>w</sub>＝1.0×10⁻¹⁴ M²。一種離子多 10 倍，另一種就只剩原來的 1/10。</p></aside>
+
+<article class="q q-pr" id="p1">
+<header class="qh"><span class="qn">示範 1</span><span class="qtag">改編自 A練2・PDF p.64</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25 °C 時，甲杯 [H⁺]＝10⁻² M，乙杯 [H⁺]＝10⁻⁴ M。哪一項敘述正確？</p>
+<ul><li>(A) [H⁺][OH⁻] 在兩杯都等於 1.0×10⁻¹⁴ M²。</li><li>(B) 甲杯的 [OH⁻] 是乙杯的 2 倍。</li><li>(C) 甲杯的 [OH⁻] 是 1.0×10⁻¹⁰ M。</li><li>(D) 乙杯的 [OH⁻] 是 1.0×10⁻¹² M。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>圈出兩杯共用的溫度。</li><li>各找一個 [OH⁻]，讓它和題給的 [H⁺] 相乘後符合離子積。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 逐杯算 [OH⁻]</div><p>甲杯 10⁻¹⁴÷10⁻²＝10⁻¹² M，乙杯 10⁻¹⁴÷10⁻⁴＝10⁻¹⁰ M。各自乘回原本的 [H⁺]，都得到 10⁻¹⁴ M²。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>A 對，兩杯同在 25 °C。B 錯，甲是乙的 1/100。C 錯，10⁻¹⁰ M 屬於乙杯。D 錯，10⁻¹² M 屬於甲杯。</p></div>
+<p><a href="ueq2-1.html#src-A-q2">回講義・A練2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t1">
+<header class="qh"><span class="qn">換你試 1</span><span class="qtag">改編自 A練3・PDF p.64</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25 °C 時，某水溶液的 [H⁺] 是 [OH⁻] 的 25 倍。求 [H⁺]。</p></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先把較小的濃度設成 x。</li><li>用 x 表示另一種離子濃度，再把兩者相乘。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 把比值寫進乘積</div><p>設 [OH⁻]＝x，則 [H⁺]＝25x。在以 M 代入時，25x²＝10⁻¹⁴，取正根得 x＝2.0×10⁻⁸ M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 5.0×10⁻⁷ M</div><p>25×2.0×10⁻⁸＝5.0×10⁻⁷。驗算原來的商為 25，乘積為 (5.0×10⁻⁷)(2.0×10⁻⁸)＝1.0×10⁻¹⁴ M²。題給的 25 是比值，不能直接乘純水的 [H⁺]。</p></div>
+<p><a href="ueq2-1.html#src-A-q3">回講義・A練3</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s2">工具 2｜對數｜濃度與 pH 互換</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先把 [H⁺] 用 M 的數值寫成 a×10⁻ⁿ，再用 pH＝n−log a。反過來，[H⁺]＝10<sup>−pH</sup> M。</p></aside>
+
+<article class="q q-pr" id="p2">
+<header class="qh"><span class="qn">示範 2</span><span class="qtag">改編自 A例1・PDF p.62</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25 °C 時，某水溶液的 [H⁺]＝6×10⁻⁵ M，求 pH。依題給 log 2≈0.30、log 3≈0.50 計算。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先讀出科學記號的指數。</li><li>將 6 拆成 2×3，分別用題給的對數。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 展開對數</div><p>pH＝−log(6×10⁻⁵)＝5−log 6。依題給值，log 6≈0.30＋0.50＝0.80。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案約 4.20</div><p>代回 10<sup>−4.20</sup>≈6.31×10⁻⁵，和題給 6×10⁻⁵ 有小差距，來自題目給的 log 3 約值。用較精確的對數會得到 pH≈4.22。</p></div>
+<p><a href="ueq2-1.html#src-A-ex1">回講義・A例1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t2">
+<header class="qh"><span class="qn">換你試 2</span><span class="qtag">自編</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>某水溶液的 pH＝3.30。若 log 2≈0.30，求 [H⁺]。</p></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先寫出以 10 為底的次方。</li><li>把 −3.30 拆成 −3 和 −0.30，分開處理兩個因子。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 由 pH 還原濃度</div><p>[H⁺]＝10<sup>−3</sup>×10<sup>−0.30</sup> M。由 log 2≈0.30，10<sup>−0.30</sup>≈1/2。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案約 5.0×10⁻⁴ M</div><p>代回 −log(5.0×10⁻⁴)＝4−log 5≈4−(1−0.30)＝3.30。若把 10<sup>−0.30</sup> 寫成 2，pH 會往 3 的下方移。</p></div>
+<p><a href="ueq2-1.html#s2">回講義・pH 與 pOH 的對數刻度</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s3">工具 3｜溫度｜先定位中性線</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>純水中 [H⁺]＝[OH⁻]，所以中性 pH＝pK<sub>w</sub>/2。題目改變溫度時，先找該溫度的中性值，再比較酸鹼性。</p></aside>
+
+<article class="q q-pr" id="p3">
+<header class="qh"><span class="qn">示範 3</span><span class="qtag">改編自 A例2・PDF p.63</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>在 T °C 時，K<sub>w</sub>＝4×10⁻¹⁴ M²，pK<sub>w</sub>≈13.40。一杯同溫水溶液的 pH＝7.00，判斷它呈酸性、中性或鹼性。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先找同溫純水中兩種離子的關係。</li><li>用題給的 pK<sub>w</sub> 找純水的 pH，再和 7.00 比。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 定中性線</div><p>中性時 pH＝pOH，兩者相加為 13.40，所以中性 pH≈6.70。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 鹼性</div><p>7.00 在該溫度的中性線上方。用濃度驗算，[H⁺]＝1.0×10⁻⁷ M，故 [OH⁻]＝4.0×10⁻⁷ M，乘積為 4.0×10⁻¹⁴ M²，且 [OH⁻] 較大。</p></div>
+<p><a href="ueq2-1.html#src-A-ex2">回講義・A例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t3">
+<header class="qh"><span class="qn">換你試 3</span><span class="qtag">改編自 A類1・PDF p.63</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下圖是水的 pK<sub>w</sub> 和溫度的關係。先找 35 °C 的中性 pH 在 7 的哪一側，再選出正確敘述。</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF63_水的離子積與溫度.png" alt="橫軸為溫度，縱軸為 pKw。曲線隨溫度升高而下降，25 °C 約為 14，30 °C 與 40 °C 都低於 14。" loading="lazy"><figcaption>橫軸為溫度，縱軸為 pKw。請在橫軸找出 35 ℃，再估讀對應的縱座標。</figcaption></figure>
+<ul><li>(A) 35 °C 時，pK<sub>w</sub> 小於 14。</li><li>(B) 水的解離是放熱反應。</li><li>(C) 定溫時，K<sub>w</sub> 並非定值。</li><li>(D) 升溫使 K<sub>w</sub> 變小。</li><li>(E) 升溫會增加水解離反應的活化能。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>用 30 °C 與 40 °C 夾住 35 °C。</li><li>識別縱軸是 pK<sub>w</sub>，再想它怎麼換回 K<sub>w</sub>。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 讀值後定位</div><p>35 °C 落在圖中兩個低於 14 的點之間，中性 pH＝pK<sub>w</sub>/2，因此小於 7。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>A 對。B 錯，升溫時 K<sub>w</sub> 變大，解離往生成離子方向移，屬吸熱。C 錯，固定溫度時 K<sub>w</sub> 固定。D 錯，pK<sub>w</sub> 降低時 K<sub>w</sub> 上升。E 錯，升溫使較多分子能跨過活化能門檻，平衡圖也未提供活化能上升的證據。</p></div>
+<p><a href="ueq2-1.html#src-A-like1">回講義・A類1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-1.html#src-A-q4">A練4</a>、<a href="ueq2-1.html#src-A-q5">A練5</a>、<a href="ueq2-1.html#src-A-q6">A練6</a>、<a href="ueq2-1.html#src-A-q7">A練7</a>、<a href="ueq2-1.html#src-A-q8">A練8</a></p>
+
+<h2 class="section" id="s4">工具 4｜極稀強酸鹼｜計入水產生的離子</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>如果外加酸鹼的濃度接近或低於同溫純水的 √K<sub>w</sub>，水的貢獻就不能省略。先列正、負電荷的收支，再聯立離子積。</p></aside>
+
+<article class="q q-pr" id="p4">
+<header class="qh"><span class="qn">示範 4</span><span class="qtag">自編</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25 °C 時，將 HCl 配成 1.0×10⁻⁸ M 的水溶液。求平衡時的 pH。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>列出溶液中的 H⁺、OH⁻、Cl⁻，分出正電荷與負電荷。</li><li>令 h＝[H⁺]，把 [OH⁻] 用離子積改寫。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列濃度差與乘積</div><p>HCl 完全解離，[Cl⁻]＝C＝1.0×10⁻⁸ M。電中性給 h＝[OH⁻]＋C，所以 h−K<sub>w</sub>/h＝C。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 pH≈6.978</div><p>解 h²−Ch−K<sub>w</sub>＝0，取正根 h＝(C＋√(C²＋4K<sub>w</sub>))/2≈1.05125×10⁻⁷ M，且 [OH⁻]≈9.5125×10⁻⁸ M。代回得差為 1.0×10⁻⁸ M、乘積約 1.0×10⁻¹⁴ M²。略低於 7，仍是酸性。</p></div>
+<p><a href="ueq2-1.html#s1">回講義・水的解離與離子積</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t4">
+<header class="qh"><span class="qn">換你試 4</span><span class="qtag">改編自 A練1・PDF p.64</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25 °C 時，取 10⁻⁵ M 的 NaOH 溶液 1 mL，加水稀釋到 1 L。pH 最接近哪個數值？</p>
+<ul><li>(A) 6</li><li>(B) 7</li><li>(C) 8</li><li>(D) 9</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先算稀釋前 NaOH 的莫耳數。</li><li>稀釋後用 Na⁺、H⁺、OH⁻ 列電荷收支，再搭配離子積。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 找出外加鹼的貢獻</div><p>10⁻⁵ mol/L×10⁻³ L＝10⁻⁸ mol，稀釋後 [Na⁺]＝C＝10⁻⁸ M。令 x＝[OH⁻]，有 [H⁺]＝x−C。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 解平衡並驗算</div><p>x(x−C)＝K<sub>w</sub>，取正根 x≈1.05125×10⁻⁷ M，[H⁺]≈9.5125×10⁻⁸ M。兩者相差 1.0×10⁻⁸ M、乘積約 1.0×10⁻¹⁴ M²，pH≈7.022。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 答案 B</div><p>A 的 pH 6 在酸性側。B 的 7 最接近。C 的 pH 8 需要 [OH⁻]＝10⁻⁶ M，鹼量不足。D 的 pH 9 約為原液的 pH。</p></div>
+<p><a href="ueq2-1.html#src-A-q1">回講義・A練1</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s5">工具 5｜角色｜沿著質子找給與收</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>在題給方向追蹤一個 H⁺。交出去的是布－洛酸，接過來的是布－洛鹼。箭頭可逆時，右側物種也有逆向的角色。</p></aside>
+
+<article class="q q-pr" id="p5">
+<header class="qh"><span class="qn">示範 5</span><span class="qtag">改編自 B例1・PDF p.66</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>正、逆向都納入判斷。以下畫有底線的物種，哪些在對應方向扮演布－洛鹼？（多選）</p>
+<ul><li>(A) NH₃＋<u>H₂O</u> ⇌ NH₄⁺＋OH⁻</li><li>(B) H₂CO₃＋H₂O ⇌ <u>HCO₃⁻</u>＋H₃O⁺</li><li>(C) NH₃＋<u>HCl</u> ⇌ NH₄Cl</li><li>(D) NH₂⁻＋H₂O ⇌ <u>NH₃</u>＋OH⁻</li><li>(E) HClO₄＋<u>HSO₄⁻</u> ⇌ ClO₄⁻＋H₂SO₄</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先看底線在箭頭哪一側，從那一側出發。</li><li>找底線物種到達另一側後變成誰，再數氫與電荷的改變。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 判定質子的去向</div><p>A 的 H₂O 變成 OH⁻，交出 H⁺，是酸。B 逆向時 HCO₃⁻ 接受 H⁺ 成為 H₂CO₃，是鹼。C 的 HCl 交出 H⁺ 給 NH₃，是酸。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B、E</div><p>D 逆向的 NH₃ 交出 H⁺ 成為 NH₂⁻，是酸。E 的 HSO₄⁻ 接受 H⁺ 成為 H₂SO₄，是鹼。若原題只看正向反應物，會只剩 E。</p></div>
+<p><a href="ueq2-2.html#src-B-ex1">回講義・B例1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t5">
+<header class="qh"><span class="qn">換你試 5</span><span class="qtag">改編自 B類1・PDF p.66</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>以下各式的正、逆向都納入判斷。哪一式有 H₂O 交出質子？</p>
+<ul><li>(A) HCOOH＋H₂O ⇌ HCOO⁻＋H₃O⁺</li><li>(B) HCOOH＋OH⁻ ⇌ HCOO⁻＋H₂O</li><li>(C) NH₄⁺＋H₂O ⇌ NH₃＋H₃O⁺</li><li>(D) HCO₃⁻＋H₃O⁺ ⇌ H₂O＋H₂CO₃</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>每一式都從有 H₂O 的那一側出發。</li><li>找看水變成 H₃O⁺ 還是 OH⁻。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 答案 B</div><p>A、C 的水都在正向接受 H⁺ 成為 H₃O⁺。B 逆向時，H₂O 把 H⁺ 給 HCOO⁻，留下 OH⁻。D 逆向時，H₂O 接受 H⁺ 成為 H₃O⁺。若只看正向反應物，原題無正確選項。</p></div>
+<p><a href="ueq2-2.html#src-B-like1">回講義・B類1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-2.html#src-B-q3">B練3</a>、<a href="ueq2-2.html#src-B-q4">B練4</a>、<a href="ueq2-2.html#src-B-q10">B練10</a></p>
+
+<h2 class="section" id="s6">工具 6｜共軛｜只增減一個 H⁺</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>把共軛酸和共軛鹼並排。酸交出一個 H⁺ 後，氫原子少 1 個，電荷也少 1。</p></aside>
+
+<article class="q q-pr" id="p6">
+<header class="qh"><span class="qn">示範 6</span><span class="qtag">改編自 B例2・PDF p.66</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>哪些是共軛酸鹼對？（多選，順序不限）</p>
+<ul><li>(A) HCl、H⁺</li><li>(B) NH₃、NH₄⁺</li><li>(C) NH₄⁺、OH⁻</li><li>(D) CH₃COO⁻、CH₃COOH</li><li>(E) NaOH、OH⁻</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>每組先找哪個比較像交出質子的那一員。</li><li>減一個 H⁺ 後，檢查原子和電荷能否與另一員相符。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 答案 B、D</div><p>A 的 HCl 失去 H⁺ 後留下 Cl⁻。B 的 NH₄⁺ 減 H⁺ 得 NH₃。C 的 NH₄⁺ 減 H⁺ 得 NH₃，OH⁻ 則由 H₂O 減 H⁺ 得到。D 的 CH₃COOH 減 H⁺ 得 CH₃COO⁻。E 的 NaOH 解離產生 OH⁻ 時另外移出的是 Na⁺。</p></div>
+<p><a href="ueq2-2.html#src-B-ex2">回講義・B例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t6">
+<header class="qh"><span class="qn">換你試 6</span><span class="qtag">改編自 B類2・PDF p.66</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>寫出 H₂O、HS⁻、NH₄⁺ 各自的共軛鹼，再寫出 H₂O、HS⁻、HPO₄²⁻ 各自的共軛酸。</p></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>求共軛鹼時，先處理失去一個氫。</li><li>再把原電荷減 1。求共軛酸時，兩項都反過來。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 共軛鹼</div><p>H₂O → OH⁻，HS⁻ → S²⁻，NH₄⁺ → NH₃。每個產物的電荷都比原來少 1。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 共軛酸</div><p>H₂O → H₃O⁺，HS⁻ → H₂S，HPO₄²⁻ → H₂PO₄⁻。以最後一組驗算，HPO₄²⁻＋H⁺ 的總電荷是 −1，和 H₂PO₄⁻ 相符。</p></div>
+<p><a href="ueq2-2.html#src-B-like2">回講義・B類2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-2.html#src-B-q1">B練1</a>、<a href="ueq2-2.html#src-B-q2">B練2</a>、<a href="ueq2-2.html#src-B-q18">B練18</a></p>
+
+<h2 class="section" id="s7">工具 7｜反向排序｜酸愈強，共軛鹼愈弱</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>同溫、同溶劑下，先把酸與自己的共軛鹼一一配對，再把酸的強弱順序反過來讀鹼。</p></aside>
+
+<article class="q q-pr" id="p7">
+<header class="qh"><span class="qn">示範 7</span><span class="qtag">改編自 B類3・PDF p.67</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知酸強度 HI＞HNO₂＞HC₂H₃O₂＞HClO，以下哪個是最弱的鹼？</p>
+<ul><li>(A) I⁻</li><li>(B) NO₂⁻</li><li>(C) C₂H₃O₂⁻</li><li>(D) ClO⁻</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先在每個選項旁寫上它接回 H⁺ 會變成誰。</li><li>找最容易交出 H⁺ 的那個酸，想它留下的共軛鹼接回 H⁺ 的傾向。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 酸鹼配對</div><p>HI/I⁻、HNO₂/NO₂⁻、HC₂H₃O₂/C₂H₃O₂⁻、HClO/ClO⁻。依題給酸序翻轉，鹼的順序是 ClO⁻＞C₂H₃O₂⁻＞NO₂⁻＞I⁻。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>I⁻ 來自最強酸。B、C 的共軛酸都比 HI 弱，所以這兩種鹼都比 I⁻ 強。D 的 ClO⁻ 來自最弱酸，是四者最強鹼。</p></div>
+<p><a href="ueq2-2.html#src-B-like3">回講義・B類3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t7">
+<header class="qh"><span class="qn">換你試 7</span><span class="qtag">改編自 B練5・PDF p.71</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>已知酸強度 CH₃COOH＞H₂S＞HCN＞HCO₃⁻。以下哪個鹼在水中最有傾向結合 H⁺？</p>
+<ul><li>(A) CH₃COO⁻</li><li>(B) HS⁻</li><li>(C) CN⁻</li><li>(D) CO₃²⁻</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先把「最有傾向結合 H⁺」換成要找哪一端的鹼強度。</li><li>把每個選項各加一個 H⁺，核對所得酸的化學式與電荷，再對照題幹給的酸強度順序。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 對應到酸序</div><p>A、B、C、D 的共軛酸依序是 CH₃COOH、H₂S、HCN、HCO₃⁻。鹼的順序因此是 D＞C＞B＞A。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>A 對應最強酸，是最弱鹼。B、C 的共軛酸都比 D 的 HCO₃⁻ 強，所以接受 H⁺ 的傾向低於 D。</p></div>
+<p><a href="ueq2-2.html#src-B-q5">回講義・B練5</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-2.html#src-B-q6">B練6</a>、<a href="ueq2-2.html#src-B-q9">B練9</a></p>
+
+<h2 class="section" id="s8">工具 8｜平衡方向｜找較弱的酸鹼</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先辨哪個物種交出 H⁺。質子轉移平衡偏向較弱酸與較弱鹼同在的那側，據此可從題給的偏向反推強弱。</p></aside>
+
+<article class="q q-pr" id="p8">
+<header class="qh"><span class="qn">示範 8</span><span class="qtag">改編自 B例3・PDF p.67</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>以下各反應均偏向右側。根據這些資訊，哪項敘述錯誤？</p>
+<p>① H₂CO₃＋HS⁻ ⇌ HCO₃⁻＋H₂S<br>② HI＋HSO₄⁻ ⇌ I⁻＋H₂SO₄<br>③ HF＋HCO₃⁻ ⇌ F⁻＋H₂CO₃<br>④ H₂SO₄＋F⁻ ⇌ HSO₄⁻＋HF</p>
+<ul><li>(A) 題列酸以 HI 最強。</li><li>(B) 題列鹼以 HS⁻ 最強。</li><li>(C) HI＋F⁻ ⇌ HF＋I⁻ 偏左。</li><li>(D) H₂SO₄＋HCO₃⁻ ⇌ HSO₄⁻＋H₂CO₃ 偏右。</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先在每一式圈出左、右兩側扮演酸的物種。</li><li>用重複出現的酸接成一條順序，再看兩個新反應的酸在哪一側較弱。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 接成酸序</div><p>② 給 HI＞H₂SO₄，④ 給 H₂SO₄＞HF，③ 給 HF＞H₂CO₃，① 給 H₂CO₃＞H₂S。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 C</div><p>A 對，HI 在酸序首位。B 對，HS⁻ 對應酸序最後的 H₂S。C 錯，HF 較 HI 弱，平衡偏右。D 對，H₂CO₃ 較 H₂SO₄ 弱，平衡偏右。</p></div>
+<p><a href="ueq2-2.html#src-B-ex3">回講義・B例3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t8">
+<header class="qh"><span class="qn">換你試 8</span><span class="qtag">改編自 B練8・PDF p.72</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列反應均偏向生成物。根據它們，找出依本題角色判定的<u>鹼</u>強度順序。</p>
+<p>① CH₃COOH＋HS⁻ ⇌ CH₃COO⁻＋H₂S<br>② H₃O⁺＋H₂PO₄⁻ ⇌ H₂O＋H₃PO₄<br>③ H₂S＋OH⁻ ⇌ H₂O＋HS⁻<br>④ H₃PO₄＋CH₃COO⁻ ⇌ CH₃COOH＋H₂PO₄⁻</p>
+<ul><li>(A) H₃O⁺＞H₃PO₄＞CH₃COOH＞H₂S＞H₂O</li><li>(B) H₂PO₄⁻＞CH₃COO⁻＞OH⁻＞H₂O＞HS⁻</li><li>(C) H₃PO₄＞H₂S＞H₃O⁺＞CH₃COOH＞H₂O</li><li>(D) OH⁻＞HS⁻＞CH₃COO⁻＞H₂PO₄⁻＞H₂O</li><li>(E) CH₃COOH＞H₃O⁺＞H₃PO₄＞H₂S＞H₂O</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先找正向接受 H⁺ 的物種，再找逆向接受 H⁺ 的物種。</li><li>每式寫出一個鹼強度不等式，接成一整串。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 從四個偏右反應取鹼序</div><p>① HS⁻＞CH₃COO⁻，② H₂PO₄⁻＞H₂O，③ OH⁻＞HS⁻，④ CH₃COO⁻＞H₂PO₄⁻。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>A、C、E 各自的前四個物種在題給反應中扮演酸。B 把 H₂PO₄⁻ 排在 CH₃COO⁻ 之前，與④相反。D 的相鄰關係逐一符合③、①、④、②。</p></div>
+<p><a href="ueq2-2.html#src-B-q8">回講義・B練8</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-2.html#src-B-q7">B練7</a>、<a href="ueq2-2.html#src-B-q11">B練11</a></p>
+
+<h2 class="section" id="s9">工具 9｜命名｜同中心含氧酸看氧數</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>氯的含氧酸按照氧數 1 到 4 排列，依序為次氯酸、亞氯酸、氯酸、過氯酸。其他中心元素要查各自的名稱系列。</p></aside>
+
+<article class="q q-pr" id="p9">
+<header class="qh"><span class="qn">示範 9</span><span class="qtag">改編自 B例4・PDF p.68</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列物種和名稱的配對，哪些符合講義用名？（多選）</p>
+<ul><li>(A) H₂MnO₄：過錳酸</li><li>(B) H₂S(aq)：氫硫酸</li><li>(C) H₃PO₃：磷酸</li><li>(D) Sn(OH)₄：氫氧化亞錫</li><li>(E) Fe(OH)₂：氫氧化鐵（Ⅱ）</li><li>(F) HCl(g)：氫氯酸</li><li>(G) HClO₂：次氯酸</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先辨識含氧酸、無氧酸與氫氧化物。</li><li>氫氧化物用 OH⁻ 數目算金屬價數。含氯酸名再看氧數及物態。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 查含氧酸名稱</div><p>A 錯，H₂MnO₄ 為錳酸，HMnO₄ 為過錳酸。C 錯，本講義 H₃PO₃ 稱異亞磷酸，H₃PO₄ 才是磷酸。G 錯，HClO₂ 是亞氯酸，少一個氧的 HClO 才是次氯酸。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B、E</div><p>B 對，H₂S(aq) 是氫硫酸。D 錯，四個 OH⁻ 需 Sn⁴⁺，為氫氧化錫（Ⅳ）。E 對，兩個 OH⁻ 需 Fe²⁺。F 錯，HCl(g) 是氯化氫，HCl(aq) 才稱氫氯酸。</p></div>
+<p><a href="ueq2-2.html#src-B-ex4">回講義・B例4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t9">
+<header class="qh"><span class="qn">換你試 9</span><span class="qtag">改編自 B練13・PDF p.72</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>依本講義用名，下列酸名哪些正確？（多選）</p>
+<ul><li>(A) HClO₂(aq)：次氯酸</li><li>(B) H₂S(aq)：硫氫酸</li><li>(C) H₂SO₃(aq)：亞硫酸</li><li>(D) H₂MnO₄(aq)：錳酸</li><li>(E) H₂Cr₂O₇(aq)：二鉻酸</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先區分哪些式子含氧。</li><li>含氧酸回到各自的中心元素比較；同含四個氧的錳酸與過錳酸也要查氫數。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 答案 C、D、E</div><p>A 錯，HClO₂ 是亞氯酸，HClO 才是次氯酸。B 錯，本講義 H₂S(aq) 稱氫硫酸。C 對，H₂SO₃ 為亞硫酸，比硫酸少一個氧。D 對，H₂MnO₄ 是錳酸，HMnO₄ 是過錳酸。E 對，H₂Cr₂O₇ 是二鉻酸。</p></div>
+<p><a href="ueq2-2.html#src-B-q13">回講義・B練13</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-2.html#src-B-q17">B練17</a></p>
+
+<h2 class="section" id="s10">工具 10｜結構｜先固定比較條件</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先用同中心的 HClO₄ 和 HClO 比較。兩者都有一個 O–H，HClO₄ 多出三個末端非羥基氧，更容易交出質子。比較鹵化氫時，改看 H–X 鍵的強弱。</p></aside>
+
+<article class="q q-pr" id="p10">
+<header class="qh"><span class="qn">示範 10</span><span class="qtag">改編自 B例5・PDF p.69</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列酸性強度順序哪些正確？（多選，以題設的課本模型比較第一步給出 H⁺ 的能力）</p>
+<ul><li>(A) H₃PO₄＞H₂SO₃＞HClO₂</li><li>(B) HClO₄＞H₂SO₄＞H₃PO₄</li><li>(C) H₃PO₄＞H₃PO₃＞H₃PO₂</li><li>(D) HF＞HCl＞HBr</li><li>(E) HF＞H₂O＞NH₃</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先把各組分成含氧酸或氫化物。</li><li>對磷含氧酸檢查哪些氫接在 O 上。對氫化物先辨同族或同週期。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 含氧酸逐項查結構</div><p>A 錯，H₃PO₄ 比 H₂SO₃ 弱。B 對，末端非羥基氧依序有 3、2、1 個，依本節模型酸性依序下降。C 錯，後兩者有 P–H 鍵，不能只拿分子式的總氧數排序，依講義後兩者都比 H₃PO₄ 強。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B、E</div><p>D 錯，向同族下方 H–X 鍵較弱，應為 HBr＞HCl＞HF。E 對，三者是同週期氫化物，依中心原子電負度 F＞O＞N，給出 H⁺ 的能力下降。</p></div>
+<p><a href="ueq2-2.html#src-B-ex5">回講義・B例5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t10">
+<header class="qh"><span class="qn">換你試 10</span><span class="qtag">改編自 B練16・PDF p.73</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>下列酸性強度順序哪些正確？（多選，依講義的結構比較）</p>
+<ul><li>(A) H₃PO₄＞H₃PO₃＞H₃PO₂</li><li>(B) HI＞HBr＞HCl＞HF</li><li>(C) H₂SiO₃＞HClO₃＞HNO₂＞HClO₂</li><li>(D) HClO₄＞H₂SO₄＞H₃PO₄</li><li>(E) HClO₄＞HClO₃＞HClO₂＞HClO＞HCl</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>找出同族氫化物和同中心含氧酸各有哪些。</li><li>檢查一串排序的每個相鄰關係，留意末項可能改用另一個比較條件。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 答案 B、D</div><p>A 錯，H₃PO₃、H₃PO₂ 都比 H₃PO₄ 強。B 對，鹵素同族向下，H–X 鍵較容易斷。C 錯，第一對就不合，H₂SiO₃ 是弱酸，HClO₃ 是強酸。D 對，依課本模型，末端非羥基氧數依序為 3、2、1。E 錯，前四項可比氯含氧酸的氧數，最後的 HCl 屬鹵化氫，且 HCl 強於 HClO。</p></div>
+<p><a href="ueq2-2.html#src-B-q16">回講義・B練16</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-2.html#src-B-ex6">B例6</a>、<a href="ueq2-2.html#src-B-q12">B練12</a>、<a href="ueq2-2.html#src-B-q14">B練14</a>、<a href="ueq2-2.html#src-B-q15">B練15</a></p>
+
+<h2 class="section" id="s11">工具 11｜一元弱酸｜用初濃度和解離量列平衡</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>一元弱酸 HA ⇌ H⁺＋A⁻。忽略水的自解離且沒有背景離子時，每升解離 x mol，就有 [HA]＝C−x、[H⁺]＝[A⁻]＝x。</p></aside>
+
+<article class="q q-pr" id="p11">
+<header class="qh"><span class="qn">示範 11</span><span class="qtag">改編自 C例1・PDF p.75</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25 °C 時，C₃H₇COOH 的初濃度已換算為 0.250 M，K<sub>a</sub>＝4.0×10⁻⁶。求最接近的 pH。</p>
+<ul><li>(A) 3</li><li>(B) 4</li><li>(C) 5</li><li>(D) 6</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>設每升有 x mol 的酸解離。</li><li>用 x 分別寫出兩個產物與剩下的酸，再代入解離常數。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 估計後檢查</div><p>K<sub>a</sub>＝x²/(0.250−x)。先估 x≈√(4.0×10⁻⁶×0.250)＝1.00×10⁻³ M，約占初濃度 0.40%，可用小量近似。保留分母解得 x≈9.98×10⁻⁴ M，代回約 4.00×10⁻⁶。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 A</div><p>pH≈3.00。B、C、D 的 h 分別是 10⁻⁴、10⁻⁵、10⁻⁶ M，代回 x²/(0.250−x) 約得 4×10⁻⁸、4×10⁻¹⁰、4×10⁻¹²，皆低於題給的 K<sub>a</sub>。</p></div>
+<p><a href="ueq2-3.html#src-C-ex1">回講義・C例1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t11">
+<header class="qh"><span class="qn">換你試 11</span><span class="qtag">改編自 C練2・PDF p.80</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>0.100 M HF 的解離度為 8%，已知每升解離量 x＝0.08C。K<sub>a</sub> 最接近下列何值？</p>
+<ul><li>(A) 8.0×10⁻²</li><li>(B) 8.0×10⁻⁴</li><li>(C) 8.7×10⁻²</li><li>(D) 6.9×10⁻⁴</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先把 x 算成 M。</li><li>分母要用平衡時剩下的 HF 濃度，檢查和初濃度差了多少。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列平衡量</div><p>x＝0.00800 M，剩下的 HF 為 0.0920 M。K<sub>a</sub>＝(0.00800)²/0.0920≈6.9565×10⁻⁴。已解離 8%，要保留分母的減項。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 D</div><p>將算得的 K<sub>a</sub> 代回二次式得到 x≈0.00800 M，回算是 8%。A、C 都高約兩個數量級。B 反解的解離度約 8.55%。D 的 6.9×10⁻⁴ 是最接近的選項。</p></div>
+<p><a href="ueq2-3.html#src-C-q2">回講義・C練2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-3.html#src-C-q1">C練1</a></p>
+
+<h2 class="section" id="s12">工具 12｜弱鹼｜先追蹤 OH⁻</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>NH₃ 接受水的 H⁺ 生成 NH₄⁺，水留下 OH⁻。每反應 1 mol NH₃，就生成 1 mol OH⁻。</p></aside>
+
+<article class="q q-pr" id="p12">
+<header class="qh"><span class="qn">示範 12</span><span class="qtag">改編自 C類1・PDF p.75</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>0.020 M NH₃ 水溶液中，K<sub>b</sub>＝1.8×10⁻⁵，求平衡時的 [OH⁻]。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>寫出 NH₃ 接受一個質子後的產物。</li><li>設平衡時生成 x M 的 OH⁻，再寫剩餘 NH₃ 的濃度。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 用 K<sub>b</sub> 列式</div><p>NH₃＋H₂O ⇌ NH₄⁺＋OH⁻。忽略水自解離，兩個產物各有 x M，NH₃ 剩 0.020−x M，因此 x²＝1.8×10⁻⁵(0.020−x)。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 5.91×10⁻⁴ M</div><p>先取 √(1.8×10⁻⁵×0.020) 得 6.00×10⁻⁴ M，約占 3%。取二次式正根得 5.91×10⁻⁴ M，代回 (5.91×10⁻⁴)²/(0.020−5.91×10⁻⁴)≈1.80×10⁻⁵。</p></div>
+<p><a href="ueq2-3.html#src-C-like1">回講義・C類1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t12">
+<header class="qh"><span class="qn">換你試 12</span><span class="qtag">改編自 C練3・PDF p.80</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>25 °C 時，0.100 M 氨水的 pH＝11。依 NH₃＋H₂O ⇌ NH₄⁺＋OH⁻，求轉成 NH₄⁺ 的 NH₃ 百分率。</p>
+<ul><li>(A) 100%</li><li>(B) 10%</li><li>(C) 1%</li><li>(D) 0.1%</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先用 pH 找 pOH，再把它換成濃度。</li><li>用反應的 1：1 關係，把 [OH⁻] 換成每升反應掉多少 NH₃。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 從 OH⁻ 算比例</div><p>pOH＝14−11＝3，[OH⁻]＝10⁻³ M。水自解離的貢獻可忽略，每升有 10⁻³ mol NH₃ 反應，所以比例是 10⁻³/0.100＝0.010。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 C</div><p>1%×0.100 M＝0.00100 M，得到 pOH＝3、pH＝11。A、B、D 的比例分別反推 pH 約 13、12、10。</p></div>
+<p><a href="ueq2-3.html#src-C-q3">回講義・C練3</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-3.html#src-C-q5">C練5</a></p>
+
+<h2 class="section" id="s13">工具 13｜稀釋｜區分比例與每升的量</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>解離度 α 是已解離的比例，每升的解離量是 x＝Cα。稀釋讓一元弱酸的 α 上升時，x 仍可能下降。</p></aside>
+
+<article class="q q-pr" id="p13">
+<header class="qh"><span class="qn">示範 13</span><span class="qtag">改編自 C例2・PDF p.75</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>定溫下，比較甲 0.100 M 與乙 0.0100 M 的醋酸水溶液。甲的 pH＝3。哪個敘述正確？</p>
+<ul><li>(A) pH：甲＞乙</li><li>(B) 解離度：甲＜乙</li><li>(C) K<sub>a</sub>：甲＞乙</li><li>(D) 導電性：甲＜乙（以同酸、稀溶液的課本模型比較）</li></ul></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>從甲的 pH 算甲每升產生多少 H⁺。</li><li>兩杯共用同一個 K<sub>a</sub>。分別比較 x 與 x/C。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 同溫共用解離常數</div><p>甲 x＝1.00×10⁻³ M，α＝1.00%，故 K<sub>a</sub>＝(10⁻³)²/(0.100−0.001)≈1.01×10⁻⁵。用這個常數解乙的 x²＝K<sub>a</sub>(0.0100−x)，得 x≈3.13×10⁻⁴ M。代回得 K<sub>a</sub>≈1.01×10⁻⁵，乙的 α≈3.13%。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B</div><p>A 錯，乙的 [H⁺] 較小，pH 約 3.50，較高。B 對，乙每升解離得較少，但占原有酸的比例較大。C 錯，兩者同溫同酸。D 錯，按題設模型，甲每升有較多導電離子。</p></div>
+<p><a href="ueq2-3.html#src-C-ex2">回講義・C例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t13">
+<header class="qh"><span class="qn">換你試 13</span><span class="qtag">改編自 C類2・PDF p.75</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>同溫時，0.010 M 的一元弱酸 HA 解離度為 3%。若濃度為 0.040 M，解離度最接近下列何者？</p>
+<ul><li>(A) 0.75%</li><li>(B) 1.5%</li><li>(C) 6%</li><li>(D) 12%</li></ul></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先用 0.010 M 溶液算 K<sub>a</sub>。</li><li>把新濃度和未知的解離度代入 K<sub>a</sub>＝Cα²/(1−α)。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 用同一常數回算</div><p>原 [H⁺]≈0.010×0.030＝3.0×10⁻⁴ M，K<sub>a</sub>≈9.28×10⁻⁶。代入 0.040α²/(1−α)＝9.28×10⁻⁶，取正根 α≈1.51%。用未取整的根代回得 K<sub>a</sub>≈9.28×10⁻⁶。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 B</div><p>A 把 α 誤當成與 C 成反比，把 3% 直接除以 4。B 符合計算。C、D 都把較濃溶液的解離比例估得比原來更大。</p></div>
+<p><a href="ueq2-3.html#src-C-like2">回講義・C類2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-3.html#src-C-q4">C練4</a>、<a href="ueq2-3.html#src-C-q9">C練9</a></p>
+
+<h2 class="section" id="s14">工具 14｜強弱酸比較｜先看固定的是哪個量</h2>
+
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>相同初始 [H⁺] 可用來比較課本模型下的初速。同體積時，完全中和用量要另算每杯原有的一元酸總莫耳數。</p></aside>
+
+<article class="q q-pr" id="p14">
+<header class="qh"><span class="qn">示範 14</span><span class="qtag">改編自 C類3・PDF p.76</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>0.100 M 鹽酸與 0.100 M 醋酸各 1.00 L，放入等量且過量的鎂粉，鎂粉表面條件相同。依課本初速模型，哪杯剛開始產生 H₂ 較快？<br>原題題幹右緣裁切一字，該字待確認。</p></div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先記下題目固定的是初濃度，問的是剛開始的快慢。</li><li>比較兩杯酸加鎂之前各有多少比例已提供 H⁺。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 比較起始 [H⁺]</div><p>鹽酸近乎完全解離，初始 [H⁺] 約 0.100 M。醋酸只部分解離，初始 [H⁺] 較小。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 鹽酸較快</div><p>按同鎂粉條件下的課本模型，初始 [H⁺] 較高的一杯先產氣較快。兩杯原有酸都為 0.100 mol，這個相等條件比較的是總供酸量。</p></div>
+<p><a href="ueq2-3.html#src-C-like3">回講義・C類3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t14">
+<header class="qh"><span class="qn">換你試 14</span><span class="qtag">改編自 C例3・PDF p.76</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext"><p>鹽酸與醋酸各取 1.00 L，兩杯起始 pH 都是 3。分別用同濃度的 NaOH 完全中和，哪一杯需要的 NaOH 較多？</p></div>
+<details class="pre"><summary><span class="pre-h">卡住再看提示</span></summary><div class="pre-body"><ol><li>先將同 pH 翻成兩杯具有相同的哪一種濃度。</li><li>再比較酸總量時，把未解離的酸也算進去，並留意兩杯體積相同。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 比較每杯總酸量</div><p>[H⁺] 都是 10⁻³ M。鹽酸的初濃度約等於 10⁻³ M，原有約 1.00 mmol 的酸。醋酸還有未解離的 CH₃COOH，原有一元酸超過 1.00 mmol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 答案 醋酸需要較多</div><p>OH⁻ 消耗 H⁺ 後，未解離的醋酸會繼續供出 H⁺。完全中和時每 1 mol 一元酸消耗 1 mol OH⁻，同濃度 NaOH 因此在醋酸這杯用得較多。只拿起始的游離 H⁺ 相比，會漏算未解離的酸。</p></div>
+<p><a href="ueq2-3.html#src-C-ex3">回講義・C例3</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-3.html#src-C-q6">C練6</a>、<a href="ueq2-3.html#src-C-q7">C練7</a>、<a href="ueq2-3.html#src-C-q8">C練8</a></p>
+
+<h2 class="section" id="s15">工具 15｜多質子｜逐步求各物種</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>同一杯只有一個 [H⁺]。用第一步估出它，再把它帶入第二步。</p></aside>
+
+<article class="q q-pr" id="p15">
+<header class="qh"><span class="qn">示範 15</span><span class="qtag">改編自 C例4・PDF p.77</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>0.90 M H₂S 的 Kₐ₁＝1.0×10⁻⁷、Kₐ₂＝1.2×10⁻¹³。哪些敘述成立？濃度數值採近似，可複選。</p>
+<ul><li>(A) [H⁺]＝[HS⁻]＋[S²⁻]＋[OH⁻]</li><li>(B) [H₂S]＋[HS⁻]＋2[S²⁻]＝0.90 M</li><li>(C) [H₂S]＞[H⁺]＞[HS⁻]＞[S²⁻]</li><li>(D) [H⁺]≈3.0×10⁻⁴ M</li><li>(E) [S²⁻]≈1.2×10⁻¹³ M</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先分清要數的是硫原子，還是電荷。</li><li>用第一步估 [H⁺]，再代入 Kₐ₂。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A 錯，1 個 S²⁻ 帶 2 單位負電，電荷守恆要寫 2[S²⁻]。B 錯，三種含硫粒子各有 1 個硫，硫守恆中 [S²⁻] 的係數是 1。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>D 對。第一步主導，令 x≈[H⁺]≈[HS⁻]，由 x²/(0.90−x)≈10⁻⁷ 得 x≈3.0×10⁻⁴ M。解離約 0.033%，代回約得 1.0×10⁻⁷。</p></div>
+<div class="step"><div class="step-h"><b>步驟 3</b> 核對結果</div><p>E 對。第二步給 [S²⁻]＝Kₐ₂[HS⁻]/[H⁺]≈1.2×10⁻¹³ M，代回比值約為 Kₐ₂。C 對。[H₂S] 幾乎仍是 0.90 M，且 [H⁺] 因補償 S²⁻ 與 OH⁻ 的負電荷而略大於 [HS⁻]。</p></div>
+<p><b>答案</b> C、D、E</p>
+<p><a href="ueq2-3.html#src-C-ex4">回講義・C例4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t15">
+<header class="qh"><span class="qn">換你試 15</span><span class="qtag">改編自 C類4・PDF p.77</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，0.10 M H₂S 的 pH＝4，[S²⁻]＝10⁻¹⁴ M。已由硫守恆和電荷守恆得 [H₂S]≈0.0999 M、[HS⁻]≈10⁻⁴ M。求 Kₐ₁ 和 Kₐ₂。</p>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>兩步都用 h＝10⁻⁴ M。第一步 Kₐ₁＝h[HS⁻]/[H₂S]≈(10⁻⁴)²/0.0999≈1.0×10⁻⁷。第二步 Kₐ₂＝h[S²⁻]/[HS⁻]≈10⁻¹⁴。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>用第一步反推 [HS⁻]≈Kₐ₁[H₂S]/h≈9.99×10⁻⁵ M，再代第二步得 [S²⁻]≈9.99×10⁻¹⁵ M，與給定濃度相符。</p></div>
+<p><b>答案</b> 約 1.0×10⁻⁷、1.0×10⁻¹⁴</p>
+<p><a href="ueq2-3.html#src-C-like4">回講義・C類4</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-3.html#src-C-ex5">C例5</a>、<a href="ueq2-3.html#src-C-q10">C練10</a>、<a href="ueq2-3.html#src-C-q11">C練11</a>、<a href="ueq2-3.html#src-C-q12">C練12</a></p>
+
+<h2 class="section" id="s16">工具 16｜同離子｜先加背景量</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>列平衡濃度前，先寫混合瞬間已在杯中的離子。</p></aside>
+
+<article class="q q-pr" id="p16">
+<header class="qh"><span class="qn">示範 16</span><span class="qtag">改編自 C例6・PDF p.79</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>各取 1.0 L 的 0.20 M 醋酸與 0.20 M 醋酸鈉混合。醋酸 Kₐ＝1.0×10⁻⁵，只做原題第 (1) 問。求平衡 [H⁺] 與 [CH₃COO⁻]。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先用 2.0 L 算混合瞬間的濃度。</li><li>設醋酸再解離 x M，把背景醋酸根和新生醋酸根合併。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>混後醋酸和醋酸根各有 0.20 mol，分析濃度各為 0.100 M。忽略水自解離，平衡 [H⁺]≈x、[CH₃COO⁻]＝0.100＋x、[CH₃COOH]＝0.100−x。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>代入 Kₐ＝x(0.100＋x)/(0.100−x)，得 x≈9.998×10⁻⁶ M。x 約占 0.010%，代回 0.10001 M 與 0.09999 M 得 Kₐ≈1.0×10⁻⁵。</p></div>
+<p><b>答案</b> [H⁺]≈1.0×10⁻⁵ M，[CH₃COO⁻]≈0.100 M</p>
+<p><a href="ueq2-3.html#src-C-ex6">回講義・C例6</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t16">
+<header class="qh"><span class="qn">換你試 16</span><span class="qtag">改編自 C類5・PDF p.80</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>0.020 M HCl 100 mL 與 0.20 M 醋酸 100 mL 混成 200 mL。醋酸 Kₐ＝1.8×10⁻⁵。哪些近似符合選項所列精度？可複選。</p>
+<ul><li>(A) [H⁺]≈0.11 M</li><li>(B) [H⁺]≈0.01 M</li><li>(C) [CH₃COO⁻]≈1.34×10⁻³ M</li><li>(D) [CH₃COOH]≈0.1 M</li><li>(E) [Cl⁻]≈0.02 M</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>混後 HCl 先提供 0.010 M H⁺，醋酸的分析濃度是 0.100 M。令醋酸解離 x M，(0.010＋x)x/(0.100−x)＝1.8×10⁻⁵，得 x≈1.77×10⁻⁴ M。代回約為 1.8×10⁻⁵。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 錯、B 對，[H⁺]≈0.01018 M。C 錯，醋酸根就是 x。D 對，未解離醋酸約 0.09982 M。E 錯，Cl⁻ 為 0.010 M，混合後稀釋一半。</p></div>
+<p><b>答案</b> B、D。若原題被要求單選，D 的相對誤差較小。</p>
+<p><a href="ueq2-3.html#src-C-like5">回講義・C類5</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-3.html#src-C-q13">C練13</a></p>
+
+<h2 class="section" id="s17">工具 17｜混合弱酸｜共用同一個 [H⁺]</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>分開寫各酸的平衡式，用電荷守恆把兩個酸根連到同一個 [H⁺]。</p></aside>
+
+<article class="q q-pr" id="p17">
+<header class="qh"><span class="qn">示範 17</span><span class="qtag">改編自 C練14・PDF p.81</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>弱酸 HA、HB 混合後，各自的分析濃度為 0.10 M。平衡時 [A⁻]＝x M、[B⁻]＝y M。忽略水自解離且兩酸都只少量解離，HA 的 Kₐ 約是多少？</p>
+<ul><li>(A) x(x＋y)</li><li>(B) (x＋y)²</li><li>(C) 10x(x＋y)</li><li>(D) 10x²</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先問兩種酸根各帶幾個負電荷。</li><li>再寫 HA 的分子、分母各要代哪個物種的濃度。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>兩種酸根各帶一單位負電，所以 h≈x＋y。HA 的平衡式給 Kₐ＝hx/(0.10−x)≈10x(x＋y)。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 少除以 0.10。B 把 [A⁻] 也換成總和且少分母。C 符合。D 只把 HA 的貢獻算進 h。</p></div>
+<p><b>答案</b> C</p>
+<p><a href="ueq2-3.html#src-C-q14">回講義・C練14</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t17">
+<header class="qh"><span class="qn">換你試 17</span><span class="qtag">改編自 C練15・PDF p.81</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>0.20 M HX 和 0.20 M HY 各取 50 mL，混後各為 0.10 M。Kₐ(HX)＝2×10⁻⁵、Kₐ(HY)＝7×10⁻⁵。兩酸解離量小，設共用 h＝[H⁺]，各酸根濃度可用 0.10Kₐ/h 近似。求 h。</p>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>電荷守恆給 h≈[X⁻]＋[Y⁻]≈0.10(2×10⁻⁵＋7×10⁻⁵)/h。整理成 h²≈9×10⁻⁶，取正根。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>驗算時將 3.0×10⁻³ M 代回，兩個酸根約為 6.67×10⁻⁴、2.33×10⁻³ M，和為 3.00×10⁻³ M，分別約占原酸 0.67%、2.33%。保留分母解 h＝0.10Kₐ(HX)/(h＋Kₐ(HX))＋0.10Kₐ(HY)/(h＋Kₐ(HY))，得 h≈2.971×10⁻³ M。</p></div>
+<p><b>答案</b> 約 3.0×10⁻³ M</p>
+<p><a href="ueq2-3.html#src-C-q15">回講義・C練15</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s18">工具 18｜鹽的分類｜找剩下的官能基</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>判酸式鹽先找酸根有無可解離氫，判鹼式鹽先找原鹼留下的 OH。</p></aside>
+
+<article class="q q-pr" id="p18">
+<header class="qh"><span class="qn">示範 18</span><span class="qtag">改編自 D例1・PDF p.83</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>將 NH₄NO₃、KHS、Ca(OH)NO₃、NaH₂PO₂ 分為正鹽、酸式鹽或鹼式鹽。已知 H₂PO₂⁻ 的兩個氫都直接接在 P 上。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先拆出酸根，辨認能失去的氫。</li><li>另外檢查化學式裡是否還含未中和的 OH。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>NH₄NO₃ 的 NO₃⁻ 已無可解離氫，屬正鹽。KHS 的 HS⁻ 仍能失去 H⁺ 形成 S²⁻，屬酸式鹽。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>Ca(OH)NO₃ 保有未中和的 OH，屬鹼式鹽。NaH₂PO₂ 的 P–H 在課本模型中不解離，屬正鹽。</p></div>
+<p><b>答案</b> 依序為正鹽、酸式鹽、鹼式鹽、正鹽</p>
+<p><a href="ueq2-4.html#src-D-ex1">回講義・D例1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t18">
+<header class="qh"><span class="qn">換你試 18</span><span class="qtag">改編自 D類1・PDF p.83</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>只比較鹽的分類。已知兩個鉍鹽均有未中和的 OH，明礬在水中拆成組成離子，四氨銅鹽能保留錯離子。下列分類何者正確？可複選。</p>
+<ul><li>(A) Na₂HPO₄ 是酸式鹽</li><li>(B) Bi(OH)₂NO₃ 和 Bi(OH)(NO₃)₂ 都是正鹽</li><li>(C) CH₃COONH₄ 是正鹽</li><li>(D) NaH₂PO₂ 是酸式鹽</li><li>(E) KAl(SO₄)₂·12H₂O 是複鹽，Cu(NH₃)₄SO₄·H₂O 是錯鹽</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A 對，HPO₄²⁻ 仍有可解離氫。B 錯，兩種鉍鹽都還有 OH，屬鹼式鹽。C 對，醋酸根只剩甲基上的氫。D 錯，兩個氫都是 P–H。E 對，明礬可拆為組成離子，四氨銅鹽保留 [Cu(NH₃)₄]²⁺。</p></div>
+<p><b>答案</b> A、C、E</p>
+<p><a href="ueq2-4.html#src-D-like1">回講義・D類1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-4.html#src-D-q1">D練1</a>、<a href="ueq2-4.html#src-D-q2">D練2</a>、<a href="ueq2-4.html#src-D-q3">D練3</a></p>
+
+<h2 class="section" id="s19">工具 19｜水解｜先辨認會反應的離子</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>拆成離子，再看它會不會和水交換質子。</p></aside>
+
+<article class="q q-pr" id="p19">
+<header class="qh"><span class="qn">示範 19</span><span class="qtag">改編自 D例2・PDF p.85</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>依課本水解模型，哪一組離子的酸鹼性判斷全部正確？</p>
+<ul><li>(A) NO₃⁻、CO₃²⁻、SO₄²⁻ 都近中性</li><li>(B) Na⁺、Ca²⁺、Al³⁺ 都近中性</li><li>(C) F⁻、CH₃COO⁻、CN⁻ 都呈鹼性</li><li>(D) NH₄⁺、Mg²⁺、Ba²⁺ 都呈酸性</li><li>(E) HS⁻、HSO₄⁻、H₂PO₄⁻ 都呈酸性</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>找出每組裡可能和水交換質子的離子。</li><li>一個反例就能排除整組。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A 錯，CO₃²⁻ 從水接受 H⁺，留下 OH⁻。B 錯，Al³⁺ 的配位水能釋出 H⁺。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>C 對，三者都是弱酸的共軛鹼。D 錯，Ba²⁺ 在課本模型中視為旁觀離子。E 錯，HS⁻ 可供出或接受 H⁺，但以接受為主。</p></div>
+<p><b>答案</b> C</p>
+<p><a href="ueq2-4.html#src-D-ex2">回講義・D例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t19">
+<header class="qh"><span class="qn">換你試 19</span><span class="qtag">改編自 D類2・PDF p.85</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>依課本近似，下列哪些離子的水解可忽略？可複選。</p>
+<ul><li>(A) Al³⁺</li><li>(B) ClO₄⁻</li><li>(C) Sr²⁺</li><li>(D) Br⁻</li><li>(E) K⁺</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A 不選，Al³⁺ 的水合離子會釋出 H⁺。B、D 選，ClO₄⁻、Br⁻ 是強酸的共軛鹼，從水取 H⁺ 的能力極弱。C、E 選，Sr²⁺、K⁺ 依課本模型視為旁觀離子。</p></div>
+<p><b>答案</b> B、C、D、E</p>
+<p><a href="ueq2-4.html#src-D-like2">回講義・D類2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-4.html#src-D-q4">D練4</a>、<a href="ueq2-4.html#src-D-q6">D練6</a>、<a href="ueq2-4.html#src-D-q7">D練7</a>、<a href="ueq2-4.html#src-D-q8">D練8</a></p>
+
+<h2 class="section" id="s20">工具 20｜正鹽｜比較兩側水解</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>兩側都可能反應時，要比較誰改變的 H⁺ 或 OH⁻ 較多。</p></aside>
+
+<article class="q q-pr" id="p20">
+<header class="qh"><span class="qn">示範 20</span><span class="qtag">改編自 D例3・PDF p.87</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>在下列 0.10 M 溶液滴入酚酞，哪一杯能使酚酞顯色？</p>
+<ul><li>(A) 硫酸鎂</li><li>(B) 氯化銨</li><li>(C) 硝酸鋇</li><li>(D) 磷酸鈉</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>酚酞顯色需要哪一種環境？</li><li>拆成陽離子與陰離子，找可能提供較多 OH⁻ 的組合。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A 不選，Mg²⁺ 的水合離子偏酸，硫酸根僅很弱地水解。B 不選，NH₄⁺ 使溶液偏酸，Cl⁻ 為旁觀離子。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>C 不選，Ba²⁺ 和 NO₃⁻ 近似不水解。D 選，Na⁺ 近似不水解，PO₄³⁻＋H₂O ⇌ HPO₄²⁻＋OH⁻ 使 pH 升高。</p></div>
+<p><b>答案</b> D</p>
+<p><a href="ueq2-4.html#src-D-ex3">回講義・D例3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t20">
+<header class="qh"><span class="qn">換你試 20</span><span class="qtag">改編自 D類3・PDF p.87</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>各杯都是 0.10 M：(a) HCl、(b) NaOH、(c) CH₃COONH₄、(d) CH₃COONa、(e) NH₄Cl。依課本近似，pH 由小到大怎麼排？</p>
+<ul><li>(A) a、e、c、d、b</li><li>(B) a、b、c、d、e</li><li>(C) b、c、d、a、e</li><li>(D) b、e、a、d、c</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>先放兩端，強酸 a 的 pH 約 1，強鹼 b 的 pH 約 13。中間三杯依序是銨根水解的 e（偏酸）、兩側水解相當的 c（接近中性）、醋酸根水解的 d（偏鹼）。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 符合。B 把強鹼 b 放在酸性的 e 前。C 把 b 放最前。D 也把 b 放最前，還把弱酸性的 e 排在強酸 a 前。</p></div>
+<p><b>答案</b> A</p>
+<p><a href="ueq2-4.html#src-D-like3">回講義・D類3</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-4.html#src-D-q5">D練5</a>、<a href="ueq2-4.html#src-D-q9">D練9</a>、<a href="ueq2-4.html#src-D-q10">D練10</a>、<a href="ueq2-4.html#src-D-q11">D練11</a>、<a href="ueq2-4.html#src-D-q12">D練12</a>、<a href="ueq2-4.html#src-D-q13">D練13</a></p>
+
+<h2 class="section" id="s21">工具 21｜酸式鹽｜比較兩性離子的反應方向</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>能供出也能接受 H⁺ 的離子，要分別比供酸的 Kₐ 與受酸的 Kᵦ。</p></aside>
+
+<article class="q q-pr" id="p21">
+<header class="qh"><span class="qn">示範 21</span><span class="qtag">改編自 D例4・PDF p.87</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>哪些鹽屬於酸式鹽，且其水溶液呈酸性？可複選。已知 H₂PO₂⁻、HPO₃²⁻ 只剩 P–H，H₂PO₃⁻ 則還有一個 O–H。</p>
+<p>本題在 25 ℃ 下各離子的（供酸 Kₐ，受酸 Kᵦ）約為 H₂PO₃⁻（2×10⁻⁷，2×10⁻¹³）、H₂PO₄⁻（6.3×10⁻⁸，1.4×10⁻¹²）、HPO₄²⁻（4.4×10⁻¹³，1.6×10⁻⁷）。先判定鹽類，再比較同一離子的兩個常數。</p>
+<ul><li>(A) NaH₂PO₂</li><li>(B) NaH₂PO₃</li><li>(C) NaH₂PO₄</li><li>(D) Na₂HPO₄</li><li>(E) Na₂HPO₃</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先找酸根是否仍有可解離的氫。</li><li>留下的離子再比較供出 H⁺ 和從水接受 H⁺ 的能力。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A、E 不選，兩者皆只剩 P–H，為正鹽。B 選，H₂PO₃⁻ 仍可由 O–H 供出 H⁺，且酸解離占優勢。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>C 選，H₂PO₄⁻ 的供酸常數 Kₐ₂ 大於受酸常數 K𝑤/Kₐ₁。D 不選，HPO₄²⁻ 的 Kₐ₃ 小於 K𝑤/Kₐ₂，水溶液偏鹼。</p></div>
+<p><b>答案</b> B、C</p>
+<p><a href="ueq2-4.html#src-D-ex4">回講義・D例4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t21">
+<header class="qh"><span class="qn">換你試 21</span><span class="qtag">改編自 D類4・PDF p.88</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>下列哪幾種鹽溶於水後偏鹼，共有幾種？氯化鉀、草酸氫鈉、碳酸氫鈉、磷酸氫二鈉、異亞磷酸氫鈉、硫酸氫鉀。資料如下，前值為供酸 Kₐ，後值為受酸 Kᵦ，均取約值：HC₂O₄⁻（5×10⁻⁵、2×10⁻¹³）、HCO₃⁻（5×10⁻¹¹、2×10⁻⁸）、HPO₄²⁻（4×10⁻¹³、2×10⁻⁷）、H₂PO₃⁻（2×10⁻⁷、2×10⁻¹³）。HSO₄⁻ 在本題視為酸性。</p>
+<ul><li>(A) 1</li><li>(B) 2</li><li>(C) 3</li><li>(D) 4</li><li>(E) 5</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>KCl 的兩種離子近似不水解。逐一比較常數，HC₂O₄⁻、H₂PO₃⁻ 都是 Kₐ＞Kᵦ，與題給的 HSO₄⁻ 同屬酸性。HCO₃⁻、HPO₄²⁻ 都是 Kᵦ＞Kₐ，從水取得質子並留下 OH⁻。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>這樣共兩杯偏鹼，A 少算一杯，B 符合，C、D、E 分別多算一、二、三杯。</p></div>
+<p><b>答案</b> B，2 種</p>
+<p><a href="ueq2-4.html#src-D-like4">回講義・D類4</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-4.html#src-D-q14">D練14</a>、<a href="ueq2-4.html#src-D-q15">D練15</a>、<a href="ueq2-4.html#src-D-q18">D練18</a></p>
+
+<h2 class="section" id="s22">工具 22｜水解量｜由共軛常數求 pH</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先求水解離子的平衡常數，再用濃度求水解量，最後換成 pH。</p></aside>
+
+<article class="q q-pr" id="p22">
+<header class="qh"><span class="qn">示範 22</span><span class="qtag">改編自 D例5・PDF p.89</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 下，0.10 M NH₄Cl 中 Cl⁻ 為旁觀離子。已知 NH₃ 的 Kᵦ＝1.0×10⁻⁵，求 NH₄Cl 溶液的 pH。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>NH₄⁺ 和 NH₃ 是共軛酸鹼，先把常數換到溶液裡的 NH₄⁺。</li><li>寫 NH₄⁺ 解離的濃度變化，再判斷能不能用平方根近似。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>Kₐ(NH₄⁺)＝10⁻¹⁴/10⁻⁵＝1.0×10⁻⁹。令 x≈[H⁺]，由 x²/(0.10−x)＝10⁻⁹ 得 x≈√(0.10×10⁻⁹)＝10⁻⁵ M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>x 只占 0.010%，且遠大於純水的 10⁻⁷ M。回代 (10⁻⁵)²/(0.10−10⁻⁵)≈10⁻⁹，pH≈5.00。</p></div>
+<p><b>答案</b> pH≈5.00</p>
+<p><a href="ueq2-4.html#src-D-ex5">回講義・D例5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t22">
+<header class="qh"><span class="qn">換你試 22</span><span class="qtag">改編自 D練20・PDF p.91</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，某一元酸 HA 的 Kₐ＝1.0×10⁻⁸。0.16 M NaA 水溶液的哪個敘述正確？濃度採近似值。</p>
+<ul><li>(A) pH＝8</li><li>(B) [OH⁻]≈4.0×10⁻⁴ M</li><li>(C) pH＜7</li><li>(D) [A⁻]≈4.0×10⁻⁴ M</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>Na⁺ 為旁觀離子。Kᵦ(A⁻)＝10⁻¹⁴/10⁻⁸＝10⁻⁶，A⁻＋H₂O ⇌ HA＋OH⁻。令水解 x M，x²/(0.16−x)≈10⁻⁶，得 x≈4.0×10⁻⁴ M。代回約 1.00×10⁻⁶，水解只占 0.25%。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A 錯，pOH≈3.40，所以 pH≈10.60。B 對。C 錯，溶液偏鹼。D 錯，A⁻ 剩約 0.1596 M；約 4.0×10⁻⁴ M 是生成的 HA 和 OH⁻。</p></div>
+<p><b>答案</b> B</p>
+<p><a href="ueq2-4.html#src-D-q20">回講義・D練20</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-4.html#src-D-q16">D練16</a>、<a href="ueq2-4.html#src-D-q17">D練17</a>、<a href="ueq2-4.html#src-D-q19">D練19</a></p>
+
+<h2 class="section" id="s23">工具 23｜逆算｜由鹽找母酸</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>看到鹽的 pH，先反推水解的 Kᵦ，再用 K𝑤 換成母酸的 Kₐ。</p></aside>
+
+<article class="q q-pr" id="p23">
+<header class="qh"><span class="qn">示範 23</span><span class="qtag">改編自 D類5・PDF p.89</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，0.20 M NaX 溶液的 pH＝10。已知 X⁻＋H₂O ⇌ HX＋OH⁻，求單質子弱酸 HX 的 Kₐ。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>把 pH 換成水解產物的濃度。</li><li>先求 X⁻ 的常數，最後再換 HX。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>pOH＝4，[OH⁻]＝10⁻⁴ M。水的貢獻甚小，令 x≈10⁻⁴ M。Kᵦ＝x²/(0.20−x)≈5.0×10⁻⁸，再用 Kₐ＝K𝑤/Kᵦ≈2.0×10⁻⁷。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>用 Kₐ 乘回 Kᵦ 得 10⁻¹⁴，並由 √(0.20×5.0×10⁻⁸) 得 [OH⁻]≈10⁻⁴ M，換回 pH≈10。</p></div>
+<p><b>答案</b> 約 2.0×10⁻⁷</p>
+<p><a href="ueq2-4.html#src-D-like5">回講義・D類5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t23">
+<header class="qh"><span class="qn">換你試 23</span><span class="qtag">改編自 D練21・PDF p.91</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，0.050 M NaNO₂ 溶液的 pH＝8，HNO₂ 的 Kₐ 約是多少？</p>
+<ul><li>(A) 5×10⁻⁶</li><li>(B) 5×10⁻⁴</li><li>(C) 2×10⁻⁵</li><li>(D) 2×10⁻¹¹</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>pOH＝6，[OH⁻]＝10⁻⁶ M。NO₂⁻ 水解產生 HNO₂ 和 OH⁻，近似 Kᵦ≈(10⁻⁶)²/0.050＝2×10⁻¹¹。再換 Kₐ≈10⁻¹⁴/(2×10⁻¹¹)＝5×10⁻⁴。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>A、C 代回共軛式會得 Kᵦ＝2×10⁻⁹、5×10⁻¹⁰，估出的 [OH⁻] 都大於 10⁻⁶ M。B 代回約得 10⁻⁶ M。D 是 Kᵦ。若扣除 [H⁺]＝10⁻⁸ M，水解量為 9.9×10⁻⁷ M，算得 Kₐ≈5.05×10⁻⁴，仍選 B。</p></div>
+<p><b>答案</b> B</p>
+<p><a href="ueq2-4.html#src-D-q21">回講義・D練21</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-4.html#src-D-q22">D練22</a></p>
+
+<h2 class="section" id="s24">工具 24｜滴定操作｜辨認滴定管裡的液體</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先看哪杯的濃度已知，再追蹤刻度量的是哪一杯流出的液體。</p></aside>
+
+<article class="q q-pr" id="p24">
+<header class="qh"><span class="qn">示範 24</span><span class="qtag">改編自 E例1・PDF p.92</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>用標準 NaOH 滴定未知濃度的 HCl。依教材操作，下列哪些步驟有誤或多餘？可複選。</p>
+<ul><li>(A) 用蒸餾水洗錐形瓶，再用待測鹽酸潤洗錐形瓶</li><li>(B) 量取定量待測鹽酸放入錐形瓶</li><li>(C) 在待測鹽酸中加入幾滴酚酞</li><li>(D) 用蒸餾水洗滴定管，再用標準 NaOH 潤洗滴定管</li><li>(E) 預先精量一份 NaOH，再注入滴定管</li><li>(F) 滴至瓶中溶液由粉紅變成無色</li><li>(G) 讀取滴定管中標準 NaOH 的消耗量</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先標錐形瓶裡的是待測液還是標準液。</li><li>逐項問：這個步驟會改變莫耳數、濃度，還是只影響讀值？</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A 有誤，留在瓶壁的鹽酸會額外耗鹼。B、C 正確，瓶內用定量待測酸和幾滴指示劑。D 正確，滴定管用標準鹼潤洗可避免殘水稀釋它。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>E 多餘，用滴定管初、末刻度差即可算用量。若先量後倒仍有足量藥液、排泡且照常讀刻度，本身不會使結果失準。F 有誤，瓶內起初偏酸，酚酞由無色變為持續淡粉紅。G 正確，所讀的是流出的標準鹼體積。</p></div>
+<p><b>答案</b> A、E、F。E 依教材操作判準列為多餘。</p>
+<p><a href="ueq2-5.html#src-E-ex1">回講義・E例1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t24">
+<header class="qh"><span class="qn">換你試 24</span><span class="qtag">改編自 E類1・PDF p.93</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>用標準強酸滴定原先配好的 NaOH，以酚酞剛褪色為終點，依耗酸量回推剛配好時的 NaOH 濃度。假設留置時只發生部分碳酸化，忽略蒸發。哪項會降低準確度？若將標準酸稀釋，仍使用稀釋後的已知濃度，且可順利完成滴定。</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF93_滴定裝置練習.png" alt="酸鹼滴定裝置，滴定管裝標準酸液，錐形瓶裝 NaOH 待測液。" loading="lazy"></figure>
+<ul><li>(A) 滴定前以標準酸液排除滴定管尖端氣泡，再讀初值</li><li>(B) 將標準酸濃度稀釋為原來的一半</li><li>(C) 在已量取的 NaOH 待測液中加蒸餾水</li><li>(D) NaOH 待測液留置桌上數日後再滴定</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>A 可排除空管尖端吃掉的體積，能提高準確度。B 若用已知的新濃度，消耗體積約加倍，依然可由 C×V 求得酸莫耳數。C 改變 NaOH 的濃度，已量入錐形瓶的莫耳數維持原值。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>D。每 2 mol OH⁻ 吸收 CO₂ 形成 1 mol CO₃²⁻。到酚酞終點時，這 1 mol CO₃²⁻ 主要只接受 1 mol H⁺ 成為 HCO₃⁻，耗酸量比原先少，回推原 NaOH 濃度偏低。</p></div>
+<p><b>答案</b> D</p>
+<p><a href="ueq2-5.html#src-E-like1">回講義・E類1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-5.html#src-E-q1">E練1</a>、<a href="ueq2-5.html#src-E-q3">E練3</a>、<a href="ueq2-5.html#src-E-q4">E練4</a></p>
+
+<h2 class="section" id="s25">工具 25｜當量｜分清解離強弱和反應總量</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>看當量點時，數整杯能供出或接受多少質子。</p></aside>
+
+<article class="q q-pr" id="p25">
+<header class="qh"><span class="qn">示範 25</span><span class="qtag">改編自 E例2・PDF p.95</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>甲為 0.50 M HCl，乙為 0.50 M 醋酸，各取 1.0 L，用同一種 0.50 M NaOH 滴定至當量點。只比較甲、乙消耗的 NaOH 體積。</p>
+<ul><li>(A) 甲較多</li><li>(B) 乙較多</li><li>(C) 相同</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先算兩杯一元酸各有幾莫耳。</li><li>考慮 OH⁻ 持續消耗 H⁺ 後，尚未解離的醋酸會怎麼變。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>兩杯各有 0.50 mol 一元酸，完全中和各耗 0.50 mol OH⁻，所以各需 1.0 L。醋酸雖在滴定前只部分解離，加入的 OH⁻ 仍能持續中和剩餘醋酸。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>驗算 0.50 mol/L×1.0 L＝0.50 mol。A、B 都要求兩杯供質子的總量不同。C 與莫耳收支相符。</p></div>
+<p><b>答案</b> C，相同</p>
+<p><a href="ueq2-5.html#src-E-ex2">回講義・E例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t25">
+<header class="qh"><span class="qn">換你試 25</span><span class="qtag">改編自 E類2・PDF p.95</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>取等體積、等濃度的氨水（甲）與 NaOH 溶液（乙），用同濃度 HCl 滴定。只比較達當量點所需 HCl 的體積，填入 ＞、＜ 或 ＝。</p>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>若兩杯各有 n mol 溶質，氨以 NH₃＋H⁺ → NH₄⁺ 反應，NaOH 以 OH⁻＋H⁺ → H₂O 反應，兩杯都耗 n mol H⁺。所以兩杯的 HCl 體積都是 n/C(HCl)，乘回酸濃度都得 n mol。</p></div>
+<p><b>答案</b> ＝</p>
+<p><a href="ueq2-5.html#src-E-like2">回講義・E類2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-5.html#src-E-q2">E練2</a>、<a href="ueq2-5.html#src-E-q5">E練5</a></p>
+
+<h2 class="section" id="s26">工具 26｜滴定換算｜由取樣回推原樣品</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先用滴定決定杯中有多少，再按實際取到的比例回推。</p></aside>
+
+<article class="q q-pr" id="p26">
+<header class="qh"><span class="qn">示範 26</span><span class="qtag">改編自 E類3・PDF p.96</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>取 20 g 食醋的全部樣品，用去 10 mL、1.0 M NaOH 恰好中和。醋酸為一元酸，莫耳質量 60 g/mol。求這份原樣品的醋酸質量百分率。</p>
+<ul><li>(A) 0.3%</li><li>(B) 2%</li><li>(C) 3%</li><li>(D) 6%</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先把用掉的 NaOH 換成 mmol。</li><li>這次取的是整份樣品，看看最後應以哪份質量當分母。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>1.0 mol/L×0.010 L＝0.010 mol。醋酸以 1：1 被中和，質量 0.010×60＝0.60 g，因此 0.60/20×100%＝3%。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>將 A、B、C、D 各乘回 20 g，分別是 0.060、0.40、0.60、1.20 g 醋酸，需用 1.0、約 6.7、10、20 mL 的 1.0 M NaOH。只有 C 的體積吻合。</p></div>
+<p><b>答案</b> C，3%</p>
+<p><a href="ueq2-5.html#src-E-like3">回講義・E類3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t26">
+<header class="qh"><span class="qn">換你試 26</span><span class="qtag">改編自 E例3・PDF p.96</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>取某雙質子酸 1.50 g，配成 50 mL 溶液，再取其中 30 mL 滴定。分取液完全中和耗 40 mL、0.50 M NaOH。每 mol 酸需 2 mol OH⁻。求酸的分子量。</p>
+<ul><li>(A) 45</li><li>(B) 90</li><li>(C) 135</li><li>(D) 180</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>滴定耗 20 mmol OH⁻，分取液就有 10 mmol 酸。原液有 10×50/30≈16.67 mmol，莫耳質量為 1.50/0.01667≈90 g/mol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>用分取液所代表的 1.50×30/50＝0.90 g 驗算。A、B、C、D 代入 2×(0.90/莫耳質量)，依序需 40、20、約 13.3、10 mmol OH⁻，只有 B 符合。</p></div>
+<p><b>答案</b> B，分子量 90</p>
+<p><a href="ueq2-5.html#src-E-ex3">回講義・E例3</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-5.html#src-E-q6">E練6</a>、<a href="ueq2-5.html#src-E-q8">E練8</a>、<a href="ueq2-5.html#src-E-q10">E練10</a></p>
+
+<h2 class="section" id="s27">工具 27｜逆滴定｜先加再扣</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>回滴量測出還剩多少。從原加入量扣掉它，就能找出樣品消耗的量。</p></aside>
+
+<article class="q q-pr" id="p27">
+<header class="qh"><span class="qn">示範 27</span><span class="qtag">改編自 E例4・PDF p.96</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>0.10 g 的胃藥中只有 CaCO₃ 可消耗酸。先加 25 mL、0.10 M HCl，再用 18 mL、0.10 M NaOH 恰好中和剩酸。假設生成的 CO₂ 已逸出，每 1 mol CaCO₃ 消耗 2 mol HCl，CaCO₃ 的莫耳質量為 100 g/mol。求 CaCO₃ 的質量百分率。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先列兩欄，分別寫原加入的 HCl 和回滴測出的剩餘 HCl。</li><li>求出樣品消耗的 HCl，再用係數換回 CaCO₃。</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>原加 25×0.10＝2.50 mmol HCl，NaOH 的回滴量是 18×0.10＝1.80 mmol，等於剩酸。樣品消耗 0.70 mmol HCl，故含 0.35 mmol CaCO₃。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>質量 0.00035×100＝0.035 g，質量百分率 0.035/0.10×100%＝35%。代回 2×0.35＋1.80＝2.50 mmol。若 CO₂ 留在水中，也可能消耗回滴用的鹼。</p></div>
+<p><b>答案</b> 35%</p>
+<p><a href="ueq2-5.html#src-E-ex4">回講義・E例4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t27">
+<header class="qh"><span class="qn">換你試 27</span><span class="qtag">改編自 E練9・PDF p.101</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>取 0.800 g 維生素 C 藥丸，先用 40.0 mL、0.10 M NaOH 溶液反應，再用 15.0 mL、0.10 M HCl 恰好中和多餘的 NaOH。依題設，抗壞血酸按一元酸計，莫耳質量 176 g/mol，求質量百分率。</p>
+<ul><li>(A) 55%</li><li>(B) 66%</li><li>(C) 72%</li><li>(D) 88%</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>鹼原有 4.00 mmol，回滴得剩餘 1.50 mmol，樣品耗去 2.50 mmol。按 1：1 反應，抗壞血酸質量為 0.00250×176＝0.440 g，占 0.800 g 的 55%。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>將四個百分率各乘回 0.800 g，再除以 176 g/mol。A、B、C、D 分別需約 2.50、3.00、3.27、4.00 mmol NaOH，只有 A 加上剩下的 1.50 mmol 能回到原加的 4.00 mmol。</p></div>
+<p><b>答案</b> A，55%</p>
+<p><a href="ueq2-5.html#src-E-q9">回講義・E練9</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-5.html#src-E-like4">E類4</a>、<a href="ueq2-5.html#src-E-q11">E練11</a>、<a href="ueq2-5.html#src-E-q12">E練12</a></p>
+
+<h2 class="section" id="s28">工具 28｜強酸強鹼滴定｜過量除以總體積</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先算中和後的剩餘量，再除以此時杯中全部液體的體積。</p></aside>
+
+<article class="q q-pr" id="p28">
+<header class="qh"><span class="qn">示範 28</span><span class="qtag">改編自 E例5・PDF p.98</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，取 25.0 mL、0.10 M HCl，在錐形瓶稀釋到 100 mL。加入 10.0 mL、0.10 M NaOH 時，溶液中的 [H⁺] 為多少？只做原題第 (2) 問。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><ol><li>先追蹤稀釋前的 HCl 有幾 mmol。</li><li>中和後剩哪一種離子？體積要從哪一步開始加？</li></ol></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>稀釋保留原先的 2.50 mmol HCl。加鹼 1.00 mmol 後，剩 1.50 mmol H⁺，此時總體積為 100＋10.0＝110 mL。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>[H⁺]≈1.50 mmol/110 mL≈0.0136 M。乘回 110 mL 得約 1.50 mmol，再加上消耗的 1.00 mmol，回到初始 2.50 mmol。此濃度遠大於水自解離的量級。</p></div>
+<p><b>答案</b> 0.0136 M</p>
+<p><a href="ueq2-5.html#src-E-ex5">回講義・E例5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t28">
+<header class="qh"><span class="qn">換你試 28</span><span class="qtag">改編自 E類5・PDF p.98</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>用 0.10 M NaOH 滴定 50 mL、0.10 M HCl。溶液到 pH＝2.0 時，已加的 NaOH 約為幾 mL？</p>
+<ul><li>(A) 25</li><li>(B) 41</li><li>(C) 32</li><li>(D) 28</li></ul>
+</div>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b> 列條件與判據</div><p>pH＝2.0 時 [H⁺]＝0.010 M，酸仍過量。若加 V mL 鹼，會剩下 5.0−0.10V mmol H⁺，總體積為 50＋V mL。列 (5.0−0.10V)/(50＋V)＝0.010，得 V≈40.91 mL。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b> 核對結果</div><p>代回 0.909 mmol/90.91 mL＝0.0100 M。A、B、C、D 各代入體積，pH 約為 1.48、2.00、1.66、1.55，只有 B 符合。</p></div>
+<p><b>答案</b> B，約 41 mL</p>
+<p><a href="ueq2-5.html#src-E-like5">回講義・E類5</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-5.html#src-E-q14">E練14</a></p>
+
+
+<h2 class="section" id="s29">工具 29｜讀曲線的起點與當量點</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>沿橫軸看滴入的是酸還是鹼，沿縱軸找起點與陡變區。指示劑的變色範圍應落在當量點附近的陡變區。</p></aside>
+
+<article class="q q-pr" id="p29">
+<header class="qh"><span class="qn">示範 29</span><span class="qtag">改編自 E類6（PDF 99）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>甲、乙是用鹼滴定酸，丙、丁是用酸滴定鹼。酚酞的變色範圍是 pH 8.2～10.0。哪幾條曲線適合用酚酞判讀終點？</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF99_類題6滴定曲線.png" loading="lazy" alt="甲乙向上、丙丁向下的四條 pH 滴定曲線"><figcaption>甲乙向上、丙丁向下的四條 pH 滴定曲線</figcaption></figure>
+<ul><li>(A) 甲乙丙丁</li><li>(B) 乙丙丁</li><li>(C) 甲乙丁</li><li>(D) 甲丙丁</li><li>(E) 甲乙丙</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先在縱軸想像畫出 pH 8.2 與 10.0 兩條水平線。</p><p><b>提示 2</b>　看曲線在哪個加液體積穿過這條帶，再和陡變的位置比。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>比較同一條變色帶</div><p>甲的酸性起點較高，乙較低，兩條上升曲線都在陡升時通過變色帶。丙也在陡降時通過。丁則在到達陡降區前，就已緩慢進入變色帶，會過早變色。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐項檢查</div><p><b>E 甲、乙、丙</b>。A 多列丁，B 漏甲又多列丁，C 漏丙又多列丁，D 漏乙又多列丁。</p></div>
+<p><a href="ueq2-5.html#src-E-like6">回講義 E類6</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t29">
+<header class="qh"><span class="qn">換你試 29</span><span class="qtag">改編自 E類7（PDF 100）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，用 0.010 M HCl 滴定 20 mL NaOH。起始 pH 約 12，下列哪一張圖同時符合曲線方向、當量體積與當量點 pH？</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF100_滴定曲線選項.png" loading="lazy" alt="四個 pH 對加入 HCl 體積的曲線選項，標有各圖陡變位置"><figcaption>四個 pH 對加入 HCl 體積的曲線選項，標有各圖陡變位置</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先想加酸會讓 pH 往哪邊走。</p><p><b>提示 2</b>　再用起始 pH 換算鹼的量，和各圖的陡變體積比。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>從起點換算</div><p>pOH＝14−12＝2，[OH<sup>−</sup>]≈0.010 M。20 mL NaOH 有約 0.20 mmol OH<sup>−</sup>，需用約 20 mL 的 HCl。強酸與強鹼恰好中和後，25 ℃ 時 pH 約 7。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐圖核對</div><p>A 隨加酸而上升。B 雖在 20 mL 附近陡降，圖示當量 pH 5.8 不符。<b>C</b> 下降、當量體積約 20 mL、當量 pH 約 7，且 0.010 M×20 mL＝0.20 mmol。D 在 10 mL 就標當量，但那時只加入 0.10 mmol H<sup>+</sup>。</p></div>
+<p><a href="ueq2-5.html#src-E-like7">回講義 E類7</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-5.html#src-E-ex6">E例6</a>、<a href="ueq2-5.html#src-E-q13">E練13</a>、<a href="ueq2-5.html#src-E-q15">E練15</a></p>
+
+<h2 class="section" id="s30">工具 30｜用當量體積差消去原有的酸量</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>兩杯起初取自同一瓶且等體積，只有一杯多加了酸。比較兩次當量體積，多耗的鹼只用來中和多加的酸。</p></aside>
+
+<article class="q q-pr" id="p30">
+<header class="qh"><span class="qn">示範 30</span><span class="qtag">改編自 E練7（PDF 101）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>甲為 25.00 mL 硫酸，乙取相同的硫酸，再加入 3.00 mL、1.00 M 的 HCl。用同一瓶 NaOH 滴定，圖中兩個當量體積相差多少？這段體積的 NaOH 中和了幾 mmol 的酸當量？只比較差值。</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF101_混合溶液滴定曲線.png" loading="lazy" alt="甲乙兩條曲線，橫軸為 NaOH 體積，乙另加鹽酸"><figcaption>甲乙兩條曲線，橫軸為 NaOH 體積，乙另加鹽酸</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　分別找兩條曲線的陡升中心。</p><p><b>提示 2</b>　列甲、乙的中和收支，圈出兩邊共同出現的酸。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>讀出差值</div><p>甲約 50 mL，乙約 70 mL，故乙多耗 <b>20 mL</b>。兩杯的硫酸量相同，相減只剩新增的 HCl。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>換成酸當量並代回</div><p>HCl 每 mol 提供 1 mol H<sup>+</sup>，額外酸當量是 1.00 M×3.00 mL＝<b>3.00 mmol</b>。用 3.00/20 回推 NaOH 約 0.15 M，則 50×0.15＋3.00＝70×0.15 mmol。原題若問酚酞顏色，需區分持續淡粉紅與滴過頭的深紅。</p></div>
+<p><a href="ueq2-5.html#src-E-q7">回講義 E練7</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t30">
+<header class="qh"><span class="qn">換你試 30</span><span class="qtag">改編自 E練16（PDF 103）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>實驗Ⅰ以標準 NaOH 滴定 25.00 mL 第一瓶原液，當量點約 25 mL。實驗Ⅱ另取同樣一份原液，追加 10.00 mL、0.010 M 的 H<sub>2</sub>SO<sub>4</sub>，再以同款 NaOH 滴定至完全中和。看圖找實驗Ⅱ比Ⅰ多耗多少 mL NaOH，以及這段體積對應的酸當量。</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF103_實驗滴定曲線.png" loading="lazy" alt="實驗Ⅱ及Ⅲ的 pH 與 NaOH 體積曲線，這題只用曲線Ⅱ"><figcaption>實驗Ⅱ及Ⅲ的 pH 與 NaOH 體積曲線，這題只用曲線Ⅱ</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　哪部分是兩次都有的？先在圖上找Ⅱ的陡升位置。</p><p><b>提示 2</b>　追加的是硫酸，先想完全中和一個硫酸分子要幾個 OH<sup>−</sup>。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>消去原液</div><p>Ⅱ當量體積約 45 mL，比Ⅰ多 <b>20 mL</b>。這 20 mL 中和了 0.010 M×10.00 mL×2＝<b>0.20 mmol</b> 酸當量。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>用差值反查</div><p>反推 NaOH 約 0.010 M，原液酸當量為 25×0.010＝0.25 mmol。加 0.20 mmol 後需要 0.45/0.010＝45 mL。原表部分 pH 與理想計算有落差，這裡只採當量體積差。</p></div>
+<p><a href="ueq2-5.html#src-E-q16">回講義 E練16</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s31">工具 31｜配方先做中和，查看剩餘的共軛對</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>像記帳一樣先扣掉反應用量。做完強酸、強鹼的中和，再看弱酸與共軛鹼或弱鹼與共軛酸是否都留有足量。</p></aside>
+
+<article class="q q-pr" id="p31">
+<header class="qh"><span class="qn">示範 31</span><span class="qtag">改編自 F類1（PDF 105）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>下列混合液哪些可作為緩衝液？假設部分中和時，過量方的剩餘量和新生成的共軛成分都足以緩衝。直接混合共軛對時，兩者也均足量。各題只考慮所列反應。（多選）</p>
+<ul><li>(A) CH<sub>3</sub>COOH（過量）＋NaOH</li><li>(B) CH<sub>3</sub>COONa（過量）＋NaOH</li><li>(C) NaH<sub>2</sub>PO<sub>4</sub>＋Na<sub>2</sub>HPO<sub>4</sub></li><li>(D) HCl＋NH<sub>3</sub>（過量）</li><li>(E) CH<sub>3</sub>COOH（過量）＋HCl</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先把可完全解離的強酸、強鹼認出來。</p><p><b>提示 2</b>　逐項做完質子轉移，找相差一個 H<sup>+</sup> 的兩種剩餘粒子。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先找能留下共軛對的配方</div><p>A 的 OH<sup>−</sup> 把部分醋酸變成 CH<sub>3</sub>COO<sup>−</sup>，剩酸也有鹽。C 的 H<sub>2</sub>PO<sub>4</sub><sup>−</sup>、HPO<sub>4</sub><sup>2−</sup> 相差一個 H<sup>+</sup>，原本就是共軛對。D 的 HCl 把部分 NH<sub>3</sub> 變成 NH<sub>4</sub><sup>+</sup>，還剩 NH<sub>3</sub>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐項排除</div><p>B 中 CH<sub>3</sub>COO<sup>−</sup> 和 OH<sup>−</sup> 都能接受質子，兩者相混無法提供足量醋酸。E 兩者都是酸，加入 HCl 還會抑制醋酸解離。故選 <b>A、C、D</b>。</p></div>
+<p><a href="ueq2-6.html#src-F-like1">回講義 F類1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t31">
+<header class="qh"><span class="qn">換你試 31</span><span class="qtag">改編自 F例1（PDF 105）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>下列各組所用原液皆為 0.10 M。混合後哪些可作為緩衝液？（多選）</p>
+<ul><li>(A) 醋酸 50 mL＋NaOH 20 mL</li><li>(B) 醋酸 50 mL＋NaOH 50 mL</li><li>(C) NH<sub>3</sub> 10 mL＋NH<sub>4</sub>Cl 10 mL</li><li>(D) HCl 50 mL＋NH<sub>3</sub> 40 mL</li><li>(E) 醋酸鈉 50 mL＋HCl 40 mL</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先把 mL 乘上濃度，記成 mmol。</p><p><b>提示 2</b>　判斷加進去的強酸或強鹼消耗了哪一方，再看中和後兩邊是否都還有。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>逐杯結算</div><p>A 酸有 5 mmol、鹼有 2 mmol，剩醋酸 3、醋酸根 2 mmol。B 各 5 mmol 恰好中和，形式上只剩醋酸根。C 有 NH<sub>3</sub>、NH<sub>4</sub><sup>+</sup> 各 1 mmol，直接組成共軛對。D 5 mmol 強酸耗盡 4 mmol NH<sub>3</sub>，還多 1 mmol 強酸。E 5 mmol 醋酸根被 4 mmol 強酸轉成部分醋酸，剩鹽 1、酸 4 mmol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>查總量與答案</div><p>A 的 3＋2 和 E 的 1＋4 都是原有的 5 mmol 醋酸系統粒子。兩邊都還有足量的選項為 <b>A、C、E</b>。</p></div>
+<p><a href="ueq2-6.html#src-F-ex1">回講義 F例1</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-6.html#src-F-q1">F練1</a>、<a href="ueq2-6.html#src-F-q3">F練3</a>、<a href="ueq2-6.html#src-F-q6">F練6</a></p>
+
+<h2 class="section" id="s32">工具 32｜用耗盡判斷緩衝容量</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>加酸就扣共軛鹼，加鹼就扣共軛酸。先比加入量和手上能消耗它的量，若扣到零，該配方已不能沿用原來的緩衝模型。</p></aside>
+
+<article class="q q-pr" id="p32">
+<header class="qh"><span class="qn">示範 32</span><span class="qtag">改編自 F例2（PDF 105）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>10 mL 緩衝液含 0.10 M CH<sub>3</sub>COOH、0.10 M CH<sub>3</sub>COONa。各選項獨立加入，哪一項會用光一方？（HNO<sub>3</sub>、NaOH 的莫耳質量分別為 63、40 g/mol。）</p>
+<ul><li>(A) 0.010 M Ca(OH)<sub>2</sub> 30 mL</li><li>(B) HNO<sub>3</sub> 0.050 g</li><li>(C) NaOH 0.050 g</li><li>(D) 0.10 M HCl 5 mL</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先算杯中能接收強酸、能消耗強鹼的兩筆存量。</p><p><b>提示 2</b>　將每個選項轉成 H<sup>+</sup> 或 OH<sup>−</sup> 的 mmol，注意 Ca(OH)<sub>2</sub> 的係數。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>建立存量</div><p>醋酸與醋酸根各有 0.10×10＝1.0 mmol。OH<sup>−</sup> 消耗醋酸，H<sup>+</sup> 消耗醋酸根。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐項扣除</div><p>A 加 0.010×30×2＝0.60 mmol OH<sup>−</sup>，餘酸 0.40 mmol。B 加 0.050/63 mol＝0.794 mmol H<sup>+</sup>，餘鹽約 0.206 mmol。<b>C</b> 加 0.050/40 mol＝1.25 mmol OH<sup>−</sup>，酸用光且多 0.25 mmol OH<sup>−</sup>，回查 1.00＋0.25＝1.25。D 加 0.50 mmol H<sup>+</sup>，餘鹽 0.50 mmol。</p></div>
+<p><a href="ueq2-6.html#src-F-ex2">回講義 F例2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t32">
+<header class="qh"><span class="qn">換你試 32</span><span class="qtag">改編自 F練2（PDF 111）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>將 0.010 mol HCl 分別通入四杯各 1 L 的溶液。只用容量判斷，哪一杯原本就有足量的緩衝共軛對，且加入 HCl 後這一對仍同時留有足量？</p>
+<ul><li>(A) 0.010 M 醋酸</li><li>(B) 0.010 M 醋酸＋0.010 M 醋酸鈉</li><li>(C) 0.50 M 醋酸鈉</li><li>(D) 0.50 M 醋酸＋0.50 M 醋酸鈉</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先看四杯起初各有什麼，再看 10 mmol H<sup>+</sup> 會扣哪一方。</p><p><b>提示 2</b>　分開判斷「一開始就有緩衝」和「加酸後才出現共軛對」。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>用容量逐杯篩選</div><p>A 起初只有弱酸，缺足量醋酸根。B 起初有共軛對，但鹽原有 10 mmol，恰好全用完。C 起初只有醋酸鈉，加入後雖生成 10 mmol 醋酸，起初仍缺足量醋酸。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>檢查留下的共軛對</div><p><b>D</b> 起初各 500 mmol，加酸後剩 490 mmol 醋酸根、510 mmol 醋酸。兩者之和仍是 1000 mmol，鹽／酸從 1 變到 490/510≈0.96。原題問 pH 變化最小，這杯的比值也只改變一點。</p></div>
+<p><a href="ueq2-6.html#src-F-q2">回講義 F練2</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-6.html#src-F-ex6">F例6</a>、<a href="ueq2-6.html#src-F-q9">F練9</a></p>
+
+<h2 class="section" id="s33">工具 33｜先確定酸與鹽的比值方向</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>從 K<sub>a</sub>＝[H<sup>+</sup>][A<sup>−</sup>]/[HA] 移項。題目問酸／鹽就用 [H<sup>+</sup>]/K<sub>a</sub>；若問鹽／酸才取倒數。</p></aside>
+
+<article class="q q-pr" id="p33">
+<header class="qh"><span class="qn">示範 33</span><span class="qtag">改編自 F例3（PDF 106）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>在弱酸 HA 和其鈉鹽 NaA 組成的緩衝液中，K<sub>a</sub>＝1.0×10<sup>−4</sup>，pH＝5.0。求酸／鹽的濃度比 [HA]/[A<sup>−</sup>]。</p>
+<ul><li>(A) 1/1000</li><li>(B) 1/100</li><li>(C) 1/10</li><li>(D) 1</li><li>(E) 10</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先寫出 pH 5.0 對應的 [H<sup>+</sup>]。</p><p><b>提示 2</b>　寫出 K<sub>a</sub>，再把題目指定的分子與分母一起移到同一邊。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>移項後代入</div><p>K<sub>a</sub>＝[H<sup>+</sup>][A<sup>−</sup>]/[HA]，故 [HA]/[A<sup>−</sup>]＝10<sup>−5</sup>/10<sup>−4</sup>＝<b>1/10，選 C</b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐項回代</div><p>以 [H<sup>+</sup>]＝K<sub>a</sub>[HA]/[A<sup>−</sup>] 檢查。A、B 分別給 pH 7、6，C 給 pH 5，D 給 pH 4，E 給 pH 3。</p></div>
+<p><a href="ueq2-6.html#src-F-ex3">回講義 F例3</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t33">
+<header class="qh"><span class="qn">換你試 33</span><span class="qtag">改編自 F練8（PDF 112）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>在題設的碳酸緩衝模型中，[H<sup>+</sup>]＝4.0×10<sup>−8</sup> M。已知 K<sub>a1</sub>＝4.3×10<sup>−7</sup>，K<sub>a2</sub>＝5.6×10<sup>−11</sup>。求 [H<sub>2</sub>CO<sub>3</sub>]/[HCO<sub>3</sub><sup>−</sup>]。</p>
+<ul><li>(A) 7.1×10<sup>−4</sup></li><li>(B) 0.093</li><li>(C) 11</li><li>(D) 1.4×10<sup>3</sup></li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　這兩個粒子在第幾級解離式裡相鄰？</p><p><b>提示 2</b>　選出那個 K，再按題目指定的方向移項。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>選常數與比值</div><p>這一對相差第一次解離的 H<sup>+</sup>，用 K<sub>a1</sub>。酸／鹽＝(4.0×10<sup>−8</sup>)/(4.3×10<sup>−7</sup>)≈<b>0.093，選 B</b>。回乘 K<sub>a1</sub> 得約 4.0×10<sup>−8</sup> M。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐項核量級</div><p>A 太小，即使改算第二級的 [CO<sub>3</sub><sup>2−</sup>]/[HCO<sub>3</sub><sup>−</sup>] 也是 1.4×10<sup>−3</sup>。C 約為所求比值的倒數。D 太大，連第二級的倒數也只約 714。</p></div>
+<p><a href="ueq2-6.html#src-F-q8">回講義 F練8</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-6.html#src-F-like2">F類2</a>、<a href="ueq2-6.html#src-F-q5">F練5</a>、<a href="ueq2-6.html#src-F-q10">F練10</a></p>
+
+<h2 class="section" id="s34">工具 34｜加料後重算莫耳比</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先依反應更新酸、鹽的莫耳數，再用同一杯中相同的體積消去濃度比的分母。</p></aside>
+
+<article class="q q-pr" id="p34">
+<header class="qh"><span class="qn">示範 34</span><span class="qtag">改編自 F例4（PDF 107）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>準備兩杯相同的緩衝液，每杯各 1.00 L，各含醋酸 0.10 mol、醋酸鈉 0.10 mol，K<sub>a</sub>＝1.0×10<sup>−5</sup>。甲杯加入 0.020 mol HCl，乙杯加入 0.020 mol NaOH。分別求加料後的 pH。用 log 2≈0.3、log 3≈0.5。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　兩杯各自從原來的 0.10 mol 與 0.10 mol 開始。</p><p><b>提示 2</b>　看加入的 H<sup>+</sup> 或 OH<sup>−</sup> 會讓哪一方減少、哪一方增加，再代入鹽／酸比。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>每杯分開記帳</div><p>加 HCl，H<sup>+</sup> 把 0.020 mol 醋酸根變成醋酸，酸與鹽各為 0.12、0.08 mol。加 NaOH 則把 0.020 mol 醋酸變成醋酸根，酸與鹽各為 0.08、0.12 mol。兩杯各自合計 0.20 mol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>帶回比例</div><p>pH≈5＋log(鹽／酸)。加酸代 2/3 得 <b>4.8</b>，加鹼代 3/2 得 <b>5.2</b>。原液酸鹽等量，pH 約 5.0。兩個新比例互為倒數，故一升一降，幅度相同。</p></div>
+<p><a href="ueq2-6.html#src-F-ex4">回講義 F例4</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t34">
+<header class="qh"><span class="qn">換你試 34</span><span class="qtag">改編自 F類3（PDF 107）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>1 L、0.40 M 的 HA 溶液，K<sub>a</sub>＝3.0×10<sup>−5</sup>。加入多少 mol NaOH，可使緩衝液達到 pH 5.0？</p>
+<ul><li>(A) 0.10 mol</li><li>(B) 0.20 mol</li><li>(C) 0.30 mol</li><li>(D) 0.40 mol</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　假設加 x mol OH<sup>−</sup>，先寫出反應後的酸量與鹽量。</p><p><b>提示 2</b>　再用目標 [H<sup>+</sup>] 和 K<sub>a</sub> 求鹽／酸應該有多大。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先反應再配比例</div><p>原有 0.40 mol HA。中和後酸剩 0.40−x，鹽有 x，兩者同杯。所需鹽／酸＝K<sub>a</sub>/[H<sup>+</sup>]＝3，所以 x/(0.40−x)＝3。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐項回代</div><p>A 得鹽／酸 1/3，B 得 1。<b>C 的 0.30 mol</b> 給 0.30/0.10＝3，故 [H<sup>+</sup>]≈3.0×10<sup>−5</sup>/3＝1.0×10<sup>−5</sup> M。D 會耗盡 HA，需另用鹽水解。講義來源的「類」字因頁緣裁缺依編號推定。</p></div>
+<p><a href="ueq2-6.html#src-F-like3">回講義 F類3</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s35">工具 35｜選 pKₐ 靠近目標的共軛對</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>在總濃度相近的候選配方中，比較各對的 pK<sub>a</sub> 與目標 pH。兩者越接近，需要的酸和鹽就越接近等量。</p></aside>
+
+<article class="q q-pr" id="p35">
+<header class="qh"><span class="qn">示範 35</span><span class="qtag">改編自 F例5（PDF 108）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時要使溶液緩衝在 pH 9 附近，哪一組最合適？</p>
+<ul><li>(A) CH<sub>3</sub>COOH／CH<sub>3</sub>COO<sup>−</sup>（K<sub>a</sub>＝1.8×10<sup>−5</sup>）</li><li>(B) NH<sub>4</sub><sup>+</sup>／NH<sub>3</sub>（NH<sub>3</sub> 的 K<sub>b</sub>＝1.6×10<sup>−5</sup>）</li><li>(C) H<sub>2</sub>CO<sub>3</sub>／HCO<sub>3</sub><sup>−</sup>（K<sub>a1</sub>＝4.4×10<sup>−7</sup>，K<sub>a2</sub>＝4.7×10<sup>−11</sup>）</li><li>(D) H<sub>2</sub>PO<sub>4</sub><sup>−</sup>／HPO<sub>4</sub><sup>2−</sup>（磷酸 K<sub>a1</sub>＝7.1×10<sup>−3</sup>，K<sub>a2</sub>＝6.3×10<sup>−8</sup>，K<sub>a3</sub>＝4.4×10<sup>−13</sup>）</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先標出每對中能交出 H<sup>+</sup> 的粒子。</p><p><b>提示 2</b>　用對應的那一級 K；遇到只給 K<sub>b</sub> 的選項，先算共軛酸的 pK<sub>a</sub>。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>逐組和 9 比較</div><p>A 約 4.74，C 用第一級約 6.36，D 用第二級約 7.20。B 的 pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>)＝14−pK<sub>b</sub>(NH<sub>3</sub>)≈9.20，差距最小。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>回代想一想配方</div><p><b>選 B</b>。鹼／酸約 10<sup>9−9.20</sup>≈0.63，代回 9.20＋log 0.63≈9.00，且酸鹼雙方都有相當份量。</p></div>
+<p><a href="ueq2-6.html#src-F-ex5">回講義 F例5</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t35">
+<header class="qh"><span class="qn">換你試 35</span><span class="qtag">改編自 F練4（PDF 111）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，若目標 pH 為 7.4，下列哪一對適合配製緩衝液？使用本題給定的常數。</p>
+<ul><li>(A) HPO<sub>4</sub><sup>2−</sup>／PO<sub>4</sub><sup>3−</sup>（磷酸 K<sub>a3</sub>＝4.4×10<sup>−13</sup>）</li><li>(B) CH<sub>3</sub>COOH／CH<sub>3</sub>COO<sup>−</sup>（K<sub>a</sub>＝1.8×10<sup>−5</sup>）</li><li>(C) NH<sub>3</sub>／NH<sub>4</sub><sup>+</sup>（NH<sub>3</sub> 的 K<sub>b</sub>＝1.6×10<sup>−5</sup>）</li><li>(D) H<sub>2</sub>CO<sub>3</sub>／HCO<sub>3</sub><sup>−</sup>（K<sub>a1</sub>＝6.0×10<sup>−8</sup>，K<sub>a2</sub>＝4.7×10<sup>−12</sup>）</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先寫出各對的酸型，酸型不一定排在前面。</p><p><b>提示 2</b>　比較酸型的 pK<sub>a</sub> 與 7.4 各差多少。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>逐項挑最接近的</div><p>A 用第三級，pK<sub>a</sub>≈12.36。B 約 4.74。C 要換成 NH<sub>4</sub><sup>+</sup> 的 pK<sub>a</sub>，約 9.20。D 用第一級約 7.22，離 7.4 約 0.18，四組最小。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>核對配製比例</div><p><b>選 D</b>。鹼／酸取約 1.5，pH≈7.22＋log 1.5≈7.40。本題的碳酸常數依題給值。</p></div>
+<p><a href="ueq2-6.html#src-F-q4">回講義 F練4</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s36">工具 36｜半當量點用等量簡化平衡式</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>半當量時共軛雙方的形式量約相同，濃度比約為 1。以弱酸共軛對表示時，pH≈pK<sub>a</sub>。</p></aside>
+
+<article class="q q-pr" id="p36">
+<header class="qh"><span class="qn">示範 36</span><span class="qtag">改編自 F例7（PDF 110）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>用 0.10 M NaOH 滴定 50 mL 單質子弱酸 HA。由圖可知當量體積約 50 mL，另已由起點求得 K<sub>a</sub>≈1.0×10<sup>−5</sup>。只求滴入 25.0 mL NaOH 時的 [H<sup>+</sup>]。</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF110_例題7滴定曲線.png" loading="lazy" alt="單質子弱酸的滴定曲線，當量體積約 50 mL"><figcaption>單質子弱酸的滴定曲線，當量體積約 50 mL</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　把 25.0 mL 和圖中的當量體積相比。</p><p><b>提示 2</b>　想想原酸有多少轉成鹽，再寫 K<sub>a</sub> 式。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>同一杯裡的酸鹽量</div><p>當量體積對應 5.0 mmol 原酸，滴入一半體積只用掉 2.5 mmol HA，生成 2.5 mmol A<sup>−</sup>。酸鹽幾乎等量，所以 [H<sup>+</sup>]≈K<sub>a</sub>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>代回</div><p><b>[H<sup>+</sup>]≈1.0×10<sup>−5</sup> M</b>。代入 K<sub>a</sub>＝[H<sup>+</sup>][A<sup>−</sup>]/[HA]，比值為 1，回得約 1.0×10<sup>−5</sup>。</p></div>
+<p><a href="ueq2-6.html#src-F-ex7">回講義 F例7</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t36">
+<header class="qh"><span class="qn">換你試 36</span><span class="qtag">改編自 F練14（PDF 113）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>用 0.010 M HCl 滴定 50.0 mL NaQ 溶液，得到右圖。NaQ 提供 HQ 的共軛鹼 Q<sup>−</sup>。根據半當量點求 HQ 的 K<sub>a</sub>。</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF113_第14題.png" loading="lazy" alt="HCl 滴定 NaQ 的下降曲線，橫軸為 HCl 體積"><figcaption>HCl 滴定 NaQ 的下降曲線，橫軸為 HCl 體積</figcaption></figure>
+<ul><li>(A) 1×10<sup>−2</sup></li><li>(B) 1×10<sup>−4</sup></li><li>(C) 1×10<sup>−5</sup></li><li>(D) 1×10<sup>−8</sup></li><li>(E) 1×10<sup>−10</sup></li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　從陡降區找當量體積，再取一半，在曲線上讀 pH。</p><p><b>提示 2</b>　逐滴加酸會把 Q<sup>−</sup> 變成 HQ。想想半當量時的濃度比。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>從橫軸找半當量</div><p>當量約 50 mL，故看 25 mL，圖讀 pH 約 8。此時 0.50 mmol Q<sup>−</sup> 約有一半轉成 HQ，兩者各約 0.25 mmol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>代入並逐項判斷</div><p>K<sub>a</sub>＝[H<sup>+</sup>][Q<sup>−</sup>]/[HQ]≈10<sup>−8</sup>×1。A、B、C 分別預期半當量 pH 2、4、5，<b>D</b> 給 pH 8，E 給 pH 10。</p></div>
+<p><a href="ueq2-6.html#src-F-q14">回講義 F練14</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-6.html#src-F-q19">F練19</a></p>
+
+<h2 class="section" id="s37">工具 37｜當量點用生成的鹽算水解</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>恰好中和後，先把生成鹽的莫耳數除以混合後總體積。若鹽來自弱酸或弱鹼，接著用其共軛離子的平衡。</p></aside>
+
+<article class="q q-pr" id="p37">
+<header class="qh"><span class="qn">示範 37</span><span class="qtag">改編自 F練7（PDF 112）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，混合 50.0 mL、0.40 M 的 NaOH 和 50.0 mL、0.40 M 的醋酸，已知醋酸 K<sub>a</sub>＝2×10<sup>−5</sup>，混合液的 pH 最接近哪個數字？</p>
+<ul><li>(A) 6.0</li><li>(B) 7.5</li><li>(C) 9.0</li><li>(D) 10.5</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先比較兩杯的中和莫耳數，再看反應後的主要粒子。</p><p><b>提示 2</b>　找出會水解的離子，用總體積換算其形式濃度。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先算生成鹽再列水解</div><p>各有 20.0 mmol，中和後 100.0 mL 內有 20.0 mmol 醋酸根，形式濃度為 0.20 M。醋酸根接受水的 H<sup>+</sup>，K<sub>b</sub>＝10<sup>−14</sup>/(2×10<sup>−5</sup>)＝5×10<sup>−10</sup>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>核對 pH 與各選項</div><p>[OH<sup>−</sup>]≈√(0.20×5×10<sup>−10</sup>)＝1×10<sup>−5</sup> M，回代得 (10<sup>−5</sup>)<sup>2</sup>/(0.20−10<sup>−5</sup>)≈5×10<sup>−10</sup>。<b>C，pH≈9.0</b>。A 呈酸性；B 的 [OH<sup>−</sup>] 約 3.2×10<sup>−7</sup> M 太低；D 約 3.2×10<sup>−4</sup> M 太高。</p></div>
+<p><a href="ueq2-6.html#src-F-q7">回講義 F練7</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t37">
+<header class="qh"><span class="qn">換你試 37</span><span class="qtag">改編自 F類4（PDF 111）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，用 0.10 M HCl 滴定 100 mL 氨水，當量體積約 100 mL。已知 NH<sub>3</sub> 的 K<sub>b</sub>≈1.0×10<sup>−5</sup>。只求當量點的 pH（練習從當量鹽推算）。</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF111_滴定曲線練習.png" loading="lazy" alt="氨水的滴定曲線，當量體積在 100 mL 左右"><figcaption>氨水的滴定曲線，當量體積在 100 mL 左右</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　到當量時，NH<sub>3</sub> 接受 H<sup>+</sup> 後主要變成什麼？</p><p><b>提示 2</b>　先求生成物在 200 mL 裡的濃度，再找它的解離常數。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>找當量處的酸</div><p>加 100 mL HCl 共 10 mmol H<sup>+</sup>，生成 10 mmol NH<sub>4</sub><sup>+</sup>。總體積約 200 mL，[NH<sub>4</sub><sup>+</sup>] 的形式濃度為 0.050 M。K<sub>a</sub>(NH<sub>4</sub><sup>+</sup>)≈10<sup>−14</sup>/10<sup>−5</sup>＝10<sup>−9</sup>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>核對近似</div><p>[H<sup>+</sup>]≈√(0.050×10<sup>−9</sup>)＝7.1×10<sup>−6</sup> M，<b>pH≈5.15</b>。以 (7.1×10<sup>−6</sup>)<sup>2</sup>/(0.050−7.1×10<sup>−6</sup>) 核對，約為 1.0×10<sup>−9</sup>。圖的陡降段只能用來估讀當量體積。</p></div>
+<p><a href="ueq2-6.html#src-F-like4">回講義 F類4</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-6.html#src-F-q11">F練11</a>、<a href="ueq2-6.html#src-F-q12">F練12</a>、<a href="ueq2-6.html#src-F-q15">F練15</a>、<a href="ueq2-6.html#src-F-q16">F練16</a>、<a href="ueq2-6.html#src-F-q18">F練18</a></p>
+
+<h2 class="section" id="s38">工具 38｜兩個當量點分出兩段緩衝區</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先標兩個當量體積。第一段的共軛對在起點與第一當量之間，第二段則在兩個當量之間。每段中點可用來讀該段的 pK<sub>a</sub>。</p></aside>
+
+<article class="q q-pr" id="p38">
+<header class="qh"><span class="qn">示範 38</span><span class="qtag">改編自 F練13（PDF 113）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>用 0.1000 M HCl 滴定碳酸鈉，兩當量體積約 25.00、50.00 mL。只比較甲、乙、丙、丁、戊、庚，對應加酸體積依序為 0、10.00、25.00、40.00、48.00、50.00 mL。以各段中和後共軛鹼／共軛酸的形式量比在 1/10～10 內作為明顯緩衝區的判準。哪些點符合？</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF113_第13題.png" loading="lazy" alt="碳酸鈉的兩段滴定曲線，標有甲到辛，灰色區塊是指示劑變色範圍"><figcaption>碳酸鈉的兩段滴定曲線，標有甲到辛，灰色區塊是指示劑變色範圍</figcaption></figure>
+<ul><li>(A) 只有丙</li><li>(B) 只有戊</li><li>(C) 乙與丙</li><li>(D) 乙與丁</li><li>(E) 乙與庚</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　沿橫軸先把兩個當量點標起來。</p><p><b>提示 2</b>　每段各寫一次質子轉移，檢查標記點的反應物和生成物是否都有足量。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>分段對帳</div><p>每段需 2.50 mmol H<sup>+</sup>。乙加了 1.00 mmol，CO<sub>3</sub><sup>2−</sup>／HCO<sub>3</sub><sup>−</sup> 分別有 1.50、1.00 mmol。丁過第一當量又加了 1.50 mmol，HCO<sub>3</sub><sup>−</sup>／H<sub>2</sub>CO<sub>3</sub> 分別有 1.00、1.50 mmol。兩點各自加總都等於 2.50 mmol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐一核對</div><p>乙為 1.50/1.00，丁為 1.00/1.50，均符合。戊為 0.20/2.30＝2/23，略低於下限。甲、丙、庚分別是起點及兩個當量點。選 <b>D</b>。原圖戊、己的印刷體積相同，本卡只用選項涉及的點。</p></div>
+<p><a href="ueq2-6.html#src-F-q13">回講義 F練13</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t38">
+<header class="qh"><span class="qn">換你試 38</span><span class="qtag">改編自 F練17（PDF 113）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>以 0.10 M NaOH 滴定 200 mL、0.050 M 有機酸。已知第一、第二當量體積約 100、200 mL。有機酸完全未解離時為電中性分子。依圖判讀各段緩衝區與酸解離常數的量級，哪些敘述正確？（多選）</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF113_第17題.png" loading="lazy" alt="有機酸的兩段滴定曲線，B 約在 50 mL，D 約在 150 mL"><figcaption>有機酸的兩段滴定曲線，B 約在 50 mL，D 約在 150 mL</figcaption></figure>
+<ul><li>(A) K<sub>a1</sub> 大於 10<sup>−4</sup></li><li>(B) 此有機酸為單質子酸</li><li>(C) 在 pH 5.5 附近有很好的緩衝效果</li><li>(D) pH＝10 時，該有機酸呈帶＋1 價離子</li><li>(E) 加入 100 mL NaOH 時，溶液 pH 接近 7.0</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　第二個緩衝區的中點，要用第一與第二當量體積一起定位。</p><p><b>提示 2</b>　從兩段中點讀 pH，判斷各段 pK<sub>a</sub> 的量級。先比較游離 H<sup>+</sup> 和形式濃度，再決定能否直接視為等量。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>標出兩段中點</div><p>A 對。50 mL 處 pH 約 2.5，第一級 Kₐ 為 10⁻³ 量級，明顯大於 10⁻⁴。這裡兩型的形式量相等，但游離 H⁺ 不算很少，不能當成平衡濃度精確相等。第二段中心是 (100＋200)/2＝150 mL，pH≈5.5，該段共軛對近等量，C 對。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>用當量核另外三項</div><p>酸有 10 mmol，第二當量用 20 mmol OH<sup>−</sup>，回算每 mol 耗 2 mol，B 錯。D 錯。由兩個當量點可知原酸可寫成 H<sub>2</sub>A，pH 10 時主要為 A<sup>2−</sup>。E 的 100 mL 是第一當量，圖示約 pH 4，與 (2.5＋5.5)/2 相符。<b>選 A、C</b>。</p></div>
+<p><a href="ueq2-6.html#src-F-q17">回講義 F練17</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s39">工具 39｜潤洗時追蹤額外帶入的量</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>錐形瓶殘留少量蒸餾水，會稀釋試料但保留原有待測量。滴定管殘水則會改變送入瓶內的滴定液濃度。</p></aside>
+
+<article class="q q-pr" id="p39">
+<header class="qh"><span class="qn">示範 39</span><span class="qtag">自編潤洗</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>用同一支移液管量取等量鹽酸滴定。做兩次獨立操作，第一次錐形瓶內壁留有少量蒸餾水，第二次內壁留有少量未計入的待測鹽酸。哪一次會改變瓶內待測鹽酸的莫耳數？</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　把每次加到瓶裡的酸分成「移液管量取」和「瓶壁原有」兩筆。</p><p><b>提示 2</b>　看看兩種殘液有沒有提供 HCl。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>分別看酸的來源</div><p>蒸餾水只改變體積，移入的 HCl 莫耳數仍是 n。瓶壁若留有待測鹽酸，除了移入的 n，還多一份未計量的 Δn，因此是<b>第二次</b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>用滴定體積反查</div><p>NaOH 濃度若為 C，兩次各需 n/C 與 (n＋Δn)/C，第二次會多耗 Δn/C。若仍以移液管量取體積計算原酸濃度，結果偏高。</p></div>
+<p><a href="ueq2-lab3.html#s1">回講義 G 第 1 段</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t39">
+<header class="qh"><span class="qn">換你試 39</span><span class="qtag">改編自 G練1（PDF 116）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>用標準 NaOH 滴定未知濃度 HCl，只判斷三項清洗操作。乙：錐形瓶以蒸餾水洗淨。丙：同一錐形瓶再以待測 HCl 潤洗。己：滴定管用蒸餾水洗淨後直接裝 NaOH。哪幾項需要修正？</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先分清錐形瓶是混合用，滴定管要準確送出已知濃度的液體。</p><p><b>提示 2</b>　逐一判斷殘液會改變瓶內的酸量，還是送進去的鹼濃度。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>逐項看殘液</div><p>乙可保留，少量殘水稀釋試料，但不增加 HCl。<b>丙需修正</b>，瓶壁殘留額外 HCl，需多耗鹼。<b>己需修正</b>，管內殘水會稀釋標準液，因此應先以標準 NaOH 潤洗滴定管。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>核對誤差方向</div><p>丙使需中和的量增加。己的實際滴定液濃度下降，需用較大體積，若仍乘原標示濃度會高估試料的酸量。原題其餘操作與玻璃栓判準回講義。</p></div>
+<p><a href="ueq2-lab3.html#src-G-q1">回講義 G練1</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s40">工具 40｜用已知質量標定滴定液濃度</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>先稱出基準物的質量以確定它的莫耳數，再用反應係數找滴定液的用量。換算濃度時使用滴定管送出的體積。</p></aside>
+
+<article class="q q-pr" id="p40">
+<header class="qh"><span class="qn">示範 40</span><span class="qtag">改編自 G練2（PDF 116–117）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>稱取 0.408 g 鄰苯二甲酸氫鉀（KHP，莫耳質量 204 g/mol，每 mol 能中和 1 mol OH<sup>−</sup>），用 25 mL 水溶解後滴定。終點共耗 NaOH 10.0 mL。求 NaOH 濃度。（摘第 2 小題①，體積按教材計算值。）</p>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先用質量和莫耳質量求基準物的量。</p><p><b>提示 2</b>　分清溶解 KHP 用的水，和真正從滴定管流出的體積。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>用固體質量數莫耳</div><p>0.408 g÷(204 g/mol)＝0.00200 mol KHP，依 1∶1 反應需 0.00200 mol OH<sup>−</sup>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>用消耗體積換算</div><p>NaOH 濃度為 0.00200 mol/0.0100 L＝<b>0.200 M</b>。回算 0.200 M×0.0100 L×204 g/mol＝0.408 g。25 mL 水只負責溶解，KHP 的量沒有改變。</p></div>
+<p><a href="ueq2-lab3.html#src-G-q2">回講義 G練2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t40">
+<header class="qh"><span class="qn">換你試 40</span><span class="qtag">自編標定</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>改用 0.510 g KHP（204 g/mol，一元酸式基準物），加 30 mL 蒸餾水溶解。滴定管讀值從 1.20 mL 變為 21.20 mL 時達終點。求 NaOH 濃度。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　要算消耗體積，先比較兩個滴定管讀值。</p><p><b>提示 2</b>　再從 KHP 質量算出同樣多的 OH<sup>−</sup> 要分布在幾公升滴定液裡。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>換算有效用量</div><p>KHP 有 0.510/204＝0.00250 mol，故需同量 OH<sup>−</sup>。滴定用量為 21.20−1.20＝20.00 mL＝0.02000 L。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>代回確認</div><p>C＝0.00250/0.02000＝<b>0.125 M</b>。回乘 0.125 M×0.02000 L＝0.00250 mol，與 KHP 的量相同。</p></div>
+<p><a href="ueq2-lab3.html#s2">回講義 G 第 2 段</a></p>
+</div></details>
+</article>
+
+<h2 class="section" id="s41">工具 41｜先用電荷平衡消去酸根</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>物料守恆追蹤同一組原子去了哪裡，電荷守恆要求正負電荷濃度的總和相同。兩式可用來消去酸根。</p></aside>
+
+<article class="q q-pr" id="p41">
+<header class="qh"><span class="qn">示範 41</span><span class="qtag">改編自 H練1（PDF 118）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，向形式濃度為 x M 的 HF 水溶液加 KOH 固體，忽略體積變化。下圖是濃度與 pH 的關係。哪一句正確？</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF118_第1題.png" loading="lazy" alt="HF 與 F⁻ 濃度隨 pH 改變，兩線約在 pH 3.4 至 3.5 交會"><figcaption>HF 與 F⁻ 濃度隨 pH 改變，兩線約在 pH 3.4 至 3.5 交會</figcaption></figure>
+<ul><li>(A) [F<sup>−</sup>]＞[HF] 時，溶液呈鹼性</li><li>(B) pH＝2 時，[F<sup>−</sup>]＜[K<sup>+</sup>]</li><li>(C) HF 的 K<sub>a</sub> 為 4×10<sup>−6</sup></li><li>(D) pH＝5 時，[HF]＋[K<sup>+</sup>]＋[H<sup>+</sup>]−[OH<sup>−</sup>]＝x M</li></ul>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先列正、負離子各有哪些，HF 分子先放在物料式。</p><p><b>提示 2</b>　從兩條線交點讀出酸和鹽等量時的 pH，另外用電荷式替換 [F<sup>−</sup>]。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>合併兩個守恆</div><p>物料式 [HF]＋[F<sup>−</sup>]＝x M。電荷式 [K<sup>+</sup>]＋[H<sup>+</sup>]＝[F<sup>−</sup>]＋[OH<sup>−</sup>]。代回物料式得 [HF]＋[K<sup>+</sup>]＋[H<sup>+</sup>]−[OH<sup>−</sup>]＝x M，在 pH 5 也成立，故 <b>D</b>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>逐項排除</div><p>A 在 pH 約 4 時反例已出現：圖上 [F<sup>−</sup>]＞[HF]，溶液仍酸。B 在 pH 2 時 [H<sup>+</sup>]＞[OH<sup>−</sup>]，故 [F<sup>−</sup>] 應比 [K<sup>+</sup>] 大。C 的數值對應 pK<sub>a</sub> 約 5.4，但兩線等濃度的交點約 pH 3.4～3.5。</p></div>
+<p><a href="ueq2-mix.html#src-H-q1">回講義 H練1</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t41">
+<header class="qh"><span class="qn">換你試 41</span><span class="qtag">自編守恆</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>25 ℃ 時，一杯 0.500 L 溶液含 HA 與 A<sup>−</sup> 合計 0.0500 mol。溶液由 HA 加 NaOH 配製，[Na<sup>+</sup>]＝0.0300 M。設 h＝[H<sup>+</sup>]，用電荷平衡消去 [A<sup>−</sup>]，以 h 表示 [HA]。假設 HA 只解離一次，且無其他溶質。</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先把酸與酸根的總量換成濃度。</p><p><b>提示 2</b>　列出正離子與負離子，再用 K<sub>w</sub> 把 [OH<sup>−</sup>] 換成 h 的式子。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>先用電荷式求酸根</div><p>[A<sup>−</sup>]＝[Na<sup>+</sup>]＋[H<sup>+</sup>]−[OH<sup>−</sup>]＝0.0300＋h−K<sub>w</sub>/h。25 ℃ 時 K<sub>w</sub>＝1.0×10<sup>−14</sup>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>代回物料式</div><p>[HA]＋[A<sup>−</sup>]＝0.0500 mol/0.500 L＝0.100 M，所以 <b>[HA]＝0.0700−h＋K<sub>w</sub>/h</b>，各加減項皆為濃度。回代兩式，h 與 K<sub>w</sub>/h 恰互相抵消，總濃度回到 0.100 M。</p></div>
+<p><a href="ueq2-mix.html#s1">回講義 H 第 1 段</a></p>
+</div></details>
+</article>
+
+<p>講義加練　<a href="ueq2-mix.html#src-H-q3">H練3</a>（<a href="ueq2-6.html#s3">回看 F 第 3 段</a>）、<a href="ueq2-mix.html#src-H-q4">H練4</a>（<a href="ueq2-4.html#s2">回看 D 第 2 段</a>）、<a href="ueq2-mix.html#src-H-q5">H練5</a>（<a href="ueq2-3.html#s2">回看 C 第 2 段</a>）、<a href="ueq2-mix.html#src-H-q6">H練6</a>（<a href="ueq2-1.html#s1">回看 A 第 1 段</a>）</p>
+
+<h2 class="section" id="s42">工具 42｜多元反應先數中和當量</h2>
+<aside class="box box-concept"><div class="box-h">工具小卡</div><p>瓶上寫的 mol 是該物質的量。先用反應係數換成實際可轉移的 H<sup>+</sup> 或 OH<sup>−</sup> 當量，再做抵銷。</p></aside>
+
+<article class="q q-pr" id="p42">
+<header class="qh"><span class="qn">示範 42</span><span class="qtag">改編自 H練2（PDF 118）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>30 mL、0.10 M 的 Ba(OH)<sub>2</sub> 加入 0.10 M 某含氧酸。圖中的電流最低點 E 在加入 20 mL 酸時。依題意將 E 視為完全中和點，求每 mol 酸需消耗幾 mol OH<sup>−</sup>。</p>
+<figure class="viz"><img class="figimg" src="img/eq2/PDF118_第2題.png" loading="lazy" alt="左為導電測量裝置，右為電流對加酸體積圖，E 是最低點"><figcaption>左為導電測量裝置，右為電流對加酸體積圖，E 是最低點</figcaption></figure>
+</div>
+<details class="pre"><summary><span class="pre-h">先看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先算 Ba(OH)<sub>2</sub> 的用量，再看每個化學式單位能提供幾個 OH<sup>−</sup>。</p><p><b>提示 2</b>　從 E 點的體積換算加入多少 mmol 酸，最後做比值。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>分清物質量和當量</div><p>Ba(OH)<sub>2</sub> 有 30×0.10＝3.0 mmol，提供 6.0 mmol OH<sup>−</sup>。E 點用酸 20×0.10＝2.0 mmol。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>算比值並驗算</div><p>每 mol 酸需 <b>3 mol OH<sup>−</sup></b>。2.0 mmol 酸×3＝6.0 mmol OH<sup>−</sup>，恰好用完。這個比值以題設的完全中和模型為準。</p></div>
+<p><a href="ueq2-mix.html#src-H-q2">回講義 H練2</a></p>
+</div></details>
+</article>
+
+<article class="q q-pr" id="t42">
+<header class="qh"><span class="qn">換你試 42</span><span class="qtag">改編自 H練7（PDF 120）</span><button type="button" class="mark" title="標記不會">☆</button></header>
+<div class="qtext">
+<p>某溫度的 pK<sub>w</sub>＝12。混合 10.0 mL、0.10 M Ba(OH)<sub>2</sub> 與 5.0 mL、0.10 M NaHSO<sub>4</sub>。以完全中和、生成 BaSO<sub>4</sub> 沉澱的課本近似，求混合後的 pH。（只取第 3 題甲。）</p>
+</div>
+<details class="pre"><summary><span class="pre-h">想過再看提示</span></summary><div class="pre-body"><p><b>提示 1</b>　先算出每一杯能提供的酸或鹼當量，注意鹼有兩個 OH<sup>−</sup>。</p><p><b>提示 2</b>　先找中和後的過量，再用總體積求 pOH。轉 pH 時核對題給溫度條件。</p></div></details>
+<details class="sol"><summary>展開詳解</summary><div class="exp">
+<div class="step"><div class="step-h"><b>步驟 1</b>分開數中和與沉澱</div><p>Ba(OH)<sub>2</sub> 有 1.0 mmol，供 2.0 mmol OH<sup>−</sup>。NaHSO<sub>4</sub> 有 0.50 mmol，供 0.50 mmol 酸當量。同時 0.50 mmol 的硫酸根等量消耗 Ba<sup>2+</sup> 生成沉澱，故中和帳上還有 1.50 mmol OH<sup>−</sup>。</p></div>
+<div class="step"><div class="step-h"><b>步驟 2</b>用總體積與題給 pK<sub>w</sub></div><p>混後 15.0 mL，[OH<sup>−</sup>]≈1.50/15.0＝0.10 M，pOH≈1，所以 <b>pH≈11</b>。回驗 0.10 M×15.0 mL＝1.50 mmol，且 11＋1＝12。</p></div>
+<p><a href="ueq2-mix.html#src-H-q7">回講義 H練7</a></p>
+</div></details>
+</article>
+
+</div><div class="pager"><a href="ueq2-mix.html">← 綜合 素養導向與綜合試題</a><span></span></div></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>(function(){
+  var KEY = "chem-eq2-marked";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var page = location.pathname.split("/").pop();
+  var marked = load();
+  document.querySelectorAll(".q").forEach(function(q){
+    var k = page + "#" + q.id;
+    if (marked[k]) q.classList.add("marked"), q.querySelector(".mark").textContent = "★";
+    q.querySelector(".mark").addEventListener("click", function(){
+      var m = load();
+      if (m[k]) { delete m[k]; q.classList.remove("marked"); this.textContent = "☆"; }
+      else { m[k] = 1; q.classList.add("marked"); this.textContent = "★"; }
+      save(m);
+    });
+  });
+  function all(open){ document.querySelectorAll("details.sol").forEach(function(d){ d.open = open; }); }
+  var oa = document.getElementById("openAll"), ca = document.getElementById("closeAll"), om = document.getElementById("onlyMarked");
+  if (oa) oa.onclick = function(){ all(true); };
+  if (ca) ca.onclick = function(){ all(false); };
+  if (om) om.onclick = function(){ document.body.classList.toggle("only-marked"); this.classList.toggle("active"); };
+  var lb = document.getElementById("lb");
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList && (t.classList.contains("qimg") || t.classList.contains("figimg"))) {
+      lb.querySelector("img").src = t.src; lb.classList.add("on");
+    } else if (lb.classList.contains("on") && lb.contains(t)) lb.classList.remove("on");
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+  var menu = document.getElementById("menu"), side = document.getElementById("side");
+  menu.onclick = function(){ side.classList.toggle("open"); };
+  side.addEventListener("click", function(e){ if (e.target.tagName === "A") side.classList.remove("open"); });
+  var on = side.querySelector("a.on"); if (on) on.scrollIntoView({block:"center"});
+})();
+(function(){
+  var b = document.getElementById("togglePre"); if (!b) return;
+  if (!document.querySelector("details.pre")) { b.style.display = "none"; return; }
+  b.onclick = function(){
+    var on = document.body.classList.toggle("hide-pre");
+    b.textContent = on ? "顯示考前速記" : "隱藏考前速記（自測用）";
+  };
+})();
+</script><script src="../subjects.js"></script>
+</body></html>
